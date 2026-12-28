@@ -1,0 +1,173 @@
+printed	label	kind	lean	challenge	status	assumptions	second_proof
+A	thm:A	theorem	MarkedFacets.face_theorem	MarkedFacets.Solution.theorem_A	proved	none	-
+B	thm:maps	theorem	MarkedFacets.corollary_maps	MarkedFacets.Solution.theorem_B	proved	none	-
+1.1	cor:forced	corollary	MarkedFacets.theoremADim	MarkedFacets.Solution.corollary_1_1	proved	none	-
+C	thm:B	theorem	MarkedFacets.theorem_B	MarkedFacets.Solution.theorem_C	proved	none	-
+1.2	cor:maps	corollary	MarkedFacets.corollary_maps	MarkedFacets.Solution.corollary_1_2	proved	none	-
+1.3	cor:kshapes	corollary	MarkedFacets.corollary_C	MarkedFacets.Solution.corollary_1_3	proved	none	-
+1.4	cor:sets	corollary	MarkedFacets.corollary_sets	MarkedFacets.Solution.corollary_1_4	proved	none	MarkedFacetsShort.RealizationSets.corollary_sets
+D	thm:onelattice	theorem	MarkedFacets.one_lattice	MarkedFacets.Solution.theorem_D	proved	none	-
+1.5	def:real	definition	MarkedFacets.Challenge.IsRealized MarkedFacets.Definitions.IsModel MarkedFacets.Definitions.isRealized_iff MarkedFacets.Definitions.realized_homeomorph MarkedFacets.Remarks.realized_composite	MarkedFacets.Challenge.IsRealized	definition	none	-
+E	thm:C	theorem	MarkedFacets.theorem_onlyif	MarkedFacets.Solution.theorem_E	proved	none	-
+F	thm:D	theorem	MarkedFacets.theorem_two	MarkedFacets.Solution.theorem_F	proved	none	-
+G	thm:E	theorem	MarkedFacets.theorem_compact MarkedFacets.theorem_bounded MarkedFacets.Marked.compact_exact	MarkedFacets.Solution.theorem_G_a MarkedFacets.Solution.theorem_G_b	proved	none	-
+H	thm:jointall	theorem	MarkedFacets.Marked.EveryDimension.joint_every_dimension MarkedFacets.Marked.EveryDimension.realized_four MarkedFacets.Marked.EveryDimension.family_four MarkedFacets.Marked.CompactEveryDimension.compact_every_dimension MarkedFacets.Marked.CompactEveryDimension.exactly_four	-	proved	none	-
+I	thm:jointfaces	theorem	MarkedFacets.Marked.FacesEveryDimension.joint_faces_every_dimension	-	proved	none	-
+1.6	cor:independent	corollary	MarkedFacets.Marked.FacesEveryDimension.independent_faces	-	proved	none	-
+2.a	st:auto	step	MarkedFacets.fields_and_topology_automatic	-	proved	none	-
+2.b	st:model	step	MarkedFacets.closed_model_and_bounded_coordinates	-	proved	none	-
+2.c	st:small	step	MarkedFacets.small_functions	-	proved	none	-
+2.d	st:ng	step	MarkedFacets.facet_forms	-	proved	none	-
+3.a	st:slack1	step	MarkedFacets.slack1	-	proved	none	-
+3.b	st:flag	step	MarkedFacets.flag_step	-	proved	none	-
+3.c	st:slack2	step	MarkedFacets.slack2	-	proved	none	MarkedFacetsShort.SlackRealization.slack2
+3.1	cor:matrix	corollary	MarkedFacets.Marked.matrix_universality	-	proved	none	-
+4.1	-	definition	MarkedFacets.LargeLayouts.IsStar MarkedFacets.LargeLayouts.IsConeOver MarkedFacets.LargeLayouts.star_iff MarkedFacets.LargeLayouts.cone_pol	-	definition	none	-
+4.2	thm:host	theorem	MarkedFacets.families_host	-	proved	none	-
+4.a	st:goodopen	step	MarkedFacets.good_near MarkedFacets.good_image	-	proved	none	-
+4.b	st:prism	step	MarkedFacets.prism MarkedFacets.prism_table	-	proved	none	-
+4.c	st:p3	step	MarkedFacets.prism	-	proved	none	-
+4.d	st:corner	step	MarkedFacets.corner_many	-	proved	none	MarkedFacetsShort.CornerCuts.st_corner
+4.e	st:good	step	MarkedFacets.star_formula MarkedFacets.mu_reg MarkedFacets.starw MarkedFacets.good_vectors	-	proved	none	-
+4.f	st:K	step	MarkedFacets.shape	-	proved	none	MarkedFacetsShort.SectionPolytope.shape
+4.g	st:frame	step	MarkedFacets.frame_bracket MarkedFacets.frame_cross MarkedFacets.frame_eigen	-	proved	none	MarkedFacetsShort.CrossFrame.frame_bracket_short MarkedFacetsShort.CrossFrame.frame_cross_short MarkedFacetsShort.CrossFrame.st_frame_eigen
+4.h	st:J	step	MarkedFacets.union_one_lattice MarkedFacets.whole	-	proved	none	MarkedFacetsShort.UnionOneLattice.union_one_lattice
+4.i	st:ev1	step	MarkedFacets.ev1	-	proved	none	-
+4.j	st:ev2	step	MarkedFacets.ev2	-	proved	none	-
+4.k	st:ev3	step	MarkedFacets.ev3 MarkedFacets.every MarkedFacets.whole	-	proved	none	-
+6.a	st:patch	step	MarkedFacets.every_carrier_has_a_polytope	-	proved	none	-
+6.b	st:sum	step	MarkedFacets.gluing_two_carriers	-	proved	none	MarkedFacetsShort.GluedSum.gluing_two_carriers
+6.1	ex:fibres	example	MarkedFacets.Marked.covering_map_example MarkedFacets.Marked.branched_map_example MarkedFacets.Marked.jump_map_example MarkedFacets.Marked.product_map_example MarkedFacets.Marked.restriction_fibres	-	proved	none	-
+6.2	cor:tower	corollary	MarkedFacets.Marked.tower MarkedFacets.Marked.finite_tower	-	proved	none	-
+6.3	cor:levels	corollary	MarkedFacets.Marked.levels	-	proved	none	-
+7.a	st:prep	step	MarkedFacets.prep	-	proved	none	MarkedFacetsShort.PreparedBoundary.Pr.st_prep MarkedFacetsShort.PreparedBoundary.Pr.st_prep_alexander
+7.b	st:trunc	step	MarkedFacets.trunc MarkedFacets.prep_trunc MarkedFacets.Remarks.truncation_with_small_functions MarkedFacets.Remarks.small_list	-	proved	none	MarkedFacetsShort.Truncation.Tr.trunc MarkedFacetsShort.Truncation.Tr.prep_trunc
+7.c	st:approx	step	MarkedFacets.realModel MarkedFacets.extRealC MarkedFacets.extRealK MarkedFacets.AllLists.extRealC_all MarkedFacets.AllLists.extRealK_all MarkedFacets.Marked.approximation_on_a_model MarkedFacets.Marked.regular_semialgebraic MarkedFacets.Marked.approximation_compact	-	proved	none	MarkedFacetsShort.RealModels.Mo.realModel MarkedFacetsShort.RealModels.Mo.extRealK MarkedFacetsShort.RealModels.Mo.extRealC MarkedFacetsShort.RealModels.Mo.extRealC_of
+7.d	st:simplices	step	MarkedFacets.Marked.small_simplices MarkedFacets.Marked.smallSimplex_indep MarkedFacets.Marked.simplices_small MarkedFacets.Marked.simplices_of_pos	-	proved	none	-
+7.1	cor:affine	corollary	MarkedFacets.Marked.affine_universality	-	proved	none	-
+7.2	cor:scribed	corollary	MarkedFacets.Marked.no_hypersurface MarkedFacets.Marked.not_scribable_shape MarkedFacets.Marked.no_quadric MarkedFacets.Marked.not_scribable	-	proved	none	-
+7.3	cor:sub	corollary	MarkedFacets.Marked.subpolytope	-	proved	none	-
+7.4	cor:stacked	corollary	MarkedFacets.Marked.not_subpolytope_of_stacked	-	proved	none	-
+8.a	st:dir	step	MarkedFacets.directions	-	proved	none	-
+8.1	-	definition	MarkedFacets.Challenge.IsJointFrameMap MarkedFacets.Challenge.HomotopicToOneConstant MarkedFacets.Definitions.FrameSpace MarkedFacets.Definitions.jointFrameMap_exists_unique MarkedFacets.Definitions.homotopicToOneConstant_iff MarkedFacets.Definitions.semialgebraic_frame_map	MarkedFacets.Challenge.IsJointFrameMap	definition	none	-
+8.b	st:choices	step	MarkedFacets.choices_continuous MarkedFacets.choices_semialgebraic	-	proved	none	MarkedFacetsShort.CornerChoices.choices_continuous_short MarkedFacetsShort.CornerChoices.choices_semialgebraic_short
+8.c	st:split	step	MarkedFacets.split	-	proved	none	-
+8.d	st:sahom	step	MarkedFacets.sa_homotopy MarkedFacets.sa_homotopy_compact	-	proved	Bochnak, Coste and Roy, Real Algebraic Geometry (1998), Corollary 9.3.7 with Proposition 5.2.3, as the named hypothesis BCR937	-
+8.e	st:flags	step	MarkedFacets.flags	-	proved	none	-
+8.f	st:necframe	step	MarkedFacets.two_facets	-	proved	none	MarkedFacetsShort.FrameNecessity.two_facets_short
+8.g	st:necpoints	step	MarkedFacets.disjoint_facets	-	proved	none	MarkedFacetsShort.PointNecessity.disjoint_facets_short
+8.2	ex:circle	example	MarkedFacets.Examples.turn_forms MarkedFacets.Examples.turn_directions MarkedFacets.Examples.turn_matrix MarkedFacets.Examples.turn_system MarkedFacets.Examples.turn_frame MarkedFacets.Examples.loop_not MarkedFacets.Rotations.fundamentalGroup_rotations MarkedFacets.Examples.circle_not_realized MarkedFacets.Examples.half_basic MarkedFacets.Examples.half_contraction MarkedFacets.Examples.half_realized MarkedFacets.Remarks.projection_keeps_directions	-	proved	none	-
+8.3	ex:turns	example	MarkedFacets.Examples.re_two MarkedFacets.Examples.M_pow MarkedFacets.Examples.join_spec MarkedFacets.Examples.R_axis MarkedFacets.Examples.R_trace MarkedFacets.Examples.loop_iff MarkedFacets.Examples.turns_realized_iff MarkedFacets.Examples.two_turns_same MarkedFacets.Examples.two_turns_classes MarkedFacets.Examples.class_joint MarkedFacets.Remarks.R_rodrigues MarkedFacets.Remarks.R_rotation MarkedFacets.Remarks.R_rotation_s MarkedFacets.TurnClasses.pairs_same MarkedFacets.TurnClasses.classes_same MarkedFacets.TurnClasses.joint_classes_same MarkedFacets.TurnClasses.only_second_realized MarkedFacets.TurnClasses.classes_do_not_decide MarkedFacets.TurnClasses.joint_classes_do_not_decide	-	proved	none	-
+8.4	ex:sphere	example	MarkedFacets.Examples.three_values MarkedFacets.Examples.three_forms MarkedFacets.Examples.three_system MarkedFacets.Examples.pair_realized MarkedFacets.Examples.pair_frame_null MarkedFacets.Rotations.sphere_rotations_null MarkedFacets.Examples.three_not_realized MarkedFacets.Examples.three_means MarkedFacets.Examples.three_directions MarkedFacets.Examples.sphere_id_not MarkedFacets.Examples.equator_realized MarkedFacets.Examples.equator_restrict MarkedFacets.Examples.equator_null MarkedFacets.Examples.half_sphere_contractible MarkedFacets.Remarks.two_points_bundle MarkedFacets.Remarks.second_point_null MarkedFacets.Remarks.three_points_not_null	-	proved	none	-
+8.5	ex:quaternions	example	MarkedFacets.Marked.three_sphere_family MarkedFacets.Marked.three_sphere_restricted MarkedFacets.Marked.conjugation_is_rotation MarkedFacets.Marked.conjugation_matrix MarkedFacets.Marked.rotated_family	-	proved	none	-
+9.a	st:slab	step	MarkedFacets.rules_for_slabs	-	proved	none	MarkedFacetsShort.SlabRules.rules_for_slabs_short
+9.b	st:cut	step	MarkedFacets.cuts	-	proved	none	-
+9.c	st:corner3	step	MarkedFacets.to_tetrahedron	-	proved	none	-
+9.d	st:mat	step	MarkedFacets.single_matrices	-	proved	none	MarkedFacetsShort.SlabMatrices.single_matrices_short
+9.e	st:steps	step	MarkedFacets.finitely_many_small_steps	-	proved	none	-
+9.f	st:null	step	MarkedFacets.null_homotopic_changes_cited	-	proved	Bochnak, Coste and Roy, Real Algebraic Geometry (1998), Corollary 9.3.7 with Proposition 5.2.3, as the named hypothesis BCR937	MarkedFacetsShort.NullHomotopicSlabs.null_homotopic_changes_short
+10.a	st:change	step	MarkedFacets.change	-	proved	none	MarkedFacetsShort.ChangeOfFacets.change_short
+10.b	st:tri	step	MarkedFacets.tri MarkedFacets.tri_enough	-	proved	none	MarkedFacetsShort.TriangularFaces.tri_short MarkedFacetsShort.TriangularFaces.tri_enough_short
+10.c	st:refine	step	MarkedFacets.refine_fan	-	proved	none	-
+10.d	st:straight	step	MarkedFacets.straight	-	proved	none	-
+10.e	st:move	step	MarkedFacets.motions	-	proved	none	MarkedFacetsShort.ConeMotions.motions_short
+10.f	st:secant	step	MarkedFacets.secant	-	proved	none	-
+11.1	def:bounded	definition	MarkedFacets.Challenge.IsBounded MarkedFacets.Definitions.isBounded_iff MarkedFacets.Definitions.compact_bounded MarkedFacets.Definitions.sphereLine_bounded_not_realized MarkedFacets.Definitions.interval_not_bounded MarkedFacets.Remarks.isBounded_iff_by MarkedFacets.Remarks.compact_bounded_by_one	MarkedFacets.Challenge.IsBounded	definition	none	-
+11.a	st:deform	step	MarkedFacets.deform	-	proved	none	-
+12.a	st:allchoices	step	MarkedFacets.Marked.StepTwelve.choices_do_not_matter MarkedFacets.Marked.StepTwelve.forms_and_vertex_flags_do_not_matter MarkedFacets.Marked.StepTwelve.frame_map_transport MarkedFacets.Marked.StepTwelve.vertex_flag_is_wide MarkedFacets.Marked.StepTwelve.face_means_are_wide MarkedFacets.Marked.StepTwelve.choice_is_wide MarkedFacets.Marked.StepTwelve.wide_frame_map_exists	-	proved	none	-
+12.b	st:walk	step	MarkedFacets.Marked.StepTwelve.walk MarkedFacets.Marked.StepTwelve.walk_wide	-	proved	none	-
+12.c	st:allapprox	step	MarkedFacets.Marked.StepTwelve.tame_family_is_enough	-	proved	none	-
+12.d	st:derived	step	MarkedFacets.FanSteps.step_derived	-	proved	none	-
+12.e	st:average	step	MarkedFacets.Average.average_of_absolute_values	-	proved	none	-
+12.f	st:cutlemma	step	MarkedFacets.FanSteps.step_maximum	-	proved	none	-
+12.g	st:heights	step	MarkedFacets.ConeSteps.step_heights	-	proved	none	-
+12.h	st:slabframes	step	MarkedFacets.SlabSteps.slabs_from_frames	-	proved	none	-
+12.i	st:cayley	step	MarkedFacets.SlabSteps.slabs_from_refinements	-	proved	none	-
+12.j	st:enlarge	step	MarkedFacets.ConeSteps.step_enlargement	-	proved	none	-
+12.k	st:leaf	step	MarkedFacets.ConeSteps.step_cone_in_cell MarkedFacets.ConeSteps.step_cones_in_cells	-	proved	none	-
+12.l	st:same	step	MarkedFacets.SystemSteps.step_12l	-	proved	none	-
+12.m	st:movecone	step	MarkedFacets.SmallConeSteps.moving_a_small_cone MarkedFacets.SmallConeSteps.exists_rot MarkedFacets.SmallConeSteps.dcone_sum MarkedFacets.SmallConeSteps.dcone_oneT MarkedFacets.SmallConeSteps.dcone_ins MarkedFacets.SmallConeSteps.admits_iff MarkedFacets.SmallConeSteps.admits_smaller	-	proved	none	-
+12.n	st:admit	step	MarkedFacets.SmallConeSteps.small_cones_everywhere	-	proved	none	-
+12.o	st:everysystem	step	MarkedFacets.SystemSteps.step_12o	-	proved	none	-
+12.p	st:given	step	MarkedFacets.SystemSteps.step_12p	-	proved	none	-
+12.1	ex:model	example	MarkedFacets.Marked.FacesEveryDimension.model_needed MarkedFacets.Marked.FacesEveryDimension.not_without_model MarkedFacets.Marked.FacesEveryDimension.contractible_both	-	proved	none	-
+A.a	st:basic	step	MarkedFacets.st_basic	-	proved	none	MarkedFacetsShort.BasicNormalForm.st_basic
+A.b	st:points	step	MarkedFacets.st_points	-	proved	none	-
+A.c	st:polar	step	MarkedFacets.st_polar	-	proved	none	-
+A.d	st:rank	step	MarkedFacets.st_rank	-	proved	none	-
+A.e	st:lattice	step	MarkedFacets.st_lattice MarkedFacets.st_lattice_same	-	proved	none	MarkedFacetsShort.CapLattice.st_lattice_names MarkedFacetsShort.CapLattice.st_lattice_same
+A.f	st:arsign	step	MarkedFacets.st_arsign	-	proved	none	-
+A.g	st:frameok	step	MarkedFacets.st_frameok MarkedFacets.frame_values	-	proved	none	MarkedFacetsShort.FrameCaps.st_frameok
+A.h	st:basefacts	step	MarkedFacets.st_basefacts	-	proved	none	MarkedFacetsShort.BaseFacts.st_basefacts
+A.i	st:lock	step	MarkedFacets.st_lock	-	proved	none	-
+A.j	st:integers	step	MarkedFacets.st_integers_host	-	proved	none	-
+A.k	st:arith	step	MarkedFacets.st_arith	-	proved	none	-
+A.l	st:start	step	MarkedFacets.st_start_star	-	proved	none	-
+A.m	st:steep	step	MarkedFacets.st_steep_abd MarkedFacets.st_steep_c MarkedFacets.st_steep_e	-	proved	none	MarkedFacetsShort.SteepRims.st_steep_abd MarkedFacetsShort.SteepRims.st_steep_c MarkedFacetsShort.SteepRims.st_steep_e
+A.n	st:pattern	step	MarkedFacets.st_pattern	-	proved	none	MarkedFacetsShort.StablePattern.st_pattern
+A.o	st:onecut	step	MarkedFacets.st_onecut_star	-	proved	none	-
+A.p	st:thin	step	MarkedFacets.st_thin_star	-	proved	none	-
+A.1	def:layout	definition	MarkedFacets.LargeLayouts.IsHostFamily MarkedFacets.LargeLayouts.ContainsCorner MarkedFacets.LargeLayouts.IsValid MarkedFacets.LargeLayouts.IsEmptyCell MarkedFacets.LargeLayouts.IsCap MarkedFacets.LargeLayouts.IsLargeLayout MarkedFacets.LargeLayouts.IsLargeLayout.exact MarkedFacets.LargeLayouts.IsHostFamily.simplex	-	definition	none	-
+A.2	prop:layout	proposition	MarkedFacets.LargeLayouts.proposition_A_2_i MarkedFacets.LargeLayouts.proposition_A_2_ii MarkedFacets.LargeLayouts.HasHostsOfEveryLargeSize MarkedFacets.LargeLayouts.HasHostsOfEveryLargeSize.good MarkedFacets.LargeLayouts.exists_large	-	proved	none	-
+-	-	remark after Corollary 1.1	MarkedFacets.Remarks.infinitely_many_unique MarkedFacets.Remarks.number_field_unique MarkedFacets.Remarks.number_field_many	-	proved	none	-
+-	-	text of Section 8.1 (which lists are systems)	MarkedFacets.Remarks.which_lists	-	proved	none	-
+-	-	text of Section 8.2 (two facets)	MarkedFacets.Marked.joint_iff_pair MarkedFacets.Remarks.first_pair_frame_homotopic	-	proved	none	-
+-	-	remark after Example 8.4	MarkedFacets.Remarks.joint_iff_first_pairs MarkedFacets.Remarks.condition_b_iff MarkedFacets.Remarks.pairs_with_first_facet MarkedFacets.Remarks.pairs_with_first_facet_regular MarkedFacets.Remarks.pair_frame_homotopic MarkedFacets.Remarks.pair_frame_exists MarkedFacets.Remarks.two_points_homotopy_type MarkedFacets.Remarks.two_points_homotopy_equiv MarkedFacets.Remarks.sphere_gl_null MarkedFacets.Remarks.remark_deformation MarkedFacets.Remarks.remark_deformation_first_column_fixed	-	proved	none	-
+-	-	statement (*) of Section 10	MarkedFacets.Remarks.star	-	proved	none	-
+-	-	text of Section 1.1 (triangles, quadrilaterals, pentagons)	MarkedFacets.Remarks.triangles_one_shape MarkedFacets.Remarks.quadrilaterals_one_shape MarkedFacets.Remarks.quadrilateral_named MarkedFacets.Remarks.pentagon_shapes	-	proved	none	-
+-	-	text of Section 1.2 (the type of the hull changes)	MarkedFacets.Remarks.hull_type_changes	-	proved	none	-
+-	-	text of Section 1.2 (the third tetrahedron)	MarkedFacets.Remarks.hyperplane_touches	-	proved	none	-
+-	-	text of Section 1.3 (examples of basic sets)	MarkedFacets.Examples.circle_basic MarkedFacets.Examples.half_basic MarkedFacets.Remarks.space_basic MarkedFacets.Remarks.sqrt_two_basic MarkedFacets.Remarks.point_basic	-	proved	none	-
+-	-	text of Section 1.3 (a line and a point)	MarkedFacets.Remarks.line_stably_point	-	proved	none	-
+-	-	text after Theorem B (restriction maps are regular)	PT4.Mp.res_regular	-	proved	none	-
+-	-	example after Theorem B (the map t^2)	MarkedFacets.Remarks.square_map_counts	-	proved	none	-
+-	-	example after Corollary 1.1 (cross ratio of a pentagon)	MarkedFacets.Remarks.crossRatio_unique MarkedFacets.Remarks.crossRatio_det MarkedFacets.Remarks.crossRatio_ne MarkedFacets.Remarks.crossRatio_shape MarkedFacets.Remarks.pentagon_with_cross_ratio MarkedFacets.Remarks.constant_cross_ratio_algebraic MarkedFacets.Remarks.pentagon_has_cross_ratio	-	proved	none	-
+-	-	text after Theorem D (the hulls X_t)	MarkedFacets.Remarks.hullX_hull MarkedFacets.Remarks.hullX_polytope MarkedFacets.Remarks.hullX_facets MarkedFacets.Remarks.hullX_faces MarkedFacets.Remarks.tetra_shape MarkedFacets.Remarks.pair_determines MarkedFacets.Remarks.example_X MarkedFacets.Remarks.position_carries MarkedFacets.Remarks.realizations_and_equivalent_members	-	proved	none	-
+-	-	text of Section 1.5 (regular functions are semialgebraic)	PT4.Jk.expl_sa	-	proved	none	-
+-	-	text of Section 1.5 (a model of a point)	MarkedFacets.Marked.root_two_model	-	proved	none	-
+-	-	text of Section 1.5 (the space of the values of the joint frame map)	MarkedFacets.Marked.frameSpace_homotopy_equiv	-	proved	none	-
+-	-	text after Theorem H (comparison with Theorems E, F and G for d = 4)	MarkedFacets.Marked.StepTwelve.corner_flag MarkedFacets.Marked.StepTwelve.semialgebraic_homotopy MarkedFacets.Marked.StepTwelve.contains_E MarkedFacets.Marked.StepTwelve.contains_F MarkedFacets.Marked.StepTwelve.contains_G_a MarkedFacets.Marked.StepTwelve.contains_G_b MarkedFacets.Marked.StepTwelve.contraction_realized MarkedFacets.Marked.StepTwelve.corner_is_vertex_flag MarkedFacets.Marked.StepTwelve.corners_iff_vertex_flags MarkedFacets.Marked.StepTwelve.corners_iff_vertex_flags_continuous MarkedFacets.Marked.StepTwelve.pairs_iff_vertex_flags MarkedFacets.Marked.StepTwelve.pairs_iff_vertex_flags_continuous	-	proved	none	-
+-	-	text of the section "Open questions and further directions" (over a compact set no model is needed)	MarkedFacets.Marked.CompactEveryDimension.compact_exact_every_dimension MarkedFacets.Marked.CompactEveryDimension.realized_of_exactly	-	proved	none	-
+-	-	text of Sections 1.5 and 12.1 (the joint frame map for d ≥ 4)	MarkedFacets.Marked.EveryDimension.joint_frame_map_exists MarkedFacets.Marked.EveryDimension.joint_frame_map_continuous MarkedFacets.Marked.EveryDimension.frame_map_class MarkedFacets.Marked.EveryDimension.tame_joint_frame_map MarkedFacets.Marked.EveryDimension.frame_map_of_class MarkedFacets.Marked.EveryDimension.frame_map_continuous_of_continuous MarkedFacets.Marked.EveryDimension.position_forms_unique_every_dimension MarkedFacets.Marked.EveryDimension.systems_every_dimension MarkedFacets.Marked.EveryDimension.systems_every_dimension_cones MarkedFacets.Marked.EveryDimension.which_lists_every_dimension	-	proved	none	-
+-	-	sentence after Theorem F (continuous homotopies for each S)	MarkedFacets.Remarks.continuous_iff_semialgebraic MarkedFacets.Remarks.every_continuous_homotopy	-	proved	Bochnak, Coste and Roy, Real Algebraic Geometry (1998), Corollary 9.3.7 with Proposition 5.2.3, as the named hypothesis BCR937	-
+-	-	text of Section 1.8 (completion conditions and first-order formulas)	MarkedFacets.Remarks.semialgebraic_iff_formula MarkedFacets.Remarks.completion_conditions	-	proved	none	-
+-	-	text of Section 2.2 (regular functions, graphs and biregular maps)	MarkedFacets.Remarks.regular_add MarkedFacets.Remarks.regular_mul MarkedFacets.Remarks.regular_inv MarkedFacets.Remarks.regular_comp MarkedFacets.Remarks.regular_map_comp MarkedFacets.Remarks.graph_basic MarkedFacets.Remarks.biregular_comp	-	proved	none	-
+-	-	text at the end of Section 2 (a fixed list is not enough)	MarkedFacets.Remarks.fixed_list_fails	-	proved	none	-
+-	-	text of Section 3 (the normalized matrix)	MarkedFacets.Remarks.one_normalized_matrix MarkedFacets.Remarks.tree_meets_vertices MarkedFacets.Remarks.root_factor MarkedFacets.Remarks.path_exists MarkedFacets.Remarks.normalized_entry MarkedFacets.Remarks.normalized_map PT4.GConv.exists_forest PT4.GConv.NF_basic PT4.GConv.slack_unique PT4.GConv.nrm_mem PT4.GConv.nrm_reg PT4.GConv.classes	-	proved	none	-
+-	-	last sentence of Section 3 (every d ≥ 1)	PT4.Dma.faces_only PL4F.bOnly	-	proved	none	-
+-	-	text after Step 4.d (the numbers kappa_0 and beta)	MarkedFacets.Marked.kappa_zero	-	proved	none	-
+-	-	example after Step 4.g (the numbers 7/2 and 7/10)	MarkedFacets.Remarks.printed_cross_ratio MarkedFacets.Remarks.realized_cross_ratio MarkedFacets.Remarks.seen_from_both_ends MarkedFacets.Remarks.crossRatio_seven_tenths MarkedFacets.Remarks.crossRatio_invariant	-	proved	none	-
+-	-	text of Section 5 (M(P) is connected for d ≤ 3)	MarkedFacets.Remarks.shapes_connected MarkedFacets.Remarks.one_shape MarkedFacets.Remarks.polygon_shapes_connected MarkedFacets.Remarks.three_shapes_connected MarkedFacets.Remarks.conv_connected MarkedFacets.Remarks.four_vertices_exist MarkedFacets.Remarks.four_vertices_independent MarkedFacets.Remarks.four_vertices_fixed MarkedFacets.Remarks.always_independent MarkedFacets.Remarks.class_with_fixed	-	proved	for d = 3: the realization space of a 3-polytope with a fixed affine basis is an open ball; Richter-Gebert and Ziegler, Realization spaces of 4-polytopes are universal, Bull. Amer. Math. Soc. 32 (1995), Definition 2 and Section 2, first consequence of Steinitz's Theorem; Steinitz and Rademacher (1934); as the named hypothesis SteinitzOpenBall. For d ≤ 2: none	-
+-	-	text of Section 6.1 (prisms are a carrier)	MarkedFacets.Remarks.prisms_are_a_carrier	-	proved	none	-
+-	-	text of Section 6.2 (one facet as V_0)	MarkedFacets.Remarks.one_facet_top	-	proved	none	-
+-	-	text after Corollary 6.3 (paths)	MarkedFacets.Marked.path_restriction MarkedFacets.Marked.equal_maps_equal_restrictions MarkedFacets.Marked.one_step_faces_disjoint MarkedFacets.Marked.faces_need_not_agree MarkedFacets.Marked.graded_diagram MarkedFacets.Marked.same_shape_of_equal_maps	-	proved	none	-
+-	-	sentence after Corollary 7.1 (a simplex)	MarkedFacets.Marked.simplex_one_affine_class	-	proved	none	-
+-	-	text of Section 7.2 (explicit functions on a model)	PT4.Jm.modelEx	-	proved	none	-
+-	-	text of Section 7.3 (two conjectures of Chen and Padrol)	MarkedFacets.Marked.chen_padrol_conjecture_8_1 MarkedFacets.Marked.not_scribable_shape MarkedFacets.Marked.not_scribable MarkedFacets.Marked.chen_padrol_conjecture_8_2_from_four	-	proved	none	-
+-	-	text of Section 8.1 (the position forms)	MarkedFacets.Remarks.position_forms_unique MarkedFacets.Remarks.regular_position_forms	-	proved	none	-
+-	-	text of Section 10 (continuous slabs over a compact set)	MarkedFacets.Remarks.continuous_body MarkedFacets.Remarks.continuous_rules_for_slabs MarkedFacets.Remarks.continuous_cuts MarkedFacets.Remarks.continuous_to_tetrahedron MarkedFacets.Remarks.continuous_single_matrices MarkedFacets.Remarks.continuous_steps MarkedFacets.Remarks.continuous_small_steps MarkedFacets.Remarks.null_homotopic_changes_continuous	-	proved	none	-
+-	-	text of Section 10.1 (frusta)	MarkedFacets.Remarks.frustum_slab	-	proved	none	-
+-	-	text of Section 10 (fine subdivisions)	MarkedFacets.Remarks.Collar.pulling_polytopes MarkedFacets.Remarks.Collar.pulling_cones MarkedFacets.Remarks.Collar.edgewise_division MarkedFacets.Remarks.Collar.edge_face MarkedFacets.Remarks.Collar.edge_count MarkedFacets.Remarks.Collar.edge_count_three MarkedFacets.Remarks.Collar.finitely_many_shapes MarkedFacets.Remarks.Collar.small_cones	-	proved	none	-
+-	-	text of Section 10 (the rule for the collars)	MarkedFacets.Remarks.Collar.whole_collar_rule MarkedFacets.Remarks.Collar.frusta_division MarkedFacets.Remarks.Collar.frusta_pulled MarkedFacets.Remarks.Collar.outer_of_edge MarkedFacets.Remarks.Collar.collar_use MarkedFacets.Remarks.Collar.small_cones MarkedFacets.Remarks.Collar.collar_rule MarkedFacets.Remarks.Collar.collar_complex	-	proved	none	-
+-	-	use of the rule for the collars in Section 10 (the condition of Step 10.f)	MarkedFacets.Remarks.Collar.new_cones MarkedFacets.Remarks.Collar.collar_cones MarkedFacets.Remarks.Collar.collar_lengths MarkedFacets.Remarks.Collar.collar_use MarkedFacets.Remarks.Collar.small_cones	-	proved	none	-
+-	-	text of Section 10 (parts (1) and (2) and the middle of part (3) of the proof of (∗): the boxes, the first family of fans, the projection of the slab, the width of the collar)	MarkedFacets.Remarks.Boxes.boxes MarkedFacets.Remarks.Fans.const_fan MarkedFacets.Remarks.Fans.first_fans MarkedFacets.Remarks.Fans.start_fans MarkedFacets.Remarks.Projection.slab_projection MarkedFacets.Remarks.Projection.collar_width MarkedFacets.Remarks.Joined.star_cones	-	proved	none	-
+-	-	text of Section 10 (the end of part (3) of the proof of (∗): the slab to the box, the fans with the collars, and parts (3) and (4) together)	MarkedFacets.Remarks.Collar.part_three MarkedFacets.Remarks.Collar.straight_of_cfg MarkedFacets.Remarks.Collar.straight_of_null MarkedFacets.Remarks.Collar.collared MarkedFacets.Remarks.Collar.FaceData.fan MarkedFacets.Remarks.Collar.slab_to_box MarkedFacets.Remarks.Collar.hom4_given MarkedFacets.Remarks.Projection.enlarge_second_end MarkedFacets.Remarks.Collar.box_filling MarkedFacets.Remarks.Collar.replace_cx MarkedFacets.Remarks.Collar.new_fans MarkedFacets.Remarks.Collar.straight_of_boxes MarkedFacets.Remarks.Collar.straight_given MarkedFacets.Remarks.Collar.straight_family_for_F MarkedFacets.Remarks.Joined.fans_exist MarkedFacets.Remarks.Joined.cut_eq MarkedFacets.Remarks.Joined.replace_fan MarkedFacets.Remarks.Joined.fans_replaced MarkedFacets.Remarks.Joined.straight_by_replacement	-	proved	none	-
+-	-	text of Section 10 (part (4) of the proof of (∗): from the fans of part (3) to a straight family)	MarkedFacets.Remarks.Collar.growth_straight_of_system MarkedFacets.Remarks.Collar.system_cones_apart MarkedFacets.Remarks.Collar.chart_cones_apart MarkedFacets.Remarks.Collar.directions_apart MarkedFacets.Remarks.Collar.new_fan MarkedFacets.Remarks.Collar.collar_secant MarkedFacets.Remarks.Collar.growth_straight MarkedFacets.Remarks.Collar.growth MarkedFacets.Remarks.Collar.fan_of	-	proved	none	-
+-	-	text after Definition 11.1 (the reason for not bounded)	MarkedFacets.Remarks.ray_values MarkedFacets.Remarks.ratio_invariant MarkedFacets.Remarks.ratio_bound MarkedFacets.Remarks.interval_reason MarkedFacets.Remarks.second_form MarkedFacets.Remarks.interval_reason_all_pairs	-	proved	none	-
+-	-	text of Section 13 (the rings of functions, after Question 13.4)	MarkedFacets.Marked.function_rings	-	proved	none	-
+-	-	not printed in the paper (joint frame map for d ≥ 4 and smaller faces)	MarkedFacets.Remarks.frame_every_dimension MarkedFacets.Remarks.joint_frame_map MarkedFacets.Remarks.frame_vertices MarkedFacets.Remarks.joint_frame_map_exists MarkedFacets.Remarks.system_frame_map_exists MarkedFacets.Remarks.realizations_are_families MarkedFacets.Remarks.system_frame_map_any	-	proved	none	-
+-	-	not printed in the paper (three marked facets with one common vertex)	MarkedFacets.Remarks.position_at_common_vertex	-	proved	none	-
+-	-	not printed in the paper (the case of the plane)	MarkedFacets.Remarks.maps_from_contractible MarkedFacets.Remarks.joint_null_contractible	-	proved	none	-
+-	-	text of Appendix A.1 (the further names and (A.3))	MarkedFacets.Remarks.constants MarkedFacets.Remarks.new_names MarkedFacets.Remarks.square_identity MarkedFacets.Remarks.square_iff MarkedFacets.Remarks.values_near MarkedFacets.Remarks.extend_sums MarkedFacets.Remarks.extend_old MarkedFacets.Remarks.square_solutions MarkedFacets.Remarks.basic_square_system PT4.Gf.ext_of PT4.Gf.sq_near PT4.Gf.sl_ext PT4.Gf.big_ok PT4.Gf.ext_sl	-	proved	none	-
+-	-	text of Appendix A.3 (the places, and the chord caps are allowed)	PL.M1.Base.places PL.M1.Base.allowed	-	proved	none	-
+-	-	text of Appendix A.3 (the copies, and the order of the columns)	MarkedFacets.Remarks.columns_and_copies MarkedFacets.Remarks.place_below PL.M1.Base.places MarkedFacets.Remarks.copy_place MarkedFacets.Remarks.column_order	-	proved	none	-
+-	-	Table 4 of Appendix A (caps with integer zeros)	MarkedFacets.Remarks.cap_zeros	-	proved	none	-
+-	-	text of Appendix A.3 (the hole and the rim of the cap E)	MarkedFacets.Remarks.capE_is_cap MarkedFacets.Remarks.capE_hole_rim	-	proved	none	-
+-	-	Table 5 of Appendix A (square caps at integer columns)	MarkedFacets.Remarks.square_table	-	proved	none	-
+-	-	text of Appendix A.5 (the coordinates for stars)	MarkedFacets.Marked.star_coordinates_near MarkedFacets.Marked.star_map MarkedFacets.Marked.multiple_of_h MarkedFacets.Marked.star_coordinates_whole MarkedFacets.Marked.add_multiple MarkedFacets.Marked.Bh_regular MarkedFacets.Marked.lambda_regular MarkedFacets.Marked.star_coordinates_regular	-	proved	none	-
+-	-	text of Appendix A.5 (the map Lambda)	MarkedFacets.Marked.lambda_bijective MarkedFacets.Marked.star_map	-	proved	none	-
+-	-	text of Appendix A.5 (the values at q_0 and r_i)	PaperM.ev_w0 PaperM.evq_w0 PaperM.ray_Lam0 PaperM.evq_Lam0 PaperM.Lam0_sur PaperM.gi_start PaperM.st_start	-	proved	none	-
+-	-	text of Appendix A.5 (the pins determine an element)	MarkedFacets.Marked.pins_determine	-	proved	none	-
+-	-	text of Appendix A.5 (the conditions (W1) to (W4))	MarkedFacets.Remarks.window_conditions	-	proved	none	-
+-	-	caption of Figure 17 (50 pins, 15 rim cells)	MarkedFacets.Remarks.window_counts MarkedFacets.Remarks.pin_count MarkedFacets.Remarks.simplex_count MarkedFacets.Remarks.rim_cells_differ MarkedFacets.Remarks.cap_disc MarkedFacets.Remarks.drawn_discs MarkedFacets.Remarks.rim_signs MarkedFacets.Remarks.rim_columns MarkedFacets.Remarks.drawn_columns MarkedFacets.Remarks.cap_disc_slightly MarkedFacets.Remarks.drawn_discs_slightly MarkedFacets.Remarks.rim_cells_are_zeros MarkedFacets.Remarks.drawn_curve_ends	-	proved	none	-
+-	-	published theorem assumed in Section 5	MarkedFacets.Remarks.SteinitzOpenBall	-	hypothesis	-	-
