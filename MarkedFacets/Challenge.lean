@@ -10,7 +10,7 @@ import Mathlib
 === HAND PROOF
 Written from the Lean proof.
 
-This file holds definitions only. It states the seven main theorems (Theorems A to G) and Corollaries 1.1 to 1.4 of the paper Universality for projective realization spaces of polytopes and the joint position of marked facets, and one more statement, that the frame maps of Theorems E, F and G exist. It proves none of them. Each theorem is a proposition with a name; the proofs are in another file. So there is no argument to check here, only the agreement of the definitions with the paper.
+This file holds definitions only. It states Theorems A to H (without the last sentence of Theorem G (a)) and Corollaries 1.1 to 1.4 of the paper Universality for projective realization spaces of polytopes and the joint position of marked facets, and one more statement, that the frame maps of Theorems E, F and G exist. It proves none of them. Theorem I, Corollaries 1.6 and 1.7 and the last sentence of Theorem G (a) are not in this file: their definitions are in `JointFaces.lean`, `JointPositionSets.lean` and `CompactExact.lean`. Each theorem is a proposition with a name; the proofs are in another file. So there is no argument to check here, only the agreement of the definitions with the paper.
 
 Polytopes. A d-polytope is the list v of its vertices with their names: the points span R^d affinely and are in convex position. A set Z of names is a face if some affine function is >= 0 at all vertices and 0 exactly at the names in Z; the empty face and the whole polytope are faces. A facet is a maximal proper face. Two polytopes are projectively equivalent along a bijection s of the names if a linear bijection of R x R^d carries each (1, v_i) to a positive multiple of (1, w_(s(i))).
 
@@ -23,6 +23,8 @@ Systems. A facet of a 4-polytope is given as a list of vectors of R^5 that span 
 Frame maps. Let s be the sum of the forms l_j, and scale all vectors to s = 1. Let c_j be the mean of the vectors of F_j, and p the mean of the c_j. A corner (a; b, c, d) is a vertex a with three edges ab, ac, ad, where ab is the common edge of two 2-faces, ac is the other edge of the first one at a and ad is the other edge of the second one at a. The frame M_j is the list (c_j - p, b_j - a_j, c'_j - a_j, d_j - a_j), and the joint frame map is the list of the matrices A_j with M_j = M_(j0) A_j. For two facets the frame map of the pair is the 3 x 3 matrix that compares the last three vectors. A homotopy to one constant runs in the space of the lists of invertible matrices whose matrix number j0 is 1 and whose first columns are, two by two, not positive multiples of each other; it starts at one list of matrices for all of S and ends at the frame map.
 
 Bounded families. The explicit functions on S come from the regular functions and the real algebraic constants by sums, products, inverses of functions without zeros and square roots of positive functions. A family is bounded if explicit invertible 5 x 5 matrices and explicit positive factors bring all its systems into one compact set of systems with the same face lists.
+
+Every dimension. Theorem H uses the same notions for facets of d-polytopes, d >= 4: lists of vectors of R^(d+1), and d x d matrices. In place of a corner each facet has a vertex flag: vertices v_0, ..., v_(d-1) and faces phi_0 < ... < phi_(d-1), the last one the whole facet, with v_i in phi_i and not in phi_(i-1). The frame M_j is the list (c_j - p, v_1 - v_0, ..., v_(d-1) - v_0). "Realized without a model" is "realized" with S' = S and the identity.
 
 === STATEMENTS
 * Theorem_A : For `j < d` and `d ≥ 4` the statements (i) and (ii) hold for every `j`-polytope `G`, and for no other pair `(j, d)` do both hold for every `j`-polytope. This one equivalence is the printed (i), (ii) and (iii). Here (i) says: for each regular family F_y of realizations of G over a non-empty basic set S and each N there are a d-polytope P with more than N vertices, a marked face e and a homeomorphism from M(P) to S, regular in both directions, such that a class is over a subfield L of R if and only if its point has all coordinates in L, and e has the shape F_y in every realization over y. And (ii) says: for a d-polytope P with a marked face that has the shape of a realization of G there are such S, F and homeomorphism for this P and this face.
@@ -38,12 +40,13 @@ Bounded families. The explicit functions on S come from the regular functions an
 * FrameMapsExist : The frame maps in Theorems E, F and G exist, for some semialgebraic choice of the forms and some choice of the corners. So these theorems are not empty. The paper proves this where it defines the frame map.
 * Theorem_G_a : Let `S` be a compact non-empty basic set and let `F` be a regular family of systems of at least two facets on `S`. For each continuous choice of the forms and each choice of the corners, `F` is realized if and only if its joint frame map is homotopic to one constant. If `S` is also contractible, every such family is realized. (The paper does not print this last sentence.)
 * Theorem_G_b : Let `S` be a non-empty basic set and let `F` be a bounded regular family of systems of at least two facets on `S`. Then `F` is realized if and only if, for some semialgebraic choice of the forms and some choice of the corners, its joint frame map is homotopic to one constant by a semialgebraic homotopy. If a semialgebraic homotopy `c` contracts `S` to a point, every bounded family is realized.
+* Theorem_H : Let `d ≥ 4`, let `S` be a non-empty basic set, and let `F` be a regular family of systems of at least two facets of `d`-polytopes on `S`. Then `F` is realized if and only if, for some continuous semialgebraic choice of the forms and some choice of a vertex flag of each facet, its joint frame map is homotopic to one constant by a semialgebraic homotopy. If this holds for one choice, it holds for every choice. If `S` is compact, then for each continuous choice of the forms and each choice of the vertex flags, `F` is realized if and only if the joint frame map is homotopic to one constant, and then `F` is realized without a model.
 -/
 
 /-!
-# The main theorems, stated from Mathlib definitions only
+# Theorems A to H and Corollaries 1.1 to 1.4, stated from Mathlib definitions only
 
-This file is all that a reader has to trust about the statements: it imports Mathlib and nothing else, every further notion is defined
+This file is all that a reader has to trust about the statements that it has; the comment above names the results of the introduction that it does not have. It imports Mathlib and nothing else, every further notion is defined
 here, and it contains no proof. Each theorem is a definition of type `Prop`. `Solution.lean` proves each of them.
 
 Conventions. A `d`-polytope is given by the family `v : V → Fin d → ℝ` of its vertices, and the elements of `V` are the names of the vertices. A face is given by
@@ -439,5 +442,124 @@ def Theorem_G_b : Prop :=
     (L : ∀ j, Set (Set (V j))) (F : S → ∀ j, V j → Fin 5 → ℝ), IsRegularFamily L F → IsBounded L F →
       (∀ j0, IsRealized F ↔ ∃ A, IsJointFrameMap (SemialgebraicFunctions S) L F j0 A ∧ HomotopicToOneConstant j0 (SemialgebraicHomotopies S) A) ∧
       ((∃ (c : unitInterval × S → S) (y0 : S), (∀ i, (fun x => (c x).1 i) ∈ SemialgebraicHomotopies S) ∧ (∀ y, c (0, y) = y0) ∧ ∀ y, c (1, y) = y) → IsRealized F)
+
+end MarkedFacets.Challenge
+
+/-! ## Joint position in every dimension: the definitions of Theorem H
+
+They are the definitions above for systems of facets, with `ℝ^(d+1)` in the place of `ℝ^5`, `(d-1)`-polytopes in the place of `3`-polytopes, `d`-polytopes in the place of `4`-polytopes, `d × d` matrices in the place of
+`4 × 4` matrices, and a vertex flag in the place of a corner. They have the same names in a namespace of their own. For `d = 4` the notions "regular family" and "realized" are those above (`JointEveryDimension.lean`, `family_four` and `realized_four`). -/
+
+namespace MarkedFacets.Marked.EveryDimension
+
+open Module Matrix
+open MarkedFacets.Challenge (IsPolytope IsFacet Realization ShapeSpace classOf IsBasic IsRegularOn IsRegularMap IsBiregular)
+
+section systems
+variable {ν J : Type} {V : J → Type}
+
+/-- The list `g` of vectors of `ℝ^(d+1)` has the vertices of a `(d-1)`-polytope with the face list `L`, up to positive factors: it spans a space of dimension `d`; the empty set and each single vector are faces;
+and `L` is the set of all faces. A face of `g` is the zero set of a linear form that is `≥ 0` on `g`. -/
+structure IsFacetList (d : ℕ) {A : Type} (L : Set (Set A)) (g : A → Fin (d + 1) → ℝ) : Prop where
+  rank : finrank ℝ (Submodule.span ℝ (Set.range g)) = d
+  pointed : ∅ ∈ L
+  vertices : ∀ v, {v} ∈ L
+  faces : ∀ Z, Z ∈ L ↔ ∃ q : Fin (d + 1) → ℝ, (∀ v ∈ Z, q ⬝ᵥ g v = 0) ∧ ∀ v, v ∉ Z → 0 < q ⬝ᵥ g v
+
+/-- The linear forms `l j`: `l j = 0` on the facet `j`, and `l j > 0` on each other facet. -/
+def ArePositionForms {d : ℕ} (F : ∀ j, V j → Fin (d + 1) → ℝ) (l : J → Fin (d + 1) → ℝ) : Prop :=
+  (∀ j v, l j ⬝ᵥ F j v = 0) ∧ ∀ i j, i ≠ j → ∀ v, 0 < l i ⬝ᵥ F j v
+
+/-- `F` is a system of facets of `d`-polytopes with the face lists `L j`. -/
+def IsSystem (d : ℕ) (L : ∀ j, Set (Set (V j))) (F : ∀ j, V j → Fin (d + 1) → ℝ) : Prop := (∀ j, IsFacetList d (L j) (F j)) ∧ ∃ l, ArePositionForms F l
+
+/-- `F` is a regular family of systems on `S`, with the fixed face lists `L j`. -/
+def IsRegularFamily (d : ℕ) {S : Set (ν → ℝ)} (L : ∀ j, Set (Set (V j))) (F : S → ∀ j, V j → Fin (d + 1) → ℝ) : Prop :=
+  (∀ j v a, IsRegularOn S fun y => F y j v a) ∧ ∀ y, IsSystem d L (F y)
+
+/-- The family `F` is realized: there are a `d`-polytope `P`, pairwise disjoint marked facets `e j` of `P`, a model of `S`, that is, a basic set `S'` with a homeomorphism `θ : S' → S` whose coordinates are
+regular on `S'`, and a homeomorphism `Θ'` from the shape space of `P` onto `S'`, regular in both directions. In every realization `w` of `P` one linear bijection takes the vectors `(1, w (e j v))` of all marked
+facets to positive multiples of the vectors `F y j v`, where `y = θ (Θ' [w])`. -/
+def IsRealized (d : ℕ) {S : Set (ν → ℝ)} (F : S → ∀ j, V j → Fin (d + 1) → ℝ) : Prop :=
+  ∃ (U : Type) (_ : Fintype U) (P : U → Fin d → ℝ) (e : ∀ j, V j → U) (ν' : Type) (_ : Fintype ν') (S' : Set (ν' → ℝ)) (θ : S' ≃ₜ S) (Θ' : ShapeSpace P ≃ₜ S'),
+    IsPolytope P ∧ (∀ j, Function.Injective (e j)) ∧ (∀ i j, i ≠ j → ∀ v v', e i v ≠ e j v') ∧ (∀ j, IsFacet P (Set.range (e j))) ∧
+    IsBasic S' ∧ IsRegularMap θ ∧ IsBiregular Θ' ∧
+    ∀ w : Realization P, ∃ (T : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (Fin (d + 1) → ℝ)) (k : ∀ j, V j → ℝ),
+      ∀ j v, 0 < k j v ∧ T (1, w.1 (e j v)) = k j v • F (θ (Θ' (classOf w))) j v
+
+/-- `(v 0, …, v (d-1))` is a vertex flag of the facet with the face list `L`: there are faces `φ 0 ⊂ … ⊂ φ (d-1)`, the last one is the whole facet, `v i` is a vertex of `φ i`, and `v i` is not in `φ (i-1)`. -/
+def IsVertexFlag {d : ℕ} {A : Type} (L : Set (Set A)) (v : Fin d → A) : Prop :=
+  ∃ φ : Fin d → Set A, (∀ i, φ i ∈ L) ∧ (∀ i k, i < k → φ i ⊂ φ k) ∧ (∀ i : Fin d, (i : ℕ) + 1 = d → φ i = Set.univ) ∧ (∀ i, v i ∈ φ i) ∧
+    ∀ i k : Fin d, (i : ℕ) + 1 = k → v k ∉ φ i
+
+/-- The vector `x`, scaled to the value `1` of the form `s`. -/
+noncomputable def scale {n : ℕ} (s x : Fin n → ℝ) : Fin n → ℝ := (s ⬝ᵥ x)⁻¹ • x
+
+/-- A choice in the definition of the joint frame map: forms `l j`, whose coefficients are in the class `C` of functions on `S`, and one vertex flag of each facet. -/
+def IsChoice {d : ℕ} {S : Type} (C : Set (S → ℝ)) (L : ∀ j, Set (Set (V j))) (F : S → ∀ j, V j → Fin (d + 1) → ℝ) (l : J → S → Fin (d + 1) → ℝ) (v : ∀ j, Fin d → V j) : Prop :=
+  (∀ j i, (fun y => l j y i) ∈ C) ∧ (∀ y, ArePositionForms (F y) fun j => l j y) ∧ ∀ j, IsVertexFlag (L j) (v j)
+
+/-- The list `B` of `d × d` matrices is in the space `W_m`: the matrices are invertible, the matrix of the first facet `j0` is `1`, and for `i ≠ j` the first column of `B i` is not a positive multiple of the first
+column of `B j`. -/
+def InW {d : ℕ} [NeZero d] (j0 : J) (B : J → Matrix (Fin d) (Fin d) ℝ) : Prop :=
+  (∀ j, (B j).det ≠ 0) ∧ B j0 = 1 ∧ ∀ i j, i ≠ j → ∀ t : ℝ, 0 < t → (fun a => B i a 0) ≠ t • fun a => B j a 0
+
+/-- The map `A = (A j)` is homotopic to one constant in the space `W_m`, by a homotopy `H` with entries in the class `C`. At the time `0` it has one value `K` on all of `S`, and at the time `1` it is `A`. -/
+def HomotopicToOneConstant {d : ℕ} [NeZero d] {S : Type} (j0 : J) (C : Set (unitInterval × S → ℝ)) (A : J → S → Matrix (Fin d) (Fin d) ℝ) : Prop :=
+  ∃ (K : J → Matrix (Fin d) (Fin d) ℝ) (H : J → unitInterval × S → Matrix (Fin d) (Fin d) ℝ), (∀ j a b, (fun x => H j x a b) ∈ C) ∧ (∀ x, InW j0 fun j => H j x) ∧
+    (∀ j y, H j (0, y) = K j) ∧ ∀ j y, H j (1, y) = A j y
+
+variable [Fintype J] [∀ j, Fintype (V j)]
+
+/-- The point `c j`: the mean of the vectors of the facet `j`, scaled to `σ = 1`, where `σ` is the sum of the forms. -/
+noncomputable def facetMean {d : ℕ} (l : J → Fin (d + 1) → ℝ) (F : ∀ j, V j → Fin (d + 1) → ℝ) (j : J) : Fin (d + 1) → ℝ := (Fintype.card (V j) : ℝ)⁻¹ • ∑ v, scale (∑ i, l i) (F j v)
+
+/-- The point `p`: the mean of the points `c j`. -/
+noncomputable def centre {d : ℕ} (l : J → Fin (d + 1) → ℝ) (F : ∀ j, V j → Fin (d + 1) → ℝ) : Fin (d + 1) → ℝ := (Fintype.card J : ℝ)⁻¹ • ∑ j, facetMean l F j
+
+/-- The `d` vectors `M_j = (c_j - p, v_1 - v_0, …, v_(d-1) - v_0)`, where the vectors of the facet are scaled to `σ = 1`. -/
+noncomputable def frame {d : ℕ} [NeZero d] (l : J → Fin (d + 1) → ℝ) (F : ∀ j, V j → Fin (d + 1) → ℝ) (v : ∀ j, Fin d → V j) (j : J) : Fin d → Fin (d + 1) → ℝ :=
+  fun i => if i = 0 then facetMean l F j - centre l F else scale (∑ i, l i) (F j (v j i)) - scale (∑ i, l i) (F j (v j 0))
+
+/-- `A = (A j)` is the joint frame map of the family `F` for the forms `l` and the vertex flags `v`: `M_j = M_{j0} A_j` at each point. The facet `j0` is the first one. -/
+def IsFrameMap {d : ℕ} [NeZero d] {S : Type} (F : S → ∀ j, V j → Fin (d + 1) → ℝ) (l : J → S → Fin (d + 1) → ℝ) (v : ∀ j, Fin d → V j) (j0 : J) (A : J → S → Matrix (Fin d) (Fin d) ℝ) : Prop :=
+  ∀ y j n, frame (fun j => l j y) (F y) v j n = ∑ i, A j y i n • frame (fun j => l j y) (F y) v j0 i
+
+end systems
+
+end MarkedFacets.Marked.EveryDimension
+
+namespace MarkedFacets.Marked.CompactEveryDimension
+
+open Matrix
+open MarkedFacets.Challenge (IsPolytope IsFacet Realization ShapeSpace classOf IsBiregular)
+
+/-- `F` is realized without a model: Definition 1.5 with `S' = S` and `θ = id`, for `d`-polytopes. -/
+def IsExactlyRealized (d : ℕ) {ν J : Type} {V : J → Type} {S : Set (ν → ℝ)} (F : S → ∀ j, V j → Fin (d + 1) → ℝ) : Prop :=
+  ∃ (U : Type) (_ : Fintype U) (P : U → Fin d → ℝ) (e : ∀ j, V j → U) (Θ : ShapeSpace P ≃ₜ S),
+    IsPolytope P ∧ (∀ j, Function.Injective (e j)) ∧ (∀ i j, i ≠ j → ∀ v v', e i v ≠ e j v') ∧ (∀ j, IsFacet P (Set.range (e j))) ∧ IsBiregular Θ ∧
+    ∀ w : Realization P, ∃ (T : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (Fin (d + 1) → ℝ)) (k : ∀ j, V j → ℝ),
+      ∀ j v, 0 < k j v ∧ T (1, w.1 (e j v)) = k j v • F (Θ (classOf w)) j v
+
+end MarkedFacets.Marked.CompactEveryDimension
+
+namespace MarkedFacets.Challenge
+
+open MarkedFacets.Marked
+
+/-- **Theorem H (joint position).** Let `d ≥ 4`, let `S` be a non-empty basic set, and let `F` be a regular family of systems of at least two facets of `d`-polytopes on `S`. Then `F` is realized if and only if, for some
+continuous semialgebraic choice of the forms and some choice of a vertex flag of each facet, its joint frame map is homotopic to one constant by a semialgebraic homotopy. If this holds for one choice, it holds for every choice.
+If `S` is compact, let `A` be the joint frame map of any continuous choice of the forms and any choice of the vertex flags: `F` is realized if and only if `A` is homotopic to one constant by a continuous homotopy, and then `F` is
+realized without a model. The facet `j0` is the first one. (`NeZero d` says `d ≠ 0`; it follows from `d ≥ 4` and gives the index `0` in `Fin d`.) -/
+def Theorem_H : Prop :=
+  ∀ (d : ℕ) [NeZero d], 4 ≤ d → ∀ (ν : Type) [Fintype ν] (S : Set (ν → ℝ)), IsBasic S → S.Nonempty → ∀ (J : Type) [Fintype J], 2 ≤ Fintype.card J → ∀ (V : J → Type) [∀ j, Fintype (V j)]
+    (L : ∀ j, Set (Set (V j))) (F : S → ∀ j, V j → Fin (d + 1) → ℝ), EveryDimension.IsRegularFamily d L F → ∀ j0 : J,
+      (EveryDimension.IsRealized d F ↔
+        ∃ l v A, EveryDimension.IsChoice (SemialgebraicFunctions S) L F l v ∧ EveryDimension.IsFrameMap F l v j0 A ∧ EveryDimension.HomotopicToOneConstant j0 (SemialgebraicHomotopies S) A) ∧
+      ((∃ l v A, EveryDimension.IsChoice (SemialgebraicFunctions S) L F l v ∧ EveryDimension.IsFrameMap F l v j0 A ∧ EveryDimension.HomotopicToOneConstant j0 (SemialgebraicHomotopies S) A) →
+        ∀ l v A, EveryDimension.IsChoice (SemialgebraicFunctions S) L F l v → EveryDimension.IsFrameMap F l v j0 A → EveryDimension.HomotopicToOneConstant j0 (SemialgebraicHomotopies S) A) ∧
+      (IsCompact S → ∀ l v A, EveryDimension.IsChoice (ContinuousFunctions S) L F l v → EveryDimension.IsFrameMap F l v j0 A →
+        (EveryDimension.IsRealized d F ↔ EveryDimension.HomotopicToOneConstant j0 (ContinuousFunctions (unitInterval × S)) A) ∧
+        (EveryDimension.HomotopicToOneConstant j0 (ContinuousFunctions (unitInterval × S)) A → CompactEveryDimension.IsExactlyRealized d F))
 
 end MarkedFacets.Challenge

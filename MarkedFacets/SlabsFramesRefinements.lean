@@ -17,7 +17,7 @@ $p'(r)>0$. The forms of $p$ on the cells of $\Sigma$ are vectors $p_G\in V$. Let
 
 THE DEFINITIONS. "Tame" is membership in `CsF S`: continuous on S, with a semialgebraic graph over the real algebraic numbers. A tame homotopy has its entries in `CsG S`, the same for functions on [0,1] × S. `SAlg S`: S is semialgebraic over the real algebraic numbers.
 `IsBodyCone`, `IsSlab`, `IsFan`, `IsStrictlyConvex`, `IsRefinement`, `IsVertexFlag`, `frame`, `IsNull` say in full what the definitions of the paper in Section 12 say. V is ℝⁿ, and V* is ℝⁿ too, by the standard product. `IsVertexFlag` has the text of the definition of
-`MarkedFacets/JointStatement.lean`; it is repeated here because this file imports only modules of `Library/`.
+`MarkedFacets/Challenge.lean`; it is repeated here because this file imports only modules of `Library/`.
 
 FROM THE LIBRARY: `flag_slab` (a body and the simplex of a vertex flag), `slab_fr` (frames that differ by elementary matrices), `ep_null` (a null matrix map is a product of elementary matrices), `slabRnD` (S = ℝⁿ), `slab_rf` (a fan and a refinement, normalized at the ray), `fam_of` (the
 forms of the facets of a body are tame).

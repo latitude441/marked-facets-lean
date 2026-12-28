@@ -25,9 +25,9 @@ forms n_Z are sums of products of determinants, so they are regular too (`nF_reg
 "Only if": by Theorem H the map Ω of a semialgebraic choice is homotopic to one constant by a semialgebraic homotopy. This is a continuous one, and Step 12.a takes it to the given choice.
 
 === FIDELITY
-* `compact_every_dimension`: `IsBasic`, `IsRegularFamily`, `IsRealized` (Definition 1.5, with models), `IsFrameMap`, `HomotopicToOneConstant` are the definitions of Theorem H in JointStatement.lean. The choice of the forms is any continuous one, and the homotopy is any continuous one in W_m. The Lean statement holds for
+* `compact_every_dimension`: `IsBasic`, `IsRegularFamily`, `IsRealized` (Definition 1.5, with models), `IsFrameMap`, `HomotopicToOneConstant` are the definitions of Theorem H in Challenge.lean. The choice of the forms is any continuous one, and the homotopy is any continuous one in W_m. The Lean statement holds for
 each such choice, so it contains the printed one, where some choice is taken. Same words otherwise.
-* `IsExactlyRealized d F`: Definition 1.5 with S' = S and θ = id. `exactly_four`: for d = 4 it is the definition of CompactExact.lean (the last sentence of Theorem G (a)). `realized_of_exactly`: it is a special case of `IsRealized`.
+* `IsExactlyRealized d F` (in Challenge.lean): Definition 1.5 with S' = S and θ = id. `exactly_four`: for d = 4 it is the definition of CompactExact.lean (the last sentence of Theorem G (a)). `realized_of_exactly`: it is a special case of `IsRealized`.
 * `compact_exact_every_dimension`: over a compact S a family is realized if and only if it is realized without a model.
 * Differences from the print: the empty set is excluded, as in Theorem H. No cited theorem is a hypothesis.
 * `ext_move_closed`, `nF_reg_every`, `null_of_open_every`, `semialgebraic_homotopy_every`, `ray_iff_every`, `isOpen_Wn` repeat proofs of the library for a wider class of functions or for matrices of each size.
@@ -246,13 +246,6 @@ end move
 section main
 
 open PT4.Dg PT4.Dw
-
-/-- `F` is realized without a model: Definition 1.5 with `S' = S` and `θ = id`, for `d`-polytopes. -/
-def IsExactlyRealized (d : ℕ) {ν J : Type} {V : J → Type} {S : Set (ν → ℝ)} (F : S → ∀ j, V j → Fin (d + 1) → ℝ) : Prop :=
-  ∃ (U : Type) (_ : Fintype U) (P : U → Fin d → ℝ) (e : ∀ j, V j → U) (Θ : ShapeSpace P ≃ₜ S),
-    IsPolytope P ∧ (∀ j, Function.Injective (e j)) ∧ (∀ i j, i ≠ j → ∀ v v', e i v ≠ e j v') ∧ (∀ j, IsFacet P (Set.range (e j))) ∧ IsBiregular Θ ∧
-    ∀ w : Realization P, ∃ (T : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (Fin (d + 1) → ℝ)) (k : ∀ j, V j → ℝ),
-      ∀ j v, 0 < k j v ∧ T (1, w.1 (e j v)) = k j v • F (Θ (classOf w)) j v
 
 /-- For `d = 4` this is the definition of `CompactExact.lean`. Hand proof: the two texts are the same. -/
 theorem exactly_four {ν J : Type} {V : J → Type} {S : Set (ν → ℝ)} {F : S → ∀ j, V j → Fin 5 → ℝ} : IsExactlyRealized 4 F ↔ MarkedFacets.Marked.IsExactlyRealized F := Iff.rfl

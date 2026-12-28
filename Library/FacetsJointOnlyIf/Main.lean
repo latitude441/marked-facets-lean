@@ -37,7 +37,7 @@ def ThreeTetrahedra : Prop := (∀ u : Basic PT4.Js.Esp ∅, IsSysM (PT4.Js.g3 u
     (∀ i j : Fin 3, i < j → RealizedF PT4.Js.Esp ∅ (Set.univ : Set (Set (Fin 4))) (Set.univ : Set (Set (Fin 4))) (fun u => PT4.Js.g3 u.1 i) fun u => PT4.Js.g3 u.1 j) ∧
     ¬ RealizedM PT4.Js.Esp ∅ (fun _ : Fin 3 => (Set.univ : Set (Set (Fin 4)))) fun u => PT4.Js.g3 u.1
 
-/-- THE THEOREM OF THE ROW: (1) every non-empty basic S, every finite number m >= 2 of disjoint marked facets: a realized family has a joint frame map that is null-homotopic to ONE constant by a semialgebraic homotopy; (2) which lists occur together at one point; (3) three tetrahedra over the 2-sphere: each member occurs, each pair is realized, the three together are not -/
+/-- THE MAIN THEOREM OF THIS FILE: (1) every non-empty basic S, every finite number m >= 2 of disjoint marked facets: a realized family has a joint frame map that is null-homotopic to ONE constant by a semialgebraic homotopy; (2) which lists occur together at one point; (3) three tetrahedra over the 2-sphere: each member occurs, each pair is realized, the three together are not -/
 theorem facets_joint_only_if : OnlyIfM ∧ SysMIff ∧ ThreeTetrahedra := ⟨PT4.Jk.onlyIfM, sysM_iff, PT4.Js.three_tetrahedra⟩
 
 end PT4.Mf

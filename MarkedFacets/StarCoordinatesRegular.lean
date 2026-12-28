@@ -143,7 +143,7 @@ theorem lambda_regular (q : Col r → Fin (r + 5) → ℚ) (g : Col r → Sp r) 
 
 /-- **Coordinates for stars with regular dependence.** Let `(h⁰; p¹)` be a star in `ℝ^{r+5}`. There are rational columns `g` (the vector `u₀ = g (inl 1)` and the coordinates of `E₀`) and polynomials with rational coefficients, chosen once, such that for all lists of forms `(h; p)` near `(h⁰; p¹)`: `h(u₀) < 0`; the entries of `B_h` are `P/Q` with `Q = -h(u₀) ≠ 0`; `B_h` is a linear bijection; `p_i ∘ B_h = a_i (c + m^i·f + s_i t)` with `a_i > 0`, `s_i > 0`, `m^i_1 ≠ 0`; and `m^i`, `s_i` are quotients of polynomials in the coefficients of `h`, `p` whose denominator is not `0`.
 
-Printed: "So `B_h(c,f,t) = e + h(e)u₀ + tu₀` is a linear bijection `ℝ × ℝ^{r+3} × ℝ → E` that depends regularly on `h`, and for a star `(h;p)` near `(h⁰;p¹)`, with a suitable positive factor at each `p_i`, `h ∘ B_h = -t`, `p_i ∘ B_h = c + m^i·f + s_i° t` ... So the star is given by `h` and `λ = (m^i, s_i°)`, up to positive factors, and `λ` is a regular function of the coefficients."
+Printed: "Then `B_h(c,f,t) = e + h(e)u₀ + tu₀` is a linear bijection `ℝ × ℝ^{r+3} × ℝ → E` that depends regularly on `h`, and for a star `(h;p)` near `(h⁰;p¹)`, with a suitable positive factor at each `p_i`, `h ∘ B_h = -t`, `p_i ∘ B_h = c + m^i·f + s_i° t` ... So the star is given by `h` and `λ = (m^i, s_i°)`, up to positive factors, and `λ` is a regular function of the coefficients."
 
 Hand proof: the data and the properties are `star_coordinates_near`. Near `(h⁰; p¹)`, `h(u₀) < 0`, so `Q ≠ 0` (`Bh_regular`), and `a_i > 0` (`lambda_regular`).
 

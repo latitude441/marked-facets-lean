@@ -6,60 +6,69 @@ For each numbered statement and each lettered step: the printed text, the Lean s
 Marks: "Reader" is a separate AI reader, which compared a Lean statement with the printed text; SAME, STRONGER, WEAKER and DIFFERENT are its results. "Reader verdict: FAITHFUL" in a comment of a Lean file says that the sentence in words next to it says what the Lean statement says.
 "Proved" means that the theorem compiles without `sorry` and uses the axioms `propext`, `Classical.choice` and `Quot.sound` only; see `AXIOMS.txt`.
 
-Hypotheses: Steps 8.d and 9.f and the sentence after Theorem F use Corollary 9.3.7 of Bochnak, Coste and Roy, with their Proposition 5.2.3, as a named hypothesis (`BCR937`) when `S` is not compact.
+Hypotheses: Steps 8.d and 9.f and the sentence after Theorem F use Corollary 9.3.7 of Bochnak, Coste and Roy, with their Proposition 5.2.3, as a named hypothesis (`BCR937`) when `S` is not compact. `CLAIMS.tsv` gives them, and the next entry, the status "proved relative to a cited hypothesis".
 The case `d = 3` of the text of Section 5 (`M(P)` is connected) uses the theorem of Steinitz in the form of Richter-Gebert and Ziegler (1995), Definition 2 and Section 2, as the named hypothesis `SteinitzOpenBall`.
 
-`Statements.lean` and `Separate.lean` have one theorem for each printed statement or part. `Challenge.lean` states the main theorems (Theorems A to G and Corollaries 1.1 to 1.4) and
+`Statements.lean` and `Separate.lean` have one theorem for each printed statement or part. `Challenge.lean` states Theorems A to H (without the last sentence of Theorem G (a)) and Corollaries 1.1 to 1.4, and
 Definitions 1.5, 8.1 and 11.1 from Mathlib definitions only, and `Solution.lean` proves them. `SpecificationAudit.md` compares the definitions of `Challenge.lean` with the paper.
-`JointStatement.lean` and `JointEveryDimension.lean` have the definitions and the proof of Theorem H, for every dimension d ≥ 4. Theorem H is not in `Challenge.lean`.
+The definitions of Theorem H, for every dimension d ≥ 4, are at the end of `Challenge.lean`; `JointStatement.lean` compares them with the paper, and `JointEveryDimension.lean` and `CompactExactEveryDimension.lean` have the proof.
+
+**What is not formal.** Theorem J and the example after it are formal only for `d = 4`; the step to larger `d` by pyramids has no formal statement. The formula for the number of the vertices of a host, (A.11), has none either, and of Proposition A.3 (ii) the first claim is formal only for stars with the same form `h`. The entries say so.
+
+**Version 1 only.** Version 2 of the paper proves Theorems E, F and G from Theorem H, so it does not print Steps 8.e to 8.g, 9.c, 10.a to 10.f and 11.a, the statement (∗) of Section 10 with its proof, the examples after Definition 11.1, and the sentence on rings of functions after Question 13.4. The entries of these texts begin with the words "Version 1 only", and they quote version 1. The comments of the Lean files also quote version 1 at these places. No number of a theorem, step, equation or figure of version 1 has another meaning in version 2. Question 13.4 has a new content: Theorem J answers the old one. Theorem K answers a part of the old Question 13.5.
 
 Five more files have the definitions and the examples: `Definitions.lean` (Definitions 1.5, 8.1 and 11.1), `Examples.lean` with `RotationLoops.lean` (Examples 8.2 to 8.4), `PrintedStar.lean` (Definition 4.1)
 and `LargeLayout.lean` (Definition A.1 and Proposition A.2). The definitions and proofs of the last two are in `Library/LargeLayout/` (`Stars.lean` and `Hosts.lean`). A second reading compared the statements of these nine entries with the printed text, without the proofs. The notes name each theorem that says less than
-its sentence. The statement (∗) of Section 10 is proved by another route than the printed one; the parts of the printed proof have their own entries at the end of this file. The questions of the section "Open questions and further directions" are not claims, so they have no entries. Three entries at the end of this file have statements that the paper does not print. The printed text is quoted from the version of the paper that belongs to the release `marked-facets-v1`. Formulas can have another layout there.
+its sentence. The statement (∗) of Section 10 of version 1 is proved by another route than the one printed there; the parts of that proof have their own entries at the end of this file. The questions of the section "Open questions and further directions" are not claims, so they have no entries. Three entries near the end of this file have statements that the paper does not print. The printed text is quoted from version 2 of the paper, except in the entries that say "Version 1 only". Version 2 belongs to the release `marked-facets-v2`. Formulas can have another layout there.
 
-Six files have further sentences of the text: `RemarkUnique.lean` (the remark after Corollary 1.1), `CompactFamilies.lean` (Section 8.1 and the statement (∗) of Section 10), `PairsWithFirst.lean` and
+Six files have further sentences of the text: `RemarkUnique.lean` (the remark after Corollary 1.1), `CompactFamilies.lean` (Section 8.1 and the statement (∗) of Section 10 of version 1), `PairsWithFirst.lean` and
 `CompletedSentences.lean` (two facets in Section 8.2, and the remark after Example 8.4), `FullSentences.lean` (sentences in and after Definitions 1.5 and 11.1 and in Examples 8.3 and 8.4) and `ApproximationAllLists.lean`
 (Step 7.c for every number of facets). Texts without a number have their entries at the end of this file. For these six files the Lean statements and their definitions were read alone, without the printed text and
 the proofs, and then compared with the print. The notes give the result.
 
 Twenty more files have further sentences, examples, tables and a caption without a number: `IntroSentences.lean`, `PentagonFamily.lean`, `ExampleSentences.lean`, `PentagonCrossRatio.lean`, `TwoTetrahedra.lean`,
 `EveryContinuousHomotopy.lean` (Section 1), `FormSentences.lean` (Sections 2 and 8), `ConnectedShapes.lean`, `PolygonsConnected.lean`, `AffineShapes.lean`, `FourVertices.lean` (Section 5), `CarrierSentences.lean` (Section 6 and
-Step 7.b), `FrustaAndForms.lean` (Section 10), `IntervalReason.lean`, `IntervalAllPairs.lean` (Section 11), `FrameEveryDimension.lean`, `FrameSmallerFaces.lean`, `FrameVertices.lean`, `FrameData.lean` (statements that the paper does not print) and
+Step 7.b), `FrustaAndForms.lean` (Section 10 of version 1), `IntervalReason.lean`, `IntervalAllPairs.lean` (Section 11 of version 1), `FrameEveryDimension.lean`, `FrameSmallerFaces.lean`, `FrameVertices.lean`, `FrameData.lean` (statements that the paper does not print) and
 `WindowCounts.lean` (Appendix A). Their statements were read and compared in the same way. The first comment of each file has the result for each theorem that was read, and the notes at the end of this file name what is missing.
 
-Nine more files have further claims in the text: `SquareMapCounts.lean`, `CompletionLanguage.lean` (Section 1), `RegularMaps.lean` (Section 2), `CrossRatioNumbers.lean` (Section 4), `ContinuousNullChanges.lean` (Section 10),
+Nine more files have further claims in the text: `SquareMapCounts.lean`, `CompletionLanguage.lean` (Section 1), `RegularMaps.lean` (Section 2), `CrossRatioNumbers.lean` (Section 4), `ContinuousNullChanges.lean` (Section 10 of version 1),
 `FrameNoFacet.lean`, `ThreeFacetsAtAVertex.lean` (statements that the paper does not print), `RimOfTheCapE.lean` and `WindowConditions.lean` (Appendix A). Some further claims have their theorems in `Library/`. Their statements were read and compared in the same
 way. "Reader" in these entries is this reading; the words SAME, STRONGER and WEAKER are the result of the comparison with the print.
 
-Six more files prove what was missing in five of these entries: `NormalizedMatrix.lean` (Section 3), `RealizedCrossRatio.lean` (Section 4), `ContinuousSlabs.lean`, `CollarRule.lean` with its first part `CollarCoordinates.lean` (Section 10)
+Six more files prove what was missing in five of these entries: `NormalizedMatrix.lean` (Section 3), `RealizedCrossRatio.lean` (Section 4), `ContinuousSlabs.lean`, `CollarRule.lean` with its first part `CollarCoordinates.lean` (Section 10 of version 1)
 and `SquareSystem.lean` (Appendix A.1). Their statements were read and compared in the same way.
 
 Fifteen more files have the statements with the numbers 3.1, 6.1, 6.2, 7.d, 7.1 to 7.4 and 8.5, and the last sentence of Theorem G(a): `MatrixForm.lean` (Corollary 3.1), `RestrictionExamples.lean` and `RestrictionMapExamples.lean`
 (Example 6.1), `Towers.lean` (Corollary 6.2), `SmallSimplices.lean` (Step 7.d), `AffineSpaces.lean` (Corollary 7.1), `Hypersurfaces.lean`, `SphericalPolytopes.lean` and `Scribability.lean` (Corollary 7.2), `MarkedPoints.lean` (Corollary 7.3),
-`StackedForms.lean` and `StackedPolytopes.lean` (Corollary 7.4), `ThreeSphere.lean` and `ThreeSphereFamily.lean` (Example 8.5), and `CompactExact.lean` (Theorem G(a)). Nine files complete the text of Sections 4 and 10 and of Appendix A.3: `PrintedCrossRatio.lean`,
+`StackedForms.lean` and `StackedPolytopes.lean` (Corollary 7.4), `ThreeSphere.lean` and `ThreeSphereFamily.lean` (Example 8.5), and `CompactExact.lean` (Theorem G(a)). Nine files complete the text of Section 4, of Section 10 of version 1 and of Appendix A.3: `PrintedCrossRatio.lean`,
 `EdgewiseDivision.lean`, `EdgewiseShapes.lean`, `PullingByOrder.lean`, `OuterFrusta.lean`, `FrustaPulled.lean`, `SmallCones.lean`, `CollarLengths.lean` and `ColumnOrder.lean`. Their statements were read and compared in the same way.
 
 Ten more files have Corollary 6.3, part (c) of Step 7.c and short claims of the text: `Levels.lean` and `GradedDiagrams.lean` (Corollary 6.3 and the text after it), `ApproximationOnAModel.lean` (Step 7.c(c)), `ShortSentences.lean` (a model of a point in Section 1.5, a simplex after Corollary 7.1,
 the frame map of a pair in Section 8.2, the rotation in Example 8.5), `FrameSpaceType.lean` (Section 1.5), `CutShapeNumbers.lean` (after Step 4.d), `FunctionRings.lean` (the section "Open questions and further directions"), and `WindowSentences.lean`, `StarCoordinates.lean` and `StarCoordinatesRational.lean` (Appendix A.5). They were read in the same way.
 
-Four more files have the last clauses of four entries: `SmallSimplicesAll.lean` (Step 7.d), `PathsEveryChoice.lean` (the text on paths after Corollary 6.3), `CollarSecant.lean` (the use of the rule for the collars in Section 10) and `PlacesOfColumns.lean` (Appendix A.3).
+Four more files have the last clauses of four entries: `SmallSimplicesAll.lean` (Step 7.d), `PathsEveryChoice.lean` (the text on paths after Corollary 6.3), `CollarSecant.lean` (the use of the rule for the collars in Section 10 of version 1) and `PlacesOfColumns.lean` (Appendix A.3).
 A separate AI reader read their statements in the same way. An entry is "proved" if all its theorems together have every printed clause, also if one of them alone is WEAKER.
 
-Ten more files belong to the text of Sections 1.5, 10 and 12.1. `JointFrameContinuous.lean` and `TameFrameMap.lean` have the continuity of the joint frame map and the tame families (Sections 1.5 and 12.1).
-`ConicDivisions.lean`, `NewFans.lean`, `NewFanTable.lean`, `GrowthStraight.lean` and `ConesApart.lean` have part (4) of the proof of (∗) in Section 10; `FaceFan.lean`, `CollaredPolytope.lean` and `PartThree.lean` have the fans of part (3), by a route that the paper does not print.
+Ten more files belong to the text of Sections 1.5 and 12.1 and of Section 10 of version 1. `JointFrameContinuous.lean` and `TameFrameMap.lean` have the continuity of the joint frame map and the tame families (Sections 1.5 and 12.1).
+`ConicDivisions.lean`, `NewFans.lean`, `NewFanTable.lean`, `GrowthStraight.lean` and `ConesApart.lean` have part (4) of the proof of (∗) in Section 10 of version 1; `FaceFan.lean`, `CollaredPolytope.lean` and `PartThree.lean` have the fans of part (3), by a route that the paper does not print.
 A separate AI reader read their statements in the same way. DIFFERENT marks a step that the paper does not print.
 
 Sixteen more files belong to Section 12 and to five earlier entries. `StepTwelve.lean` with its first part `StepTwelveMoves.lean` (Steps 12.a to 12.c), `FanSteps.lean` (Steps 12.d and 12.f), `AverageOfAbsoluteValues.lean` (Step 12.e), `ConeSteps.lean` (Steps 12.g, 12.j and 12.k),
 `SlabsFramesRefinements.lean` (Steps 12.h and 12.i), `SystemSteps.lean` (Steps 12.l, 12.o and 12.p), `StepTwelveFour.lean` and `StepTwelveContains.lean` (the case d = 4), `FiniteTowers.lean` (Corollary 6.2), `TurnClasses.lean` (Example 8.3), `RemarkDeformation.lean` (the remark after Example 8.4),
 `StarCoordinatesRegular.lean` and `StarCoordinatesWhole.lean` (the coordinates for stars in Appendix A.5), `WindowDrawn.lean` and `WindowWords.lean` (the caption of the window figure). Their statements were read and compared in the same way.
 
-Eight more files belong to Sections 10 and 12. `SmallConeSteps.lean` has Steps 12.m and 12.n, and `SystemsEveryDimension.lean` has the systems and their forms in every dimension (Section 12.1). `StarBoxes.lean`, `StarFans.lean`, `StarProjection.lean`, `SecondEnd.lean`, `BoxAndFamily.lean` and `Joined.lean`
-have parts (1) to (3) of the proof of (∗) in Section 10. Their statements were read and compared in the same way.
+Eight more files belong to Section 12 and to Section 10 of version 1. `SmallConeSteps.lean` has Steps 12.m and 12.n, and `SystemsEveryDimension.lean` has the systems and their forms in every dimension (Section 12.1). `StarBoxes.lean`, `StarFans.lean`, `StarProjection.lean`, `SecondEnd.lean`, `BoxAndFamily.lean` and `Joined.lean`
+have parts (1) to (3) of the proof of (∗) in Section 10 of version 1. Their statements were read and compared in the same way.
+
+`SolutionSystems.lean` compares the notions of Theorems E, F and G with those of `Library/`, for `Solution.lean`. `SlackShapeSpace.lean` has the end of the proof of Section 3 as one homeomorphism, and `WalkContinuous.lean` has Step 12.b for families that are only continuous.
 
 `CompactExactEveryDimension.lean` has the last sentence of Theorem H, on a compact set `S`, and the sentence on it in the section "Open questions and further directions".
 
 `JointFaces.lean` has the definitions for marked faces of any dimensions and Theorem I, `IndependentFaces.lean` has Corollary 1.6, and `ModelNeeded.lean` has Example 12.1. Theorem I and Corollary 1.6 are not in `Challenge.lean`. A separate AI reader compared their statements, without the names, the comments and the proofs, with the printed text beside them.
 
+`RingsOfPolytopes.lean` has no declarations. It imports the theorems on Theorem J, which are in `Library/SlackRing/`, and compares them with the paper. `VertexCounts.lean` with the folder `VertexCountSteps/` has Theorem K, and the statements for Proposition A.3. They are not in `Challenge.lean`.
+
+`JointPositionSets.lean` with the folder `JointPositionSteps/` has Corollary 1.7, and `TouchingFaces.lean` with the folder `TouchingFaceSteps/` has the statement of Section 7.1 on marked faces that may touch. They are not in `Challenge.lean`. A separate AI reader compared their statements and definitions with the printed text.
 
 The theorems of `Statements.lean`, `Separate.lean` and `Solution.lean`, the second proofs in `ShortProofs/`, and the theorems whose first reading was made against other words of the text or gave WEAKER were read again by a separate reader:
 the Lean statement and its definitions first, then the printed statement, without the proofs. The notes that begin with "Reader, against the printed text" give the result.
@@ -132,7 +141,7 @@ Differences and notes:
 - One Lean equivalence for all `j` and `d` gives (i), (ii) and the range (iii).
 - Reader, against the printed text: `face_theorem`, `Solution.theorem_A` SAME.
 
-## Theorem B (restriction to a facet)
+## Theorem B (restriction maps)
 
 Printed text:
 
@@ -649,7 +658,7 @@ Printed text:
 
 > Let $m\ge2$, let $S$ be a non-empty basic set, and let $F$ be a regular family of systems of $m$ facets on $S$. If $F$ is realized, then its joint frame map is homotopic to one constant. For some continuous semialgebraic choice of the forms $\ell_j$ and some choice of the corners in its definition, the homotopy can be taken semialgebraic.
 
-Status: proved. Lean: `MarkedFacets.theorem_onlyif`; in `Challenge.lean`: `Theorem_E`.
+Status: proved. Lean: `MarkedFacets.theorem_onlyif`, `MarkedFacets.Marked.StepTwelve.contains_E`; in `Challenge.lean`: `Theorem_E`.
 
 In `Challenge.lean`:
 
@@ -671,6 +680,7 @@ theorem theorem_onlyif (ne : (Basic E H).Nonempty) (J2 : 2 ≤ Fintype.card J) (
 
 Differences and notes:
 
+- Two formal proofs. `contains_E` is the printed proof of version 2: it deduces the theorem from Theorem H (Section 12.6). `theorem_onlyif` is a separate proof, and it does not use Theorem H. `contains_E` is in the entry "Section 12, the case d = 4".
 - The first sentence holds in Lean for each continuous choice of the forms and each choice of the corners.
 - The facets are indexed by any finite set with at least two elements, and the reference facet is any of them.
 - Reader, against the printed text: `theorem_onlyif`, `Solution.theorem_E` STRONGER: the first sentence for each continuous choice of the forms and each choice of the corners.
@@ -681,7 +691,7 @@ Printed text:
 
 > Let $S$ be a non-empty basic set and let $F$ be a regular family of systems of *two* facets on $S$. Then $F$ is realized if and only if its frame map $S\to\mathrm{GL}_3(\mathbb R)$ is homotopic to one constant by a semialgebraic homotopy. If $S$ is compact, it is enough that the frame map is homotopic to one constant.
 
-Status: proved. Lean: `MarkedFacets.theorem_two`; in `Challenge.lean`: `Theorem_F`.
+Status: proved. Lean: `MarkedFacets.theorem_two`, `MarkedFacets.Marked.StepTwelve.contains_F`; in `Challenge.lean`: `Theorem_F`.
 
 In `Challenge.lean`:
 
@@ -796,6 +806,7 @@ def JointM {U : Type} (g : ∀ j, V j → EV 5) (w : U → Fin 4 → ℝ) (e : �
 
 Differences and notes:
 
+- Two formal proofs. `contains_F` deduces the theorem from Theorem H (Section 12.6), for a compact `S` by Step 8.d in place of the last sentence of Theorem H. `theorem_two` is a separate proof, and it does not use Theorem H. `contains_F` is in the entry "Section 12, the case d = 4".
 - Holds in Lean for each semialgebraic choice of the forms, and for compact `S` for each continuous choice.
 - The two facets have the indices 0 and 1.
 - Reader, against the printed text: `theorem_two`, `Solution.theorem_F` SAME.
@@ -810,7 +821,7 @@ Printed text:
 >
 > **(b)** Let $F$ be bounded (Definition 11.1). Then $F$ is realized if and only if, for some continuous semialgebraic choice of the forms $\ell_j$ and some choice of the corners, its joint frame map is homotopic to one constant by a semialgebraic homotopy. If a semialgebraic homotopy contracts $S$ to a point, every bounded family is realized.
 
-Status: proved. Lean: `MarkedFacets.theorem_compact`, `MarkedFacets.theorem_bounded`, `MarkedFacets.Marked.compact_exact`; in `Challenge.lean`: `Theorem_G_a`, `Theorem_G_b`.
+Status: proved. Lean: `MarkedFacets.theorem_compact`, `MarkedFacets.theorem_bounded`, `MarkedFacets.Marked.compact_exact`, `MarkedFacets.Marked.StepTwelve.contains_G_a`, `MarkedFacets.Marked.StepTwelve.contains_G_b`; in `Challenge.lean`: `Theorem_G_a`, `Theorem_G_b`.
 
 In `Challenge.lean`:
 
@@ -958,6 +969,7 @@ theorem theorem_bounded (ne : (Basic E H).Nonempty) (J2 : 2 ≤ Fintype.card J) 
 
 Differences and notes:
 
+- Two formal proofs. `contains_G_a` and `contains_G_b` deduce the theorem from Theorem H (Section 12.6), `contains_G_a` (for a compact `S`) by Step 8.d in place of the last sentence of Theorem H. "Without a model" is `compact_every_dimension` with `exactly_four`. `theorem_compact`, `theorem_bounded` and `compact_exact` are separate proofs, and they do not use Theorem H. `contains_G_a` and `contains_G_b` are in the entry "Section 12, the case d = 4".
 - Reader: `compact_exact` SAME as the last sentence of (a): over a compact set each realized family is realized with the shape space `S` itself, by a homeomorphism that is regular in both directions. The equivalence before it is `Theorem_G_a`.
 - The last line of `Theorem_G_a`, and the last part of `theorem_compact`, on a contractible `S`, are not printed in the paper. There the Lean statement says more.
 - One Lean theorem for each of the two parts.
@@ -970,7 +982,22 @@ Printed text:
 
 > Let $d\ge4$ and $m\ge2$, let $S$ be a non-empty basic set, and let $F$ be a regular family of systems of $m$ facets of $d$-polytopes on $S$. Then $F$ is realized if and only if, for some continuous semialgebraic choice of the forms $\ell_j$ and some choice of a vertex flag of each facet, its joint frame map $S\to\mathcal W_m$ is homotopic to one constant by a semialgebraic homotopy. If this holds for one choice, it holds for every choice. If $S$ is compact, continuous forms $\ell_j$ and any homotopy to one constant are enough, and then $F$ is realized without a model, that is, with $S'=S$ and $\theta=\mathrm{id}$ in Definition 1.5.
 
-Status: proved. Lean: `MarkedFacets.Marked.EveryDimension.joint_every_dimension`, `MarkedFacets.Marked.EveryDimension.realized_four`, `MarkedFacets.Marked.EveryDimension.family_four`, `MarkedFacets.Marked.CompactEveryDimension.compact_every_dimension`, `MarkedFacets.Marked.CompactEveryDimension.exactly_four`.
+Status: proved. Lean: `MarkedFacets.Marked.EveryDimension.joint_every_dimension`, `MarkedFacets.Marked.EveryDimension.realized_four`, `MarkedFacets.Marked.EveryDimension.family_four`, `MarkedFacets.Marked.CompactEveryDimension.compact_every_dimension`, `MarkedFacets.Marked.CompactEveryDimension.exactly_four`; in `Challenge.lean`: `Theorem_H`.
+
+In `Challenge.lean`:
+
+```lean
+def Theorem_H : Prop :=
+  ∀ (d : ℕ) [NeZero d], 4 ≤ d → ∀ (ν : Type) [Fintype ν] (S : Set (ν → ℝ)), IsBasic S → S.Nonempty → ∀ (J : Type) [Fintype J], 2 ≤ Fintype.card J → ∀ (V : J → Type) [∀ j, Fintype (V j)]
+    (L : ∀ j, Set (Set (V j))) (F : S → ∀ j, V j → Fin (d + 1) → ℝ), EveryDimension.IsRegularFamily d L F → ∀ j0 : J,
+      (EveryDimension.IsRealized d F ↔
+        ∃ l v A, EveryDimension.IsChoice (SemialgebraicFunctions S) L F l v ∧ EveryDimension.IsFrameMap F l v j0 A ∧ EveryDimension.HomotopicToOneConstant j0 (SemialgebraicHomotopies S) A) ∧
+      ((∃ l v A, EveryDimension.IsChoice (SemialgebraicFunctions S) L F l v ∧ EveryDimension.IsFrameMap F l v j0 A ∧ EveryDimension.HomotopicToOneConstant j0 (SemialgebraicHomotopies S) A) →
+        ∀ l v A, EveryDimension.IsChoice (SemialgebraicFunctions S) L F l v → EveryDimension.IsFrameMap F l v j0 A → EveryDimension.HomotopicToOneConstant j0 (SemialgebraicHomotopies S) A) ∧
+      (IsCompact S → ∀ l v A, EveryDimension.IsChoice (ContinuousFunctions S) L F l v → EveryDimension.IsFrameMap F l v j0 A →
+        (EveryDimension.IsRealized d F ↔ EveryDimension.HomotopicToOneConstant j0 (ContinuousFunctions (unitInterval × S)) A) ∧
+        (EveryDimension.HomotopicToOneConstant j0 (ContinuousFunctions (unitInterval × S)) A → CompactEveryDimension.IsExactlyRealized d F))
+```
 
 In `JointEveryDimension.lean`:
 
@@ -984,7 +1011,7 @@ theorem realized_four {ν J : Type} {V : J → Type} {S : Set (ν → ℝ)} {F :
 theorem family_four {ν J : Type} {V : J → Type} {S : Set (ν → ℝ)} {L : ∀ j, Set (Set (V j))} {F : S → ∀ j, V j → Fin 5 → ℝ} : IsRegularFamily 4 L F ↔ MarkedFacets.Challenge.IsRegularFamily L F
 ```
 
-Definitions used, in `JointStatement.lean`:
+Definitions used, in `Challenge.lean`, namespace `MarkedFacets.Marked.EveryDimension`:
 
 ```lean
 variable {ν J : Type} {V : J → Type} {S : Set (ν → ℝ)}
@@ -1024,7 +1051,7 @@ def IsFrameMap {d : ℕ} [NeZero d] {S : Type} (F : S → ∀ j, V j → Fin (d 
   ∀ y j n, frame (fun j => l j y) (F y) v j n = ∑ i, A j y i n • frame (fun j => l j y) (F y) v j0 i
 ```
 
-In `CompactExactEveryDimension.lean` (the last sentence):
+In `Challenge.lean` (`IsExactlyRealized`) and `CompactExactEveryDimension.lean` (the last sentence):
 
 ```lean
 def IsExactlyRealized (d : ℕ) {ν J : Type} {V : J → Type} {S : Set (ν → ℝ)} (F : S → ∀ j, V j → Fin (d + 1) → ℝ) : Prop :=
@@ -1041,6 +1068,7 @@ theorem exactly_four {ν J : Type} {V : J → Type} {S : Set (ν → ℝ)} {F : 
 
 Differences and notes:
 
+- `Theorem_H` in `Challenge.lean` has all three sentences in one statement. `Solution.lean` proves it (`theorem_H`): the first two clauses are `joint_every_dimension`, and the last one is `compact_every_dimension`. The clause on a compact `S` says more than the print: it holds for each continuous choice, and it has the converse. No second reader has read `Theorem_H` as one statement; the verdicts below are for the two theorems.
 - Reader: `joint_every_dimension` SAME. `realized_four` SAME and `family_four` SAME: for `d = 4` the regular families of systems and the word "realized" are those of `Challenge.lean`.
 - The facets are named by a finite set `J` with at least two elements, and `j0` is the facet that the paper calls the first one. The theorem holds for each `j0`.
 - The homotopy runs from the constant to the frame map. The paper has no direction there.
@@ -1078,7 +1106,7 @@ theorem joint_faces_every_dimension (d : ℕ) (hd : 4 ≤ d) (hS : IsBasic S) (n
       IsBasic S' ∧ IsRegularMap θ ∧ IsRegularFamilyOfFaces d a L F' ∧ IsContractible d a L F' ∧ ∀ y', SameJointClass (F' y') (F (θ y'))
 ```
 
-Definitions used, in the same file (`ArePositionForms`, `IsVertexFlag`, `scale`, `facetMean` and `centre` are those of `JointStatement.lean`, see the entry of Theorem H):
+Definitions used, in the same file (`ArePositionForms`, `IsVertexFlag`, `scale`, `facetMean` and `centre` are those of Theorem H, see its entry):
 
 ```lean
 variable {ν J : Type} {V : J → Type}
@@ -1124,6 +1152,109 @@ Differences and notes:
 - The remark after the theorem, that for facets it is Theorem H, has no theorem here.
 - The proof is in `Library/MarkedFacesEveryDim/` (`CompletedMatrices.lean`, `CompletedFaces.lean`, `CompletedFrames.lean`, `AnyDimensions.lean`). "Only if" is the printed walk. "If" differs from the print: the paper replaces the new vectors by regular ones and uses Theorem H, and the file keeps them semialgebraic, builds the cones and makes the vertices regular at the end.
 
+## Theorem J
+
+Printed text (the definitions before the theorem, and the theorem):
+
+> Let $P$ be a $d$-polytope. By Section 3 the points of $\mathcal M(P)$ correspond to the *normalized slack matrices* of $P$. These are the real matrices with a row for each vertex and a column for each facet that have the entry $0$ if the vertex lies on the facet and a positive entry otherwise, that have the entry $1$ at certain fixed places, and whose minors of size $d+2$ are all $0$. The fixed places are the edges of a spanning forest of the graph that joins each vertex to the facets on which it does not lie. We take the ring of the polynomials with rational coefficients in the entries of such a matrix, modulo these equations. Let $A_P$ be the ring that we get from it when all elements without a zero on $\mathcal M(P)$ are inverted. Another spanning forest gives an isomorphic ring (Section A.10).
+>
+> In the same way, let $I$ be an ideal of $\mathbb Q[y_1,\dots,y_n]$ with a non-empty set $S\subseteq\mathbb R^n$ of real zeros, and let $B_I$ be the ring $\mathbb Q[y_1,\dots,y_n]/I$ with all elements without a zero on $S$ inverted.
+>
+> Let $d\ge4$, let $I$ be an ideal of $\mathbb Q[y_1,\dots,y_n]$ whose set $S$ of real zeros is not empty, and let $N$ be a natural number. There are a $d$-polytope $P$ with more than $N$ vertices and an isomorphism of $\mathbb Q$-algebras $A_P\cong B_I$ that induces a homeomorphism $\mathcal M(P)\to S$, regular in both directions.
+
+Status: proved for d = 4 only. The case d > 4 has no formal statement. Lean: `PT4.SlackRing.question_all`, `PT4.SlackRing.forest_ex`.
+
+In `Library/SlackRing/AllIdeals.lean`:
+
+```lean
+theorem question_all {n : ℕ} (I : Ideal (MvPolynomial (Fin n) ℚ)) (hI : ∃ y : Fin n → ℝ, ∀ f ∈ I, aeval y f = 0) (N : ℕ) :
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ), N < Fintype.card V ∧ PU6.IsPolytope v ∧
+      ∀ T : SimpleGraph (V ⊕ Fac v), SpanForest T (graph v) → ∃ (φ : AP v T ≃ₐ[ℚ] BI I) (Θ : NF v T ≃ₜ {y : Fin n → ℝ | ∀ f ∈ I, aeval y f = 0}),
+        ∀ (c : NF v T) (p : CP v T →ₐ[ℚ] ℝ) (hp : p ∈ MP v T) (q : (MvPolynomial (Fin n) ℚ ⧸ I) →ₐ[ℚ] ℝ), (∀ s, p (mk v T (X s)) = c.1 s) →
+          (∀ j, q (Ideal.Quotient.mk _ (X j)) = (Θ c).1 j) → ∀ r, atPt Set.univ q (Set.mem_univ q) (φ r) = atPt (MP v T) p hp r
+theorem forest_ex {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : ∃ T : SimpleGraph (V ⊕ Fac v), SpanForest T (graph v)
+```
+
+Definitions used, in `Library/SlackRing/Definitions.lean`:
+
+```lean
+variable {C : Type} [CommRing C] [Algebra ℚ C]
+def NoZero (S : Set (C →ₐ[ℚ] ℝ)) : Submonoid C where
+  carrier := {a | ∀ p ∈ S, p a ≠ 0}
+  mul_mem' ha hb p hp := by rw [map_mul]; exact mul_ne_zero (ha p hp) (hb p hp)
+  one_mem' p _ := by rw [map_one]; exact one_ne_zero
+abbrev At (S : Set (C →ₐ[ℚ] ℝ)) : Type := Localization (NoZero S)
+noncomputable def atPt (S : Set (C →ₐ[ℚ] ℝ)) (p : C →ₐ[ℚ] ℝ) (hp : p ∈ S) : At S →+* ℝ :=
+  IsLocalization.lift (M := NoZero S) (g := p.toRingHom) fun y => isUnit_iff_ne_zero.2 (y.2 p hp)
+abbrev BI {σ : Type} (I : Ideal (MvPolynomial σ ℚ)) : Type := At (Set.univ : Set ((MvPolynomial σ ℚ ⧸ I) →ₐ[ℚ] ℝ))
+variable {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ Fac v))
+def slackEqs : Set (MvPolynomial (V × Fac v) ℚ) :=
+  {f | ∃ i, ∃ Z : Fac v, i ∈ Z.1 ∧ f = X (i, Z)} ∪ {f | ∃ i, ∃ Z : Fac v, T.Adj (.inl i) (.inr Z) ∧ f = X (i, Z) - 1} ∪
+    {f | ∃ (a : Fin (d + 1 + 1) → V) (b : Fin (d + 1 + 1) → Fac v), f = (Matrix.of fun s l => (X (a s, b l) : MvPolynomial (V × Fac v) ℚ)).det}
+abbrev CP : Type := MvPolynomial (V × Fac v) ℚ ⧸ Ideal.span (slackEqs v T)
+noncomputable def mk : MvPolynomial (V × Fac v) ℚ →ₐ[ℚ] CP v T := Ideal.Quotient.mkₐ ℚ _
+def MP : Set (CP v T →ₐ[ℚ] ℝ) := {p | ∀ i, ∀ Z : Fac v, i ∉ Z.1 → 0 < p (mk v T (X (i, Z)))}
+abbrev AP : Type := At (MP v T)
+```
+
+In `Library/Restrict/Slack.lean` and `Library/Restrict/Lin.lean`:
+
+```lean
+def Fac {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Type := {Z : Set V // PT4Fin.IsFacet v Z}
+structure Pos (v : V → Fin d → ℝ) (M : V × Fac v → ℝ) : Prop where
+  zero : ∀ i (Z : Fac v), i ∈ Z.1 → M (i, Z) = 0
+  pos : ∀ i (Z : Fac v), i ∉ Z.1 → 0 < M (i, Z)
+def graph (v : V → Fin d → ℝ) : SimpleGraph (V ⊕ Fac v) := SimpleGraph.fromRel fun a b => ∃ i Z, a = .inl i ∧ b = .inr Z ∧ i ∉ Z.1
+def NF (v : V → Fin d → ℝ) [Finite V] (T : SimpleGraph (V ⊕ Fac v)) : Set (V × Fac v → ℝ) :=
+  {M | Pos v M ∧ (Matrix.of fun i Z => M (i, Z)).rank ≤ d + 1 ∧ ∀ i Z, T.Adj (.inl i) (.inr Z) → M (i, Z) = 1}
+def SpanForest {W : Type} (T G : SimpleGraph W) : Prop := T ≤ G ∧ T.IsAcyclic ∧ T.Reachable = G.Reachable
+```
+
+Differences and notes:
+
+- **Only d = 4 is formal.** The paper goes from `d = 4` to each larger `d` by pyramids, at the end of Section A.10. No Lean theorem states this step, so for `d > 4` Theorem J has only the printed proof.
+- `question_all` is for each number `n` of variables, each ideal `I` with a real zero and each `N`. `AP v T` is the ring `A_P`, `BI I` is the ring `B_I`, and `N < Fintype.card V` says that `P` has more than `N` vertices.
+- Lean says more than the print for `d = 4`: the isomorphism exists for each spanning forest `T`, not only for a fixed one. `forest_ex` says that there is a spanning forest.
+- The set `M(P)` in the theorem is `NF v T`, the set of the normalized slack matrices. `slack_homeo` (entry "Section 3, the normalized matrix") is the homeomorphism from the shape space to it, regular in both directions.
+- The last clause says that the isomorphism `φ` induces the homeomorphism `Θ`: `φ(r)` has at `Θ(c)` the value that `r` has at `c`. "Regular in both directions" is not written. It follows, because the coordinates of `Θ(c)` are the values at `c` of the inverse images of the variables, and those of `c` are the values at `Θ(c)` of the images of the entries. All these are quotients of polynomials with rational coefficients whose denominators have no zero.
+- In `CP` the minors are given by all maps from `d + 2` numbers to the rows and the columns. A map with a repeated value gives the equation `0 = 0`, so the ideal is the printed one.
+- The formal proof takes another route than Section A.10. The polytope is that of a step system of the first paper of the series, not the base host of Appendix A. The equations are followed in local rings at the real points, and an element of `A_P` that is 0 in all of them is 0 (`Library/SlackRing/LocalGlobal.lean`).
+- The sentence that another spanning forest gives an isomorphic ring, for every polytope of any dimension, has no Lean statement of its own.
+- Reader: a separate AI reader read `question_all`, `forest_ex` and the definitions without the proofs, before the paper printed Theorem J, and compared them with the question that Theorem J answers (Question 13.4 of version 1): STRONGER for `d = 4`; WEAKER than the statement for each `d ≥ 4`. A second AI reader, who knew this result, compared `question_all` with the printed Theorem J: for `d = 4` the print does not say more than Lean.
+
+## Theorem K
+
+Printed text:
+
+> Let $j<d$ and $d\ge4$, let $G$ be a $j$-polytope, let $S$ be a non-empty basic set, and let $F_y$, $y\in S$, be realizations of $G$ whose coordinates are regular on $S$. There is a number $n_0$, which depends only on $d$, $G$, $S$ and the family $F_y$, with the following property. For every integer $n\ge n_0$ there are a $d$-polytope $P$ with exactly $n$ vertices, a list $e$ of vertices of $P$ and a homeomorphism $\Theta\colon\mathcal M(P)\to S$, regular in both directions, with the two properties at the end of Theorem A(i), on the marked face and on subfields.
+
+Status: proved. Lean: `MarkedFacets.VertexCounts.every_large_number`.
+
+In `VertexCounts.lean`:
+
+```lean
+theorem every_large_number {j d : ℕ} (hj : j < d) (hd : 4 ≤ d) {I : Type} [Finite I] {G : I → Fin j → ℝ} (hG : IsPolytope G) {ν : Type} [Finite ν] {S : Set (ν → ℝ)} (F : S → Realization G) (hS : IsBasic S) (hne : S.Nonempty)
+    (hF : ∀ i a, IsRegularOn S fun y => (F y).1 i a) :
+    ∃ n₀ : ℕ, ∀ n, n₀ ≤ n → ∃ (V : Type) (_ : Fintype V) (P : V → Fin d → ℝ) (e : I → V) (Θ : ShapeSpace P ≃ₜ S), Fintype.card V = n ∧ IsPolytope P ∧ PrescribesFace F P e Θ
+```
+
+Definition used, in `Challenge.lean`:
+
+```lean
+def PrescribesFace {j d : ℕ} {ν I V : Type} {S : Set (ν → ℝ)} {G : I → Fin j → ℝ} (F : S → Realization G) (v : V → Fin d → ℝ) (e : I → V)
+    (Θ : ShapeSpace v ≃ₜ S) : Prop :=
+  IsBiregular Θ ∧ (∀ (c : ShapeSpace v) (L : Subfield ℝ), IsOver c L ↔ ∀ n, (Θ c).1 n ∈ L) ∧ ∀ w : Realization v, IsFaceWithShape (F (Θ (classOf w))).1 w.1 e
+```
+
+Differences and notes:
+
+- `PrescribesFace` is the predicate of Theorem A (i), see its entry: `Θ` is regular in both directions, with the two properties on the marked face and on subfields.
+- `n₀` comes after `d`, `G`, `S` and the family and before `n`, so it depends on these data only. Lean gives no explicit `n₀`, and the paper gives none.
+- A polytope is given by the list of its vertices, each once, so `Fintype.card V = n` says that `P` has exactly `n` vertices.
+- **No formal statement of the count.** The formula for the number of the vertices of a host, (A.11), and the sum of the numbers of the vertices over the hosts, in the proof in Section 5, are steps inside the formal proofs of `hostLarge` (`VertexCountSteps/Hosts.lean`) and `fam_of_realLarge` (`VertexCountSteps/Gluing.lean`). No theorem states them.
+- The formal proof follows the printed one: hosts with every large number of vertices, one host with the number that is left, and pyramids over the family for `j < d - 1`.
+- Reader: a separate AI reader read the statement and its definitions without the proofs, before the paper printed Theorem K, and compared them with Theorem A (i) and with the question that Theorem K answers (the third sentence of Question 13.5 of version 1): SAME. A second AI reader, who knew this result, compared it with the printed Theorem K: SAME.
+
 ## Corollary 1.6
 
 Printed text:
@@ -1147,6 +1278,71 @@ Differences and notes:
 - The dimensions `a_j` are not restricted; the bounds follow from the hypotheses.
 - The sentences after the corollary, on the joint class, on Theorem C(i) and on the example for `d = 4`, have no theorem here.
 - The proof is the printed one, with one difference: the paper sums the forms over all vertex flags, and the file over one flag for each vertex.
+
+## Corollary 1.7 (sets of positions)
+
+Printed text:
+
+> The next corollary is the analogue of Corollary 1.4 for the joint position. Let $d\ge4$ and $m\ge2$, and let $G_1,\dots,G_m$ be polytopes of dimensions less than $d$. We look at lists $F=(F_1,\dots,F_m)$, where $F_j$ has one vector of $\mathbb R^{d+1}$ for each vertex of $G_j$. Let $w$ be a $d$-polytope with pairwise disjoint marked faces of the types of $G_1,\dots,G_m$. Its marked faces are *in the position* $F$ if one linear bijection of $\mathbb R^{d+1}$ takes all vectors $(a,1)$, for the vertices $a$ of the marked faces, to positive multiples of the corresponding vectors of $F$. For two marked facets $F_i$, $F_j$ with vertex flags $v_0,\dots,v_{d-1}$ and $v'_0,\dots,v'_{d-1}$ the *relative orientation* is the sign of \[ \det\bigl(F_j(v'_0),F_i(v_0),\dots,F_i(v_{d-1})\bigr)\cdot\det\bigl(F_i(v_0),F_j(v'_0),\dots,F_j(v'_{d-1})\bigr). \]
+
+> Let $Z$ be a set of such lists. There is a $d$-polytope $P$ with pairwise disjoint marked faces of the types of $G_1,\dots,G_m$ such that $Z$ is exactly the set of the positions of the marked faces in all realizations of $P$, if and only if
+>
+> (1) $Z$ is not empty, and with $F$ it contains each list to which one linear bijection takes $F$, up to positive factors;
+>
+> (2) each $F$ in $Z$ is the position of marked faces of these types in some $d$-polytope;
+>
+> (3) $Z$ is a finite union of sets given by polynomial equations and strict inequalities with rational coefficients;
+>
+> (4) any two marked facets have, for the same vertex flags, the same relative orientation in all members of $Z$.
+>
+> For $d=4$ and two tetrahedra condition (4) cannot be left out.
+
+Status: proved. Lean: `MarkedFacets.Marked.JointPositions.sets_of_joint_positions`, `MarkedFacets.Marked.JointPositions.orientation_needed`.
+
+In `JointPositionSets.lean`:
+
+```lean
+variable {J : Type} {V : J → Type} {d : ℕ}
+def HasMarkedFaces {r : J → ℕ} (G : ∀ j, V j → Fin (r j) → ℝ) {U : Type} (P : U → Fin d → ℝ) (e : ∀ j, V j → U) : Prop :=
+  IsPolytope P ∧ (∀ j, Function.Injective (e j)) ∧ (∀ i j, i ≠ j → ∀ v v', e i v ≠ e j v') ∧
+    (∀ j, IsFace P (Set.range (e j)) ∧ finrank ℝ (Submodule.span ℝ (Set.range fun v => ((1 : ℝ), P (e j v)))) = r j + 1) ∧
+    ∀ j Y, IsFace P (e j '' Y) ↔ IsFace (G j) Y
+def InPosition (F : ∀ j, V j → Fin (d + 1) → ℝ) {U : Type} (w : U → Fin d → ℝ) (e : ∀ j, V j → U) : Prop :=
+  ∃ (T : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (Fin (d + 1) → ℝ)) (k : ∀ j, V j → ℝ), ∀ j v, 0 < k j v ∧ T (1, w (e j v)) = k j v • F j v
+def IsSetOfPositions {r : J → ℕ} (G : ∀ j, V j → Fin (r j) → ℝ) (Z : Set (∀ j, V j → Fin (d + 1) → ℝ)) : Prop :=
+  ∃ (U : Type) (_ : Fintype U) (P : U → Fin d → ℝ) (e : ∀ j, V j → U), HasMarkedFaces G P e ∧ Z = {F | ∃ w : Realization P, InPosition F w.1 e}
+def IsSemialgebraicOverRat {ν : Type} (S : Set (ν → ℝ)) : Prop :=
+  ∃ (m : ℕ) (P Q : Fin m → Finset (MvPolynomial ν ℚ)), S = {y | ∃ i, (∀ p ∈ P i, MvPolynomial.aeval y p = (0 : ℝ)) ∧ ∀ p ∈ Q i, (0 : ℝ) < MvPolynomial.aeval y p}
+noncomputable def relativeOrientation [NeZero d] (F : ∀ j, V j → Fin (d + 1) → ℝ) (i j : J) (v : Fin d → V i) (v' : Fin d → V j) : SignType :=
+  SignType.sign (Matrix.det (Matrix.of (Fin.cons (F j (v' 0)) fun n => F i (v n)) : Matrix (Fin (d + 1)) (Fin (d + 1)) ℝ) *
+    Matrix.det (Matrix.of (Fin.cons (F i (v 0)) fun n => F j (v' n)) : Matrix (Fin (d + 1)) (Fin (d + 1)) ℝ))
+def IsClosedUnderBijections (Z : Set (∀ j, V j → Fin (d + 1) → ℝ)) : Prop := Z.Nonempty ∧ ∀ F ∈ Z, ∀ F', SameJointClass F F' → F' ∈ Z
+def EachIsAPosition {r : J → ℕ} (G : ∀ j, V j → Fin (r j) → ℝ) (Z : Set (∀ j, V j → Fin (d + 1) → ℝ)) : Prop :=
+  ∀ F ∈ Z, ∃ (U : Type) (_ : Fintype U) (P : U → Fin d → ℝ) (e : ∀ j, V j → U), HasMarkedFaces G P e ∧ InPosition F P e
+def IsRationallySemialgebraic (Z : Set (∀ j, V j → Fin (d + 1) → ℝ)) : Prop :=
+  IsSemialgebraicOverRat {x : (Σ j, V j) × Fin (d + 1) → ℝ | (fun j v a => x (⟨j, v⟩, a)) ∈ Z}
+def HasOneOrientation [NeZero d] {r : J → ℕ} (G : ∀ j, V j → Fin (r j) → ℝ) (Z : Set (∀ j, V j → Fin (d + 1) → ℝ)) : Prop :=
+  ∀ i j, i ≠ j → r i + 1 = d → r j + 1 = d → ∀ (v : Fin d → V i) (v' : Fin d → V j), IsVertexFlag {Y | IsFace (G i) Y} v → IsVertexFlag {Y | IsFace (G j) Y} v' →
+    ∀ F ∈ Z, ∀ F' ∈ Z, relativeOrientation F i j v v' = relativeOrientation F' i j v v'
+variable {J : Type} [Fintype J] {V : J → Type} [∀ j, Fintype (V j)]
+theorem sets_of_joint_positions (d : ℕ) [NeZero d] (hd : 4 ≤ d) (J2 : 2 ≤ Fintype.card J) {r : J → ℕ} (_hr : ∀ j, r j < d) {G : ∀ j, V j → Fin (r j) → ℝ} (_hG : ∀ j, IsPolytope (G j))
+    (Z : Set (∀ j, V j → Fin (d + 1) → ℝ)) :
+    IsSetOfPositions G Z ↔ IsClosedUnderBijections Z ∧ EachIsAPosition G Z ∧ IsRationallySemialgebraic Z ∧ HasOneOrientation G Z
+theorem orientation_needed (G : Bool → Fin 4 → Fin 3 → ℝ) (hG : ∀ j, IsPolytope (G j)) :
+    ∃ Z : Set (Bool → Fin 4 → Fin 5 → ℝ), IsClosedUnderBijections Z ∧ EachIsAPosition (V := fun _ => Fin 4) (r := fun _ => 3) (d := 4) G Z ∧ IsRationallySemialgebraic (V := fun _ => Fin 4) (d := 4) Z ∧
+      ¬ IsSetOfPositions (V := fun _ => Fin 4) (r := fun _ => 3) (d := 4) G Z
+```
+
+Differences and notes:
+
+- `sets_of_joint_positions` is the equivalence, and `orientation_needed` is the last sentence.
+- The marked faces are named by a finite set `J` with at least two elements. Vectors are `(1, x)` and not `(x, 1)`. `r j` is the dimension of `G j`, and a marked face is a facet if `r j + 1 = d`.
+- (1) to (4) are `IsClosedUnderBijections`, `EachIsAPosition`, `IsRationallySemialgebraic` and `HasOneOrientation`. In (2) the polytope can be another one for each `F`. The two determinants in (4) are not 0 for a list with (2).
+- The hypotheses `_hr` (dimension less than `d`) and `_hG` (each `G j` is a polytope) are as in the print; the proof does not use them.
+- `orientation_needed` holds for any two tetrahedra `G`, with any names.
+- The proof is in `JointPositionSteps/` and uses the proof of Theorem I. It takes another route than the print in places: Lean proves (4) with the homotopy of Theorem I, and the paper with the flags of the face lattice.
+- The sentences after the corollary, on the case that at most one marked face is a facet and on the tetrahedra (1.1) over the circle, have no theorem here.
+- Reader, against the printed text: `sets_of_joint_positions` SAME. `orientation_needed` SAME; Lean has it for any two tetrahedra.
 
 ## Step 2.a (fields and topology are automatic)
 
@@ -1324,7 +1520,7 @@ Differences and notes:
 
 Printed text:
 
-> Let $d\ge4$, and let $S$ be a non-empty basic set. There are natural numbers $p$ and $q$, a set $E$ of places in a $p\times q$ matrix and a subset $T\subseteq E$ such that the real $p\times q$ matrices of rank $d+1$ that are $0$ outside $E$, positive on $E$ and $1$ on $T$ form a set that is homeomorphic to $B$, by a map that is regular in both directions. Each real $p\times q$ matrix of rank at most $d+1$ that is $0$ outside $E$ and positive on $E$ can be scaled, by positive factors of the rows and the columns, to exactly one matrix of this set.
+> Let $d\ge4$, and let $B$ be a non-empty basic set. There are natural numbers $p$ and $q$, a set $E$ of places in a $p\times q$ matrix and a subset $T\subseteq E$ such that the real $p\times q$ matrices of rank $d+1$ that are $0$ outside $E$, positive on $E$ and $1$ on $T$ form a set that is homeomorphic to $B$, by a map that is regular in both directions. Each real $p\times q$ matrix of rank at most $d+1$ that is $0$ outside $E$ and positive on $E$ can be scaled, by positive factors of the rows and the columns, to exactly one matrix of this set.
 
 Status: proved. Lean: `MarkedFacets.Marked.matrix_universality`.
 
@@ -2886,6 +3082,7 @@ Differences and notes:
 
 ## Step 8.e (flags give no obstruction)
 
+Version 1 only: version 2 of the paper does not print this text. The Lean theorems stay.
 Printed text:
 
 > For complete flags $\phi=(\tau_0<\tau_1<\tau_2<\tau_3<\tau_4=P)$ and $\psi$ of the lattice let $B_\phi=(b_{\tau_0},\dots,b_{\tau_4})$. Then $B_\phi^{-1}B_\psi\colon S\to\mathrm{GL}_5(\mathbb R)$ is homotopic to one constant.
@@ -2908,6 +3105,7 @@ Differences and notes:
 
 ## Step 8.f (two disjoint facets)
 
+Version 1 only: version 2 of the paper does not print this text. The Lean theorems stay.
 Printed text:
 
 > Let $F_1$ and $F_j$ be disjoint facets of $X_y$. Their frame map $M=M_{1j}\colon S\to\mathrm{GL}_3(\mathbb R)$ is homotopic to one constant.
@@ -2934,6 +3132,7 @@ Differences and notes:
 
 ## Step 8.g (the points)
 
+Version 1 only: version 2 of the paper does not print this text. The Lean theorems stay.
 Printed text:
 
 > Let $F_1,\dots,F_m$ be pairwise disjoint facets of $X_y$. Then the joint frame map of $(F_1,\dots,F_m)$ is homotopic to one constant.
@@ -3299,6 +3498,7 @@ Differences and notes:
 
 ## Step 9.c (to a tetrahedron)
 
+Version 1 only: version 2 of the paper does not print this text. The Lean theorems stay, because the proof of Theorem H uses many of them.
 Printed text:
 
 > Let $T_0$ be the tetrahedron with the vertices $0,e_1,e_2,e_3$. For each body $D$ there are an explicit $A\colon S\to\mathrm{GL}_3(\mathbb R)$ and an explicit $b$ with $D\sim AT_0+b$.
@@ -3433,6 +3633,7 @@ Differences and notes:
 
 ## Step 10.a (change of facets)
 
+Version 1 only: version 2 of the paper does not print this text. The Lean theorems stay, because the proof of Theorem H uses many of them.
 Printed text:
 
 > Let $X_y$ be a continuous family of $4$-polytopes with one lattice and with disjoint marked facets $K_1,\dots,K_m$. For each $j$ let $F_j(y)$ be a body in the relative interior of $K_j$, let $c_j$ be an interior point of $F_j$, and let $Q_j$ be a slab from $F_j-c_j$ to $K_j-c_j$ such that
@@ -3460,6 +3661,7 @@ Differences and notes:
 
 ## Step 10.b (triangles)
 
+Version 1 only: version 2 of the paper does not print this text. The Lean theorems stay, because the proof of Theorem H uses many of them.
 Printed text:
 
 > It is enough to prove $(\ast)$ for systems in which all $2$-faces of all facets are triangles.
@@ -3494,6 +3696,7 @@ Differences and notes:
 
 ## Step 10.c (one fan has a convex refinement)
 
+Version 1 only: version 2 of the paper does not print this text. The Lean theorems stay, because the proof of Theorem H uses many of them.
 Printed text:
 
 > Let $\Sigma$ be a fan of this kind, for one $y$. There is a piecewise linear convex function $h$ on $\mathbb R^4$, positive outside $0$, equal to $1$ at the vertices of all $F_j$ and linear on each cone $F_j$, such that its domains of linearity are the cones $F_j$ and cones that each lie in one cone of $\Sigma$.
@@ -3518,6 +3721,7 @@ Differences and notes:
 
 ## Step 10.d (from a straight family to an extension)
 
+Version 1 only: version 2 of the paper does not print this text. The Lean theorems stay, because the proof of Theorem H uses many of them.
 Printed text:
 
 > If there is a straight family over $S$, then $F$ has an extension.
@@ -3614,6 +3818,7 @@ Differences and notes:
 
 ## Step 10.e (motions)
 
+Version 1 only: version 2 of the paper does not print this text. The Lean theorems stay, because the proof of Theorem H uses many of them.
 Printed text:
 
 > Let $C_1,\dots,C_m$ be closed convex cones in $\mathbb R^4$ that contain no line and are continuous in $y\in S$. Let $L_j(y,q)\in\mathrm{GL}_4(\mathbb R)$, $0\le q\le1$, be continuous with $L_j(y,0)=1$, such that for all $(y,q)$ the cones $L_j(y,q)C_j(y)$ meet pairwise in $0$ only. Then there are homogeneous homeomorphisms $\Upsilon_y$ of $\mathbb R^4$, continuously differentiable outside $0$ with invertible derivative, with $\Upsilon_y$ and $D\Upsilon_y$ continuous in $(y,x)$, such that $\Upsilon_y=L_j(y,1)$ in a neighbourhood of $C_j(y)\setminus\{0\}$.
@@ -3640,6 +3845,7 @@ Differences and notes:
 
 ## Step 10.f (secant maps)
 
+Version 1 only: version 2 of the paper does not print this text. The Lean theorems stay, because the proof of Theorem H uses many of them.
 Printed text:
 
 > Let $\Upsilon_y$ be as in Step 10.e, and let $a\ge1$, $\vartheta>0$. There is $\mu_0>0$ with the following property. Let $\Delta_y$, $y\in S$, be complete fans with one table and with continuous generators of length in $[1/a,a]$. Let $\Upsilon_y$ be linear on some of the cones of dimension $4$, and let each other cone of dimension $4$ be simplicial, with generators $v_1,\dots,v_4$ whose simplex has a distance of at least $1/a$ from $0$ and a diameter $\mu\le\mu_0$. Suppose that each vector $x$ is $\alpha_1v_1+\sum_{i>1}\alpha_i(v_i-v_1)$ with $|\alpha_1|\le|x|/\vartheta$ and $|\alpha_i|\le|x|/(\vartheta\mu)$. Then the map that is linear on each cone and equal to $\Upsilon_y$ at the generators is a homeomorphism $g_y$ of $\mathbb R^4$. So the images of the cones form a complete fan with the same table.
@@ -3709,6 +3915,7 @@ Differences and notes:
 
 - `IsExplicit` is the class of the explicit functions of Section 7. `K` is a compact set of lists of vectors, and each of its members is a system.
 - `isBounded_iff`: the definition agrees with the one of the library, `PL4J.Bounded`.
+- Of the claims after the definition, version 2 prints only the one on compact sets. The two examples, with `sphereLine_bounded_not_realized` and `interval_not_bounded`, are in version 1 only.
 - The sentences after the definition: `compact_bounded` (the printed witness `U = 1`, `k = 1` is in its proof and not in its statement), `sphereLine_bounded_not_realized`, `interval_not_bounded`. The printed reason why the
   last family is not bounded, with the number `ℓ₂(a)ℓ₀(b)/(ℓ₂(b)ℓ₀(a))`, is in `IntervalAllPairs.lean` and `IntervalReason.lean`; see the entry on Section 11 below.
 - `compact_bounded_by_one` is the full sentence "Over a compact set every family is bounded, with `U = 1` and `k = 1`". `IsBoundedBy` has the conditions of the definition for a given `U` and `k`; `isBounded_iff_by` writes the definition with it.
@@ -3716,6 +3923,7 @@ Differences and notes:
 
 ## Step 11.a (a deformation into a compact set)
 
+Version 1 only: version 2 of the paper does not print this text. The Lean theorems stay.
 Printed text:
 
 > Let $\mathcal C_{m-1}(\mathbb R^3)$ be the space of lists $z=(z_2,\dots,z_m)$ of different points of $\mathbb R^3$, and let $\mathcal Q=\mathcal C_{m-1}(\mathbb R^3)\times\mathrm{GL}_3(\mathbb R)^{m-1}$. Let $e(u)=u/|u|$ for $u\ne0$ and $e(0)=0$. For $(z;\gamma)\in\mathcal Q$ and $0\le q\le1$ let
@@ -3848,6 +4056,7 @@ theorem walk_wide (d : ℕ) [NeZero d] (hd : 4 ≤ d) {ν : Type} [Finite ν] {S
 
 Differences and notes:
 
+- Version 2 has two more sentences after this step, on families that are only continuous. They have their own entry, "Section 8.4, families that are only continuous".
 - Reader: `walk` SAME. `walk_wide` STRONGER: the same for each point `q` and all points in the faces of the flags.
 - `walk`: `x y` lists the vertex vectors of `X_y` in ℝ^(d+1), tame in `y`, with one face list `P` for all `y`. The vectors of the marked facets are `F y j v`, tame positive multiples of the vertex vectors; the paper has vertices up to positive factors. The conclusion holds for EACH choice of tame forms and of vertex flags, and by `walk_wide` for each wide choice. In the library the points move with all heights at once; the paper moves one point after the other.
 - `walk_wide`: As for `walk`, for each tame point `q` and all tame points in the faces of the flags.
@@ -5128,6 +5337,60 @@ Differences and notes:
 - `HasHostsOfEveryLargeSize.good` is the sentence "Such a star is good" before the proposition. `exists_large` is not in the paper; it shows that for each `d ≥ 4` there is such a star.
 - `LargeLayout.lean` cannot be imported together with `Statements.lean`, because two files of the library use one name. `Separate.lean` imports it.
 
+## Proposition A.3
+
+Printed text (the definition before the proposition, and the proposition):
+
+> We say that a family of stars *has hosts with exactly $n$ vertices* if there are cones $R_y$ with (H1), (H2) and (H3) that have exactly $n$ vertices. A star $\sigma$ has *hosts with every large number of vertices* if there is an $\varepsilon>0$ such that for each non-empty basic set $S$ and each regular family of stars $\sigma_y$, $y\in S$, with coefficients that differ from those of $\sigma$ by less than $\varepsilon$, there is a number $n_1$ with the following property: for every integer $n\ge n_1$ the family has hosts with exactly $n$ vertices. The number $\varepsilon$ is chosen before the family, and $n_1$ after it. Such a star is good, because the numbers of vertices of its hosts are arbitrarily large.
+>
+> (i) Let $h^0$, $p^0$ and $c$ be as in Theorem 4.2. Then every neighbourhood of $p^0$ contains a non-empty open set of lists $p$ for which $h^0$ with the forms $p_i+c_i(p)h^0$ is a star that has hosts with every large number of vertices.
+>
+> (ii) If a star $\sigma$ has hosts with every large number of vertices, then so has each star near $\sigma$, and so has the image of $\sigma$ under a rational linear bijection of $E$, also after its forms $p_i$ are multiplied by positive rational numbers.
+
+Status: proved in part. The first claim of (ii) is proved only for stars with the same form `h`. Lean: `MarkedFacets.VertexCounts.proposition_A_3_i`, `MarkedFacets.VertexCounts.proposition_A_3_ii_near`, `MarkedFacets.VertexCounts.proposition_A_3_ii_image`.
+
+In `VertexCounts.lean`:
+
+```lean
+theorem proposition_A_3_i (r : ℕ) : PT4.Fdm.FamHostLarge (r + 5)
+theorem proposition_A_3_ii_near {m : ℕ} {I : Type} [Fintype I] {h : PT4.Dm.EV m} {p : I → PT4.Dm.EV m} (G : PT4.Fdm.FGoodStarLarge h p) :
+    ∀ᶠ p' in nhds p, PT4.Dm.Star h p' → PT4.Fdm.FGoodStarLarge h p'
+theorem proposition_A_3_ii_image {m : ℕ} {I : Type} [Fintype I] {h h' : PT4.Dm.EV m} {p p' : I → PT4.Dm.EV m} (G : PT4.Fdm.FGoodStarLarge h p) (S' : PT4.Dm.Star h' p') {M : Matrix (Fin m) (Fin m) ℝ} (hM : M.det ≠ 0)
+    (Ma : ∀ i j, M i j ∈ PT4.Fa.RQ) {b : I → ℝ} (b0 : ∀ e, 0 < b e) (ba : ∀ e, b e ∈ PT4.Fa.RQ) (hh : h' ᵥ* M = h) (hp : ∀ e, b e • (p' e ᵥ* M) = p e) : PT4.Fdm.FGoodStarLarge h' p'
+```
+
+Definitions used, in `VertexCountSteps/Hosts.lean`:
+
+```lean
+def FServedCard {m : ℕ} {s : Type} (E H : Finset (MvPolynomial s ℚ)) (n : ℕ) {I : Type} [Fintype I] (h : Basic E H → EV m) (p : Basic E H → I → EV m) : Prop :=
+  ∃ (U S : Type) (_ : Fintype U) (_ : Fintype S) (x : Basic E H → U → EV m) (f : Basic E H → S → EV m) (Z : Option I ⊕ S → U → Prop),
+    Fintype.card U = n ∧ (∀ y, Dm.Pol (x y) (Dm.fct (h y) (p y) (f y))) ∧
+    (∀ y g u, Dm.fct (h y) (p y) (f y) g ⬝ᵥ x y u = 0 ↔ Z g u) ∧
+    (∀ y z, h y ⬝ᵥ z = 0 → (∀ e, 0 ≤ p y e ⬝ᵥ z) → ∀ σ, 0 ≤ f y σ ⬝ᵥ z) ∧
+    (∀ u u', Z (.inl none) u → (∀ e, Z (.inl (some e)) u → Z (.inl (some e)) u') → u' = u) ∧
+    (∀ u, ∃ κ : Basic E H → ℝ, (∀ y, 0 < κ y) ∧ ∀ a, Reg E H fun y => κ y * x y u a) ∧
+    ∀ (w : U → EV m) (t : S → EV m), (∀ σ u, 0 ≤ t σ ⬝ᵥ w u ∧ (t σ ⬝ᵥ w u = 0 ↔ Z (.inr σ) u)) →
+      ∃ (y : Basic E H) (Ψ : EV m ≃ₗ[ℝ] EV m) (c : U → ℝ), (∀ u, 0 < c u ∧ w u = c u • Ψ (x y u)) ∧ ∀ L : Subfield ℝ, (∀ u a, w u a ∈ L) → ∀ i, y.1 i ∈ L
+def FServedLarge {m : ℕ} {s : Type} (E H : Finset (MvPolynomial s ℚ)) {I : Type} [Fintype I] (h : Basic E H → EV m) (p : Basic E H → I → EV m) : Prop :=
+  ∃ n1 : ℕ, ∀ n, n1 ≤ n → FServedCard E H n h p
+def FGoodStarLarge {m : ℕ} {I : Type} [Fintype I] (h0 : EV m) (p0 : I → EV m) : Prop :=
+  Dm.Star h0 p0 ∧ ∃ ε : ℝ, 0 < ε ∧ ∀ (s : Type) [Fintype s] (E H : Finset (MvPolynomial s ℚ)), (Basic E H).Nonempty → ∀ (h : Basic E H → EV m) (p : Basic E H → I → EV m),
+    (∀ a, Reg E H fun y => h y a) → (∀ e a, Reg E H fun y => p y e a) → (∀ y a, |h y a - h0 a| < ε) → (∀ y e a, |p y e a - p0 e a| < ε) → FServedLarge E H h p
+def FamHostLarge (m : ℕ) : Prop := ∀ (I : Type) [Fintype I] (h0 : EV m) (p0 : I → EV m) (c : (I → EV m) → I → ℝ), (∀ᶠ p in 𝓝 p0, ContinuousAt c p) →
+    Dm.Star h0 (fun e => p0 e + c p0 e • h0) → p0 ∈ _root_.closure (interior {p : I → EV m | FGoodStarLarge h0 fun e => p e + c p e • h0})
+```
+
+Differences and notes:
+
+- `FGoodStarLarge h p` says that the star `h`, `p` has hosts with every large number of vertices: the number `ε` comes before the basic set and the family, and `n₁` after them. `FServedCard` has the properties (H1), (H2) and (H3) with exactly `n` vertices, and also a clause on fields.
+- (i) is `proposition_A_3_i`. The space has the dimension `r + 5` with `r = d - 4`. As in the entry of Theorem 4.2, "every neighbourhood of `p^0` contains a non-empty open set" is written as: `p^0` lies in the closure of the interior.
+- (ii), first claim: `proposition_A_3_ii_near` is for the stars `h`, `p'` with `p'` near `p` and the same form `h`. The print also allows a form near `h`. The formal proof of Theorem K uses only the case of the same `h`.
+- (ii), second claim: `proposition_A_3_ii_image` is for each invertible matrix with rational entries and rational positive factors at the forms `p_i`.
+- The formula (A.11) for the number of the vertices has no formal statement; it is a step inside the proof of `hostLarge`. `every_residue` is only the arithmetic modulo 6.
+- The proofs are `famHostLarge` in `VertexCountSteps/Hosts.lean` and `largeGood_open` and `largeGood_tr` in `VertexCountSteps/Gluing.lean`.
+- `VertexCounts.lean` cannot be imported together with `Statements.lean`, because two files of the library use one name. `Separate.lean` imports it.
+- The definitions and theorems were not compared word by word with the printed proposition by a separate reader. An AI reader found that the order of the choices is the same.
+
 ## Remark after Corollary 1.1
 
 Printed text:
@@ -5229,7 +5492,7 @@ Differences and notes:
 
 Printed text:
 
-> In general only the pairs with the first facet enter condition (b) of Step 8.c. If these pairs satisfy their conditions, so do all others. Indeed let $i,j\ge2$ be different. By (b) and the proof of Step 8.c we can deform $A_i$ and $A_j$ into $\bigl(x\mid\tau_x^{-1}\binom{0}{G}\bigr)$, with $x=x_i$ or $x_j$ and with constant matrices $G$, so that the directions of $x_i$ and $x_j$ stay as they are. With $F_i$ as reference facet the frame map of the pair $(F_i,F_j)$ is homotopic to $\gamma(A_i^{-1}A_j)$, as we saw for two facets. After the deformation this is a function of the two different points $x_i/|x_i|$ and $x_j/|x_j|$ of $S^3\setminus\{e_1\}\cong\mathbb R^3$. The space of two different points of $\mathbb R^3$ has the homotopy type of $S^2$, and $\pi_2(\mathrm{GL}_3(\mathbb R))=0$.
+> In general only the pairs with the first facet enter condition (b) of Step 8.c. If these pairs satisfy their conditions, so do all others. Indeed let $i,j\ge2$ be different. By (b) and the proof of Step 8.c we can deform $A_i$ and $A_j$ into $\bigl(x\mid\tau_x^{-1}\binom{0}{G}\bigr)$, with $x=x_i$ or $x_j$ and with constant matrices $G$, so that the directions of $x_i$ and $x_j$ stay as they are. With $F_i$ as reference facet the frame map of the pair $(F_i,F_j)$ is homotopic to $\gamma(A_i^{-1}A_j)$, by the comparison after (8.2), with $F_i$ in place of $F_1$. After the deformation this is a function of the two different points $x_i/|x_i|$ and $x_j/|x_j|$ of $S^3\setminus\{e_1\}\cong\mathbb R^3$. The space of two different points of $\mathbb R^3$ has the homotopy type of $S^2$, and $\pi_2(\mathrm{GL}_3(\mathbb R))=0$.
 
 Status: proved. Lean: `MarkedFacets.Remarks.joint_iff_first_pairs`, `MarkedFacets.Remarks.condition_b_iff`, `MarkedFacets.Remarks.pairs_with_first_facet`, `MarkedFacets.Remarks.pairs_with_first_facet_regular`, `MarkedFacets.Remarks.pair_frame_homotopic`, `MarkedFacets.Remarks.pair_frame_exists`, `MarkedFacets.Remarks.two_points_homotopy_type`, `MarkedFacets.Remarks.two_points_homotopy_equiv`, `MarkedFacets.Remarks.sphere_gl_null`, `MarkedFacets.Remarks.remark_deformation`, `MarkedFacets.Remarks.remark_deformation_first_column_fixed`.
 
@@ -5303,6 +5566,7 @@ Differences and notes:
 
 ## Section 10, the statement (∗)
 
+Version 1 only: version 2 of the paper does not print this text. The Lean theorems stay, because the proof of Theorem H uses many of them.
 Printed text:
 
 > $(\ast)$ Let $S$ be a compact semialgebraic set, and let $F$ be a continuous family of systems of $m\ge2$ facets over $S$, with fixed face lists, whose joint frame map is homotopic to one constant. Then $F$ has an extension.
@@ -5587,6 +5851,39 @@ Differences and notes:
 - `position_carries` makes the first sentence of the example exact: Theorem D for the family `X_t` gives one polytope whose shape space is the ray `t > 1`. The shape of each marked facet is constant by `tetra_shape`.
 - `realizations_and_equivalent_members`: the printed "can" is read as "there is a family". The family of the theorem is constant.
 
+## Section 7.1, marked faces that may touch
+
+Printed text:
+
+> *Marked faces that may touch.* The marked faces may also have common vertices. [...]
+>
+> Let $d\ge4$, let $S'\to S$ be a model of a non-empty basic set (Definition 1.5), and let $X_y$, $y\in S$, be $d$-polytopes with the same names and the same faces whose coordinates are regular on $S'$. Mark some faces of the $X_y$, which may meet in any way. Suppose that for one $y$ the boundary of $X_y$ without the marked faces is connected and not empty, and that each vertex of a marked face lies in its closure. Then for each $N$ there are a $d$-polytope $P$ with more than $N$ vertices, a model $\theta\colon S''\to S$ and a homeomorphism $\Theta'\colon\mathcal M(P)\to S''$, regular in both directions, such that in every realization $w$ of $P$ one linear bijection of $\mathbb R^{d+1}$ takes the vectors $(a,1)$ of all marked vertices $a$ of $X_y$, $y=\theta(\Theta'([w]))$, to positive multiples of the corresponding vectors of $w$. The marked faces and their faces are faces of $P$, with the same names. The statement does not say when such a family $X_y$ exists.
+
+Status: proved. Lean: `MarkedFacets.Marked.Touching.touching_faces`.
+
+In `TouchingFaces.lean`:
+
+```lean
+def boundaryWithout {A J : Type} {d : ℕ} (X : A → Fin d → ℝ) (B : J → Set A) : Set (Fin d → ℝ) :=
+  frontier (convexHull ℝ (Set.range X)) \ ⋃ j, convexHull ℝ (X '' B j)
+theorem touching_faces (d : ℕ) (hd : 4 ≤ d) {ν ν' : Type} [Fintype ν] [Fintype ν'] {S : Set (ν → ℝ)} {S' : Set (ν' → ℝ)} (hS : IsBasic S) (ne : S.Nonempty) (hS' : IsBasic S') (θ : S' ≃ₜ S) (hθ : IsRegularMap θ)
+    {A : Type} [Fintype A] {X : S → A → Fin d → ℝ} (reg : ∀ a k, IsRegularOn S' fun y' => X (θ y') a k) (pol : ∀ y, IsPolytope (X y)) (same : ∀ y y' Z, IsFace (X y) Z ↔ IsFace (X y') Z)
+    {J : Type} [Nonempty J] {B : J → Set A} (hB : ∀ j, (B j).Nonempty) (face : ∀ y j, IsFace (X y) (B j))
+    (free : ∃ y, IsConnected (boundaryWithout (X y) B) ∧ ∀ j, ∀ a ∈ B j, X y a ∈ closure (boundaryWithout (X y) B)) (N : ℕ) :
+    ∃ (U : Type) (_ : Fintype U) (P : U → Fin d → ℝ) (e : {a // ∃ j, a ∈ B j} → U) (ν'' : Type) (_ : Fintype ν'') (S'' : Set (ν'' → ℝ)) (η : S'' ≃ₜ S) (Θ' : ShapeSpace P ≃ₜ S''),
+      IsPolytope P ∧ N < Fintype.card U ∧ Function.Injective e ∧ (∀ y j, ∀ Z ⊆ B j, IsFace P (e '' {a | a.1 ∈ Z}) ↔ IsFace (X y) Z) ∧ IsBasic S'' ∧ IsRegularMap η ∧ IsBiregular Θ' ∧
+      ∀ w : Realization P, ∃ (T : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : {a // ∃ j, a ∈ B j} → ℝ),
+        ∀ a, 0 < k a ∧ T (1, X (η (Θ' (classOf w))) a.1) = k a • ((1, w.1 (e a)) : ℝ × (Fin d → ℝ))
+```
+
+Differences and notes:
+
+- There is at least one marked face, and none is empty. The marked faces are sets `B j` of names, and `free` is the condition on the boundary, for one `y`.
+- The sentence on the faces of the marked faces is an equivalence in Lean: a set of vertices of a marked face is a face of `P` if and only if it is a face of `X_y`. One injective map `e` serves for all realizations.
+- Vectors are `(1, a)` and not `(a, 1)`. The last sentence of the passage is a remark and has no Lean statement.
+- The proof is in `TouchingFaceSteps/`.
+- Reader, against the printed text: SAME.
+
 ## Section 1.5, regular functions are semialgebraic
 
 Printed text:
@@ -5636,7 +5933,7 @@ Printed text:
 >
 > $$\mathcal C_{m-1}(\mathbb R^3)\times\mathrm{GL}_3(\mathbb R)^{m-1},$$
 >
-> where $\mathcal C_{m-1}(\mathbb R^3)$ is the space of all lists of $m-1$ different points of $\mathbb R^3$, one of the configuration spaces of Fadell and Neuwirth [18] (Step 8.c).
+> where $\mathcal C_{m-1}(\mathbb R^3)$ is the space of all lists of $m-1$ different points of $\mathbb R^3$, one of the configuration spaces of Fadell and Neuwirth [17] (Step 8.c).
 
 Status: proved. Lean: `MarkedFacets.Marked.frameSpace_homotopy_equiv`.
 
@@ -5667,13 +5964,23 @@ Differences and notes:
 
 ## Section 12, the case d = 4 (comparison with Theorems E, F and G)
 
-Printed text:
+Printed text (the first sentence is in Section 12.1, the rest in Section 12.6):
 
 > [...] For $d=4$ a corner $(a;b,c',d')$ is the vertex flag $a,b,c',d'$ for the flag $a<ab<A<F_j$, so these are the definitions of Section 8.2. [...]
 >
-> *The case $d=4$.* For $d=4$ the theorem contains Theorems E, F and G. Indeed Step 8.d turns a continuous homotopy into a semialgebraic one, if the forms are semialgebraic, and by (8.2) the condition of Theorem F is the one of Theorem H for $m=2$. If a semialgebraic homotopy contracts $S$ to a point, each regular family is realized, bounded or not.
+> *The case $d=4$.* Now let $d=4$. A corner $(a;b,c',d')$ of a facet is the vertex flag $a,b,c',d'$ (Section 12.1). So the joint frame maps of Section 8.2 are among those of Theorem H, and Theorems E, F and G follow from it.
+>
+> *Proof of Theorem E.* Let $F$ be realized. By Theorem H its joint frame map is homotopic to one constant by a semialgebraic homotopy, for each continuous semialgebraic choice of the forms $\ell_j$ and each choice of the corners. By Step 8.b it is then homotopic to one constant for each choice of continuous forms and of corners.
+>
+> *Proof of Theorem F.* Let $m=2$, let the forms $\ell_1,\ell_2$ be continuous and semialgebraic, and let $M$ be the frame map. We compare $M$ with $\Omega=(1,A_2)$. The point $p$ is the mean of $c_1$ and $c_2$, so $c_2-p=-(c_1-p)$, and the first column of $A_2$ is $-e_1$. On $\ker\sigma$ we have $\ell_2=-\ell_1$. So the last three vectors of $M_1$ and those of $M_2$ are in $V_1\cap V_2$, and by (8.2) $A_2=(-1)\oplus M$.
+>
+> If a semialgebraic homotopy $M^t$ in $\mathrm{GL}_3(\mathbb R)$ joins $M$ to one constant, then $(1,(-1)\oplus M^t)$ is a semialgebraic homotopy in $\mathcal W_2$ from $\Omega$ to one constant. Conversely, let $(1,B^t)$ be a semialgebraic homotopy in $\mathcal W_2$ from $\Omega$ to one constant. With the map $\gamma$ of Section 8.2, $\gamma(B^t)$ is a semialgebraic homotopy in $\mathrm{GL}_3(\mathbb R)$ from $M$ to one constant. So Theorem H for $d=4$ and $m=2$ gives the first statement. If $S$ is compact and some homotopy joins $M$ to one constant, the same formula gives a homotopy from $\Omega$ to one constant, and the last sentence of Theorem H applies.
+>
+> *Proof of Theorem G.* (a) "Only if" is Theorem E. "If", without a model, is the last sentence of Theorem H.
+>
+> (b) The equivalence is the one of Theorem H. Now let $h\colon S\times[0,1]\to S$ be a semialgebraic homotopy from the identity to a constant map. If the forms are continuous and semialgebraic, $(y,t)\mapsto\Omega(h(y,t))$ is a semialgebraic homotopy from $\Omega$ to one constant. So each regular family on $S$ is realized. The proof does not use that $F$ is bounded.
 
-Status: proved. Lean: `MarkedFacets.Marked.StepTwelve.corner_flag`, `MarkedFacets.Marked.StepTwelve.semialgebraic_homotopy`, `MarkedFacets.Marked.StepTwelve.contains_E`, `MarkedFacets.Marked.StepTwelve.contains_F`, `MarkedFacets.Marked.StepTwelve.contains_G_a`, `MarkedFacets.Marked.StepTwelve.contains_G_b`, `MarkedFacets.Marked.StepTwelve.contraction_realized`, `MarkedFacets.Marked.StepTwelve.corner_is_vertex_flag`, `MarkedFacets.Marked.StepTwelve.corners_iff_vertex_flags`, `MarkedFacets.Marked.StepTwelve.corners_iff_vertex_flags_continuous`, `MarkedFacets.Marked.StepTwelve.pairs_iff_vertex_flags`, `MarkedFacets.Marked.StepTwelve.pairs_iff_vertex_flags_continuous`.
+Status: proved. Lean: `MarkedFacets.Marked.StepTwelve.corner_flag`, `MarkedFacets.Marked.StepTwelve.semialgebraic_homotopy`, `MarkedFacets.Marked.StepTwelve.contains_E`, `MarkedFacets.Marked.StepTwelve.contains_F`, `MarkedFacets.Marked.StepTwelve.contains_G_a`, `MarkedFacets.Marked.StepTwelve.contains_G_b`, `MarkedFacets.Marked.StepTwelve.contraction_realized`, `MarkedFacets.Marked.StepTwelve.corner_is_vertex_flag`, `MarkedFacets.Marked.StepTwelve.corners_iff_vertex_flags`, `MarkedFacets.Marked.StepTwelve.corners_iff_vertex_flags_continuous`, `MarkedFacets.Marked.StepTwelve.pairs_iff_vertex_flags`, `MarkedFacets.Marked.StepTwelve.pairs_iff_vertex_flags_continuous`, `MarkedFacets.Marked.CompactEveryDimension.compact_every_dimension`, `MarkedFacets.Marked.CompactEveryDimension.exactly_four`.
 
 In `StepTwelveFour.lean`:
 
@@ -5721,15 +6028,45 @@ theorem contraction_realized (T : TheoremHFour) (hS : IsBasic S) (J2 : 2 ≤ Fin
 
 Differences and notes:
 
+- Version 1 had a shorter text here, without the three proofs. The verdicts of the reader below are for the text of version 1; the new text was not read against the Lean statements by a second reader.
+- "Without a model" in Theorem G (a) is `compact_every_dimension`, and `exactly_four` says that for `d = 4` it is the notion of Theorem G (a). Both are in `CompactExactEveryDimension.lean`; the entry of Theorem H has their statements.
+- For a compact `S` the proofs of `contains_F` and `contains_G_a` use Step 8.d and Theorem H without its last sentence; the print uses the last sentence of Theorem H.
 - Reader, `StepTwelveContains.lean`: `corner_flag`, `contains_E` and `contraction_realized` SAME. `contains_F`, `contains_G_a` and `contains_G_b` SAME for the theorem each one names; together the last two cover Theorem G, without the words "without a model". `semialgebraic_homotopy` SAME for compact S; the closed case is Step 8.d, which has its own entry.
 - Reader: the five theorems of `StepTwelveFour.lean` are WEAKER, each alone and together: they compare the maps of corners and of vertex flags, for one facet list and for two facets. The words that they leave out are in `StepTwelveContains.lean`.
-- The sentence on corners: `corner_flag` (with the flag) and `corner_is_vertex_flag`. "Contains": `contains_E`, `contains_F`, `contains_G_a` and `contains_G_b` deduce the four statements of `Challenge.lean` from the statement of Theorem H for `d = 4` (`TheoremHFour`; `theorem_H_four` says that it is `joint_every_dimension` with `d = 4`). Step 8.d for lists of matrices: `semialgebraic_homotopy`. The last sentence: `contraction_realized`.
+- The sentence on corners: `corner_flag` (with the flag) and `corner_is_vertex_flag`. The proofs of the three theorems: `contains_E`, `contains_F`, `contains_G_a` and `contains_G_b` deduce the four statements of `Challenge.lean` from the statement of Theorem H for `d = 4` (`TheoremHFour`; `theorem_H_four` says that it is `joint_every_dimension` with `d = 4`). Step 8.d for lists of matrices: `semialgebraic_homotopy`. The part of the proof of (b) on a contraction: `contraction_realized`.
 - `Theorem_G_a` of `Challenge.lean` has the word "realized" with a model of `S`; "without a model" is the last sentence of Theorem H, `compact_every_dimension` in the entry of that theorem, and `exactly_four` says that for `d = 4` it has the meaning of Theorem G(a). `TheoremHFour` does not have this sentence.
 - `corner_flag`: A is the 2-face `Z`. `L` is the list of the vertex sets of the faces of F_j, so "a < ab < A < F_j" are the four members of `L` with three proper inclusions, and the last three clauses say that a, b, c', d' is a vertex flag for this flag.
 - `semialgebraic_homotopy`: S is a compact semialgebraic set, and A is any list of semialgebraic maps. The constant can be another one, as in Step 8.d. For S that is not compact, Step 8.d uses a published theorem; this case is not here, and Theorems E, F and G do not need it.
 - `contraction_realized`: d = 4, with the statement of Theorem H for d = 4 as the hypothesis. `c` is a continuous map [0,1] × S → S with semialgebraic graph, c(0, y) = y₀ and c(1, y) = y. No condition says that F is bounded. "Realized" is the word of Theorem H (a model of S is allowed).
 - `corners_iff_vertex_flags`: `S` is any semialgebraic set and `F` any tame family of systems of facets of 4-polytopes, realized or not, regular or not. `A` is a joint frame map for any tame forms and corners in the words of Theorems E and G (`IsJointFrameMap`), `A'` for any other tame forms and any vertex flags in the words of Theorem H. The two forms of "homotopic to one constant" are those of the two statement files.
 - `pairs_iff_vertex_flags`: `M` is the frame map of the pair in the words of Theorem F, for any tame forms and corners; `A'` is the joint frame map in the words of Theorem H, for any other tame forms and any vertex flags, with the first facet `0`. `S` is any semialgebraic set and `F` any tame family of systems of two facets, realized or not.
+
+## Section 8.4, families that are only continuous
+
+Printed text (the sentences after Step 12.b, and the text of Section 8.4):
+
+> The proofs of Steps 12.a and 12.b use only that the data are continuous in $y$, and no property of $S$. So they also hold for a family $X_y$ over any topological space whose vertex vectors are only continuous in $y$, with continuous forms $\ell_j$: then the joint frame map is homotopic to one constant.
+>
+> *Families with one lattice.* Let $X_y$ be a family of $4$-polytopes with one face lattice, over any topological space, with vertex vectors that are continuous in $y$, and let $F_1,\dots,F_m$, $m\ge2$, be pairwise disjoint facets of the $X_y$. Then their joint frame map is homotopic to one constant. This is proved in Section 12.1 for every dimension $d\ge4$: in Step 12.b the centres of the facets move, together with their frames, along the boundary of the polytope to one small region. Version 1 had here a separate proof for $d=4$, in Steps 8.e to 8.g; these letters are not used again.
+
+Status: proved. Lean: `MarkedFacets.Marked.StepTwelve.walk_continuous`, `MarkedFacets.disjoint_facets`.
+
+In `WalkContinuous.lean`; `IsPolytopeList`, `AreDisjointFacets` and `facesOf` are in the entry of Step 12.b:
+
+```lean
+variable {J : Type} [Fintype J] {V : J → Type} [∀ j, Fintype (V j)]
+theorem walk_continuous {J : Type} [Fintype J] {V : J → Type} [∀ j, Fintype (V j)] (d : ℕ) [NeZero d] (hd : 4 ≤ d) {S : Type} [TopologicalSpace S] (J2 : 2 ≤ Fintype.card J) {U : Type} [Fintype U] {P : Set (Set U)} {e : ∀ j, V j → U}
+    {x : S → U → Fin (d + 1) → ℝ} (tx : ∀ u a, Continuous fun y => x y u a) (hx : ∀ y, IsPolytopeList d P (x y)) (he : AreDisjointFacets P e) {F : S → ∀ j, V j → Fin (d + 1) → ℝ} (tF : ∀ j v a, Continuous fun y => F y j v a)
+    {c : S → ∀ j, V j → ℝ} (hF : ∀ y j v, 0 < c y j v ∧ F y j v = c y j v • x y (e j v)) {l : J → S → Fin (d + 1) → ℝ} {v : ∀ j, Fin d → V j} (ch : IsChoice (ContinuousFunctions S) (fun j => facesOf P (e j)) F l v)
+    {j0 : J} {A : J → S → Matrix (Fin d) (Fin d) ℝ} (hA : IsFrameMap F l v j0 A) : HomotopicToOneConstant j0 (ContinuousFunctions (I × S)) A
+```
+
+Differences and notes:
+
+- `walk_continuous` has every `d ≥ 4` and any topological space `S`. The vertex vectors `x y` are continuous in `y`, with one face list `P`. The vectors of the marked facets are continuous positive multiples of the vertex vectors. The conclusion holds for each choice of continuous forms and of vertex flags. The homotopy is in `W_m`.
+- `disjoint_facets` is the theorem for `d = 4` of version 1 (Step 8.g). Its statement is in the entry of that step. It has the corners of Section 8.2 in place of the vertex flags.
+- The part of the first sentence that speaks of the printed proofs is not a statement in Lean.
+- No second reader has read `walk_continuous`.
 
 ## Sections 1.5 and 12.1, the joint frame map in every dimension
 
@@ -5833,7 +6170,7 @@ Differences and notes:
 
 Printed text:
 
-> Here the frame map is made with semialgebraic forms $\ell_j$, for example with the regular ones of Step 2.d, and with any choice of the corners; by Steps 2.b and 8.d, which are proved later, the last sentence of the theorem then holds for each $S$.
+> In this theorem the frame map is made with semialgebraic forms $\ell_j$, for example with the regular ones of Step 2.d, and with any choice of the corners. By Steps 2.b and 8.d, which are proved later, the last sentence of the theorem then holds for each $S$.
 
 Status: proved, under the named hypothesis `BCR937`. Lean: `MarkedFacets.Remarks.continuous_iff_semialgebraic`, `MarkedFacets.Remarks.every_continuous_homotopy`.
 
@@ -5965,7 +6302,7 @@ Printed text:
 >
 > Let $S$ be the set of all real matrices $m$ of the format $V\times\mathcal F$ with $m(a,g)=0$ for $a\in g$, with $m(a,g)=1$ for $ag\in\mathcal T$, with $m(a,g)>0$ for all other $a\notin g$, and with rank at most $d+1$. The last condition says that all minors of size $d+2$ are $0$. So $S$ is a basic set. It contains all $m(w)$, so it is not empty.
 
-Status: proved. Lean: `MarkedFacets.Remarks.one_normalized_matrix`, `MarkedFacets.Remarks.tree_meets_vertices`, `MarkedFacets.Remarks.root_factor`, `MarkedFacets.Remarks.path_exists`, `MarkedFacets.Remarks.normalized_entry`, `MarkedFacets.Remarks.normalized_map`, `PT4.GConv.exists_forest`, `PT4.GConv.NF_basic`, `PT4.GConv.slack_unique`, `PT4.GConv.nrm_mem`, `PT4.GConv.nrm_reg`, `PT4.GConv.classes`.
+Status: proved. Lean: `MarkedFacets.Remarks.one_normalized_matrix`, `MarkedFacets.Remarks.tree_meets_vertices`, `MarkedFacets.Remarks.root_factor`, `MarkedFacets.Remarks.path_exists`, `MarkedFacets.Remarks.normalized_entry`, `MarkedFacets.Remarks.normalized_map`, `PT4.GConv.exists_forest`, `PT4.GConv.NF_basic`, `PT4.GConv.slack_unique`, `PT4.GConv.nrm_mem`, `PT4.GConv.nrm_reg`, `PT4.GConv.classes`, `MarkedFacets.Remarks.slack_homeo`.
 
 In `NormalizedMatrix.lean`:
 
@@ -6022,8 +6359,16 @@ theorem classes (hv : IsPolytope v) {T : SimpleGraph (V ⊕ Fac v)} (hT : SpanFo
       (∀ c L, Over c L ↔ ∀ n, (Θ c).1 n ∈ L) ∧ Homeo Θ ∧ Biregular Θ
 ```
 
+In `SlackShapeSpace.lean`:
+
+```lean
+theorem slack_homeo {V : Type} [Finite V] {d : ℕ} {v : V → Fin d → ℝ} (hv : IsPolytope v) {T : SimpleGraph (V ⊕ Fac v)} (hT : SpanForest T (graph v)) :
+    ∃ Φ : ShapeSpace v ≃ₜ NF v T, IsBiregular Φ ∧ ∀ (w : Realization v) (M : NF v T), Φ (classOf w) = M ↔ IsSlack w.1 M.1
+```
+
 Differences and notes:
 
+- `slack_homeo` puts the end of the proof of Section 3 in one statement: the shape space with its quotient topology is homeomorphic to the set `S` of the normalized slack matrices, by a map that is regular in both directions and takes the class of `w` to the normalized slack matrix of `w`. It has no hypothesis on `d` facets with a chart. No second reader has read it.
 - Reader: `one_normalized_matrix`, `tree_meets_vertices`, `root_factor` SAME. `path_exists` STRONGER: the path exists, and it is the only one. `normalized_entry` SAME: the printed quotient, for each walk in the forest. `normalized_map` STRONGER: `m(w)` is regular on `Real(P)`, `S` is basic by the minors of size `d+2`, and `S` is not empty; also the classes correspond one to one to the points of `S`.
 - No theorem of `NormalizedMatrix.lean` assumes exponents for the forest or `d` facets with a chart. The forest `T` is any spanning forest, and `exists_forest` gives one.
 - `Pos v M` says that `M` is 0 at the incidences and positive elsewhere, `Scaled M N` that `N` arises from `M` by positive scaling of rows and columns, and `OneOn T N` that `N` has the entry 1 at all edges of `T`. `NF v T` is the set `S`, and `IsSlack w M` says that `M` is in the class of the matrices of `w`. In `normalized_entry` the vertices `2i` and `2i+1` of the walk are `a_i` and `g_i`.
@@ -6077,7 +6422,7 @@ Printed text:
 >
 > $$T(\vartheta)=\{z\ge0,\ \langle a^r,z\rangle\ge\vartheta^r\text{ for all }r\}.\qquad (4.2)$$
 >
-> There is a number $\kappa_0\in(0,1)$ such that for $\vartheta$ near $[1,1+4\kappa_0]^R$ the polyhedron $T(\vartheta)$ is simple, with the same sets of tight inequalities at its vertices as $T$; and this stays true for vectors near the $a^r$. If some $a^r$ is tight at $z\in T(\vartheta)$, then
+> There is a number $\kappa_0\in(0,1)$ such that for $\vartheta$ near $[1,1+4\kappa_0]^R$ the polyhedron $T(\vartheta)$ is simple, with the same sets of tight inequalities at its vertices as $T$; and this stays true for vectors near the $a^r$. [...] If some $a^r$ is tight at $z\in T(\vartheta)$, then
 >
 > $$z_s\le\beta\ \ (s=1,\dots,D),\qquad \beta:=\frac{1+5\kappa_0}{\text{smallest entry of the }a^r}.\qquad (4.3)$$
 >
@@ -6427,7 +6772,7 @@ Printed text:
 
 > Chen and Padrol conjectured that for each $d>3$ there are $d$-polytopes that are not $(0,d-1)$-scribable [Chen and Padrol, Conjecture 8.1]. Part (ii) of the next corollary proves the conjecture in the strong sense.
 >
-> In the strong sense an $(i,j)$-scribable polytope is $(0,d-1)$-scribable, for all $0\le i\le j\le d-1$ [Chen and Padrol, Lemma 3.12(i)]. So the polytope in (ii) is not $(i,j)$-scribable for any $i\le j$. In particular it has no realization with all vertices on a sphere, and none with all facets tangent to a sphere. For odd $d\ge5$ the case $i=1$, $j=d-1$ is contained in another conjecture of Chen and Padrol [Chen and Padrol, Conjecture 8.2].
+> In the strong sense an $(i,j)$-scribable polytope is $(0,d-1)$-scribable, for all $0\le i\le j\le d-1$ [Chen and Padrol, Lemma 3.12(i)]. So the polytope in (ii) is not $(i,j)$-scribable for any $i\le j$. In particular it has no realization with all vertices on a sphere, and none with all facets tangent to a sphere. The case $i=1$, $j=d-1$ proves another conjecture of Chen and Padrol, in the strong sense, for each odd $d\ge5$. They state it for each odd $d\ge3$ [Chen and Padrol, Conjecture 8.2], and the case $d=3$ is not covered here.
 
 Status: proved. Lean: `MarkedFacets.Marked.chen_padrol_conjecture_8_1`, `MarkedFacets.Marked.not_scribable_shape`, `MarkedFacets.Marked.not_scribable`, `MarkedFacets.Marked.chen_padrol_conjecture_8_2_from_four`.
 
@@ -6475,6 +6820,7 @@ Differences and notes:
 
 ## Section 10, continuous slabs over a compact set
 
+Version 1 only: version 2 of the paper does not print this text. The Lean theorems stay, because the proof of Theorem H uses many of them.
 Printed text:
 
 > Over a compact set, small functions can be replaced by small constants. So the slabs of Section 9 exist for continuous bodies too, with ``continuous'' for ``explicit'' in Steps 9.a to 9.f. In Step 9.f no model is needed then: the $w_i$ may be taken continuous on $S$.
@@ -6526,6 +6872,7 @@ Differences and notes:
 
 ## Section 10.1, frusta
 
+Version 1 only: version 2 of the paper does not print this text. The Lean theorems stay, because the proof of Theorem H uses many of them.
 Printed text:
 
 > *Frusta.* Let $D$ be a body with $0$ in its interior and $\eta>0$. The hull of $D\times\{0\}\cup(1+\eta)D\times\{1\}$ is a slab from $D$ to $(1+\eta)D$ with (10.1), because a facet other than the ends touches both ends in the faces with one and the same outer normal.
@@ -6550,6 +6897,7 @@ Differences and notes:
 
 ## Section 10, fine subdivisions
 
+Version 1 only: version 2 of the paper does not print this text. The Lean theorems stay, because the proof of Theorem H uses many of them.
 Printed text:
 
 > To divide polytopes or cones into simplices by an order of the vertices or rays means to pull the first vertex, and to do the same in the faces that do not contain it. With one order these divisions agree on common faces. For a fan choose one continuous generator on each ray, and divide the simplices of these generators. The edgewise subdivision of a simplex into $r^3$ small simplices is given by an order of the names of the vertices. It agrees on common faces, and its simplices have only finitely many shapes, up to scale and for all $r$ together [Edelsbrunner and Grayson]. So for a compact family of simplices the condition in Step 10.f holds with one $\vartheta$ for all $r$.
@@ -6644,9 +6992,10 @@ Differences and notes:
 
 ## Section 10, the rule for the collars
 
+Version 1 only: version 2 of the paper does not print this text. The Lean theorems stay, because the proof of Theorem H uses many of them.
 Printed text:
 
-> *Collars.* Let a cell $C_j$ of our fans be the cone over a $3$-polytope $K$ that has triangles as $2$-faces and an interior point $c$. Let the cells that meet $K$ in a $2$-face fill the homothetic collar between $K$ and $c+(1+\varrho)(K-c)$, $\varrho(y)>0$, with one frustum over each $2$-face. We want to subdivide finely without dividing $K$. Let $\varrho_0>0$ be a constant smaller than all $\varrho(y)$, and cut the collar at $1+\varrho_0$. Divide the outer frusta into simplices by the order of the names, and take the edgewise subdivision outside the thin collar. 
+> *Collars.* [...] Let a cell $C_j$ of our fans be the cone over a $3$-polytope $K$ that has triangles as $2$-faces and an interior point $c$. Let the cells that meet $K$ in a $2$-face fill the homothetic collar between $K$ and $c+(1+\varrho)(K-c)$, $\varrho(y)>0$, with one frustum over each $2$-face. We want to subdivide finely without dividing $K$. Let $\varrho_0>0$ be a constant smaller than all $\varrho(y)$, and cut the collar at $1+\varrho_0$. Divide the outer frusta into simplices by the order of the names, and take the edgewise subdivision outside the thin collar. 
 >
 > The thin collar lies between $K$ and the divided part. So its division must leave $K$ whole and must agree with the division outside. We proceed in two steps, first for its sides and then for its frusta. The side $e\times[1,1+\varrho_0]$ over an edge $e$ has a top edge that is already divided. We divide this side from the first vertex of $e$. Then we divide each thin frustum from the mean of its vertices. This is one constant rule. In the use below $\Upsilon_y$ is linear on the cones over $K$ and over its thin collar, and all other new cones are small and satisfy the condition of Step 10.f with one $\vartheta$.
 
@@ -6784,6 +7133,7 @@ Differences and notes:
 
 ## Section 10, the use of the rule for the collars
 
+Version 1 only: version 2 of the paper does not print this text. The Lean theorems stay, because the proof of Theorem H uses many of them.
 Printed text:
 
 > In the use below $\Upsilon_y$ is linear on the cones over $K$ and over its thin collar, and all other new cones are small and satisfy the condition of Step 10.f with one $\vartheta$.
@@ -6848,6 +7198,7 @@ Differences and notes:
 
 ## Section 10, parts (1) and (2) and the middle of part (3) of the proof of (∗)
 
+Version 1 only: version 2 of the paper does not print this text. The Lean theorems stay, because the proof of Theorem H uses many of them.
 Printed text:
 
 > (1) *Boxes.* [...] The homotopy of $\Omega=(A_j)$ to a constant gives paths $A_j^q=(x_j^q\,|\,N_j^q)$, $0\le q\le1$, from a constant matrix $A_j^0$ to $A_j(y)$, such that the vectors $x_j^q$ have pairwise different directions. By compactness there is a constant $r>0$ such that for all $(y,q)$ the cones over $x_j^q+2rN_j^qB$, $1\le j\le m$, meet pairwise in $0$ only. Step 10.e with $L_j=A_j^q(A_j^0)^{-1}$, applied to the cones over the constant doubled boxes $\bar B_j^0=x_j^0+2rN_j^0B$, gives homeomorphisms $\Upsilon_y$ that are linear near these cones, away from $0$, and that take the box $B_j^0=x_j^0+rN_j^0B$ to the box $B_j(y)=c_j+rN_jB$.
@@ -6864,7 +7215,7 @@ Printed text:
 >
 > (3) [...] The projection of this slab divides the enlarged box, outside the first end of the slab, into cells. Indeed, all facet forms other than those of the ends increase in the direction $p_1-p_0$. So over each point $x$ of $sN_jB\setminus\mathrm{int}\,D_j$ the slab is an interval $[t(x),1]$, and the other facets form the graph of the function $t$. Their projections divide $sN_jB\setminus\mathrm{int}\,D_j$ into cells with one table. The frustum from $D_j$ to $2D_j$ projects to a homothetic collar of $D_j$, with one frustum over each triangle of the boundary.
 >
-> In (4) we need one positive number below all widths of this collar, so we compute the width. Let $N(y)\ge1$ be the number in the proof of Step 9.a(c), so that the middle facet is $\frac1{N}(p_0+p_2)+2D_j$. If the second end is multiplied by $s$, then $p_2$ becomes $\frac1sp_2$ in terms of the new end point (Step 9.a(a)). On the slice where the two outer coordinates have the sum $1$ the middle facet becomes $(1+\varrho)D_j$ with $$1+\varrho(y)=\frac{2sN(y)}{s+1} .$$ Since $N\ge1$, we have $\varrho>0$ for each $s>1$, and by compactness $\varrho$ has a positive lower bound on $S$.
+> In (4) we need one positive number below all widths of this collar, so we compute the width. Two facts give it: the place of the middle facet when two slabs are joined, and the effect of a scaling of the second end. Let $N(y)\ge1$ be the number in the proof of Step 9.a(c), so that the middle facet is $\frac1{N}(p_0+p_2)+2D_j$. If the second end is multiplied by $s$, then $p_2$ becomes $\frac1sp_2$ in terms of the new end point (Step 9.a(a)). On the slice where the two outer coordinates have the sum $1$ the middle facet becomes $(1+\varrho)D_j$ with $$1+\varrho(y)=\frac{2sN(y)}{s+1} .$$ Since $N\ge1$, we have $\varrho>0$ for each $s>1$, and by compactness $\varrho$ has a positive lower bound on $S$.
 
 Status: proved. Lean: `MarkedFacets.Remarks.Boxes.boxes`, `MarkedFacets.Remarks.Fans.const_fan`, `MarkedFacets.Remarks.Fans.first_fans`, `MarkedFacets.Remarks.Fans.start_fans`, `MarkedFacets.Remarks.Projection.slab_projection`, `MarkedFacets.Remarks.Projection.collar_width`, `MarkedFacets.Remarks.Joined.star_cones`.
 
@@ -7013,9 +7364,10 @@ Differences and notes:
 
 ## Section 10, the end of part (3) of the proof of (∗)
 
+Version 1 only: version 2 of the paper does not print this text. The Lean theorems stay, because the proof of Theorem H uses many of them.
 Printed text:
 
-> The body $N_j^{-1}D_j$ has the constant frame $1$. So by the proof of Theorem F there is a slab from $2D_j$ to $N_jB$. By Step 9.a(a) we may move its second end so that $0$ is the centre of both ends. [...] Then multiply the second end by a large constant $s$, so that (10.1) holds.
+> The body $N_j^{-1}D_j$ has the constant frame $1$. So by the proof of Theorem F there is a slab from $2D_j$ to $N_jB$. By Step 9.a(a) we may move its second end so that $0$ is the centre of both ends. [...] If we multiply the second end by a constant $s$, this value is multiplied by $s$, and the value at $p_0$ stays. So (10.1) holds for large $s$.
 >
 > We return to the cells. The frusta of the collar are divided in (4). Divide all other cells into simplices without new vertices, by an order of the names that begins with the order in (2) on the vertices of $B$.
 >
@@ -7272,6 +7624,7 @@ Differences and notes:
 
 ## Section 10, part (4) of the proof of (∗)
 
+Version 1 only: version 2 of the paper does not print this text. The Lean theorems stay, because the proof of Theorem H uses many of them.
 Printed text:
 
 > These meet pairwise in $0$ only: the proof of Step 8.a works for any point of $\mathrm{conv}\,F_i$ and any point of $\mathrm{conv}\,F_j$ in place of $c_i$ and $c_j$. ["These" are the cones over the $F_j$.]
@@ -7367,9 +7720,10 @@ Differences and notes:
 
 ## Section 11, the reason why a family is not bounded
 
+Version 1 only: version 2 of the paper does not print this text. The Lean theorems stay.
 Printed text:
 
-> An example of a family that is not bounded comes from a hyperplane of one facet that reaches an edge of another facet. Take the family $F_0,F_1,F_2(u)$ of (1.2) with $u=(c,0,0)$ over the interval on which $10c^2-c-5>0$ and $0<c<2$. Here $\ell_2=t-2\langle u,x\rangle+2|u|^2-1$ is the form that vanishes on $F_2(u)$. At the vertices of $F_1$ it is $2c^2-1\pm\frac c5$. So at the left end of the interval the hyperplane of $F_2(u)$ reaches an edge of $F_1$. For a vertex $a$ on this edge and a vertex $b$ off it the number $\ell_2(a)\ell_0(b)/(\ell_2(b)\ell_0(a))$ tends to $0$. In a bounded family this is impossible. Indeed, the number does not change under linear bijections and positive factors, and on a compact set of systems it has a positive lower bound.
+> An example of a family that is not bounded comes from a hyperplane of one facet that reaches an edge of another facet. Take the family $F_0,F_1,F_2(u)$ of (1.2) with $u=(c,0,0)$ over the interval on which $10c^2-c-5>0$ and $0<c<2$. Here $\ell_2=t-2\langle u,x\rangle+2|u|^2-1$ is the form that vanishes on $F_2(u)$. At the vertices of $F_1$ it is $2c^2-1\pm\frac c5$. So the condition $10c^2-c-5>0$ says that $\ell_2$ is positive on $F_1$, and at the left end of the interval the hyperplane of $F_2(u)$ reaches an edge of $F_1$. For a vertex $a$ on this edge and a vertex $b$ off it the number $\ell_2(a)\ell_0(b)/(\ell_2(b)\ell_0(a))$ tends to $0$. In a bounded family this is impossible. Indeed, the number does not change under linear bijections and positive factors, and on a compact set of systems it has a positive lower bound.
 
 Status: proved. Lean: `MarkedFacets.Remarks.ray_values`, `MarkedFacets.Remarks.ratio_invariant`, `MarkedFacets.Remarks.ratio_bound`, `MarkedFacets.Remarks.interval_reason`, `MarkedFacets.Remarks.second_form`, `MarkedFacets.Remarks.interval_reason_all_pairs`.
 
@@ -7434,7 +7788,9 @@ Differences and notes:
 - Reader: `compact_exact_every_dimension` SAME: under the hypotheses of Theorem H and for a compact `S`, `F` is realized if and only if it is realized with `S' = S` and `θ = id`. The definition `IsExactlyRealized` is in the entry of Theorem H.
 - `realized_of_exactly` is the easy direction, for each basic set `S`.
 
-## Section 13, the rings of functions
+## Section 13 of version 1, the rings of functions
+
+Version 1 only: version 2 of the paper does not print this text. The Lean theorems stay. Version 2 has Theorem J in its place.
 
 Printed text:
 
@@ -7653,7 +8009,7 @@ Differences and notes:
 
 Printed text:
 
-> We replace the second equation in (A.1) by one that a single cap can express, the square cap of Section A.3. This needs some constants, and for them we add names $c_1,\dots,c_6$ with $c_1+c_1=c_2$, $c_2+c_2=c_3$, $c_2+c_3=c_4$, $c_1+c_4=c_5$, $c_3+c_3=c_6$, $c_5+c_5=c_2+1$. All are multiples of $c_1$ and $14c_1=2c_1+1$. So they are $\frac1{12},\frac16,\frac13,\frac12,\frac7{12},\frac23$. The square cap contains three numbers that sums compute from the two names of the equation. For each equation $2(x'+3)=(x+2)^2$ we add seven names, for these three numbers and for four partial results, with $\varsigma+c_2=x$, $\varrho+\varsigma=c_6$, $x'+x'=h_1+1$, $h_2+x=h_1+1$, $h_2+h_2=h_3$, $h_3+h_2=h_4+1$, $c_1+h_4=\chi$.
+> We replace the second equation in (A.1) by one that a single cap can express, the square cap of Section A.3. The aim is the last equation below, in which a sum of two squares equals a product of two sums. The new names serve only to write it. This needs some constants, and for them we add names $c_1,\dots,c_6$ with $c_1+c_1=c_2$, $c_2+c_2=c_3$, $c_2+c_3=c_4$, $c_1+c_4=c_5$, $c_3+c_3=c_6$, $c_5+c_5=c_2+1$. All are multiples of $c_1$ and $14c_1=2c_1+1$. So they are $\frac1{12},\frac16,\frac13,\frac12,\frac7{12},\frac23$. The square cap contains three numbers that sums compute from the two names of the equation. For each equation $2(x'+3)=(x+2)^2$ we add seven names, for these three numbers and for four partial results, with $\varsigma+c_2=x$, $\varrho+\varsigma=c_6$, $x'+x'=h_1+1$, $h_2+x=h_1+1$, $h_2+h_2=h_3$, $h_3+h_2=h_4+1$, $c_1+h_4=\chi$.
 >
 > So $\varsigma=x-\frac16$, $\varrho=\frac56-x$ and $\chi=6x'-3x-\frac{11}{12}$. At $x=\frac23$ the values of $(\varsigma,\varrho,h_1,h_2,h_3,h_4,\chi)$ are $(\frac12,\frac16,\frac19,\frac49,\frac89,\frac13,\frac5{12})$. For $x=\frac23+a$ with $|a|<\frac1{1000}$ we have $\chi=\frac5{12}+13a+3a^2$, so all values are in $(0,1)$ and
 >
@@ -7897,7 +8253,7 @@ Differences and notes:
 
 Printed text:
 
-> Let $(h^0;p^1)$, $p^1_i=p^0_i+c_i(p^0)h^0$, be the star in Theorem 4.2, with $D=d-1=r+3$. Choose a vector $u_0\in E$ with rational coordinates, $h^0(u_0)<0$ and $p^1_i(u_0)>0$, and a rational hyperplane $E_0$ of $E$ with $u_0\notin E_0$. For $h$ near $h^0$, scaled by $h(u_0)=-1$, the map $e\mapsto e+h(e)u_0$ takes $E_0$ to $\ker h$. On $E_0$ we take rational linear coordinates $(c,f)$, $f\in\mathbb R^{r+3}$, such that for $h^0$ the cone $\Phi$ lies in $c>0$ apart from its apex and contains the point $c=1,f=0$ in its interior. So $B_h(c,f,t)=e+h(e)u_0+tu_0$ is a linear bijection $\mathbb R\times\mathbb R^{r+3}\times\mathbb R\to E$ that depends regularly on $h$, and for a star $(h;p)$ near $(h^0;p^1)$, with a suitable positive factor at each $p_i$,
+> Let $(h^0;p^1)$, $p^1_i=p^0_i+c_i(p^0)h^0$, be the star in Theorem 4.2, with $D=d-1=r+3$. Choose a vector $u_0\in E$ with rational coordinates, $h^0(u_0)<0$ and $p^1_i(u_0)>0$, and a rational hyperplane $E_0$ of $E$ with $u_0\notin E_0$. By the definition of a star some vector satisfies these inequalities, and they are strict, so a rational one does too. For $h$ near $h^0$, scaled by $h(u_0)=-1$, the map $e\mapsto e+h(e)u_0$ takes $E_0$ to $\ker h$. On $E_0$ we take rational linear coordinates $(c,f)$, $f\in\mathbb R^{r+3}$, such that for $h^0$ the cone $\Phi$ lies in $c>0$ apart from its apex and contains the point $c=1,f=0$ in its interior. Let $e\in E_0$ be the point with the coordinates $(c,f)$. Then $B_h(c,f,t)=e+h(e)u_0+tu_0$ is a linear bijection $\mathbb R\times\mathbb R^{r+3}\times\mathbb R\to E$ that depends regularly on $h$, and for a star $(h;p)$ near $(h^0;p^1)$, with a suitable positive factor at each $p_i$,
 >
 > $$h\circ B_h=-t,\qquad p_i\circ B_h=c+m^i\!\cdot f+s_i^\circ t,\qquad m^i\in\mathbb R^{r+3},\ s_i^\circ>0 .\qquad (A.8)$$
 >
@@ -8174,7 +8530,7 @@ Differences and notes:
 
 Printed text:
 
-> The window for $d=5$, $r=1$, at the start values [...] (a) The point $q_0$, one $r_i$ for each of the five facets of $\Phi$, and the pins (squares, five at each). [...] Dotted: the strips $|x-x_0|<1/n_*$ of four of the $50$ pins. Each thick line shows the three discs of (c), and its circle the $15$ rim cells. [...] (c) The steep caps of one pin $\pi$, with $\xi=K(x-x_0)$. Each is $\le0$ in one disc, which depends only slightly on the level. A circle stands for five rim cells [...]. (d) The zeros of $Y_2$ near the rim rows, against $\xi$. The rim cells are both zeros in $R_1$ and the larger ones in $R_2,R_3$ for $J=\emptyset$, and the larger one in $R_4$ for $J=\{1\}$.
+> The window for $d=5$, $r=1$ and a simplex $\Phi$, at the start values [...] (a) The point $q_0$, one $r_i$ for each of the five facets of $\Phi$, and the pins (squares; five are drawn near $x=-1$ and five near $x=1$, of the $50$). [...] Dotted: the strips $|x-x_0|<1/n_*$ of four of the $50$ pins. Each thick line shows the three discs of (c), and its circle the $15$ rim cells. [...] (c) The steep caps of one pin $\pi$, with $\xi=K(x-x_0)$. Each is $\le0$ in one disc, which depends only slightly on the level. A circle stands for five rim cells [...]. (d) The zeros of $Y_2$ near the rim rows, against $\xi$. The rim cells are both zeros in $R_1$ and the larger ones in $R_2,R_3$ for $J=\emptyset$, and the larger one in $R_4$ for $J=\{1\}$.
 
 Status: proved. Lean: `MarkedFacets.Remarks.window_counts`, `MarkedFacets.Remarks.pin_count`, `MarkedFacets.Remarks.simplex_count`, `MarkedFacets.Remarks.rim_cells_differ`, `MarkedFacets.Remarks.cap_disc`, `MarkedFacets.Remarks.drawn_discs`, `MarkedFacets.Remarks.rim_signs`, `MarkedFacets.Remarks.rim_columns`, `MarkedFacets.Remarks.drawn_columns`, `MarkedFacets.Remarks.cap_disc_slightly`, `MarkedFacets.Remarks.drawn_discs_slightly`, `MarkedFacets.Remarks.rim_cells_are_zeros`, `MarkedFacets.Remarks.drawn_curve_ends`.
 
@@ -8276,3 +8632,64 @@ Differences and notes:
 - (c): `cap_disc_slightly` and `drawn_discs_slightly` (one disc with a positive radius that the level changes by at most `1/(4ρ)`, and the centres and radii of the drawing), with the steps `cap_disc` and `drawn_discs`. (d): `rim_cells_are_zeros`, with `rim_columns` (the order of the five columns; the 15 columns are different) and `rim_signs` (the signs of the steep caps at the rim cells). `drawn_columns` and `drawn_curve_ends` compare the drawn numbers with one choice of the constants.
 - Reader: `rim_signs`, `cap_disc_slightly`, `drawn_discs_slightly`, `rim_cells_are_zeros` STRONGER. `drawn_curve_ends` SAME. `cap_disc`, `drawn_discs`, `rim_columns` and `drawn_columns` WEAKER, each alone: the theorems of `WindowWords.lean` have the rest.
 - The sentences of the caption that are left out above are not quoted in this entry. The drawing itself is not a statement.
+
+## Example after Theorem J, the ideal $(y^m)$
+
+Printed text:
+
+> For example, let $I=(y^m)$ in $\mathbb Q[y]$, $m\ge1$. The only real zero is $0$, and a polynomial that is not $0$ there is already a unit modulo $y^m$. So for each $d\ge4$ there is a projectively unique $d$-polytope $P$ with $A_P\cong\mathbb Q[y]/(y^m)$: the equations of $P$ have exactly one real solution whose entries are positive outside the prescribed zeros, and it has the multiplicity $m$. This polytope has a realization with rational coordinates, because $\mathcal M(P)$ is one point that corresponds to the rational point $0$.
+
+Status: proved for d = 4 only. Lean: `PT4.SlackRing.truncated_ring`, `PT4.SlackRing.question_pow`, `PT4.SlackRing.bi_pow`.
+
+In `Library/SlackRing/TruncatedRing.lean`:
+
+```lean
+theorem truncated_ring (m : ℕ) (hm : 1 ≤ m) (N : ℕ) :
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ), N < Fintype.card V ∧ IsPolytope v ∧ ProjectivelyUnique v ∧ (∀ i k, ∃ q : ℚ, v i k = q) ∧
+      ∀ T : SimpleGraph (V ⊕ Fac v), SpanForest T (graph v) → Nonempty (AP v T ≃ₐ[ℚ] (Polynomial ℚ ⧸ Ideal.span {(Polynomial.X : Polynomial ℚ) ^ m}))
+theorem question_pow (m : ℕ) (hm : 1 ≤ m) (N : ℕ) :
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ), N < Fintype.card V ∧ IsPolytope v ∧ ProjectivelyUnique v ∧ (∀ i k, ∃ q : ℚ, v i k = q) ∧
+      ∀ T : SimpleGraph (V ⊕ Fac v), SpanForest T (graph v) → Nonempty (AP v T ≃ₐ[ℚ] BI (Ideal.span {(X 0 : MvPolynomial (Fin 1) ℚ) ^ m}))
+theorem bi_pow (m : ℕ) (hm : 1 ≤ m) : Nonempty (BI (Ideal.span {(X 0 : MvPolynomial (Fin 1) ℚ) ^ m}) ≃ₐ[ℚ] (Polynomial ℚ ⧸ Ideal.span {(Polynomial.X : Polynomial ℚ) ^ m}))
+```
+
+Differences and notes:
+
+- `truncated_ring` has the projectively unique 4-polytope with rational vertices and `A_P ≅ ℚ[X]/(X^m)`, for each `m ≥ 1`, each spanning forest, and with more than `N` vertices. `question_pow` is the same with `B_I` for `I = (t^m)`, and `bi_pow` says that this `B_I` is `ℚ[X]/(X^m)`.
+- For `d > 4` there is no formal statement, as for Theorem J.
+- The paper deduces the example from Theorem J. The formal proof is a separate one, and it takes the polytope from the first paper of the series.
+- The words "multiplicity `m`" are the sentence on the ring, so they have no statement of their own.
+- Reader: a separate AI reader compared these theorems with a description in words, not with the printed example: SAME.
+
+## Appendix A.10, the fact (L) and the identity (A.14)
+
+Printed text:
+
+> (L) Let $a_1,\dots,a_k$ be vectors in $R^n$ and $\psi_1,\dots,\psi_l$, $l\ge0$, linear forms on $R^n$ with $\psi_i(a_j)=0$ for all $i,j$. Suppose that at each point the vectors $a_j$ are independent and span the common kernel of the forms $\psi_i$. Then the $a_j$ are a basis of the common kernel of the $\psi_i$ over $R$. Vectors in $R^n$ that are independent at each point are independent over $R$.
+>
+> $$\delta_l\theta_{ql}=-\delta_q\theta_{lq}\qquad(q\ne l).$$ [...] So $\delta_1=-\kappa\delta_1$, where $\kappa$ is a product of positive units. Then $(1+\kappa)\delta_1=0$, and $1+\kappa$ is a positive unit. So $\delta_1=0$, hence $\delta_3=\delta_2=0$, and all $\varepsilon_l$ are $0$.
+
+Status: proved. Lean: `PT4.SlackRing.ker_eq`, `PT4.SlackRing.ker_inj`, `PT4.SlackRing.cyc3`.
+
+In `Library/SlackRing/CyclicIdentity.lean`:
+
+```lean
+structure RealPointed (R : Type*) [CommRing R] (X : Set (R →+* ℝ)) : Prop where
+  ne : X.Nonempty
+  unit : ∀ r : R, (∀ p ∈ X, p r ≠ 0) → IsUnit r
+theorem cyc3 {R : Type*} [CommRing R] {X : Set (R →+* ℝ)} (h : RealPointed R X) {e1 e2 e3 t12 t21 t23 t32 t31 t13 : R}
+    (h1 : e1 * t21 = -(e2 * t12)) (h2 : e2 * t32 = -(e3 * t23)) (h3 : e3 * t13 = -(e1 * t31))
+    (p12 : ∀ p ∈ X, 0 < p t12) (p21 : ∀ p ∈ X, 0 < p t21) (p23 : ∀ p ∈ X, 0 < p t23) (p32 : ∀ p ∈ X, 0 < p t32) (p31 : ∀ p ∈ X, 0 < p t31) (p13 : ∀ p ∈ X, 0 < p t13) :
+    e1 = 0 ∧ e2 = 0 ∧ e3 = 0
+variable {R : Type*} [CommRing R] {X : Set (R →+* ℝ)} {n k l : Type*} [Fintype n] [Fintype k] [Fintype l] [DecidableEq n] [DecidableEq k]
+theorem ker_inj (h : RealPointed R X) (E : Matrix n k R) (hE : ∀ p ∈ X, ∀ y : k → ℝ, E.map p *ᵥ y = 0 → y = 0) {y : k → R} (hy : E *ᵥ y = 0) : y = 0
+theorem ker_eq (h : RealPointed R X) (E : Matrix n k R) (Φ : Matrix l n R) (h0 : Φ * E = 0) (hE : ∀ p ∈ X, ∀ y : k → ℝ, E.map p *ᵥ y = 0 → y = 0)
+    (hK : ∀ p ∈ X, ∀ w : n → ℝ, Φ.map p *ᵥ w = 0 → ∃ y : k → ℝ, w = E.map p *ᵥ y) {z : n → R} (hz : Φ *ᵥ z = 0) : ∃ y : k → R, z = E *ᵥ y
+```
+
+Differences and notes:
+
+- `RealPointed R X` is the notion of a ring with points, for any commutative ring and any homomorphisms of rings to `ℝ`. The vectors `a_j` are the columns of `E`, and the forms `ψ_i` are the rows of `Φ`. `ker_inj` says that the vectors are independent over `R`, and `ker_eq` that they span the common kernel.
+- `cyc3` has the three equations (A.14) for the pairs (1,2), (2,3) and (3,1), with `e_l` for `δ_l`, and the conclusion that all three elements are 0.
+- The formal proof of Theorem J for `d = 4` does not use these three theorems; it takes the local route. The other steps of Section A.10, (R1) and (R2), have no Lean statement in the printed form.
+- Reader: a separate AI reader compared these theorems with a description in words, not with the printed text: SAME.

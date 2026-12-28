@@ -70,7 +70,7 @@ theorem flat_of_inner {A : Type} {P : A → EV 3} (h0 : (0 : EV 3) ∈ interior 
 
 /-- **Section 10, part (3): the second end is multiplied by a large constant.**
 
-PRINTED: "Then multiply the second end by a large constant s, so that (10.1) holds."
+PRINTED: "If we multiply the second end by a constant s, this value is multiplied by s, and the value at p_0 stays. So (10.1) holds for large s."
 
 HAND PROOF: (1) to (3) of the first comment of the file.
 

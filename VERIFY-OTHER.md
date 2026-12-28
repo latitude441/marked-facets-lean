@@ -171,7 +171,7 @@ theorem MarkedFacets.fields_and_topology_automatic {V ν : Type} {d : ℕ} {v : 
   - `∀ (y : ↑S), PT4.G.cl (W y) = Θ.symm y` (named `hW`)
   - `∀ (x : V) (i : Fin d), PT4.G.Reg Subtype.val fun (y : { x : ν → ℝ // x ∈ S }) ↦ ↑(W y) x i` (named `Wr`)
 
-**Definitions of the project:** [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.coord`](#def-pt4-g-coord), [`PU6.IsPolytope`](#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Over`](#def-pt4-g-over).
+**Definitions of the project:** [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.coord`](#def-pt4-g-coord), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Over`](#def-pt4-g-over).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -313,7 +313,7 @@ theorem MarkedFacets.facet_forms {n : ℕ} {V : Type} [Fintype V] (g : Set V) (k
 - Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions in front of the statement: none. Lean lists none.
 
-**Definitions of the project:** [`PaperM.ng`](#def-paperm-ng), [`PU6.IsPolytope`](#def-pu6-ispolytope), [`PT4Fin.IsFacet`](#def-pt4fin-isfacet).
+**Definitions of the project:** [`PaperM.ng`](#def-paperm-ng), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -349,7 +349,7 @@ theorem MarkedFacets.slack1 {V : Type} [Fintype V] {n : ℕ} {v : V → Fin (n +
   - `PU6.IsPolytope v` (named `hv`)
   - `∀ (g : PT4.GConv.Fac v), k g ∉ ↑g` (named `hk`)
 
-**Definitions of the project:** [`PU6.IsPolytope`](#def-pu6-ispolytope), [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.G.Real`](#def-pt4-g-real), [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PL.M5.Mw`](#def-pl-m5-mw).
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.G.Real`](#def-pt4-g-real), [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PL.M5.Mw`](#def-pl-m5-mw).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -391,7 +391,7 @@ theorem MarkedFacets.flag_step {V : Type} {d : ℕ} {v : V → Fin d → ℝ} [F
   - `PL.M5.CFlag v t` (named `F`)
   - `PL.M5.Along v t a g` (named `A`)
 
-**Definitions of the project:** [`PU6.IsPolytope`](#def-pu6-ispolytope), [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PL.M5.CFlag`](#def-pl-m5-cflag), [`PL.M5.Along`](#def-pl-m5-along), [`PT4.GConv.NF`](#def-pt4-gconv-nf), [`PT4.GConv.instFintypeFacOfFinite`](#def-pt4-gconv-instfintypefacoffinite), [`PT4.G.Reg`](#def-pt4-g-reg).
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PL.M5.CFlag`](#def-pl-m5-cflag), [`PL.M5.Along`](#def-pl-m5-along), [`PT4.GConv.NF`](VERIFY.md#def-pt4-gconv-nf), [`PT4.GConv.instFintypeFacOfFinite`](VERIFY.md#def-pt4-gconv-instfintypefacoffinite), [`PT4.G.Reg`](#def-pt4-g-reg).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -441,7 +441,7 @@ theorem MarkedFacets.slack2 {V : Type} [Fintype V] {n : ℕ} {v : V → Fin (n +
   - `PL.M5.Along v t a g` (named `A`)
   - `m ∈ PT4.GConv.NF v T` (named `hm`)
 
-**Definitions of the project:** [`PU6.IsPolytope`](#def-pu6-ispolytope), [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.GConv.SpanForest`](#def-pt4-gconv-spanforest), [`PT4.GConv.graph`](#def-pt4-gconv-graph), [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PL.M5.CFlag`](#def-pl-m5-cflag), [`PL.M5.Along`](#def-pl-m5-along), [`PT4.GConv.NF`](#def-pt4-gconv-nf), [`PT4.G.Real`](#def-pt4-g-real), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PL.M5.Mw`](#def-pl-m5-mw).
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.SpanForest`](VERIFY.md#def-pt4-gconv-spanforest), [`PT4.GConv.graph`](VERIFY.md#def-pt4-gconv-graph), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PL.M5.CFlag`](#def-pl-m5-cflag), [`PL.M5.Along`](#def-pl-m5-along), [`PT4.GConv.NF`](VERIFY.md#def-pt4-gconv-nf), [`PT4.G.Real`](#def-pt4-g-real), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PL.M5.Mw`](#def-pl-m5-mw).
 
 **Second proof** `MarkedFacetsShort.SlackRealization.slack2` (file `MarkedFacets/ShortProofs/SlackRealization.lean`):
 
@@ -480,7 +480,7 @@ theorem MarkedFacetsShort.SlackRealization.slack2 {V : Type} [Fintype V] {n : �
 
 **Informal statement** (printed text):
 
-> Let $d\ge4$, and let $S$ be a non-empty basic set. There are natural numbers $p$ and $q$, a set $E$ of places in a $p\times q$ matrix and a subset $T\subseteq E$ such that the real $p\times q$ matrices of rank $d+1$ that are $0$ outside $E$, positive on $E$ and $1$ on $T$ form a set that is homeomorphic to $B$, by a map that is regular in both directions. Each real $p\times q$ matrix of rank at most $d+1$ that is $0$ outside $E$ and positive on $E$ can be scaled, by positive factors of the rows and the columns, to exactly one matrix of this set.
+> Let $d\ge4$, and let $B$ be a non-empty basic set. There are natural numbers $p$ and $q$, a set $E$ of places in a $p\times q$ matrix and a subset $T\subseteq E$ such that the real $p\times q$ matrices of rank $d+1$ that are $0$ outside $E$, positive on $E$ and $1$ on $T$ form a set that is homeomorphic to $B$, by a map that is regular in both directions. Each real $p\times q$ matrix of rank at most $d+1$ that is $0$ outside $E$ and positive on $E$ can be scaled, by positive factors of the rows and the columns, to exactly one matrix of this set.
 
 **Status:** proved.
 
@@ -781,7 +781,7 @@ theorem MarkedFacets.prism_table {σ : Type} [Fintype σ] {E0 H0 : Finset (MvPol
   - `∀ (g : PLM3.Facets (F y0)), PT4.Fdm.RegF E0 H0 fun (y : ↑(PT4.Ari.Basic E0 H0)) ↦ n y g` (named `nr`)
   - `∀ (y : ↑(PT4.Ari.Basic E0 H0)) (g : PLM3.Facets (F y0)) (i : O), 0 ≤ (n y g) (1, F y i) ∧ ((n y g) (1, F y i) = 0 ↔ i ∈ ↑g)` (named `hn`)
 
-**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PU6.IsPolytope`](#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.Small`](#def-plm3-small), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.PrismAt`](#def-plm3-prismat), [`PLM3.Faces`](#def-plm3-faces), [`PLM3.pf`](#def-plm3-pf), [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PT4.Dm.Rlz`](#def-pt4-dm-rlz), [`PT4.Dm.Prm.sht`](#def-pt4-dm-prm-sht), [`PT4.Dm.Prm.em`](#def-pt4-dm-prm-em).
+**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.Small`](#def-plm3-small), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.PrismAt`](#def-plm3-prismat), [`PLM3.Faces`](#def-plm3-faces), [`PLM3.pf`](#def-plm3-pf), [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PT4.Dm.Rlz`](#def-pt4-dm-rlz), [`PT4.Dm.Prm.sht`](#def-pt4-dm-prm-sht), [`PT4.Dm.Prm.em`](#def-pt4-dm-prm-em).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -830,7 +830,7 @@ theorem MarkedFacets.prism {σ : Type} [Fintype σ] {E0 H0 : Finset (MvPolynomia
   - `∀ (g : PLM3.Facets (F y0)), PT4.Fdm.RegF E0 H0 fun (y : ↑(PT4.Ari.Basic E0 H0)) ↦ n y g` (named `nr`)
   - `∀ (y : ↑(PT4.Ari.Basic E0 H0)) (g : PLM3.Facets (F y0)) (i : O), 0 ≤ (n y g) (1, F y i) ∧ ((n y g) (1, F y i) = 0 ↔ i ∈ ↑g)` (named `hn`)
 
-**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PU6.IsPolytope`](#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.Small`](#def-plm3-small), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.PrismAt`](#def-plm3-prismat).
+**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.Small`](#def-plm3-small), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.PrismAt`](#def-plm3-prismat).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -1425,7 +1425,7 @@ theorem MarkedFacets.whole {σ : Type} [Fintype σ] {E0 H0 : Finset (MvPolynomia
   - `(↑D + 1) * β + 1 < ↑ω` (named `hω`)
   - `0 < ρ` (named `ρ0`)
 
-**Definitions of the project:** [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PLM3.Gluing`](#def-plm3-gluing), [`PLM3.JAt`](#def-plm3-jat), [`PU6.IsPolytope`](#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.CornerOK`](#def-plm3-cornerok), [`PLM3.Small`](#def-plm3-small), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.PrismAt`](#def-plm3-prismat), [`PLM3.Faces`](#def-plm3-faces), [`PLM3.pf`](#def-plm3-pf), [`PT4.Dm.Prm.sht`](#def-pt4-dm-prm-sht), [`PT4.Dm.Prm.em`](#def-pt4-dm-prm-em), [`PLM3.thp`](#def-plm3-thp), [`PLM3.GoodWith`](#def-plm3-goodwith), [`PLM3.hw`](#def-plm3-hw), [`PT4.Fdm.LSR`](#def-pt4-fdm-lsr), [`PLM3.PV`](#def-plm3-pv), [`PLM3.ShapeAt`](#def-plm3-shapeat), [`PT4.Pa.Tb`](#def-pt4-pa-tb), [`PT4.Fdm.rrR`](#def-pt4-fdm-rrr), [`PT4.Fdm.zfR`](#def-pt4-fdm-zfr), [`PT4.Du.Eqv`](#def-pt4-du-eqv), [`PT4.Dm.XV`](#def-pt4-dm-xv).
+**Definitions of the project:** [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PLM3.Gluing`](#def-plm3-gluing), [`PLM3.JAt`](#def-plm3-jat), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.CornerOK`](#def-plm3-cornerok), [`PLM3.Small`](#def-plm3-small), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.PrismAt`](#def-plm3-prismat), [`PLM3.Faces`](#def-plm3-faces), [`PLM3.pf`](#def-plm3-pf), [`PT4.Dm.Prm.sht`](#def-pt4-dm-prm-sht), [`PT4.Dm.Prm.em`](#def-pt4-dm-prm-em), [`PLM3.thp`](#def-plm3-thp), [`PLM3.GoodWith`](#def-plm3-goodwith), [`PLM3.hw`](#def-plm3-hw), [`PT4.Fdm.LSR`](#def-pt4-fdm-lsr), [`PLM3.PV`](#def-plm3-pv), [`PLM3.ShapeAt`](#def-plm3-shapeat), [`PT4.Pa.Tb`](#def-pt4-pa-tb), [`PT4.Fdm.rrR`](#def-pt4-fdm-rrr), [`PT4.Fdm.zfR`](#def-pt4-fdm-zfr), [`PT4.Du.Eqv`](#def-pt4-du-eqv), [`PT4.Dm.XV`](#def-pt4-dm-xv).
 
 **Second proof** `MarkedFacetsShort.UnionOneLattice.union_one_lattice` (file `MarkedFacets/ShortProofs/UnionOneLattice.lean`):
 
@@ -1759,7 +1759,7 @@ theorem MarkedFacets.whole {σ : Type} [Fintype σ] {E0 H0 : Finset (MvPolynomia
   - `(↑D + 1) * β + 1 < ↑ω` (named `hω`)
   - `0 < ρ` (named `ρ0`)
 
-**Definitions of the project:** [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PLM3.Gluing`](#def-plm3-gluing), [`PT4.Pa.Tb`](#def-pt4-pa-tb), [`PT4.Fdm.rrR`](#def-pt4-fdm-rrr), [`PT4.Fdm.zfR`](#def-pt4-fdm-zfr), [`PLM3.KF`](#def-plm3-kf), [`PT4.Dm.XV`](#def-pt4-dm-xv), [`PT4.Du.Eqv`](#def-pt4-du-eqv), [`PU6.IsPolytope`](#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.CornerOK`](#def-plm3-cornerok), [`PLM3.Small`](#def-plm3-small), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.PrismAt`](#def-plm3-prismat), [`PLM3.Faces`](#def-plm3-faces), [`PLM3.pf`](#def-plm3-pf), [`PT4.Dm.Prm.sht`](#def-pt4-dm-prm-sht), [`PT4.Dm.Prm.em`](#def-pt4-dm-prm-em), [`PLM3.thp`](#def-plm3-thp), [`PLM3.GoodWith`](#def-plm3-goodwith), [`PLM3.hw`](#def-plm3-hw), [`PT4.Fdm.LSR`](#def-pt4-fdm-lsr), [`PLM3.PV`](#def-plm3-pv), [`PLM3.ShapeAt`](#def-plm3-shapeat), [`PLM3.JAt`](#def-plm3-jat).
+**Definitions of the project:** [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PLM3.Gluing`](#def-plm3-gluing), [`PT4.Pa.Tb`](#def-pt4-pa-tb), [`PT4.Fdm.rrR`](#def-pt4-fdm-rrr), [`PT4.Fdm.zfR`](#def-pt4-fdm-zfr), [`PLM3.KF`](#def-plm3-kf), [`PT4.Dm.XV`](#def-pt4-dm-xv), [`PT4.Du.Eqv`](#def-pt4-du-eqv), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.CornerOK`](#def-plm3-cornerok), [`PLM3.Small`](#def-plm3-small), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.PrismAt`](#def-plm3-prismat), [`PLM3.Faces`](#def-plm3-faces), [`PLM3.pf`](#def-plm3-pf), [`PT4.Dm.Prm.sht`](#def-pt4-dm-prm-sht), [`PT4.Dm.Prm.em`](#def-pt4-dm-prm-em), [`PLM3.thp`](#def-plm3-thp), [`PLM3.GoodWith`](#def-plm3-goodwith), [`PLM3.hw`](#def-plm3-hw), [`PT4.Fdm.LSR`](#def-pt4-fdm-lsr), [`PLM3.PV`](#def-plm3-pv), [`PLM3.ShapeAt`](#def-plm3-shapeat), [`PLM3.JAt`](#def-plm3-jat).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -1810,7 +1810,7 @@ theorem MarkedFacets.every_carrier_has_a_polytope {D : ℕ} (hD : 3 ≤ D) {s : 
   - `(PT4.Ari.Basic E H).Nonempty` (named `ne`)
   - `PaperM.Car.Carrier E H X V0` (named `C`)
 
-**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PaperM.Car.Carrier`](#def-paperm-car-carrier), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PU6.IsPolytope`](#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.cl`](#def-pt4-g-cl), [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsFace`](#def-pu6-isface).
+**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PaperM.Car.Carrier`](#def-paperm-car-carrier), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.cl`](#def-pt4-g-cl), [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsFace`](VERIFY.md#def-pu6-isface).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -1876,7 +1876,7 @@ theorem MarkedFacets.gluing_two_carriers {D : ℕ} (hD : 3 ≤ D) {s : Type} {E 
   - `u ∈ Pi` (named `hu`)
   - `u' ∈ Pi'` (named `hu'`)
 
-**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PaperM.Car.Carrier`](#def-paperm-car-carrier), [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PaperM.Car.jn`](#def-paperm-car-jn), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dma.C1.ve`](#def-pt4-dma-c1-ve).
+**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PaperM.Car.Carrier`](#def-paperm-car-carrier), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PaperM.Car.jn`](#def-paperm-car-jn), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dma.C1.ve`](#def-pt4-dma-c1-ve).
 
 **Second proof** `MarkedFacetsShort.GluedSum.gluing_two_carriers` (file `MarkedFacets/ShortProofs/GluedSum.lean`):
 
@@ -2218,6 +2218,8 @@ theorem MarkedFacets.Marked.levels {d : ℕ} (hd : 4 ≤ d) (A : ℕ → Type) (
 
 **Status:** proved.
 
+**Assumption of a second proof** (from `CLAIMS.tsv`): none, except in the second proof `st_prep_alexander`: Hatcher, Algebraic Topology (2002), Corollary 3.45 in degree 0, as the named hypothesis AlexanderConn
+
 **Lean theorem** `MarkedFacets.prep` (file `MarkedFacets/Statements.lean`):
 
 ```lean
@@ -2246,7 +2248,7 @@ theorem MarkedFacets.prep (D : ℕ) (hD : 3 ≤ D) (s : Type) (E H : Finset (MvP
   - `∀ (y : ↑(PT4.Ari.Basic E H)), ∀ F ∈ Mk, PT4Fin.IsFacet (w y) F` (named `mk`)
   - `∀ F ∈ Mk, ∀ F' ∈ Mk, ∀ a ∈ F, a ∈ F' → F = F'` (named `dis`)
 
-**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PU6.IsPolytope`](#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PL.M6.Prep.Prepared`](#def-pl-m6-prep-prepared).
+**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PL.M6.Prep.Prepared`](#def-pl-m6-prep-prepared).
 
 **Second proof** `MarkedFacetsShort.PreparedBoundary.Pr.st_prep` (file `MarkedFacets/ShortProofs/PreparedBoundary.lean`):
 
@@ -2456,7 +2458,7 @@ theorem MarkedFacets.Remarks.small_list {s : Type} [Fintype s] {E H : Finset (Mv
   - `PT4.Fp.Reg E H K` (named `Kr`)
   - `∀ (y : ↑(PT4.Ari.Basic E H)), 1 ≤ K y` (named `K1`)
 
-**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dm.Pol`](#def-pt4-dm-pol), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PL.M6.Trunc.Fa`](#def-pl-m6-trunc-fa), [`PL.M6.Trunc.mA`](#def-pl-m6-trunc-ma), [`PL.M6.Trunc.InA`](#def-pl-m6-trunc-ina), [`PT4.NocE.Ed`](#def-pt4-noce-ed), [`PL.M6.Trunc.Ep`](#def-pl-m6-trunc-ep), [`PT4.Jc.TopFam`](#def-pt4-jc-topfam), [`PL.M6.Trunc.Flg`](#def-pl-m6-trunc-flg), [`PL.M6.Trunc.Nm`](#def-pl-m6-trunc-nm), [`PL.M6.Trunc.fA`](#def-pl-m6-trunc-fa), [`PL.M6.Trunc.fG`](#def-pl-m6-trunc-fg), [`PL.M6.Trunc.fN`](#def-pl-m6-trunc-fn), [`PL.M6.Trunc.Xv`](#def-pl-m6-trunc-xv), [`PL.M6.Trunc.Wf`](#def-pl-m6-trunc-wf), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PL.M6.Trunc.Tb`](#def-pl-m6-trunc-tb), [`PL.M6.Trunc.Vx`](#def-pl-m6-trunc-vx), [`PU6.IsPolytope`](#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PL.M6.Prep.Prepared`](#def-pl-m6-prep-prepared), [`PLM3.Small`](#def-plm3-small).
+**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dm.Pol`](#def-pt4-dm-pol), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PL.M6.Trunc.Fa`](#def-pl-m6-trunc-fa), [`PL.M6.Trunc.mA`](#def-pl-m6-trunc-ma), [`PL.M6.Trunc.InA`](#def-pl-m6-trunc-ina), [`PT4.NocE.Ed`](#def-pt4-noce-ed), [`PL.M6.Trunc.Ep`](#def-pl-m6-trunc-ep), [`PT4.Jc.TopFam`](#def-pt4-jc-topfam), [`PL.M6.Trunc.Flg`](#def-pl-m6-trunc-flg), [`PL.M6.Trunc.Nm`](#def-pl-m6-trunc-nm), [`PL.M6.Trunc.fA`](#def-pl-m6-trunc-fa-2), [`PL.M6.Trunc.fG`](#def-pl-m6-trunc-fg), [`PL.M6.Trunc.fN`](#def-pl-m6-trunc-fn), [`PL.M6.Trunc.Xv`](#def-pl-m6-trunc-xv), [`PL.M6.Trunc.Wf`](#def-pl-m6-trunc-wf), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PL.M6.Trunc.Tb`](#def-pl-m6-trunc-tb), [`PL.M6.Trunc.Vx`](#def-pl-m6-trunc-vx), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PL.M6.Prep.Prepared`](#def-pl-m6-prep-prepared), [`PLM3.Small`](#def-plm3-small).
 
 **Second proof** `MarkedFacetsShort.Truncation.Tr.trunc` (file `MarkedFacets/ShortProofs/Truncation.lean`):
 
@@ -2548,6 +2550,8 @@ theorem MarkedFacetsShort.Truncation.Tr.prep_trunc {s : Type} {E H : Finset (MvP
 > **(c)** Let $S\subset\mathbb R^n$ be a closed basic set, let $f\colon S\to\mathbb R^k$ be continuous and semialgebraic, with real algebraic coefficients, and let $\varepsilon$ be a small function. There are a model $\theta\colon S'\to S$ and a map $g\colon S'\to\mathbb R^k$, regular on $S'$, with $|g(y')-f(\theta(y'))|\le\varepsilon(\theta(y'))$ for all $y'\in S'$. If $S$ is compact, this holds for each continuous $f$ and each constant $\varepsilon>0$, with $S'=S$ and with polynomials $g$ over $\mathbb Q$.
 
 **Status:** proved.
+
+**Assumption of a second proof** (from `CLAIMS.tsv`): none, except in the second proof `extRealC_of`: Bochnak, Coste and Roy, Real Algebraic Geometry (1998), 2.6.9, 2.7.3, 8.4.4 and 8.8.4, as the named hypothesis NashArtinMazur
 
 **Lean theorem** `MarkedFacets.realModel` (file `MarkedFacets/Statements.lean`):
 
@@ -3581,7 +3585,7 @@ theorem MarkedFacets.split {S J : Type} [TopologicalSpace S] [Fintype J] (j0 : J
 
 > Let $S$ be a closed semialgebraic set, $\mathcal W$ an open semialgebraic subset of some $\mathbb R^k$, and $f\colon S\to\mathcal W$ a continuous semialgebraic map that is homotopic to one constant. Then there is a semialgebraic homotopy in $\mathcal W$ from $f$ to one constant.
 
-**Status:** proved.
+**Status:** proved relative to a cited hypothesis.
 
 **Assumption of this entry** (from `CLAIMS.tsv`): Bochnak, Coste and Roy, Real Algebraic Geometry (1998), Corollary 9.3.7 with Proposition 5.2.3, as the named hypothesis BCR937
 
@@ -3652,7 +3656,7 @@ theorem MarkedFacets.sa_homotopy_compact {n k : ℕ} {S : Set (Fin n → ℝ)} (
 - For compact `S` the second theorem has no such hypothesis.
 - Reader, against the printed text: `sa_homotopy` SAME: under the named hypothesis BCR937. `sa_homotopy_compact` WEAKER: only for compact S, but with no hypothesis. `sa_homotopy` has the rest.
 
-### 8.e, step
+### 8.e, step (version 1 only)
 
 **Informal statement** (printed text):
 
@@ -3699,7 +3703,7 @@ theorem MarkedFacets.flags {S U : Type} [Fintype U] [TopologicalSpace S] {x : S 
 - `S` is any topological space.
 - Reader, against the printed text: `flags` SAME.
 
-### 8.f, step
+### 8.f, step (version 1 only)
 
 **Informal statement** (printed text):
 
@@ -3792,7 +3796,7 @@ theorem MarkedFacetsShort.FrameNecessity.two_facets_short {S U V V' : Type} [Fin
 - Reader, against the printed text: `two_facets` SAME. The second proof `FrameNecessity.two_facets_short` has the same statement and the same result.
 - Second proof: `MarkedFacetsShort.FrameNecessity.two_facets_short` in `ShortProofs/FrameNecessity.lean`, with the same statement. It follows the printed proof, except that an explicit lift to the quaternions takes the place of the finite complex and the lift of loops. So it needs no cited theorem.
 
-### 8.g, step
+### 8.g, step (version 1 only)
 
 **Informal statement** (printed text):
 
@@ -5085,7 +5089,7 @@ theorem MarkedFacets.cuts {S : Type} {F : Set (S → ℝ)} {V : Type} [Fintype V
 - Holds for each class of functions that is closed as the explicit functions are.
 - Reader, against the printed text: `cuts` SAME.
 
-### 9.c, step
+### 9.c, step (version 1 only)
 
 **Informal statement** (printed text):
 
@@ -5166,7 +5170,7 @@ theorem MarkedFacets.single_matrices {S : Type} {F : Set (S → ℝ)} (hF : PT4.
   - `PT4.Jc.FunCls F` (named `hF`)
   - `Nonempty S` (instance)
 
-**Definitions of the project:** [`PT4.Jc.FunCls`](#def-pt4-jc-funcls), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PU6.IsPolytope`](#def-pu6-ispolytope), [`PaperM.Rel`](#def-paperm-rel), [`PT4.Jl.CV`](#def-pt4-jl-cv), [`PaperM.cube`](#def-paperm-cube).
+**Definitions of the project:** [`PT4.Jc.FunCls`](#def-pt4-jc-funcls), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PaperM.Rel`](#def-paperm-rel), [`PT4.Jl.CV`](#def-pt4-jl-cv), [`PaperM.cube`](#def-paperm-cube).
 
 **Second proof** `MarkedFacetsShort.SlabMatrices.single_matrices_short` (file `MarkedFacets/ShortProofs/SlabMatrices.lean`):
 
@@ -5250,7 +5254,7 @@ theorem MarkedFacets.finitely_many_small_steps {k : Type} [Finite k] {S : Set (k
 
 > Let $A\colon S\to\mathrm{GL}_3(\mathbb R)$ be explicit and homotopic to one constant. Then there is a model $\theta\colon S'\to S$ such that $(A\circ\theta)B\sim B$ on $S'$.
 
-**Status:** proved.
+**Status:** proved relative to a cited hypothesis.
 
 **Assumption of this entry** (from `CLAIMS.tsv`): Bochnak, Coste and Roy, Real Algebraic Geometry (1998), Corollary 9.3.7 with Proposition 5.2.3, as the named hypothesis BCR937
 
@@ -5331,7 +5335,7 @@ theorem MarkedFacetsShort.NullHomotopicSlabs.null_homotopic_changes_short {s : T
 - Reader, against the printed text: `null_homotopic_changes_cited` SAME: under the named hypothesis BCR937 if S is not compact. The second proof `NullHomotopicSlabs.null_homotopic_changes_short` has the same statement and the same result.
 - Second proof: `MarkedFacetsShort.NullHomotopicSlabs.null_homotopic_changes_short` in `ShortProofs/NullHomotopicSlabs.lean`, with the same statement. It follows the printed proof, except that `Q` is a diagonal matrix with the entries 1 and -1 and the sign of the determinant of `A`. It has the same hypothesis `BCR937`.
 
-### 10.a, step
+### 10.a, step (version 1 only)
 
 **Informal statement** (printed text):
 
@@ -5409,7 +5413,7 @@ theorem MarkedFacetsShort.ChangeOfFacets.change_short {S : Type} [TopologicalSpa
 - Reader, against the printed text: `change` SAME. The second proof `ChangeOfFacets.change_short` has the same statement and the same result.
 - Second proof: `MarkedFacetsShort.ChangeOfFacets.change_short` in `ShortProofs/ChangeOfFacets.lean`, with the same statement. It follows the printed proof. `S` is any space, so the small number `u` is a continuous function on `S`.
 
-### 10.b, step
+### 10.b, step (version 1 only)
 
 **Informal statement** (printed text):
 
@@ -5542,7 +5546,7 @@ theorem MarkedFacetsShort.TriangularFaces.tri_enough_short
 - Reader, against the printed text: `tri_enough` SAME. `tri` STRONGER: for each single S. The second proofs `TriangularFaces.tri_short`, `TriangularFaces.tri_enough_short` have the same statements and the same results.
 - Second proof: `MarkedFacetsShort.TriangularFaces.tri_short`, `MarkedFacetsShort.TriangularFaces.tri_enough_short` in `ShortProofs/TriangularFaces.lean`, with the same statements. They follow the printed proof, but one round treats one face in each body at the same time.
 
-### 10.c, step
+### 10.c, step (version 1 only)
 
 **Informal statement** (printed text):
 
@@ -5585,7 +5589,7 @@ theorem MarkedFacets.refine_fan {S : Type} [TopologicalSpace S] {J : Type} [Fint
 - The function `h` of the Lean proof is another one than in print. The printed statement asks only that one exists.
 - Reader, against the printed text: `refine_fan` SAME.
 
-### 10.d, step
+### 10.d, step (version 1 only)
 
 **Informal statement** (printed text):
 
@@ -5625,7 +5629,7 @@ theorem MarkedFacets.straight {S : Type} [TopologicalSpace S] {J : Type} [Fintyp
 - The Lean proof is not the printed one.
 - Reader, against the printed text: `straight` SAME: the systems are in normalized coordinates.
 
-### 10.e, step
+### 10.e, step (version 1 only)
 
 **Informal statement** (printed text):
 
@@ -5695,7 +5699,7 @@ theorem MarkedFacetsShort.ConeMotions.motions_short {E : Type} [NormedAddCommGro
 - Reader, against the printed text: `motions` STRONGER: every finite dimension. The second proof `ConeMotions.motions_short` has the same statement and the same result.
 - Second proof: `MarkedFacetsShort.ConeMotions.motions_short` in `ShortProofs/ConeMotions.lean`, with the same statement. It follows the printed proof. The calculus of the cones and of the cutoff functions is that of `Library/`.
 
-### 10.f, step
+### 10.f, step (version 1 only)
 
 **Informal statement** (printed text):
 
@@ -5884,12 +5888,13 @@ theorem MarkedFacets.Remarks.compact_bounded_by_one {ν J : Type} {V : J → Typ
 
 - `IsExplicit` is the class of the explicit functions of Section 7. `K` is a compact set of lists of vectors, and each of its members is a system.
 - `isBounded_iff`: the definition agrees with the one of the library, `PL4J.Bounded`.
+- Of the claims after the definition, version 2 prints only the one on compact sets. The two examples, with `sphereLine_bounded_not_realized` and `interval_not_bounded`, are in version 1 only.
 - The sentences after the definition: `compact_bounded` (the printed witness `U = 1`, `k = 1` is in its proof and not in its statement), `sphereLine_bounded_not_realized`, `interval_not_bounded`. The printed reason why the
   last family is not bounded, with the number `ℓ₂(a)ℓ₀(b)/(ℓ₂(b)ℓ₀(a))`, is in `IntervalAllPairs.lean` and `IntervalReason.lean`; see the entry on Section 11 below.
 - `compact_bounded_by_one` is the full sentence "Over a compact set every family is bounded, with `U = 1` and `k = 1`". `IsBoundedBy` has the conditions of the definition for a given `U` and `k`; `isBounded_iff_by` writes the definition with it.
 - Reader, against the printed text: `compact_bounded` WEAKER: not that U = 1 and k = 1 serve. `compact_bounded_by_one` has the rest.
 
-### 11.a, step
+### 11.a, step (version 1 only)
 
 **Informal statement** (printed text):
 
@@ -6259,6 +6264,7 @@ theorem MarkedFacets.Marked.StepTwelve.walk_wide {J : Type} [Fintype J] {V : J �
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
+- Version 2 has two more sentences after this step, on families that are only continuous. They have their own entry, "Section 8.4, families that are only continuous".
 - Reader: `walk` SAME. `walk_wide` STRONGER: the same for each point `q` and all points in the faces of the flags.
 - `walk`: `x y` lists the vertex vectors of `X_y` in ℝ^(d+1), tame in `y`, with one face list `P` for all `y`. The vectors of the marked facets are `F y j v`, tame positive multiples of the vertex vectors; the paper has vertices up to positive factors. The conclusion holds for EACH choice of tame forms and of vertex flags, and by `walk_wide` for each wide choice. In the library the points move with all heights at once; the paper moves one point after the other.
 - `walk_wide`: As for `walk`, for each tame point `q` and all tame points in the faces of the flags.
@@ -7534,7 +7540,7 @@ theorem MarkedFacets.st_rank {φ ψ : PL.M1.E4 →ᵃ[ℝ] ℝ} (hφ : PL.M1.IsC
   - `ψ (PL.M1.pt x2, PL.M1.pt z2) = 0` (named `_g22`)
   - `ψ (PL.M1.pt x3, PL.M1.pt z3) = 0` (named `g33`)
 
-**Definitions of the project:** [`PL.M1.E4`](#def-pl-m1-e4), [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.IsCap`](#def-pl-m1-iscap), [`PL.M1.pt`](#def-pl-m1-pt).
+**Definitions of the project:** [`PL.M1.E4`](#def-pl-m1-e4), [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.IsCap`](#def-pl-m1-iscap), [`PL.M1.pt`](#def-pl-m1-pt-2).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -7728,7 +7734,7 @@ theorem MarkedFacets.st_arsign {B : PL.M1.Base} (O : B.Ok) :
 - Conditions of the statement itself:
   - `B.Ok` (named `O`)
 
-**Definitions of the project:** [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.Ok`](#def-pl-m1-base-ok), [`PL.M1.Base.AC`](#def-pl-m1-base-ac), [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PL.M1.E4`](#def-pl-m1-e4), [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.capF`](#def-pl-m1-capf), [`PL.M1.Base.C`](#def-pl-m1-base-c), [`PL.M1.pt`](#def-pl-m1-pt), [`PT4.Per.cv`](#def-pt4-per-cv), [`PL.M1.Base.ξ`](#def-pl-m1-base), [`PL.M1.Base.N1`](#def-pl-m1-base-n1), [`PL.M1.Base.ce`](#def-pl-m1-base-ce), [`PL.M1.Base.Q`](#def-pl-m1-base-q), [`PL.M1.Base.o`](#def-pl-m1-base-o), [`PL.M1.Base.ee`](#def-pl-m1-base-ee).
+**Definitions of the project:** [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.Ok`](#def-pl-m1-base-ok), [`PL.M1.Base.AC`](#def-pl-m1-base-ac), [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PL.M1.E4`](#def-pl-m1-e4), [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.capF`](#def-pl-m1-capf), [`PL.M1.Base.C`](#def-pl-m1-base-c), [`PL.M1.pt`](#def-pl-m1-pt-2), [`PT4.Per.cv`](#def-pt4-per-cv), [`PL.M1.Base.ξ`](#def-pl-m1-base-2), [`PL.M1.Base.N1`](#def-pl-m1-base-n1), [`PL.M1.Base.ce`](#def-pl-m1-base-ce), [`PL.M1.Base.Q`](#def-pl-m1-base-q), [`PL.M1.Base.o`](#def-pl-m1-base-o), [`PL.M1.Base.ee`](#def-pl-m1-base-ee).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -7792,7 +7798,7 @@ theorem MarkedFacets.frame_values {N1 M1 c : ℕ} {X : Finset ℝ} (hF : PL.M1.F
   - `PL.M1.FrameCols N1 X` (named `hF`)
   - `X.card = c` (named `hc`)
 
-**Definitions of the project:** [`PL.M1.FrameCols`](#def-pl-m1-framecols), [`PL.M1.S0`](#def-pl-m1-s0), [`PL.M1.nc`](#def-pl-m1-nc), [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PL.M1.xs`](#def-pl-m1-xs), [`PL.M1.zs`](#def-pl-m1-zs), [`PL.M1.frameF`](#def-pl-m1-framef), [`PL.M1.S1`](#def-pl-m1-s1), [`PL.M1.Cell`](#def-pl-m1-cell), [`PL.M1.E4`](#def-pl-m1-e4), [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.cel`](#def-pl-m1-cel), [`PL.M1.sgn`](#def-pl-m1-sgn), [`PL.M1.pt`](#def-pl-m1-pt), [`PL.M1.frameVal`](#def-pl-m1-frameval), [`PT4.Arith.col`](#def-pt4-arith-col).
+**Definitions of the project:** [`PL.M1.FrameCols`](#def-pl-m1-framecols), [`PL.M1.S0`](#def-pl-m1-s0), [`PL.M1.nc`](#def-pl-m1-nc), [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PL.M1.xs`](#def-pl-m1-xs), [`PL.M1.zs`](#def-pl-m1-zs), [`PL.M1.frameF`](#def-pl-m1-framef), [`PL.M1.S1`](#def-pl-m1-s1), [`PL.M1.Cell`](#def-pl-m1-cell), [`PL.M1.E4`](#def-pl-m1-e4), [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.cel`](#def-pl-m1-cel), [`PL.M1.sgn`](#def-pl-m1-sgn), [`PL.M1.pt`](#def-pl-m1-pt-2), [`PL.M1.frameVal`](#def-pl-m1-frameval), [`PT4.Arith.col`](#def-pt4-arith-col).
 
 **Second proof** `MarkedFacetsShort.FrameCaps.st_frameok` (file `MarkedFacets/ShortProofs/FrameCaps.lean`):
 
@@ -7965,7 +7971,7 @@ theorem MarkedFacets.st_basefacts {B : PL.M1.Base} (O : B.Ok) :
 - Conditions of the statement itself:
   - `B.Ok` (named `O`)
 
-**Definitions of the project:** [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.Ok`](#def-pl-m1-base-ok), [`PL.M1.Base.nC`](#def-pl-m1-base-nc), [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PT4.Per.In`](#def-pt4-per-in), [`PL.M1.Base.N1`](#def-pl-m1-base-n1), [`PL.M1.Base.xc`](#def-pl-m1-base-xc), [`PT4.Per.cv`](#def-pt4-per-cv), [`PL.M1.Base.ξ`](#def-pl-m1-base), [`PL.M1.S0`](#def-pl-m1-s0), [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PL.M1.Base.M1`](#def-pl-m1-base-m1), [`PL.M1.Base.Cp`](#def-pl-m1-base-cp), [`PL.M1.Base.zc`](#def-pl-m1-base-zc), [`PL.M1.Base.cap`](#def-pl-m1-base-cap), [`PL.M1.S1`](#def-pl-m1-s1), [`PL.M1.Cell`](#def-pl-m1-cell), [`PL.M1.Base.Win`](#def-pl-m1-base-win), [`PL.M1.E4`](#def-pl-m1-e4), [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.cel`](#def-pl-m1-cel), [`PL.M1.sgn`](#def-pl-m1-sgn), [`PL.M1.Base.Out`](#def-pl-m1-base-out), [`PL.M1.Qp`](#def-pl-m1-qp), [`PL.M1.colSide`](#def-pl-m1-colside), [`PL.M1.rowSide`](#def-pl-m1-rowside), [`PL.M1.nxt`](#def-pl-m1-nxt).
+**Definitions of the project:** [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.Ok`](#def-pl-m1-base-ok), [`PL.M1.Base.nC`](#def-pl-m1-base-nc), [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PT4.Per.In`](#def-pt4-per-in), [`PL.M1.Base.N1`](#def-pl-m1-base-n1), [`PL.M1.Base.xc`](#def-pl-m1-base-xc), [`PT4.Per.cv`](#def-pt4-per-cv), [`PL.M1.Base.ξ`](#def-pl-m1-base-2), [`PL.M1.S0`](#def-pl-m1-s0), [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PL.M1.Base.M1`](#def-pl-m1-base-m1), [`PL.M1.Base.Cp`](#def-pl-m1-base-cp), [`PL.M1.Base.zc`](#def-pl-m1-base-zc), [`PL.M1.Base.cap`](#def-pl-m1-base-cap), [`PL.M1.S1`](#def-pl-m1-s1), [`PL.M1.Cell`](#def-pl-m1-cell), [`PL.M1.Base.Win`](#def-pl-m1-base-win), [`PL.M1.E4`](#def-pl-m1-e4), [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.cel`](#def-pl-m1-cel), [`PL.M1.sgn`](#def-pl-m1-sgn), [`PL.M1.Base.Out`](#def-pl-m1-base-out), [`PL.M1.Qp`](#def-pl-m1-qp), [`PL.M1.colSide`](#def-pl-m1-colside), [`PL.M1.rowSide`](#def-pl-m1-rowside), [`PL.M1.nxt`](#def-pl-m1-nxt).
 
 **Second proof** `MarkedFacetsShort.BaseFacts.st_basefacts` (file `MarkedFacets/ShortProofs/BaseFacts.lean`):
 
@@ -8161,7 +8167,7 @@ theorem MarkedFacets.st_lock {I K R Wn Y : Type} [Fintype I] [Fintype K] [Fintyp
   - `∀ (y y' : Y) (t : ZMod (PaperM.Np I K R H N + Fintype.card (PaperM.Nw (PaperM.Dw Wn E H N) Wn) + 100 + 1)) (c : ZMod (PT4.Arith.mm (PaperM.Mp I K R Wn H))) (S : Finset (Fin r)), (PaperM.PB E x vm mw H N y).valid (L y) t c S → ∀ (i : Λu), (PT4.Dim.TL ((PaperM.PB E x vm mw H N y).A t c) S) (L y i) = 0 → (PT4.Dim.TL ((PaperM.PB E x vm mw H N y').A t c) S) (L y' i) = 0` (named `hz`)
   - `(PaperM.PB E x vm mw H N y).GSys (L y) g F` (named `hS`)
 
-**Definitions of the project:** [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Dim.Ix`](#def-pt4-dim-ix), [`PaperM.nP`](#def-paperm-np), [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PaperM.Mp`](#def-paperm-mp), [`PaperM.capN`](#def-paperm-capn), [`PaperM.HostInput`](#def-paperm-hostinput), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PT4.Dim.Base.C1`](#def-pt4-dim-base-c1), [`PaperM.Np`](#def-paperm-np), [`PaperM.Nw`](#def-paperm-nw), [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PaperM.Dw`](#def-paperm-dw), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PaperM.PB`](#def-paperm-pb), [`PaperM.C2W`](#def-paperm-c2w), [`PaperM.colP`](#def-paperm-colp), [`PaperM.capP`](#def-paperm-capp), [`PaperM.kz`](#def-paperm-kz), [`PaperM.bz`](#def-paperm-bz), [`PT4.Dim.Base.valid`](#def-pt4-dim-base-valid), [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.TL`](#def-pt4-dim-tl), [`PT4.Dim.Base`](#def-pt4-dim-base), [`PT4.Dim.Base.GSys`](#def-pt4-dim-base-gsys), [`PT4.Dim.Base.vec`](#def-pt4-dim-base-vec).
+**Definitions of the project:** [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Dim.Ix`](#def-pt4-dim-ix), [`PaperM.nP`](#def-paperm-np-2), [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PaperM.Mp`](#def-paperm-mp), [`PaperM.capN`](#def-paperm-capn), [`PaperM.HostInput`](#def-paperm-hostinput), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PT4.Dim.Base.C1`](#def-pt4-dim-base-c1), [`PaperM.Np`](#def-paperm-np), [`PaperM.Nw`](#def-paperm-nw), [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PaperM.Dw`](#def-paperm-dw), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PaperM.PB`](#def-paperm-pb), [`PaperM.C2W`](#def-paperm-c2w), [`PaperM.colP`](#def-paperm-colp), [`PaperM.capP`](#def-paperm-capp), [`PaperM.kz`](#def-paperm-kz), [`PaperM.bz`](#def-paperm-bz), [`PT4.Dim.Base.valid`](#def-pt4-dim-base-valid), [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.TL`](#def-pt4-dim-tl), [`PT4.Dim.Base`](#def-pt4-dim-base), [`PT4.Dim.Base.GSys`](#def-pt4-dim-base-gsys), [`PT4.Dim.Base.vec`](#def-pt4-dim-base-vec).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -8210,7 +8216,7 @@ theorem MarkedFacets.st_integers_host {I K R Wn Y : Type} [Fintype I] [Fintype K
   - `(PaperM.PB E x vm mw H N y).C1 L` (named `c1`)
   - `(PaperM.PB E x vm mw H N y).GSys L g F` (named `hS`)
 
-**Definitions of the project:** [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Dim.Ix`](#def-pt4-dim-ix), [`PaperM.nP`](#def-paperm-np), [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PaperM.Mp`](#def-paperm-mp), [`PaperM.capN`](#def-paperm-capn), [`PaperM.HostInput`](#def-paperm-hostinput), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PT4.Dim.Base.C1`](#def-pt4-dim-base-c1), [`PaperM.Np`](#def-paperm-np), [`PaperM.Nw`](#def-paperm-nw), [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PaperM.Dw`](#def-paperm-dw), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PaperM.PB`](#def-paperm-pb), [`PT4.Dim.Base.GSys`](#def-pt4-dim-base-gsys), [`PT4.Dim.K.Mx`](#def-pt4-dim-k-mx), [`PaperM.Pres`](#def-paperm-pres), [`PaperM.FV`](#def-paperm-fv), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Per.XF`](#def-pt4-per-xf), [`PaperM.colP`](#def-paperm-colp).
+**Definitions of the project:** [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Dim.Ix`](#def-pt4-dim-ix), [`PaperM.nP`](#def-paperm-np-2), [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PaperM.Mp`](#def-paperm-mp), [`PaperM.capN`](#def-paperm-capn), [`PaperM.HostInput`](#def-paperm-hostinput), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PT4.Dim.Base.C1`](#def-pt4-dim-base-c1), [`PaperM.Np`](#def-paperm-np), [`PaperM.Nw`](#def-paperm-nw), [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PaperM.Dw`](#def-paperm-dw), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PaperM.PB`](#def-paperm-pb), [`PT4.Dim.Base.GSys`](#def-pt4-dim-base-gsys), [`PT4.Dim.K.Mx`](#def-pt4-dim-k-mx), [`PaperM.Pres`](#def-paperm-pres), [`PaperM.FV`](#def-paperm-fv), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Per.XF`](#def-pt4-per-xf), [`PaperM.colP`](#def-paperm-colp).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -8261,7 +8267,7 @@ theorem MarkedFacets.st_arith {I K R Wn Y : Type} [Fintype I] [Fintype K] [Finty
   - `∀ (t : ZMod (PaperM.nP E Wn H N)) (k : ℕ), PT4.Arith.col (PaperM.Np I K R H N) (PT4.Per.XF (PaperM.colP E x vm mw H N y)) t.val = ↑k → a t = PT4.Arith.pt ↑k` (named `ha`)
   - `∀ (c : ZMod (PT4.Arith.mm (PaperM.Mp I K R Wn H))), b c = PT4.Arith.pt ↑c.val` (named `hb`)
 
-**Definitions of the project:** [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Dim.Ix`](#def-pt4-dim-ix), [`PaperM.nP`](#def-paperm-np), [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PaperM.Mp`](#def-paperm-mp), [`PaperM.capN`](#def-paperm-capn), [`PaperM.HostInput`](#def-paperm-hostinput), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PT4.Dim.Base.C1`](#def-pt4-dim-base-c1), [`PaperM.Np`](#def-paperm-np), [`PaperM.Nw`](#def-paperm-nw), [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PaperM.Dw`](#def-paperm-dw), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PaperM.PB`](#def-paperm-pb), [`PT4.Dim.Base.GSys`](#def-pt4-dim-base-gsys), [`PT4.Dim.K.Mx`](#def-pt4-dim-k-mx), [`PaperM.Pres`](#def-paperm-pres), [`PaperM.FV`](#def-paperm-fv), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Per.XF`](#def-pt4-per-xf), [`PaperM.colP`](#def-paperm-colp), [`PT4.Arith.pt`](#def-pt4-arith-pt).
+**Definitions of the project:** [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Dim.Ix`](#def-pt4-dim-ix), [`PaperM.nP`](#def-paperm-np-2), [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PaperM.Mp`](#def-paperm-mp), [`PaperM.capN`](#def-paperm-capn), [`PaperM.HostInput`](#def-paperm-hostinput), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PT4.Dim.Base.C1`](#def-pt4-dim-base-c1), [`PaperM.Np`](#def-paperm-np), [`PaperM.Nw`](#def-paperm-nw), [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PaperM.Dw`](#def-paperm-dw), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PaperM.PB`](#def-paperm-pb), [`PT4.Dim.Base.GSys`](#def-pt4-dim-base-gsys), [`PT4.Dim.K.Mx`](#def-pt4-dim-k-mx), [`PaperM.Pres`](#def-paperm-pres), [`PaperM.FV`](#def-paperm-fv), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Per.XF`](#def-pt4-per-xf), [`PaperM.colP`](#def-paperm-colp), [`PT4.Arith.pt`](#def-pt4-arith-pt).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -9203,6 +9209,87 @@ theorem MarkedFacets.LargeLayouts.exists_large (r : ℕ) :
 - `HasHostsOfEveryLargeSize.good` is the sentence "Such a star is good" before the proposition. `exists_large` is not in the paper; it shows that for each `d ≥ 4` there is such a star.
 - `LargeLayout.lean` cannot be imported together with `Statements.lean`, because two files of the library use one name. `Separate.lean` imports it.
 
+### A.3, proposition
+
+**Informal statement** (printed text):
+
+Printed text (the definition before the proposition, and the proposition):
+
+> We say that a family of stars *has hosts with exactly $n$ vertices* if there are cones $R_y$ with (H1), (H2) and (H3) that have exactly $n$ vertices. A star $\sigma$ has *hosts with every large number of vertices* if there is an $\varepsilon>0$ such that for each non-empty basic set $S$ and each regular family of stars $\sigma_y$, $y\in S$, with coefficients that differ from those of $\sigma$ by less than $\varepsilon$, there is a number $n_1$ with the following property: for every integer $n\ge n_1$ the family has hosts with exactly $n$ vertices. The number $\varepsilon$ is chosen before the family, and $n_1$ after it. Such a star is good, because the numbers of vertices of its hosts are arbitrarily large.
+>
+> (i) Let $h^0$, $p^0$ and $c$ be as in Theorem 4.2. Then every neighbourhood of $p^0$ contains a non-empty open set of lists $p$ for which $h^0$ with the forms $p_i+c_i(p)h^0$ is a star that has hosts with every large number of vertices.
+>
+> (ii) If a star $\sigma$ has hosts with every large number of vertices, then so has each star near $\sigma$, and so has the image of $\sigma$ under a rational linear bijection of $E$, also after its forms $p_i$ are multiplied by positive rational numbers.
+
+**Status:** proved in part.
+
+**Lean theorem** `MarkedFacets.VertexCounts.proposition_A_3_i` (file `MarkedFacets/VertexCounts.lean`):
+
+```lean
+theorem MarkedFacets.VertexCounts.proposition_A_3_i (r : ℕ) : PT4.Fdm.FamHostLarge (r + 5)
+```
+
+```text
+'MarkedFacets.VertexCounts.proposition_A_3_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `MarkedFacets.VertexCounts.proposition_A_3_ii_near` (file `MarkedFacets/VertexCounts.lean`):
+
+```lean
+theorem MarkedFacets.VertexCounts.proposition_A_3_ii_near {m : ℕ} {I : Type} [Fintype I] {h : PT4.Dm.EV m}
+  {p : I → PT4.Dm.EV m} (G : PT4.Fdm.FGoodStarLarge h p) :
+  ∀ᶠ (p' : I → PT4.Dm.EV m) in nhds p, PT4.Dm.Star h p' → PT4.Fdm.FGoodStarLarge h p'
+```
+
+```text
+'MarkedFacets.VertexCounts.proposition_A_3_ii_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PT4.Fdm.FGoodStarLarge h p` (named `G`)
+
+**Lean theorem** `MarkedFacets.VertexCounts.proposition_A_3_ii_image` (file `MarkedFacets/VertexCounts.lean`):
+
+```lean
+theorem MarkedFacets.VertexCounts.proposition_A_3_ii_image {m : ℕ} {I : Type} [Fintype I] {h h' : PT4.Dm.EV m}
+  {p p' : I → PT4.Dm.EV m} (G : PT4.Fdm.FGoodStarLarge h p) (S' : PT4.Dm.Star h' p') {M : Matrix (Fin m) (Fin m) ℝ}
+  (hM : M.det ≠ 0) (Ma : ∀ (i j : Fin m), M i j ∈ PT4.Fa.RQ) {b : I → ℝ} (b0 : ∀ (e : I), 0 < b e)
+  (ba : ∀ (e : I), b e ∈ PT4.Fa.RQ) (hh : Matrix.vecMul h' M = h)
+  (hp : ∀ (e : I), b e • Matrix.vecMul (p' e) M = p e) : PT4.Fdm.FGoodStarLarge h' p'
+```
+
+```text
+'MarkedFacets.VertexCounts.proposition_A_3_ii_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PT4.Fdm.FGoodStarLarge h p` (named `G`)
+  - `PT4.Dm.Star h' p'` (named `S'`)
+  - `M.det ≠ 0` (named `hM`)
+  - `∀ (i j : Fin m), M i j ∈ PT4.Fa.RQ` (named `Ma`)
+  - `∀ (e : I), 0 < b e` (named `b0`)
+  - `∀ (e : I), b e ∈ PT4.Fa.RQ` (named `ba`)
+  - `Matrix.vecMul h' M = h` (named `hh`)
+  - `∀ (e : I), b e • Matrix.vecMul (p' e) M = p e` (named `hp`)
+
+**Definitions of the project:** [`PT4.Fdm.FamHostLarge`](#def-pt4-fdm-famhostlarge), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Fdm.FGoodStarLarge`](#def-pt4-fdm-fgoodstarlarge), [`PT4.Dm.Star`](#def-pt4-dm-star), [`PT4.Fa.RQ`](#def-pt4-fa-rq).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- `FGoodStarLarge h p` says that the star `h`, `p` has hosts with every large number of vertices: the number `ε` comes before the basic set and the family, and `n₁` after them. `FServedCard` has the properties (H1), (H2) and (H3) with exactly `n` vertices, and also a clause on fields.
+- (i) is `proposition_A_3_i`. The space has the dimension `r + 5` with `r = d - 4`. As in the entry of Theorem 4.2, "every neighbourhood of `p^0` contains a non-empty open set" is written as: `p^0` lies in the closure of the interior.
+- (ii), first claim: `proposition_A_3_ii_near` is for the stars `h`, `p'` with `p'` near `p` and the same form `h`. The print also allows a form near `h`. The formal proof of Theorem K uses only the case of the same `h`.
+- (ii), second claim: `proposition_A_3_ii_image` is for each invertible matrix with rational entries and rational positive factors at the forms `p_i`.
+- The formula (A.11) for the number of the vertices has no formal statement; it is a step inside the proof of `hostLarge`. `every_residue` is only the arithmetic modulo 6.
+- The proofs are `famHostLarge` in `VertexCountSteps/Hosts.lean` and `largeGood_open` and `largeGood_tr` in `VertexCountSteps/Gluing.lean`.
+- `VertexCounts.lean` cannot be imported together with `Statements.lean`, because two files of the library use one name. `Separate.lean` imports it.
+- The definitions and theorems were not compared word by word with the printed proposition by a separate reader. An AI reader found that the order of the choices is the same.
+
 ### remark after Corollary 1.1
 
 **Informal statement** (printed text):
@@ -9402,7 +9489,7 @@ theorem MarkedFacets.Remarks.first_pair_frame_homotopic {S J : Type} [Topologica
 
 **Informal statement** (printed text):
 
-> In general only the pairs with the first facet enter condition (b) of Step 8.c. If these pairs satisfy their conditions, so do all others. Indeed let $i,j\ge2$ be different. By (b) and the proof of Step 8.c we can deform $A_i$ and $A_j$ into $\bigl(x\mid\tau_x^{-1}\binom{0}{G}\bigr)$, with $x=x_i$ or $x_j$ and with constant matrices $G$, so that the directions of $x_i$ and $x_j$ stay as they are. With $F_i$ as reference facet the frame map of the pair $(F_i,F_j)$ is homotopic to $\gamma(A_i^{-1}A_j)$, as we saw for two facets. After the deformation this is a function of the two different points $x_i/|x_i|$ and $x_j/|x_j|$ of $S^3\setminus\{e_1\}\cong\mathbb R^3$. The space of two different points of $\mathbb R^3$ has the homotopy type of $S^2$, and $\pi_2(\mathrm{GL}_3(\mathbb R))=0$.
+> In general only the pairs with the first facet enter condition (b) of Step 8.c. If these pairs satisfy their conditions, so do all others. Indeed let $i,j\ge2$ be different. By (b) and the proof of Step 8.c we can deform $A_i$ and $A_j$ into $\bigl(x\mid\tau_x^{-1}\binom{0}{G}\bigr)$, with $x=x_i$ or $x_j$ and with constant matrices $G$, so that the directions of $x_i$ and $x_j$ stay as they are. With $F_i$ as reference facet the frame map of the pair $(F_i,F_j)$ is homotopic to $\gamma(A_i^{-1}A_j)$, by the comparison after (8.2), with $F_i$ in place of $F_1$. After the deformation this is a function of the two different points $x_i/|x_i|$ and $x_j/|x_j|$ of $S^3\setminus\{e_1\}\cong\mathbb R^3$. The space of two different points of $\mathbb R^3$ has the homotopy type of $S^2$, and $\pi_2(\mathrm{GL}_3(\mathbb R))=0$.
 
 **Status:** proved.
 
@@ -9742,7 +9829,7 @@ theorem MarkedFacets.Remarks.remark_deformation_first_column_fixed {S J : Type} 
 - Reader: `remark_deformation` STRONGER. `remark_deformation_first_column_fixed` SAME: the first columns stay fixed.
 - Reader, against the printed text: `pair_frame_exists` WEAKER: only that the matrices exist; not that they are continuous, and not the homotopy. `pair_frame_homotopic` has the rest. `pairs_with_first_facet_regular` WEAKER: only regular families. `pairs_with_first_facet` has the rest.
 
-### statement (*) of Section 10
+### statement (*) of Section 10 (version 1 only)
 
 **Informal statement** (printed text):
 
@@ -10474,6 +10561,80 @@ theorem MarkedFacets.Remarks.realizations_and_equivalent_members :
 - `position_carries` makes the first sentence of the example exact: Theorem D for the family `X_t` gives one polytope whose shape space is the ray `t > 1`. The shape of each marked facet is constant by `tetra_shape`.
 - `realizations_and_equivalent_members`: the printed "can" is read as "there is a family". The family of the theorem is constant.
 
+### text of Section 7.1 (marked faces that may touch)
+
+**Informal statement** (printed text):
+
+> *Marked faces that may touch.* The marked faces may also have common vertices. [...]
+>
+> Let $d\ge4$, let $S'\to S$ be a model of a non-empty basic set (Definition 1.5), and let $X_y$, $y\in S$, be $d$-polytopes with the same names and the same faces whose coordinates are regular on $S'$. Mark some faces of the $X_y$, which may meet in any way. Suppose that for one $y$ the boundary of $X_y$ without the marked faces is connected and not empty, and that each vertex of a marked face lies in its closure. Then for each $N$ there are a $d$-polytope $P$ with more than $N$ vertices, a model $\theta\colon S''\to S$ and a homeomorphism $\Theta'\colon\mathcal M(P)\to S''$, regular in both directions, such that in every realization $w$ of $P$ one linear bijection of $\mathbb R^{d+1}$ takes the vectors $(a,1)$ of all marked vertices $a$ of $X_y$, $y=\theta(\Theta'([w]))$, to positive multiples of the corresponding vectors of $w$. The marked faces and their faces are faces of $P$, with the same names. The statement does not say when such a family $X_y$ exists.
+
+**Status:** proved.
+
+**Lean theorem** `MarkedFacets.Marked.Touching.touching_faces` (file `MarkedFacets/TouchingFaces.lean`):
+
+```lean
+theorem MarkedFacets.Marked.Touching.touching_faces (d : ℕ) (hd : 4 ≤ d) {ν ν' : Type} [Fintype ν] [Fintype ν']
+  {S : Set (ν → ℝ)} {S' : Set (ν' → ℝ)} (hS : MarkedFacets.Challenge.IsBasic S) (ne : S.Nonempty)
+  (hS' : MarkedFacets.Challenge.IsBasic S') (θ : ↑S' ≃ₜ ↑S) (hθ : MarkedFacets.Challenge.IsRegularMap ⇑θ) {A : Type}
+  [Fintype A] {X : ↑S → A → Fin d → ℝ}
+  (reg : ∀ (a : A) (k : Fin d), MarkedFacets.Challenge.IsRegularOn S' fun (y' : ↑S') ↦ X (θ y') a k)
+  (pol : ∀ (y : ↑S), MarkedFacets.Challenge.IsPolytope (X y))
+  (same : ∀ (y y' : ↑S) (Z : Set A), MarkedFacets.Challenge.IsFace (X y) Z ↔ MarkedFacets.Challenge.IsFace (X y') Z)
+  {J : Type} [Nonempty J] {B : J → Set A} (hB : ∀ (j : J), (B j).Nonempty)
+  (face : ∀ (y : ↑S) (j : J), MarkedFacets.Challenge.IsFace (X y) (B j))
+  (free :
+    ∃ (y : ↑S),
+      IsConnected (MarkedFacets.Marked.Touching.boundaryWithout (X y) B) ∧
+        ∀ (j : J), ∀ a ∈ B j, X y a ∈ closure (MarkedFacets.Marked.Touching.boundaryWithout (X y) B))
+  (N : ℕ) :
+  ∃ (U : Type) (x : Fintype U) (P : U → Fin d → ℝ) (e : { a : A // ∃ (j : J), a ∈ B j } → U) (ν'' : Type) (x_1 :
+    Fintype ν'') (S'' : Set (ν'' → ℝ)) (η : ↑S'' ≃ₜ ↑S) (Θ' : MarkedFacets.Challenge.ShapeSpace P ≃ₜ ↑S''),
+    MarkedFacets.Challenge.IsPolytope P ∧
+      N < Fintype.card U ∧
+        Function.Injective e ∧
+          (∀ (y : ↑S) (j : J),
+              ∀ Z ⊆ B j,
+                MarkedFacets.Challenge.IsFace P (e '' {a : { a : A // ∃ (j : J), a ∈ B j } | ↑a ∈ Z}) ↔
+                  MarkedFacets.Challenge.IsFace (X y) Z) ∧
+            MarkedFacets.Challenge.IsBasic S'' ∧
+              MarkedFacets.Challenge.IsRegularMap ⇑η ∧
+                MarkedFacets.Challenge.IsBiregular Θ' ∧
+                  ∀ (w : MarkedFacets.Challenge.Realization P),
+                    ∃ (T : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : { a : A // ∃ (j : J), a ∈ B j } → ℝ),
+                      ∀ (a : { a : A // ∃ (j : J), a ∈ B j }),
+                        0 < k a ∧ T (1, X (η (Θ' (MarkedFacets.Challenge.classOf w))) ↑a) = k a • (1, ↑w (e a))
+```
+
+```text
+'MarkedFacets.Marked.Touching.touching_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `MarkedFacets.Challenge.IsBasic S` (named `hS`)
+  - `S.Nonempty` (named `ne`)
+  - `MarkedFacets.Challenge.IsBasic S'` (named `hS'`)
+  - `MarkedFacets.Challenge.IsRegularMap ⇑θ` (named `hθ`)
+  - `∀ (a : A) (k : Fin d), MarkedFacets.Challenge.IsRegularOn S' fun (y' : ↑S') ↦ X (θ y') a k` (named `reg`)
+  - `∀ (y : ↑S), MarkedFacets.Challenge.IsPolytope (X y)` (named `pol`)
+  - `∀ (y y' : ↑S) (Z : Set A), MarkedFacets.Challenge.IsFace (X y) Z ↔ MarkedFacets.Challenge.IsFace (X y') Z` (named `same`)
+  - `Nonempty J` (instance)
+  - `∀ (j : J), (B j).Nonempty` (named `hB`)
+  - `∀ (y : ↑S) (j : J), MarkedFacets.Challenge.IsFace (X y) (B j)` (named `face`)
+  - `∃ (y : ↑S), IsConnected (MarkedFacets.Marked.Touching.boundaryWithout (X y) B) ∧ ∀ (j : J), ∀ a ∈ B j, X y a ∈ closure (MarkedFacets.Marked.Touching.boundaryWithout (X y) B)` (named `free`)
+
+**Definitions of the project:** [`MarkedFacets.Challenge.IsBasic`](VERIFY.md#def-markedfacets-challenge-isbasic), [`MarkedFacets.Challenge.IsRegularMap`](VERIFY.md#def-markedfacets-challenge-isregularmap), [`MarkedFacets.Challenge.IsRegularOn`](VERIFY.md#def-markedfacets-challenge-isregularon), [`MarkedFacets.Challenge.IsPolytope`](VERIFY.md#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsFace`](VERIFY.md#def-markedfacets-challenge-isface), [`MarkedFacets.Marked.Touching.boundaryWithout`](#def-markedfacets-marked-touching-boundarywithout), [`MarkedFacets.Challenge.ShapeSpace`](VERIFY.md#def-markedfacets-challenge-shapespace), [`MarkedFacets.Challenge.instTopologicalSpaceShapeSpace`](VERIFY.md#def-markedfacets-challenge-insttopologicalspaceshapespace), [`MarkedFacets.Challenge.IsBiregular`](VERIFY.md#def-markedfacets-challenge-isbiregular), [`MarkedFacets.Challenge.Realization`](VERIFY.md#def-markedfacets-challenge-realization), [`MarkedFacets.Challenge.classOf`](VERIFY.md#def-markedfacets-challenge-classof), [`MarkedFacets.Challenge.IsCombIso`](VERIFY.md#def-markedfacets-challenge-iscombiso).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- There is at least one marked face, and none is empty. The marked faces are sets `B j` of names, and `free` is the condition on the boundary, for one `y`.
+- The sentence on the faces of the marked faces is an equivalence in Lean: a set of vertices of a marked face is a face of `P` if and only if it is a face of `X_y`. One injective map `e` serves for all realizations.
+- Vectors are `(1, a)` and not `(a, 1)`. The last sentence of the passage is a remark and has no Lean statement.
+- The proof is in `TouchingFaceSteps/`.
+- Reader, against the printed text: SAME.
+
 ### text of Section 1.5 (regular functions are semialgebraic)
 
 **Informal statement** (printed text):
@@ -10544,7 +10705,7 @@ theorem MarkedFacets.Marked.root_two_model :
 >
 > $$\mathcal C_{m-1}(\mathbb R^3)\times\mathrm{GL}_3(\mathbb R)^{m-1},$$
 >
-> where $\mathcal C_{m-1}(\mathbb R^3)$ is the space of all lists of $m-1$ different points of $\mathbb R^3$, one of the configuration spaces of Fadell and Neuwirth [18] (Step 8.c).
+> where $\mathcal C_{m-1}(\mathbb R^3)$ is the space of all lists of $m-1$ different points of $\mathbb R^3$, one of the configuration spaces of Fadell and Neuwirth [17] (Step 8.c).
 
 **Status:** proved.
 
@@ -10575,13 +10736,25 @@ theorem MarkedFacets.Marked.frameSpace_homotopy_equiv {J : Type} (j0 : J) :
 - `FrameSpace j0` (`Definitions.lean`, shown at Definition 8.1) is the space of the values. The names of the other facets are the `j ≠ j0`. `Conf K` is the space of the lists of different points of `ℝ^3` with the names `K`.
 - `ster` is the stereographic map from the point `e_1`, and `gam` is the `γ` of Step 8.c.
 
-### text after Theorem H (comparison with Theorems E, F and G for d = 4)
+### text of Section 12.6 (the case d = 4: the proofs of Theorems E, F and G)
 
 **Informal statement** (printed text):
 
+Printed text (the first sentence is in Section 12.1, the rest in Section 12.6):
+
 > [...] For $d=4$ a corner $(a;b,c',d')$ is the vertex flag $a,b,c',d'$ for the flag $a<ab<A<F_j$, so these are the definitions of Section 8.2. [...]
 >
-> *The case $d=4$.* For $d=4$ the theorem contains Theorems E, F and G. Indeed Step 8.d turns a continuous homotopy into a semialgebraic one, if the forms are semialgebraic, and by (8.2) the condition of Theorem F is the one of Theorem H for $m=2$. If a semialgebraic homotopy contracts $S$ to a point, each regular family is realized, bounded or not.
+> *The case $d=4$.* Now let $d=4$. A corner $(a;b,c',d')$ of a facet is the vertex flag $a,b,c',d'$ (Section 12.1). So the joint frame maps of Section 8.2 are among those of Theorem H, and Theorems E, F and G follow from it.
+>
+> *Proof of Theorem E.* Let $F$ be realized. By Theorem H its joint frame map is homotopic to one constant by a semialgebraic homotopy, for each continuous semialgebraic choice of the forms $\ell_j$ and each choice of the corners. By Step 8.b it is then homotopic to one constant for each choice of continuous forms and of corners.
+>
+> *Proof of Theorem F.* Let $m=2$, let the forms $\ell_1,\ell_2$ be continuous and semialgebraic, and let $M$ be the frame map. We compare $M$ with $\Omega=(1,A_2)$. The point $p$ is the mean of $c_1$ and $c_2$, so $c_2-p=-(c_1-p)$, and the first column of $A_2$ is $-e_1$. On $\ker\sigma$ we have $\ell_2=-\ell_1$. So the last three vectors of $M_1$ and those of $M_2$ are in $V_1\cap V_2$, and by (8.2) $A_2=(-1)\oplus M$.
+>
+> If a semialgebraic homotopy $M^t$ in $\mathrm{GL}_3(\mathbb R)$ joins $M$ to one constant, then $(1,(-1)\oplus M^t)$ is a semialgebraic homotopy in $\mathcal W_2$ from $\Omega$ to one constant. Conversely, let $(1,B^t)$ be a semialgebraic homotopy in $\mathcal W_2$ from $\Omega$ to one constant. With the map $\gamma$ of Section 8.2, $\gamma(B^t)$ is a semialgebraic homotopy in $\mathrm{GL}_3(\mathbb R)$ from $M$ to one constant. So Theorem H for $d=4$ and $m=2$ gives the first statement. If $S$ is compact and some homotopy joins $M$ to one constant, the same formula gives a homotopy from $\Omega$ to one constant, and the last sentence of Theorem H applies.
+>
+> *Proof of Theorem G.* (a) "Only if" is Theorem E. "If", without a model, is the last sentence of Theorem H.
+>
+> (b) The equivalence is the one of Theorem H. Now let $h\colon S\times[0,1]\to S$ be a semialgebraic homotopy from the identity to a constant map. If the forms are continuous and semialgebraic, $(y,t)\mapsto\Omega(h(y,t))$ is a semialgebraic homotopy from $\Omega$ to one constant. So each regular family on $S$ is realized. The proof does not use that $F$ is bounded.
 
 **Status:** proved.
 
@@ -10860,19 +11033,169 @@ theorem MarkedFacets.Marked.StepTwelve.pairs_iff_vertex_flags_continuous {V : Fi
   - `MarkedFacets.Marked.EveryDimension.IsChoice (MarkedFacets.Challenge.ContinuousFunctions S) L F l v` (named `c`)
   - `MarkedFacets.Marked.EveryDimension.IsFrameMap F l v 0 A'` (named `hA'`)
 
-**Definitions of the project:** [`MarkedFacets.Marked.EveryDimension.IsFacetList`](VERIFY.md#def-markedfacets-marked-everydimension-isfacetlist), [`MarkedFacets.Challenge.IsCorner`](VERIFY.md#def-markedfacets-challenge-iscorner), [`MarkedFacets.Challenge.IsTwoFace`](VERIFY.md#def-markedfacets-challenge-istwoface), [`MarkedFacets.Challenge.IsSemialgebraic`](VERIFY.md#def-markedfacets-challenge-issemialgebraic), [`MarkedFacets.Challenge.SemialgebraicFunctions`](VERIFY.md#def-markedfacets-challenge-semialgebraicfunctions), [`MarkedFacets.Marked.EveryDimension.HomotopicToOneConstant`](VERIFY.md#def-markedfacets-marked-everydimension-homotopictooneconstant), [`MarkedFacets.Challenge.ContinuousFunctions`](VERIFY.md#def-markedfacets-challenge-continuousfunctions), [`MarkedFacets.Challenge.SemialgebraicHomotopies`](VERIFY.md#def-markedfacets-challenge-semialgebraichomotopies), [`MarkedFacets.Marked.StepTwelve.TheoremHFour`](#def-markedfacets-marked-steptwelve-theoremhfour), [`MarkedFacets.Challenge.IsBasic`](VERIFY.md#def-markedfacets-challenge-isbasic), [`MarkedFacets.Challenge.IsRegularFamily`](VERIFY.md#def-markedfacets-challenge-isregularfamily), [`MarkedFacets.Challenge.IsRealized`](VERIFY.md#def-markedfacets-challenge-isrealized), [`MarkedFacets.Marked.EveryDimension.IsVertexFlag`](VERIFY.md#def-markedfacets-marked-everydimension-isvertexflag), [`MarkedFacets.Challenge.IsSystem`](VERIFY.md#def-markedfacets-challenge-issystem), [`MarkedFacets.Challenge.IsJointFrameMap`](VERIFY.md#def-markedfacets-challenge-isjointframemap), [`MarkedFacets.Marked.EveryDimension.IsChoice`](VERIFY.md#def-markedfacets-marked-everydimension-ischoice), [`MarkedFacets.Marked.EveryDimension.IsFrameMap`](VERIFY.md#def-markedfacets-marked-everydimension-isframemap), [`MarkedFacets.Challenge.HomotopicToOneConstant`](VERIFY.md#def-markedfacets-challenge-homotopictooneconstant), [`MarkedFacets.Challenge.IsPairFrameMap`](VERIFY.md#def-markedfacets-challenge-ispairframemap), [`MarkedFacets.Challenge.MatrixHomotopicToOneConstant`](VERIFY.md#def-markedfacets-challenge-matrixhomotopictooneconstant).
+**Lean theorem** `MarkedFacets.Marked.CompactEveryDimension.compact_every_dimension` (file `MarkedFacets/CompactExactEveryDimension.lean`):
+
+```lean
+theorem MarkedFacets.Marked.CompactEveryDimension.compact_every_dimension {ν J : Type} [Fintype ν] [Fintype J] {V : J → Type}
+  [(j : J) → Fintype (V j)] {S : Set (ν → ℝ)} {L : (j : J) → Set (Set (V j))} (d : ℕ) [NeZero d] (hd : 4 ≤ d)
+  (hS : MarkedFacets.Challenge.IsBasic S) (ne : S.Nonempty) (co : IsCompact S) (J2 : 2 ≤ Fintype.card J)
+  {F : ↑S → (j : J) → V j → Fin (d + 1) → ℝ} (hF : MarkedFacets.Marked.EveryDimension.IsRegularFamily d L F) (j0 : J)
+  {l : J → ↑S → Fin (d + 1) → ℝ} {v : (j : J) → Fin d → V j}
+  (c : MarkedFacets.Marked.EveryDimension.IsChoice (MarkedFacets.Challenge.ContinuousFunctions ↑S) L F l v)
+  {A : J → ↑S → Matrix (Fin d) (Fin d) ℝ} (hA : MarkedFacets.Marked.EveryDimension.IsFrameMap F l v j0 A) :
+  (MarkedFacets.Marked.EveryDimension.IsRealized d F ↔
+      MarkedFacets.Marked.EveryDimension.HomotopicToOneConstant j0
+        (MarkedFacets.Challenge.ContinuousFunctions (↑unitInterval × ↑S)) A) ∧
+    (MarkedFacets.Marked.EveryDimension.HomotopicToOneConstant j0
+        (MarkedFacets.Challenge.ContinuousFunctions (↑unitInterval × ↑S)) A →
+      MarkedFacets.Marked.CompactEveryDimension.IsExactlyRealized d F)
+```
+
+```text
+'MarkedFacets.Marked.CompactEveryDimension.compact_every_dimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero d` (instance)
+  - `4 ≤ d` (named `hd`)
+  - `MarkedFacets.Challenge.IsBasic S` (named `hS`)
+  - `S.Nonempty` (named `ne`)
+  - `IsCompact S` (named `co`)
+  - `2 ≤ Fintype.card J` (named `J2`)
+  - `MarkedFacets.Marked.EveryDimension.IsRegularFamily d L F` (named `hF`)
+  - `MarkedFacets.Marked.EveryDimension.IsChoice (MarkedFacets.Challenge.ContinuousFunctions ↑S) L F l v` (named `c`)
+  - `MarkedFacets.Marked.EveryDimension.IsFrameMap F l v j0 A` (named `hA`)
+
+**Lean theorem** `MarkedFacets.Marked.CompactEveryDimension.exactly_four` (file `MarkedFacets/CompactExactEveryDimension.lean`):
+
+```lean
+theorem MarkedFacets.Marked.CompactEveryDimension.exactly_four {ν J : Type} {V : J → Type} {S : Set (ν → ℝ)}
+  {F : ↑S → (j : J) → V j → Fin 5 → ℝ} :
+  MarkedFacets.Marked.CompactEveryDimension.IsExactlyRealized 4 F ↔ MarkedFacets.Marked.IsExactlyRealized F
+```
+
+```text
+'MarkedFacets.Marked.CompactEveryDimension.exactly_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Definitions of the project:** [`MarkedFacets.Marked.EveryDimension.IsFacetList`](VERIFY.md#def-markedfacets-marked-everydimension-isfacetlist), [`MarkedFacets.Challenge.IsCorner`](VERIFY.md#def-markedfacets-challenge-iscorner), [`MarkedFacets.Challenge.IsTwoFace`](VERIFY.md#def-markedfacets-challenge-istwoface), [`MarkedFacets.Challenge.IsSemialgebraic`](VERIFY.md#def-markedfacets-challenge-issemialgebraic), [`MarkedFacets.Challenge.SemialgebraicFunctions`](VERIFY.md#def-markedfacets-challenge-semialgebraicfunctions), [`MarkedFacets.Marked.EveryDimension.HomotopicToOneConstant`](VERIFY.md#def-markedfacets-marked-everydimension-homotopictooneconstant), [`MarkedFacets.Challenge.ContinuousFunctions`](VERIFY.md#def-markedfacets-challenge-continuousfunctions), [`MarkedFacets.Challenge.SemialgebraicHomotopies`](VERIFY.md#def-markedfacets-challenge-semialgebraichomotopies), [`MarkedFacets.Marked.StepTwelve.TheoremHFour`](#def-markedfacets-marked-steptwelve-theoremhfour), [`MarkedFacets.Challenge.IsBasic`](VERIFY.md#def-markedfacets-challenge-isbasic), [`MarkedFacets.Challenge.IsRegularFamily`](VERIFY.md#def-markedfacets-challenge-isregularfamily), [`MarkedFacets.Challenge.IsRealized`](VERIFY.md#def-markedfacets-challenge-isrealized), [`MarkedFacets.Marked.EveryDimension.IsVertexFlag`](VERIFY.md#def-markedfacets-marked-everydimension-isvertexflag), [`MarkedFacets.Challenge.IsSystem`](VERIFY.md#def-markedfacets-challenge-issystem), [`MarkedFacets.Challenge.IsJointFrameMap`](VERIFY.md#def-markedfacets-challenge-isjointframemap), [`MarkedFacets.Marked.EveryDimension.IsChoice`](VERIFY.md#def-markedfacets-marked-everydimension-ischoice), [`MarkedFacets.Marked.EveryDimension.IsFrameMap`](VERIFY.md#def-markedfacets-marked-everydimension-isframemap), [`MarkedFacets.Challenge.HomotopicToOneConstant`](VERIFY.md#def-markedfacets-challenge-homotopictooneconstant), [`MarkedFacets.Challenge.IsPairFrameMap`](VERIFY.md#def-markedfacets-challenge-ispairframemap), [`MarkedFacets.Challenge.MatrixHomotopicToOneConstant`](VERIFY.md#def-markedfacets-challenge-matrixhomotopictooneconstant), [`MarkedFacets.Marked.EveryDimension.IsRegularFamily`](VERIFY.md#def-markedfacets-marked-everydimension-isregularfamily), [`MarkedFacets.Marked.EveryDimension.IsRealized`](VERIFY.md#def-markedfacets-marked-everydimension-isrealized), [`MarkedFacets.Marked.CompactEveryDimension.IsExactlyRealized`](VERIFY.md#def-markedfacets-marked-compacteverydimension-isexactlyrealized), [`MarkedFacets.Marked.IsExactlyRealized`](VERIFY.md#def-markedfacets-marked-isexactlyrealized).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
+- Version 1 had a shorter text here, without the three proofs. The verdicts of the reader below are for the text of version 1; the new text was not read against the Lean statements by a second reader.
+- "Without a model" in Theorem G (a) is `compact_every_dimension`, and `exactly_four` says that for `d = 4` it is the notion of Theorem G (a). Both are in `CompactExactEveryDimension.lean`; the entry of Theorem H has their statements.
+- For a compact `S` the proofs of `contains_F` and `contains_G_a` use Step 8.d and Theorem H without its last sentence; the print uses the last sentence of Theorem H.
 - Reader, `StepTwelveContains.lean`: `corner_flag`, `contains_E` and `contraction_realized` SAME. `contains_F`, `contains_G_a` and `contains_G_b` SAME for the theorem each one names; together the last two cover Theorem G, without the words "without a model". `semialgebraic_homotopy` SAME for compact S; the closed case is Step 8.d, which has its own entry.
 - Reader: the five theorems of `StepTwelveFour.lean` are WEAKER, each alone and together: they compare the maps of corners and of vertex flags, for one facet list and for two facets. The words that they leave out are in `StepTwelveContains.lean`.
-- The sentence on corners: `corner_flag` (with the flag) and `corner_is_vertex_flag`. "Contains": `contains_E`, `contains_F`, `contains_G_a` and `contains_G_b` deduce the four statements of `Challenge.lean` from the statement of Theorem H for `d = 4` (`TheoremHFour`; `theorem_H_four` says that it is `joint_every_dimension` with `d = 4`). Step 8.d for lists of matrices: `semialgebraic_homotopy`. The last sentence: `contraction_realized`.
+- The sentence on corners: `corner_flag` (with the flag) and `corner_is_vertex_flag`. The proofs of the three theorems: `contains_E`, `contains_F`, `contains_G_a` and `contains_G_b` deduce the four statements of `Challenge.lean` from the statement of Theorem H for `d = 4` (`TheoremHFour`; `theorem_H_four` says that it is `joint_every_dimension` with `d = 4`). Step 8.d for lists of matrices: `semialgebraic_homotopy`. The part of the proof of (b) on a contraction: `contraction_realized`.
 - `Theorem_G_a` of `Challenge.lean` has the word "realized" with a model of `S`; "without a model" is the last sentence of Theorem H, `compact_every_dimension` in the entry of that theorem, and `exactly_four` says that for `d = 4` it has the meaning of Theorem G(a). `TheoremHFour` does not have this sentence.
 - `corner_flag`: A is the 2-face `Z`. `L` is the list of the vertex sets of the faces of F_j, so "a < ab < A < F_j" are the four members of `L` with three proper inclusions, and the last three clauses say that a, b, c', d' is a vertex flag for this flag.
 - `semialgebraic_homotopy`: S is a compact semialgebraic set, and A is any list of semialgebraic maps. The constant can be another one, as in Step 8.d. For S that is not compact, Step 8.d uses a published theorem; this case is not here, and Theorems E, F and G do not need it.
 - `contraction_realized`: d = 4, with the statement of Theorem H for d = 4 as the hypothesis. `c` is a continuous map [0,1] × S → S with semialgebraic graph, c(0, y) = y₀ and c(1, y) = y. No condition says that F is bounded. "Realized" is the word of Theorem H (a model of S is allowed).
 - `corners_iff_vertex_flags`: `S` is any semialgebraic set and `F` any tame family of systems of facets of 4-polytopes, realized or not, regular or not. `A` is a joint frame map for any tame forms and corners in the words of Theorems E and G (`IsJointFrameMap`), `A'` for any other tame forms and any vertex flags in the words of Theorem H. The two forms of "homotopic to one constant" are those of the two statement files.
 - `pairs_iff_vertex_flags`: `M` is the frame map of the pair in the words of Theorem F, for any tame forms and corners; `A'` is the joint frame map in the words of Theorem H, for any other tame forms and any vertex flags, with the first facet `0`. `S` is any semialgebraic set and `F` any tame family of systems of two facets, realized or not.
+
+### sentence after Step 12.b and text of Section 8.4 (families that are only continuous)
+
+**Informal statement** (printed text):
+
+Printed text (the sentences after Step 12.b, and the text of Section 8.4):
+
+> The proofs of Steps 12.a and 12.b use only that the data are continuous in $y$, and no property of $S$. So they also hold for a family $X_y$ over any topological space whose vertex vectors are only continuous in $y$, with continuous forms $\ell_j$: then the joint frame map is homotopic to one constant.
+>
+> *Families with one lattice.* Let $X_y$ be a family of $4$-polytopes with one face lattice, over any topological space, with vertex vectors that are continuous in $y$, and let $F_1,\dots,F_m$, $m\ge2$, be pairwise disjoint facets of the $X_y$. Then their joint frame map is homotopic to one constant. This is proved in Section 12.1 for every dimension $d\ge4$: in Step 12.b the centres of the facets move, together with their frames, along the boundary of the polytope to one small region. Version 1 had here a separate proof for $d=4$, in Steps 8.e to 8.g; these letters are not used again.
+
+**Status:** proved.
+
+**Lean theorem** `MarkedFacets.Marked.StepTwelve.walk_continuous` (file `MarkedFacets/WalkContinuous.lean`):
+
+```lean
+theorem MarkedFacets.Marked.StepTwelve.walk_continuous {J : Type} [Fintype J] {V : J → Type} [(j : J) → Fintype (V j)] (d : ℕ)
+  [NeZero d] (hd : 4 ≤ d) {S : Type} [TopologicalSpace S] (J2 : 2 ≤ Fintype.card J) {U : Type} [Fintype U]
+  {P : Set (Set U)} {e : (j : J) → V j → U} {x : S → U → Fin (d + 1) → ℝ}
+  (tx : ∀ (u : U) (a : Fin (d + 1)), Continuous fun (y : S) ↦ x y u a)
+  (hx : ∀ (y : S), MarkedFacets.Marked.StepTwelve.IsPolytopeList d P (x y))
+  (he : MarkedFacets.Marked.StepTwelve.AreDisjointFacets P e) {F : S → (j : J) → V j → Fin (d + 1) → ℝ}
+  (tF : ∀ (j : J) (v : V j) (a : Fin (d + 1)), Continuous fun (y : S) ↦ F y j v a) {c : S → (j : J) → V j → ℝ}
+  (hF : ∀ (y : S) (j : J) (v : V j), 0 < c y j v ∧ F y j v = c y j v • x y (e j v)) {l : J → S → Fin (d + 1) → ℝ}
+  {v : (j : J) → Fin d → V j}
+  (ch :
+    MarkedFacets.Marked.EveryDimension.IsChoice (MarkedFacets.Challenge.ContinuousFunctions S)
+      (fun (j : J) ↦ MarkedFacets.Marked.StepTwelve.facesOf P (e j)) F l v)
+  {j0 : J} {A : J → S → Matrix (Fin d) (Fin d) ℝ} (hA : MarkedFacets.Marked.EveryDimension.IsFrameMap F l v j0 A) :
+  MarkedFacets.Marked.EveryDimension.HomotopicToOneConstant j0
+    (MarkedFacets.Challenge.ContinuousFunctions (↑unitInterval × S)) A
+```
+
+```text
+'MarkedFacets.Marked.StepTwelve.walk_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NeZero d` (instance)
+  - `4 ≤ d` (named `hd`)
+  - `2 ≤ Fintype.card J` (named `J2`)
+  - `∀ (u : U) (a : Fin (d + 1)), Continuous fun (y : S) ↦ x y u a` (named `tx`)
+  - `∀ (y : S), MarkedFacets.Marked.StepTwelve.IsPolytopeList d P (x y)` (named `hx`)
+  - `MarkedFacets.Marked.StepTwelve.AreDisjointFacets P e` (named `he`)
+  - `∀ (j : J) (v : V j) (a : Fin (d + 1)), Continuous fun (y : S) ↦ F y j v a` (named `tF`)
+  - `∀ (y : S) (j : J) (v : V j), 0 < c y j v ∧ F y j v = c y j v • x y (e j v)` (named `hF`)
+  - `MarkedFacets.Marked.EveryDimension.IsChoice (MarkedFacets.Challenge.ContinuousFunctions S) (fun (j : J) ↦ MarkedFacets.Marked.StepTwelve.facesOf P (e j)) F l v` (named `ch`)
+  - `MarkedFacets.Marked.EveryDimension.IsFrameMap F l v j0 A` (named `hA`)
+
+**Lean theorem** `MarkedFacets.disjoint_facets` (file `MarkedFacets/Statements.lean`):
+
+```lean
+theorem MarkedFacets.disjoint_facets {S U J : Type} [Fintype U] [Fintype J] {V : J → Type} [(j : J) → Fintype (V j)]
+  [TopologicalSpace S] {x : S → U → PT4.Dm.EV 5} (X : PL.M5.Fam {f : S → ℝ | Continuous f} x)
+  (J2 : 2 ≤ Fintype.card J) (j0 : J) {e : (j : J) → V j → U} (ie : ∀ (j : J), Function.Injective (e j))
+  (hd : ∀ (i j : J), i ≠ j → ∀ (v : V i) (v' : V j), e i v ≠ e j v') (h : ∀ (y : S) (j : J), PL.M5.Fct (x y) (e j))
+  {L : (j : J) → Set (Set (V j))} (hL : ∀ (y : S) (j : J) (Z : Set (V j)), Z ∈ L j ↔ PT4.GConv.Vf (x y) (e j '' Z))
+  {l : J → S → PT4.Dm.EV 5} (lc : ∀ (j : J), Continuous (l j))
+  (P : ∀ (y : S), PT4.Mf.PosM (fun (j : J) (v : V j) ↦ x y (e j v)) fun (j : J) ↦ l j y) {a b c d : (j : J) → V j}
+  {B B' : (j : J) → PT4.Jl.Ft (L j)}
+  (C : ∀ (j : J), PT4.Jl.Cor (fun (f : PT4.Jl.Ft (L j)) (v : V j) ↦ v ∈ ↑f) (a j) (b j) (c j) (d j) (B j) (B' j)) :
+  (∃! A : J → S → PT4.Mf.M4,
+      PL.M5.IsOm (PL.M5.stdD l (fun (y : S) (j : J) (v : V j) ↦ x y (e j v)) a b c d)
+          (fun (y : S) (j : J) (v : V j) ↦ x y (e j v)) j0 A ∧
+        PT4.Mf.NullW j0 {f : ↑unitInterval × S → ℝ | Continuous f} A) ∧
+    ∀ (D : PL.M5.Dat S J V) (A : J → S → PT4.Mf.M4),
+      PL.M5.IsCh {f : S → ℝ | Continuous f} L (fun (y : S) (j : J) (v : V j) ↦ x y (e j v)) D →
+        PL.M5.IsOm D (fun (y : S) (j : J) (v : V j) ↦ x y (e j v)) j0 A →
+          PT4.Mf.NullW j0 {f : ↑unitInterval × S → ℝ | Continuous f} A
+```
+
+```text
+'MarkedFacets.disjoint_facets' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PL.M5.Fam {f : S → ℝ | Continuous f} x` (named `X`)
+  - `2 ≤ Fintype.card J` (named `J2`)
+  - `∀ (j : J), Function.Injective (e j)` (named `ie`)
+  - `∀ (i j : J), i ≠ j → ∀ (v : V i) (v' : V j), e i v ≠ e j v'` (named `hd`)
+  - `∀ (y : S) (j : J), PL.M5.Fct (x y) (e j)` (named `h`)
+  - `∀ (y : S) (j : J) (Z : Set (V j)), Z ∈ L j ↔ PT4.GConv.Vf (x y) (e j '' Z)` (named `hL`)
+  - `∀ (j : J), Continuous (l j)` (named `lc`)
+  - `∀ (y : S), PT4.Mf.PosM (fun (j : J) (v : V j) ↦ x y (e j v)) fun (j : J) ↦ l j y` (named `P`)
+  - `∀ (j : J), PT4.Jl.Cor (fun (f : PT4.Jl.Ft (L j)) (v : V j) ↦ v ∈ ↑f) (a j) (b j) (c j) (d j) (B j) (B' j)` (named `C`)
+
+**Definitions of the project:** [`MarkedFacets.Marked.StepTwelve.IsPolytopeList`](#def-markedfacets-marked-steptwelve-ispolytopelist), [`MarkedFacets.Marked.StepTwelve.AreDisjointFacets`](#def-markedfacets-marked-steptwelve-aredisjointfacets), [`MarkedFacets.Marked.EveryDimension.IsChoice`](VERIFY.md#def-markedfacets-marked-everydimension-ischoice), [`MarkedFacets.Challenge.ContinuousFunctions`](VERIFY.md#def-markedfacets-challenge-continuousfunctions), [`MarkedFacets.Marked.StepTwelve.facesOf`](#def-markedfacets-marked-steptwelve-facesof), [`MarkedFacets.Marked.EveryDimension.IsFrameMap`](VERIFY.md#def-markedfacets-marked-everydimension-isframemap), [`MarkedFacets.Marked.EveryDimension.HomotopicToOneConstant`](VERIFY.md#def-markedfacets-marked-everydimension-homotopictooneconstant), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PL.M5.Fam`](#def-pl-m5-fam), [`PL.M5.Fct`](#def-pl-m5-fct), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4.Mf.PosM`](#def-pt4-mf-posm), [`PT4.Jl.Ft`](#def-pt4-jl-ft), [`PT4.Jl.Cor`](#def-pt4-jl-cor), [`PT4.Mf.M4`](#def-pt4-mf-m4), [`PL.M5.IsOm`](#def-pl-m5-isom), [`PL.M5.stdD`](#def-pl-m5-stdd), [`PT4.Mf.NullW`](#def-pt4-mf-nullw), [`PL.M5.Dat`](#def-pl-m5-dat), [`PL.M5.IsCh`](#def-pl-m5-isch).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- `walk_continuous` has every `d ≥ 4` and any topological space `S`. The vertex vectors `x y` are continuous in `y`, with one face list `P`. The vectors of the marked facets are continuous positive multiples of the vertex vectors. The conclusion holds for each choice of continuous forms and of vertex flags. The homotopy is in `W_m`.
+- `disjoint_facets` is the theorem for `d = 4` of version 1 (Step 8.g). Its statement is in the entry of that step. It has the corners of Section 8.2 in place of the vertex flags.
+- The part of the first sentence that speaks of the printed proofs is not a statement in Lean.
+- No second reader has read `walk_continuous`.
 
 ### text of the section "Open questions and further directions" (over a compact set no model is needed)
 
@@ -11259,9 +11582,9 @@ theorem MarkedFacets.Marked.EveryDimension.which_lists_every_dimension {J : Type
 
 **Informal statement** (printed text):
 
-> Here the frame map is made with semialgebraic forms $\ell_j$, for example with the regular ones of Step 2.d, and with any choice of the corners; by Steps 2.b and 8.d, which are proved later, the last sentence of the theorem then holds for each $S$.
+> In this theorem the frame map is made with semialgebraic forms $\ell_j$, for example with the regular ones of Step 2.d, and with any choice of the corners. By Steps 2.b and 8.d, which are proved later, the last sentence of the theorem then holds for each $S$.
 
-**Status:** proved.
+**Status:** proved relative to a cited hypothesis.
 
 **Assumption of this entry** (from `CLAIMS.tsv`): Bochnak, Coste and Roy, Real Algebraic Geometry (1998), Corollary 9.3.7 with Proposition 5.2.3, as the named hypothesis BCR937
 
@@ -11812,10 +12135,33 @@ theorem PT4.GConv.classes {V : Type} [Finite V] {d : ℕ} {v : V → Fin d → �
   - `PT4.GConv.SpanForest T (PT4.GConv.graph v)` (named `hT`)
   - `PT4.GConv.IsChart v Set.univ z` (named `hz`)
 
-**Definitions of the project:** [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.GConv.SpanForest`](#def-pt4-gconv-spanforest), [`PT4.GConv.graph`](#def-pt4-gconv-graph), [`PT4.GConv.Pos`](#def-pt4-gconv-pos), [`MarkedFacets.Remarks.Scaled`](#def-markedfacets-remarks-scaled), [`MarkedFacets.Remarks.OneOn`](#def-markedfacets-remarks-oneon), [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PU6.IsPolytope`](#def-pu6-ispolytope), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.GConv.NF`](#def-pt4-gconv-nf), [`PT4.GConv.IsSlack`](#def-pt4-gconv-isslack), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.coord`](#def-pt4-g-coord), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Basic`](#def-pt4-g-basic), [`PT4.GConv.Expo`](#def-pt4-gconv-expo), [`PT4.GConv.nrm`](#def-pt4-gconv-nrm), [`PT4.GConv.IsChart`](#def-pt4-gconv-ischart), [`PT4.GConv.ch`](#def-pt4-gconv-ch), [`PT4.G.Over`](#def-pt4-g-over), [`PT4.G.Homeo`](#def-pt4-g-homeo), [`PT4.G.Biregular`](#def-pt4-g-biregular).
+**Lean theorem** `MarkedFacets.Remarks.slack_homeo` (file `MarkedFacets/SlackShapeSpace.lean`):
+
+```lean
+theorem MarkedFacets.Remarks.slack_homeo {V : Type} [Finite V] {d : ℕ} {v : V → Fin d → ℝ}
+  (hv : MarkedFacets.Challenge.IsPolytope v) {T : SimpleGraph (V ⊕ PT4.GConv.Fac v)}
+  (hT : PT4.GConv.SpanForest T (PT4.GConv.graph v)) :
+  ∃ (Φ : MarkedFacets.Challenge.ShapeSpace v ≃ₜ ↑(PT4.GConv.NF v T)),
+    MarkedFacets.Challenge.IsBiregular Φ ∧
+      ∀ (w : MarkedFacets.Challenge.Realization v) (M : ↑(PT4.GConv.NF v T)),
+        Φ (MarkedFacets.Challenge.classOf w) = M ↔ PT4.GConv.IsSlack ↑w ↑M
+```
+
+```text
+'MarkedFacets.Remarks.slack_homeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Finite V` (instance)
+  - `MarkedFacets.Challenge.IsPolytope v` (named `hv`)
+  - `PT4.GConv.SpanForest T (PT4.GConv.graph v)` (named `hT`)
+
+**Definitions of the project:** [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.SpanForest`](VERIFY.md#def-pt4-gconv-spanforest), [`PT4.GConv.graph`](VERIFY.md#def-pt4-gconv-graph), [`PT4.GConv.Pos`](VERIFY.md#def-pt4-gconv-pos), [`MarkedFacets.Remarks.Scaled`](#def-markedfacets-remarks-scaled), [`MarkedFacets.Remarks.OneOn`](#def-markedfacets-remarks-oneon), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.GConv.NF`](VERIFY.md#def-pt4-gconv-nf), [`PT4.GConv.IsSlack`](#def-pt4-gconv-isslack), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.coord`](#def-pt4-g-coord), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Basic`](#def-pt4-g-basic), [`PT4.GConv.Expo`](#def-pt4-gconv-expo), [`PT4.GConv.nrm`](#def-pt4-gconv-nrm), [`PT4.GConv.IsChart`](#def-pt4-gconv-ischart), [`PT4.GConv.ch`](#def-pt4-gconv-ch), [`PT4.G.Over`](#def-pt4-g-over), [`PT4.G.Homeo`](#def-pt4-g-homeo), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`MarkedFacets.Challenge.IsPolytope`](VERIFY.md#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.ShapeSpace`](VERIFY.md#def-markedfacets-challenge-shapespace), [`MarkedFacets.Challenge.instTopologicalSpaceShapeSpace`](VERIFY.md#def-markedfacets-challenge-insttopologicalspaceshapespace), [`MarkedFacets.Challenge.IsBiregular`](VERIFY.md#def-markedfacets-challenge-isbiregular), [`MarkedFacets.Challenge.Realization`](VERIFY.md#def-markedfacets-challenge-realization), [`MarkedFacets.Challenge.classOf`](VERIFY.md#def-markedfacets-challenge-classof), [`MarkedFacets.Challenge.IsCombIso`](VERIFY.md#def-markedfacets-challenge-iscombiso).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
+- `slack_homeo` puts the end of the proof of Section 3 in one statement: the shape space with its quotient topology is homeomorphic to the set `S` of the normalized slack matrices, by a map that is regular in both directions and takes the class of `w` to the normalized slack matrix of `w`. It has no hypothesis on `d` facets with a chart. No second reader has read it.
 - Reader: `one_normalized_matrix`, `tree_meets_vertices`, `root_factor` SAME. `path_exists` STRONGER: the path exists, and it is the only one. `normalized_entry` SAME: the printed quotient, for each walk in the forest. `normalized_map` STRONGER: `m(w)` is regular on `Real(P)`, `S` is basic by the minors of size `d+2`, and `S` is not empty; also the classes correspond one to one to the points of `S`.
 - No theorem of `NormalizedMatrix.lean` assumes exponents for the forest or `d` facets with a chart. The forest `T` is any spanning forest, and `exists_forest` gives one.
 - `Pos v M` says that `M` is 0 at the incidences and positive elsewhere, `Scaled M N` that `N` arises from `M` by positive scaling of rows and columns, and `OneOn T N` that `N` has the entry 1 at all edges of `T`. `NF v T` is the set `S`, and `IsSlack w M` says that `M` is in the class of the matrices of `w`. In `normalized_entry` the vertices `2i` and `2i+1` of the walk are `a_i` and `g_i`.
@@ -11873,7 +12219,7 @@ theorem PL4F.bOnly (d : ℕ) : PL4F.BOnly d
 >
 > $$T(\vartheta)=\{z\ge0,\ \langle a^r,z\rangle\ge\vartheta^r\text{ for all }r\}.\qquad (4.2)$$
 >
-> There is a number $\kappa_0\in(0,1)$ such that for $\vartheta$ near $[1,1+4\kappa_0]^R$ the polyhedron $T(\vartheta)$ is simple, with the same sets of tight inequalities at its vertices as $T$; and this stays true for vectors near the $a^r$. If some $a^r$ is tight at $z\in T(\vartheta)$, then
+> There is a number $\kappa_0\in(0,1)$ such that for $\vartheta$ near $[1,1+4\kappa_0]^R$ the polyhedron $T(\vartheta)$ is simple, with the same sets of tight inequalities at its vertices as $T$; and this stays true for vectors near the $a^r$. [...] If some $a^r$ is tight at $z\in T(\vartheta)$, then
 >
 > $$z_s\le\beta\ \ (s=1,\dots,D),\qquad \beta:=\frac{1+5\kappa_0}{\text{smallest entry of the }a^r}.\qquad (4.3)$$
 >
@@ -12119,7 +12465,7 @@ theorem MarkedFacets.Remarks.crossRatio_invariant {D : ℕ} {H H' : Fin D → PT
   - `∀ (s : Fin D) (y : PT4.Dm.EV (D + 2)), H' s ⬝ᵥ g y = l s * H s ⬝ᵥ y` (named `hH`)
   - `∀ (i : Fin 4) (y : PT4.Dm.EV (D + 2)), e' i ⬝ᵥ g y = c i * e i ⬝ᵥ y` (named `he`)
 
-**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PU6.IsPolytope`](#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.Faces`](#def-plm3-faces), [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PLM3.Gluing`](#def-plm3-gluing), [`PT4.Dm.Prm.em`](#def-pt4-dm-prm-em), [`PLM3.JAt`](#def-plm3-jat), [`PT4.Pa.Tb`](#def-pt4-pa-tb), [`PT4.Fdm.rrR`](#def-pt4-fdm-rrr), [`PT4.Fdm.zfR`](#def-pt4-fdm-zfr), [`PT4.Du.Eqv`](#def-pt4-du-eqv), [`PT4.Dm.XV`](#def-pt4-dm-xv), [`MarkedFacets.Remarks.crossRatio`](#def-markedfacets-remarks-crossratio), [`PLM3.eta`](#def-plm3-eta), [`PLM3.EdgeForms`](#def-plm3-edgeforms), [`PLM3.cut`](#def-plm3-cut).
+**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.Faces`](#def-plm3-faces), [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PLM3.Gluing`](#def-plm3-gluing), [`PT4.Dm.Prm.em`](#def-pt4-dm-prm-em), [`PLM3.JAt`](#def-plm3-jat), [`PT4.Pa.Tb`](#def-pt4-pa-tb), [`PT4.Fdm.rrR`](#def-pt4-fdm-rrr), [`PT4.Fdm.zfR`](#def-pt4-fdm-zfr), [`PT4.Du.Eqv`](#def-pt4-du-eqv), [`PT4.Dm.XV`](#def-pt4-dm-xv), [`MarkedFacets.Remarks.crossRatio`](#def-markedfacets-remarks-crossratio), [`PLM3.eta`](#def-plm3-eta), [`PLM3.EdgeForms`](#def-plm3-edgeforms), [`PLM3.cut`](#def-plm3-cut).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -12135,7 +12481,7 @@ theorem MarkedFacets.Remarks.crossRatio_invariant {D : ℕ} {H H' : Fin D → PT
 
 > We show that $\mathcal M(P)$ is connected for $d\le3$. For $d=1$ it is one point. For $d=2$ the convex $n$-gons with vertices in a given cyclic order and orientation form a connected set, and a reflection exchanges the two orientations. For $d=3$ take a vertex $a$ of $P$, two vertices $b,c$ that are joined to $a$ by edges of one $2$-face, and a vertex $b'$ outside this $2$-face. These four points are affinely independent in every realization. So every realization is affinely equivalent to one in which they are four fixed points, and $\mathcal M(P)$ is a continuous image of the space of these realizations. This is the realization space with a fixed affine basis in [Richter-Gebert and Ziegler, Definition 2]. By the work of Steinitz it is an open ball [...]. So $\mathcal M(P)$ is connected.
 
-**Status:** proved.
+**Status:** proved relative to a cited hypothesis.
 
 **Assumption of this entry** (from `CLAIMS.tsv`): for d = 3: the realization space of a 3-polytope with a fixed affine basis is an open ball; Richter-Gebert and Ziegler, Realization spaces of 4-polytopes are universal, Bull. Amer. Math. Soc. 32 (1995), Definition 2 and Section 2, first consequence of Steinitz's Theorem; Steinitz and Rademacher (1934); as the named hypothesis SteinitzOpenBall. For d ≤ 2: none
 
@@ -12376,7 +12722,7 @@ theorem MarkedFacets.Remarks.prisms_are_a_carrier {σ : Type} [Fintype σ] {E0 H
   - `∀ (g : PLM3.Facets (F y0)), PT4.Fdm.RegF E0 H0 fun (y : ↑(PT4.Ari.Basic E0 H0)) ↦ n y g` (named `nr`)
   - `∀ (y : ↑(PT4.Ari.Basic E0 H0)) (g : PLM3.Facets (F y0)) (i : O), 0 ≤ (n y g) (1, F y i) ∧ ((n y g) (1, F y i) = 0 ↔ i ∈ ↑g)` (named `hn`)
 
-**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PU6.IsPolytope`](#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.Small`](#def-plm3-small), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.PrismAt`](#def-plm3-prismat), [`PaperM.Car.Carrier`](#def-paperm-car-carrier), [`MarkedFacets.Remarks.prismPoints`](#def-markedfacets-remarks-prismpoints).
+**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.Small`](#def-plm3-small), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.PrismAt`](#def-plm3-prismat), [`PaperM.Car.Carrier`](#def-paperm-car-carrier), [`MarkedFacets.Remarks.prismPoints`](#def-markedfacets-remarks-prismpoints).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -12419,7 +12765,7 @@ theorem MarkedFacets.Remarks.one_facet_top {s : Type} {E H : Finset (MvPolynomia
   - `∀ (y : ↑(PT4.Ari.Basic E H)), PT4Fin.IsFacet (X y) V0` (named `h0`)
   - `∀ (y : ↑(PT4.Ari.Basic E H)), ∀ v ∈ V0, Nat.card { F : Set W // PT4Fin.IsFacet (X y) F ∧ v ∈ F } = D + 1` (named `p1`)
 
-**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PU6.IsPolytope`](#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`MarkedFacets.Remarks.IsRidge`](#def-markedfacets-remarks-isridge), [`PaperM.Car.Eg`](#def-paperm-car-eg).
+**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`MarkedFacets.Remarks.IsRidge`](#def-markedfacets-remarks-isridge), [`PaperM.Car.Eg`](#def-paperm-car-eg).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -12720,7 +13066,7 @@ theorem PT4.Jm.modelEx : PT4.Jc.ModelEx
 
 > Chen and Padrol conjectured that for each $d>3$ there are $d$-polytopes that are not $(0,d-1)$-scribable [Chen and Padrol, Conjecture 8.1]. Part (ii) of the next corollary proves the conjecture in the strong sense.
 >
-> In the strong sense an $(i,j)$-scribable polytope is $(0,d-1)$-scribable, for all $0\le i\le j\le d-1$ [Chen and Padrol, Lemma 3.12(i)]. So the polytope in (ii) is not $(i,j)$-scribable for any $i\le j$. In particular it has no realization with all vertices on a sphere, and none with all facets tangent to a sphere. For odd $d\ge5$ the case $i=1$, $j=d-1$ is contained in another conjecture of Chen and Padrol [Chen and Padrol, Conjecture 8.2].
+> In the strong sense an $(i,j)$-scribable polytope is $(0,d-1)$-scribable, for all $0\le i\le j\le d-1$ [Chen and Padrol, Lemma 3.12(i)]. So the polytope in (ii) is not $(i,j)$-scribable for any $i\le j$. In particular it has no realization with all vertices on a sphere, and none with all facets tangent to a sphere. The case $i=1$, $j=d-1$ proves another conjecture of Chen and Padrol, in the strong sense, for each odd $d\ge5$. They state it for each odd $d\ge3$ [Chen and Padrol, Conjecture 8.2], and the case $d=3$ is not covered here.
 
 **Status:** proved.
 
@@ -12879,7 +13225,7 @@ theorem MarkedFacets.Remarks.regular_position_forms {ν J : Type} {S : Set (ν �
 
 - `regular_position_forms` is stronger than the print: `S` is any set, not only a basic one. There are at least two facets.
 
-### text of Section 10 (continuous slabs over a compact set)
+### text of Section 10 (continuous slabs over a compact set) (version 1 only)
 
 **Informal statement** (printed text):
 
@@ -13094,7 +13440,7 @@ theorem MarkedFacets.Remarks.null_homotopic_changes_continuous {S : Type} [Topol
   - `Nonempty S` (instance)
   - `PT4.Jf.NullG {g : ↑unitInterval × S → ℝ | Continuous g} A` (named `N`)
 
-**Definitions of the project:** [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PaperM.Body`](#def-paperm-body), [`MarkedFacets.Remarks.Cont`](#def-markedfacets-remarks-cont), [`PU6.IsPolytope`](#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PaperM.Rel`](#def-paperm-rel), [`PT4.Jf.M3`](#def-pt4-jf-m3), [`PaperM.IsSlab`](#def-paperm-isslab), [`PaperM.IsUnion`](#def-paperm-isunion), [`PaperM.tet`](#def-paperm-tet), [`PaperM.cube`](#def-paperm-cube), [`PT4.Jf.NullG`](#def-pt4-jf-nullg).
+**Definitions of the project:** [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PaperM.Body`](#def-paperm-body), [`MarkedFacets.Remarks.Cont`](#def-markedfacets-remarks-cont), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PaperM.Rel`](#def-paperm-rel), [`PT4.Jf.M3`](#def-pt4-jf-m3), [`PaperM.IsSlab`](#def-paperm-isslab), [`PaperM.IsUnion`](#def-paperm-isunion), [`PaperM.tet`](#def-paperm-tet), [`PaperM.cube`](#def-paperm-cube), [`PT4.Jf.NullG`](#def-pt4-jf-nullg).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -13103,7 +13449,7 @@ theorem MarkedFacets.Remarks.null_homotopic_changes_continuous {S : Type} [Topol
 - In Step 9.d the constant polytopes have real algebraic vertices, as printed there.
 - The first printed sentence is the reason for the second one. It has no theorem of its own.
 
-### text of Section 10.1 (frusta)
+### text of Section 10.1 (frusta) (version 1 only)
 
 **Informal statement** (printed text):
 
@@ -13152,7 +13498,7 @@ theorem MarkedFacets.Remarks.frustum_slab {A : Type} {n : ℕ} {η : ℝ} {D : A
 - Lean is stronger: every dimension `n`, not only three. The printed reason, one outer normal for both ends, is not in the statement.
 - The vertices are products of `η` and the coordinates of `D`. That they are regular if these are regular is not a clause of the statement.
 
-### text of Section 10 (fine subdivisions)
+### text of Section 10 (fine subdivisions) (version 1 only)
 
 **Informal statement** (printed text):
 
@@ -13363,7 +13709,7 @@ theorem MarkedFacets.Remarks.Collar.small_cones {E : Type} [NormedAddCommGroup E
   - `∀ A ∈ 𝒯, ∀ B ⊆ A, B ∈ 𝒯` (named `dn`)
   - `∀ (y : S), ∀ τ ∈ 𝒯, LinearIndependent ℝ fun (i : ↥τ) ↦ P y ↑i` (named `li`)
 
-**Definitions of the project:** [`MarkedFacets.Remarks.Collar.IsComplex`](#def-markedfacets-remarks-collar-iscomplex), [`MarkedFacets.Remarks.Collar.Division`](#def-markedfacets-remarks-collar-division), [`MarkedFacets.Remarks.Collar.Pulled`](#def-markedfacets-remarks-collar-pulled), [`MarkedFacets.Remarks.Collar.PolyFaces`](#def-markedfacets-remarks-collar-polyfaces), [`MarkedFacets.Remarks.Collar.Pull`](#def-markedfacets-remarks-collar-pull), [`MarkedFacets.Remarks.Collar.IsFan`](#def-markedfacets-remarks-collar-isfan), [`MarkedFacets.Remarks.Collar.Faces`](#def-markedfacets-remarks-collar-faces), [`MarkedFacets.Remarks.Collar.supp`](#def-markedfacets-remarks-collar-supp), [`MarkedFacets.Remarks.Collar.coneOf`](#def-markedfacets-remarks-collar-coneof), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists), [`MarkedFacets.Remarks.Collar.instFintypeLists`](#def-markedfacets-remarks-collar-instfintypelists), [`MarkedFacets.Remarks.Collar.place`](#def-markedfacets-remarks-collar-place), [`MarkedFacets.Remarks.Collar.Edge`](#def-markedfacets-remarks-collar-edge), [`MarkedFacets.Remarks.Collar.Lists.car`](#def-markedfacets-remarks-collar-lists-car), [`PL.M6.Secant.Small`](#def-pl-m6-secant-small).
+**Definitions of the project:** [`MarkedFacets.Remarks.Collar.IsComplex`](#def-markedfacets-remarks-collar-iscomplex), [`MarkedFacets.Remarks.Collar.Division`](#def-markedfacets-remarks-collar-division), [`MarkedFacets.Remarks.Collar.Pulled`](#def-markedfacets-remarks-collar-pulled), [`MarkedFacets.Remarks.Collar.PolyFaces`](#def-markedfacets-remarks-collar-polyfaces), [`MarkedFacets.Remarks.Collar.Pull`](#def-markedfacets-remarks-collar-pull), [`MarkedFacets.Remarks.Collar.IsFan`](#def-markedfacets-remarks-collar-isfan), [`MarkedFacets.Remarks.Collar.Faces`](#def-markedfacets-remarks-collar-faces-2), [`MarkedFacets.Remarks.Collar.supp`](#def-markedfacets-remarks-collar-supp), [`MarkedFacets.Remarks.Collar.coneOf`](#def-markedfacets-remarks-collar-coneof), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists), [`MarkedFacets.Remarks.Collar.instFintypeLists`](#def-markedfacets-remarks-collar-instfintypelists), [`MarkedFacets.Remarks.Collar.place`](#def-markedfacets-remarks-collar-place), [`MarkedFacets.Remarks.Collar.Edge`](#def-markedfacets-remarks-collar-edge), [`MarkedFacets.Remarks.Collar.Lists.car`](#def-markedfacets-remarks-collar-lists-car), [`PL.M6.Secant.Small`](#def-pl-m6-secant-small).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -13374,11 +13720,11 @@ theorem MarkedFacets.Remarks.Collar.small_cones {E : Type} [NormedAddCommGroup E
 - The sentence on the generators of a fan is a definition.
 - Reader, against the printed text: `edgewise_division` WEAKER: not the number of the simplices and not that they have finitely many shapes. `edge_count_three` and `finitely_many_shapes` have the rest.
 
-### text of Section 10 (the rule for the collars)
+### text of Section 10 (the rule for the collars) (version 1 only)
 
 **Informal statement** (printed text):
 
-> *Collars.* Let a cell $C_j$ of our fans be the cone over a $3$-polytope $K$ that has triangles as $2$-faces and an interior point $c$. Let the cells that meet $K$ in a $2$-face fill the homothetic collar between $K$ and $c+(1+\varrho)(K-c)$, $\varrho(y)>0$, with one frustum over each $2$-face. We want to subdivide finely without dividing $K$. Let $\varrho_0>0$ be a constant smaller than all $\varrho(y)$, and cut the collar at $1+\varrho_0$. Divide the outer frusta into simplices by the order of the names, and take the edgewise subdivision outside the thin collar. 
+> *Collars.* [...] Let a cell $C_j$ of our fans be the cone over a $3$-polytope $K$ that has triangles as $2$-faces and an interior point $c$. Let the cells that meet $K$ in a $2$-face fill the homothetic collar between $K$ and $c+(1+\varrho)(K-c)$, $\varrho(y)>0$, with one frustum over each $2$-face. We want to subdivide finely without dividing $K$. Let $\varrho_0>0$ be a constant smaller than all $\varrho(y)$, and cut the collar at $1+\varrho_0$. Divide the outer frusta into simplices by the order of the names, and take the edgewise subdivision outside the thin collar. 
 >
 > The thin collar lies between $K$ and the divided part. So its division must leave $K$ whole and must agree with the division outside. We proceed in two steps, first for its sides and then for its frusta. The side $e\times[1,1+\varrho_0]$ over an edge $e$ has a top edge that is already divided. We divide this side from the first vertex of $e$. Then we divide each thin frustum from the mean of its vertices. This is one constant rule. In the use below $\Upsilon_y$ is linear on the cones over $K$ and over its thin collar, and all other new cones are small and satisfy the condition of Step 10.f with one $\vartheta$.
 
@@ -13675,7 +14021,7 @@ theorem MarkedFacets.Remarks.Collar.collar_complex {V : Type} [Fintype V] [Linea
   - `0 < ρ` (named `ρ0`)
   - `MarkedFacets.Remarks.Collar.Outer p c T h ρ q G car top` (named `O`)
 
-**Definitions of the project:** [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.Body3`](#def-markedfacets-remarks-collar-body3), [`MarkedFacets.Remarks.Collar.Division`](#def-markedfacets-remarks-collar-division), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.instFintypeLists`](#def-markedfacets-remarks-collar-instfintypelists), [`MarkedFacets.Remarks.Collar.wholePos`](#def-markedfacets-remarks-collar-wholepos), [`MarkedFacets.Remarks.Collar.Whole`](#def-markedfacets-remarks-collar-whole), [`MarkedFacets.Remarks.Collar.faces`](#def-markedfacets-remarks-collar-faces), [`MarkedFacets.Remarks.Collar.level`](#def-markedfacets-remarks-collar-level), [`MarkedFacets.Remarks.Collar.Stair`](#def-markedfacets-remarks-collar-stair), [`MarkedFacets.Remarks.Collar.Shell`](#def-markedfacets-remarks-collar-shell), [`MarkedFacets.Remarks.Collar.IsComplex`](#def-markedfacets-remarks-collar-iscomplex), [`MarkedFacets.Remarks.Collar.Frusta`](#def-markedfacets-remarks-collar-frusta), [`MarkedFacets.Remarks.Collar.Pulled`](#def-markedfacets-remarks-collar-pulled), [`MarkedFacets.Remarks.Collar.PolyFaces`](#def-markedfacets-remarks-collar-polyfaces), [`MarkedFacets.Remarks.Collar.Outer`](#def-markedfacets-remarks-collar-outer), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.place`](#def-markedfacets-remarks-collar-place), [`MarkedFacets.Remarks.Collar.LowTable`](#def-markedfacets-remarks-collar-lowtable), [`MarkedFacets.Remarks.Collar.lowCar`](#def-markedfacets-remarks-collar-lowcar), [`MarkedFacets.Remarks.Collar.lowTop`](#def-markedfacets-remarks-collar-lowtop), [`MarkedFacets.Remarks.Collar.Lists.car`](#def-markedfacets-remarks-collar-lists-car), [`MarkedFacets.Remarks.Collar.Edge`](#def-markedfacets-remarks-collar-edge), [`PL.M6.Secant.Small`](#def-pl-m6-secant-small), [`MarkedFacets.Remarks.Collar.Table`](#def-markedfacets-remarks-collar-table), [`MarkedFacets.Remarks.Collar.Weights`](#def-markedfacets-remarks-collar-weights), [`MarkedFacets.Remarks.Collar.pos`](#def-markedfacets-remarks-collar-pos), [`MarkedFacets.Remarks.Collar.Over`](#def-markedfacets-remarks-collar-over), [`MarkedFacets.Remarks.Collar.Simplex`](#def-markedfacets-remarks-collar-simplex).
+**Definitions of the project:** [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.Body3`](#def-markedfacets-remarks-collar-body3), [`MarkedFacets.Remarks.Collar.Division`](#def-markedfacets-remarks-collar-division), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.instFintypeLists`](#def-markedfacets-remarks-collar-instfintypelists), [`MarkedFacets.Remarks.Collar.wholePos`](#def-markedfacets-remarks-collar-wholepos), [`MarkedFacets.Remarks.Collar.Whole`](#def-markedfacets-remarks-collar-whole), [`MarkedFacets.Remarks.Collar.faces`](#def-markedfacets-remarks-collar-faces), [`MarkedFacets.Remarks.Collar.level`](#def-markedfacets-remarks-collar-level), [`MarkedFacets.Remarks.Collar.Stair`](#def-markedfacets-remarks-collar-stair), [`MarkedFacets.Remarks.Collar.Shell`](#def-markedfacets-remarks-collar-shell), [`MarkedFacets.Remarks.Collar.IsComplex`](#def-markedfacets-remarks-collar-iscomplex), [`MarkedFacets.Remarks.Collar.Frusta`](#def-markedfacets-remarks-collar-frusta), [`MarkedFacets.Remarks.Collar.Pulled`](#def-markedfacets-remarks-collar-pulled), [`MarkedFacets.Remarks.Collar.PolyFaces`](#def-markedfacets-remarks-collar-polyfaces), [`MarkedFacets.Remarks.Collar.Outer`](#def-markedfacets-remarks-collar-outer), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.place`](#def-markedfacets-remarks-collar-place), [`MarkedFacets.Remarks.Collar.LowTable`](#def-markedfacets-remarks-collar-lowtable), [`MarkedFacets.Remarks.Collar.lowCar`](#def-markedfacets-remarks-collar-lowcar), [`MarkedFacets.Remarks.Collar.lowTop`](#def-markedfacets-remarks-collar-lowtop), [`MarkedFacets.Remarks.Collar.Lists.car`](#def-markedfacets-remarks-collar-lists-car), [`MarkedFacets.Remarks.Collar.Edge`](#def-markedfacets-remarks-collar-edge), [`PL.M6.Secant.Small`](#def-pl-m6-secant-small), [`MarkedFacets.Remarks.Collar.Table`](#def-markedfacets-remarks-collar-table), [`MarkedFacets.Remarks.Collar.Weights`](#def-markedfacets-remarks-collar-weights), [`MarkedFacets.Remarks.Collar.pos`](#def-markedfacets-remarks-collar-pos), [`MarkedFacets.Remarks.Collar.Over`](#def-markedfacets-remarks-collar-over), [`MarkedFacets.Remarks.Collar.Simplex`](#def-markedfacets-remarks-collar-simplex).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -13688,7 +14034,7 @@ theorem MarkedFacets.Remarks.Collar.collar_complex {V : Type} [Fintype V] [Linea
 - Theorem G is proved in Lean without this rule as a statement of its own.
 - Reader, against the printed text: `frusta_pulled` WEAKER: not that the simplices divide the frusta. `pulling_polytopes` has the rest. `collar_use` WEAKER: not the new cones outside the collar. `small_cones` has the rest.
 
-### use of the rule for the collars in Section 10 (the condition of Step 10.f)
+### use of the rule for the collars in Section 10 (the condition of Step 10.f) (version 1 only)
 
 **Informal statement** (printed text):
 
@@ -14008,7 +14354,7 @@ theorem MarkedFacets.Remarks.Collar.small_cones {E : Type} [NormedAddCommGroup E
   - `∀ A ∈ 𝒯, ∀ B ⊆ A, B ∈ 𝒯` (named `dn`)
   - `∀ (y : S), ∀ τ ∈ 𝒯, LinearIndependent ℝ fun (i : ↥τ) ↦ P y ↑i` (named `li`)
 
-**Definitions of the project:** [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.Body3`](#def-markedfacets-remarks-collar-body3), [`MarkedFacets.Remarks.Collar.NewCone`](#def-markedfacets-remarks-collar-newcone), [`PL.M6.Secant.cone`](#def-pl-m6-secant-cone), [`PL.M6.Secant.Small`](#def-pl-m6-secant-small), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.wholePos`](#def-markedfacets-remarks-collar-wholepos), [`MarkedFacets.Remarks.Collar.Whole`](#def-markedfacets-remarks-collar-whole), [`MarkedFacets.Remarks.Collar.faces`](#def-markedfacets-remarks-collar-faces), [`MarkedFacets.Remarks.Collar.instFintypeLists`](#def-markedfacets-remarks-collar-instfintypelists), [`MarkedFacets.Remarks.Collar.Stair`](#def-markedfacets-remarks-collar-stair), [`MarkedFacets.Remarks.Collar.Lists.car`](#def-markedfacets-remarks-collar-lists-car), [`MarkedFacets.Remarks.Collar.place`](#def-markedfacets-remarks-collar-place), [`MarkedFacets.Remarks.Collar.level`](#def-markedfacets-remarks-collar-level), [`MarkedFacets.Remarks.Collar.Edge`](#def-markedfacets-remarks-collar-edge).
+**Definitions of the project:** [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.Body3`](#def-markedfacets-remarks-collar-body3), [`MarkedFacets.Remarks.Collar.NewCone`](#def-markedfacets-remarks-collar-newcone), [`PL.M6.Secant.cone`](#def-pl-m6-secant-cone), [`PL.M6.Secant.Small`](#def-pl-m6-secant-small), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.wholePos`](#def-markedfacets-remarks-collar-wholepos), [`MarkedFacets.Remarks.Collar.Whole`](#def-markedfacets-remarks-collar-whole), [`MarkedFacets.Remarks.Collar.faces`](#def-markedfacets-remarks-collar-faces), [`MarkedFacets.Remarks.Collar.instFintypeLists`](#def-markedfacets-remarks-collar-instfintypelists), [`MarkedFacets.Remarks.Collar.Stair`](#def-markedfacets-remarks-collar-stair), [`MarkedFacets.Remarks.Collar.Lists.car`](#def-markedfacets-remarks-collar-lists-car), [`MarkedFacets.Remarks.Collar.place`](#def-markedfacets-remarks-collar-place), [`MarkedFacets.Remarks.Collar.level`](#def-markedfacets-remarks-collar-level), [`MarkedFacets.Remarks.Collar.Edge`](#def-markedfacets-remarks-collar-edge).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -14020,7 +14366,7 @@ theorem MarkedFacets.Remarks.Collar.small_cones {E : Type} [NormedAddCommGroup E
 - `NewCone` lists the cones: over a polytope `K_j`, over a simplex of its divided collar, and over a simplex of the edgewise subdivision of the other cells. The paper has cones of dimension `4`; the theorems have each dimension `k + 1`.
 - Reader, against the printed text: `new_cones` WEAKER: it does not say which cones are the linear ones. `collar_use` has the rest. `collar_cones` WEAKER: one collar only, not the cones outside it. `new_cones` has the rest. `collar_lengths` WEAKER: the lengths only. `new_cones` has the rest.
 
-### text of Section 10 (parts (1) and (2) and the middle of part (3) of the proof of (∗): the boxes, the first family of fans, the projection of the slab, the width of the collar)
+### text of Section 10 (parts (1) and (2) and the middle of part (3) of the proof of (∗): the boxes, the first family of fans, the projection of the slab, the width of the collar) (version 1 only)
 
 **Informal statement** (printed text):
 
@@ -14038,7 +14384,7 @@ theorem MarkedFacets.Remarks.Collar.small_cones {E : Type} [NormedAddCommGroup E
 >
 > (3) [...] The projection of this slab divides the enlarged box, outside the first end of the slab, into cells. Indeed, all facet forms other than those of the ends increase in the direction $p_1-p_0$. So over each point $x$ of $sN_jB\setminus\mathrm{int}\,D_j$ the slab is an interval $[t(x),1]$, and the other facets form the graph of the function $t$. Their projections divide $sN_jB\setminus\mathrm{int}\,D_j$ into cells with one table. The frustum from $D_j$ to $2D_j$ projects to a homothetic collar of $D_j$, with one frustum over each triangle of the boundary.
 >
-> In (4) we need one positive number below all widths of this collar, so we compute the width. Let $N(y)\ge1$ be the number in the proof of Step 9.a(c), so that the middle facet is $\frac1{N}(p_0+p_2)+2D_j$. If the second end is multiplied by $s$, then $p_2$ becomes $\frac1sp_2$ in terms of the new end point (Step 9.a(a)). On the slice where the two outer coordinates have the sum $1$ the middle facet becomes $(1+\varrho)D_j$ with $$1+\varrho(y)=\frac{2sN(y)}{s+1} .$$ Since $N\ge1$, we have $\varrho>0$ for each $s>1$, and by compactness $\varrho$ has a positive lower bound on $S$.
+> In (4) we need one positive number below all widths of this collar, so we compute the width. Two facts give it: the place of the middle facet when two slabs are joined, and the effect of a scaling of the second end. Let $N(y)\ge1$ be the number in the proof of Step 9.a(c), so that the middle facet is $\frac1{N}(p_0+p_2)+2D_j$. If the second end is multiplied by $s$, then $p_2$ becomes $\frac1sp_2$ in terms of the new end point (Step 9.a(a)). On the slice where the two outer coordinates have the sum $1$ the middle facet becomes $(1+\varrho)D_j$ with $$1+\varrho(y)=\frac{2sN(y)}{s+1} .$$ Since $N\ge1$, we have $\varrho>0$ for each $s>1$, and by compactness $\varrho$ has a positive lower bound on $S$.
 
 **Status:** proved.
 
@@ -14372,11 +14718,11 @@ theorem MarkedFacets.Remarks.Joined.star_cones [ord : LinearOrder MarkedFacets.R
 - (3): the slab itself is in the next entry (`slab_to_box`, `enlarge_second_end`), and the gluing of the frustum is Step 9.a(c) (`rules_for_slabs`; over a compact set `continuous_rules_for_slabs`). In `collar_width` the middle facet $\frac1N(p_0+p_2)+2D_j$ is the definition `middle`.
 - `S` is any compact non-empty space in (1) and (2). The set of the boxes is a finite type.
 
-### text of Section 10 (the end of part (3) of the proof of (∗): the slab to the box, the fans with the collars, and parts (3) and (4) together)
+### text of Section 10 (the end of part (3) of the proof of (∗): the slab to the box, the fans with the collars, and parts (3) and (4) together) (version 1 only)
 
 **Informal statement** (printed text):
 
-> The body $N_j^{-1}D_j$ has the constant frame $1$. So by the proof of Theorem F there is a slab from $2D_j$ to $N_jB$. By Step 9.a(a) we may move its second end so that $0$ is the centre of both ends. [...] Then multiply the second end by a large constant $s$, so that (10.1) holds.
+> The body $N_j^{-1}D_j$ has the constant frame $1$. So by the proof of Theorem F there is a slab from $2D_j$ to $N_jB$. By Step 9.a(a) we may move its second end so that $0$ is the centre of both ends. [...] If we multiply the second end by a constant $s$, this value is multiplied by $s$, and the value at $p_0$ stays. So (10.1) holds for large $s$.
 >
 > We return to the cells. The frusta of the collar are divided in (4). Divide all other cells into simplices without new vertices, by an order of the names that begins with the order in (2) on the vertices of $B$.
 >
@@ -15038,7 +15384,7 @@ theorem MarkedFacets.Remarks.Joined.straight_by_replacement [ord : LinearOrder M
   - `MarkedFacets.Remarks.Collar.ChartFrame p Z c v0 v1 v2 v3 A` (named `R`)
   - `MarkedFacets.Challenge.HomotopicToOneConstant j0 (MarkedFacets.Challenge.ContinuousFunctions (↑unitInterval × S)) A` (named `h`)
 
-**Definitions of the project:** [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Mf.M4`](#def-pt4-mf-m4), [`PT4.Jq.Cfg`](#def-pt4-jq-cfg), [`PT4.Jq.Hom4`](#def-pt4-jq-hom4), [`MarkedFacets.Remarks.Collar.E4`](#def-markedfacets-remarks-collar-e4), [`MarkedFacets.Remarks.Collar.CollarFan`](#def-markedfacets-remarks-collar-collarfan), [`MarkedFacets.Remarks.Collar.Tri`](#def-markedfacets-remarks-collar-tri), [`MarkedFacets.Remarks.Collar.eg`](#def-markedfacets-remarks-collar-eg), [`MarkedFacets.Remarks.Collar.eN`](#def-markedfacets-remarks-collar-en), [`MarkedFacets.Remarks.Collar.fd`](#def-markedfacets-remarks-collar-fd), [`MarkedFacets.Remarks.Collar.eh`](#def-markedfacets-remarks-collar-eh), [`PL.M6.Straight.Straight`](#def-pl-m6-straight-straight), [`PT4.Jl.CV`](#def-pt4-jl-cv), [`PT4.Jq.Cn`](#def-pt4-jq-cn), [`PT4.Jl.Fac3`](#def-pt4-jl-fac3), [`PT4.Mf.NullFrMN`](#def-pt4-mf-nullfrmn), [`PT4.Jp.ExtM`](#def-pt4-jp-extm), [`PT4.Jq.lf`](#def-pt4-jq-lf), [`PT4.Jl.up`](#def-pt4-jl-up), [`PT4.Jq.At`](#def-pt4-jq-at), [`MarkedFacets.Remarks.Collar.SmallD`](#def-markedfacets-remarks-collar-smalld), [`MarkedFacets.Remarks.Collar.FaceData`](#def-markedfacets-remarks-collar-facedata), [`MarkedFacets.Remarks.Collar.CF`](#def-markedfacets-remarks-collar-cf), [`MarkedFacets.Remarks.Collar.cX`](#def-markedfacets-remarks-collar-cx), [`MarkedFacets.Remarks.Collar.dotL`](#def-markedfacets-remarks-collar-dotl), [`MarkedFacets.Remarks.Collar.cN`](#def-markedfacets-remarks-collar-cn), [`MarkedFacets.Remarks.Collar.cZ`](#def-markedfacets-remarks-collar-cz), [`PL.M6.Secant.IsFan`](#def-pl-m6-secant-isfan), [`MarkedFacets.Remarks.Collar.FaceTable`](#def-markedfacets-remarks-collar-facetable), [`PT4.Jl.Fam`](#def-pt4-jl-fam), [`PT4.Jl.Cor`](#def-pt4-jl-cor), [`PT4.Jl.Slab`](#def-pt4-jl-slab), [`PT4.Jq.bx`](#def-pt4-jq-bx), [`MarkedFacets.Remarks.Collar.ChartFrame`](#def-markedfacets-remarks-collar-chartframe), [`MarkedFacets.Remarks.Collar.ChartNull`](#def-markedfacets-remarks-collar-chartnull), [`PL.M6.Change.pt`](#def-pl-m6-change-pt), [`PL.M6.Change.SlabGrow`](#def-pl-m6-change-slabgrow), [`MarkedFacets.Remarks.Collar.Filling`](#def-markedfacets-remarks-collar-filling), [`MarkedFacets.Remarks.Collar.Cx`](#def-markedfacets-remarks-collar-cx), [`PL.M6.Secant.cone`](#def-pl-m6-secant-cone), [`MarkedFacets.Remarks.Collar.BoxFans`](#def-markedfacets-remarks-collar-boxfans), [`MarkedFacets.Remarks.Collar.tE`](#def-markedfacets-remarks-collar-te), [`MarkedFacets.Remarks.Collar.fE`](#def-markedfacets-remarks-collar-fe), [`MarkedFacets.Remarks.Collar.colN`](#def-markedfacets-remarks-collar-coln), [`MarkedFacets.Remarks.Collar.triForm`](#def-markedfacets-remarks-collar-triform), [`MarkedFacets.Challenge.IsSystem`](VERIFY.md#def-markedfacets-challenge-issystem), [`MarkedFacets.Challenge.IsJointFrameMap`](VERIFY.md#def-markedfacets-challenge-isjointframemap), [`MarkedFacets.Challenge.ContinuousFunctions`](VERIFY.md#def-markedfacets-challenge-continuousfunctions), [`MarkedFacets.Challenge.HomotopicToOneConstant`](VERIFY.md#def-markedfacets-challenge-homotopictooneconstant), [`MarkedFacets.Remarks.Collar.CubeV`](#def-markedfacets-remarks-collar-cubev), [`MarkedFacets.Remarks.Boxes.M4`](#def-markedfacets-remarks-boxes-m4), [`MarkedFacets.Remarks.Boxes.E4`](#def-markedfacets-remarks-boxes-e4), [`PL.M6.Motion.IsMotion`](#def-pl-m6-motion-ismotion), [`MarkedFacets.Remarks.Boxes.Box`](#def-markedfacets-remarks-boxes-box), [`MarkedFacets.Remarks.Fans.Tri`](#def-markedfacets-remarks-fans-tri), [`MarkedFacets.Remarks.Fans.FirstFan`](#def-markedfacets-remarks-fans-firstfan), [`MarkedFacets.Remarks.Boxes.BoxCone`](#def-markedfacets-remarks-boxes-boxcone), [`MarkedFacets.Remarks.Collar.CubeT`](#def-markedfacets-remarks-collar-cubet), [`MarkedFacets.Remarks.Collar.Cut`](#def-markedfacets-remarks-collar-cut).
+**Definitions of the project:** [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Mf.M4`](#def-pt4-mf-m4), [`PT4.Jq.Cfg`](#def-pt4-jq-cfg), [`PT4.Jq.Hom4`](#def-pt4-jq-hom4), [`MarkedFacets.Remarks.Collar.E4`](#def-markedfacets-remarks-collar-e4), [`MarkedFacets.Remarks.Collar.CollarFan`](#def-markedfacets-remarks-collar-collarfan), [`MarkedFacets.Remarks.Collar.Tri`](#def-markedfacets-remarks-collar-tri), [`MarkedFacets.Remarks.Collar.eg`](#def-markedfacets-remarks-collar-eg), [`MarkedFacets.Remarks.Collar.eN`](#def-markedfacets-remarks-collar-en), [`MarkedFacets.Remarks.Collar.fd`](#def-markedfacets-remarks-collar-fd), [`MarkedFacets.Remarks.Collar.eh`](#def-markedfacets-remarks-collar-eh), [`PL.M6.Straight.Straight`](#def-pl-m6-straight-straight), [`PT4.Jl.CV`](#def-pt4-jl-cv), [`PT4.Jq.Cn`](#def-pt4-jq-cn), [`PT4.Jl.Fac3`](#def-pt4-jl-fac3), [`PT4.Mf.NullFrMN`](#def-pt4-mf-nullfrmn), [`PT4.Jp.ExtM`](#def-pt4-jp-extm), [`PT4.Jq.lf`](#def-pt4-jq-lf), [`PT4.Jl.up`](#def-pt4-jl-up), [`PT4.Jq.At`](#def-pt4-jq-at), [`MarkedFacets.Remarks.Collar.SmallD`](#def-markedfacets-remarks-collar-smalld), [`MarkedFacets.Remarks.Collar.FaceData`](#def-markedfacets-remarks-collar-facedata), [`MarkedFacets.Remarks.Collar.CF`](#def-markedfacets-remarks-collar-cf), [`MarkedFacets.Remarks.Collar.cX`](#def-markedfacets-remarks-collar-cx-2), [`MarkedFacets.Remarks.Collar.dotL`](#def-markedfacets-remarks-collar-dotl), [`MarkedFacets.Remarks.Collar.cN`](#def-markedfacets-remarks-collar-cn), [`MarkedFacets.Remarks.Collar.cZ`](#def-markedfacets-remarks-collar-cz), [`PL.M6.Secant.IsFan`](#def-pl-m6-secant-isfan), [`MarkedFacets.Remarks.Collar.FaceTable`](#def-markedfacets-remarks-collar-facetable), [`PT4.Jl.Fam`](#def-pt4-jl-fam), [`PT4.Jl.Cor`](#def-pt4-jl-cor), [`PT4.Jl.Slab`](#def-pt4-jl-slab), [`PT4.Jq.bx`](#def-pt4-jq-bx), [`MarkedFacets.Remarks.Collar.ChartFrame`](#def-markedfacets-remarks-collar-chartframe), [`MarkedFacets.Remarks.Collar.ChartNull`](#def-markedfacets-remarks-collar-chartnull), [`PL.M6.Change.pt`](#def-pl-m6-change-pt), [`PL.M6.Change.SlabGrow`](#def-pl-m6-change-slabgrow), [`MarkedFacets.Remarks.Collar.Filling`](#def-markedfacets-remarks-collar-filling), [`MarkedFacets.Remarks.Collar.Cx`](#def-markedfacets-remarks-collar-cx), [`PL.M6.Secant.cone`](#def-pl-m6-secant-cone), [`MarkedFacets.Remarks.Collar.BoxFans`](#def-markedfacets-remarks-collar-boxfans), [`MarkedFacets.Remarks.Collar.tE`](#def-markedfacets-remarks-collar-te), [`MarkedFacets.Remarks.Collar.fE`](#def-markedfacets-remarks-collar-fe), [`MarkedFacets.Remarks.Collar.colN`](#def-markedfacets-remarks-collar-coln), [`MarkedFacets.Remarks.Collar.triForm`](#def-markedfacets-remarks-collar-triform), [`MarkedFacets.Challenge.IsSystem`](VERIFY.md#def-markedfacets-challenge-issystem), [`MarkedFacets.Challenge.IsJointFrameMap`](VERIFY.md#def-markedfacets-challenge-isjointframemap), [`MarkedFacets.Challenge.ContinuousFunctions`](VERIFY.md#def-markedfacets-challenge-continuousfunctions), [`MarkedFacets.Challenge.HomotopicToOneConstant`](VERIFY.md#def-markedfacets-challenge-homotopictooneconstant), [`MarkedFacets.Remarks.Collar.CubeV`](#def-markedfacets-remarks-collar-cubev), [`MarkedFacets.Remarks.Boxes.M4`](#def-markedfacets-remarks-boxes-m4), [`MarkedFacets.Remarks.Boxes.E4`](#def-markedfacets-remarks-boxes-e4), [`PL.M6.Motion.IsMotion`](#def-pl-m6-motion-ismotion), [`MarkedFacets.Remarks.Boxes.Box`](#def-markedfacets-remarks-boxes-box), [`MarkedFacets.Remarks.Fans.Tri`](#def-markedfacets-remarks-fans-tri), [`MarkedFacets.Remarks.Fans.FirstFan`](#def-markedfacets-remarks-fans-firstfan), [`MarkedFacets.Remarks.Boxes.BoxCone`](#def-markedfacets-remarks-boxes-boxcone), [`MarkedFacets.Remarks.Collar.CubeT`](#def-markedfacets-remarks-collar-cubet), [`MarkedFacets.Remarks.Collar.Cut`](#def-markedfacets-remarks-collar-cut).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -15063,7 +15409,7 @@ theorem MarkedFacets.Remarks.Joined.straight_by_replacement [ord : LinearOrder M
 - The statement (∗) is proved in Lean: `MarkedFacets.Remarks.star`, at "Section 10, the statement (∗)". That proof does not use this passage. Theorem G does not depend on it either.
 - Reader, against the printed text: `part_three`, `straight_of_cfg` WEAKER: the slab from each body to its box is a hypothesis. `hom4_given` has the rest. `straight_of_null` WEAKER: the straight family is for a new system p; not that p is the given system if its 2-faces are triangles. `straight_family_for_F` has the rest. `collared` DIFFERENT: a step of another construction, which the paper does not print. `FaceData.fan` DIFFERENT: a standard fact on fans that the paper uses and does not state.
 
-### text of Section 10 (part (4) of the proof of (∗): from the fans of part (3) to a straight family)
+### text of Section 10 (part (4) of the proof of (∗): from the fans of part (3) to a straight family) (version 1 only)
 
 **Informal statement** (printed text):
 
@@ -15429,7 +15775,7 @@ theorem MarkedFacets.Remarks.Collar.fan_of {E : Type} [NormedAddCommGroup E] [In
   - `∀ (j : J), ∀ i ∈ R j, {i} ∈ 𝒮` (named `pts`)
   - `∀ (i j : J), i ≠ j → R i ∩ R j = ∅ ∧ ∀ x ∈ PL.M6.Secant.cone v ↑(R i), x ∈ PL.M6.Secant.cone v ↑(R j) → x = 0` (named `dis`)
 
-**Definitions of the project:** [`MarkedFacets.Remarks.Collar.Body3`](#def-markedfacets-remarks-collar-body3), [`MarkedFacets.Remarks.Collar.CollarFan`](#def-markedfacets-remarks-collar-collarfan), [`PL.M6.Straight.Straight`](#def-pl-m6-straight-straight), [`PL.M6.Secant.cone`](#def-pl-m6-secant-cone), [`MarkedFacets.Remarks.Collar.Names`](#def-markedfacets-remarks-collar-names), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.outerNames`](#def-markedfacets-remarks-collar-outernames), [`PL.M6.Secant.IsFan`](#def-pl-m6-secant-isfan), [`MarkedFacets.Remarks.Collar.NewNames`](#def-markedfacets-remarks-collar-newnames), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists), [`MarkedFacets.Remarks.Collar.instFintypeNames`](#def-markedfacets-remarks-collar-instfintypenames), [`MarkedFacets.Remarks.Collar.instFintypeLists`](#def-markedfacets-remarks-collar-instfintypelists), [`MarkedFacets.Remarks.Collar.newPos`](#def-markedfacets-remarks-collar-newpos), [`MarkedFacets.Remarks.Collar.NewTable`](#def-markedfacets-remarks-collar-newtable), [`MarkedFacets.Remarks.Collar.NewSimplices`](#def-markedfacets-remarks-collar-newsimplices), [`PL.M6.Motion.IsMotion`](#def-pl-m6-motion-ismotion), [`MarkedFacets.Remarks.Collar.NewCone`](#def-markedfacets-remarks-collar-newcone), [`MarkedFacets.Remarks.Collar.Cw`](#def-markedfacets-remarks-collar-cw), [`MarkedFacets.Remarks.Collar.supp`](#def-markedfacets-remarks-collar-supp).
+**Definitions of the project:** [`MarkedFacets.Remarks.Collar.Body3`](#def-markedfacets-remarks-collar-body3), [`MarkedFacets.Remarks.Collar.CollarFan`](#def-markedfacets-remarks-collar-collarfan), [`PL.M6.Straight.Straight`](#def-pl-m6-straight-straight), [`PL.M6.Secant.cone`](#def-pl-m6-secant-cone), [`MarkedFacets.Remarks.Collar.Names`](#def-markedfacets-remarks-collar-names), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.outerNames`](#def-markedfacets-remarks-collar-outernames), [`PL.M6.Secant.IsFan`](#def-pl-m6-secant-isfan), [`MarkedFacets.Remarks.Collar.NewNames`](#def-markedfacets-remarks-collar-newnames), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists), [`MarkedFacets.Remarks.Collar.instFintypeNames`](#def-markedfacets-remarks-collar-instfintypenames), [`MarkedFacets.Remarks.Collar.instFintypeLists`](#def-markedfacets-remarks-collar-instfintypelists), [`MarkedFacets.Remarks.Collar.newPos`](#def-markedfacets-remarks-collar-newpos), [`MarkedFacets.Remarks.Collar.NewTable`](#def-markedfacets-remarks-collar-newtable), [`MarkedFacets.Remarks.Collar.NewSimplices`](#def-markedfacets-remarks-collar-newsimplices), [`PL.M6.Motion.IsMotion`](#def-pl-m6-motion-ismotion), [`MarkedFacets.Remarks.Collar.NewCone`](#def-markedfacets-remarks-collar-newcone), [`MarkedFacets.Remarks.Collar.Cw`](#def-markedfacets-remarks-collar-cw), [`MarkedFacets.Remarks.Collar.supp`](#def-markedfacets-remarks-collar-supp).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -15443,11 +15789,11 @@ theorem MarkedFacets.Remarks.Collar.fan_of {E : Type} [NormedAddCommGroup E] [In
 - That the hypotheses can hold together is a calculation by hand, not a Lean theorem.
 - Reader, against the printed text: `growth`, `growth_straight` WEAKER: it assumes that the cones over the F_j meet only in 0. `growth_straight_of_system` has the rest. `collar_secant` WEAKER: that the new cones form complete fans is a hypothesis; not that the result is a straight family for F. `new_fan` and `growth_straight_of_system` have the rest. `fan_of` DIFFERENT: a criterion for complete fans that the paper does not print; a step for new_fan.
 
-### text after Definition 11.1 (the reason for not bounded)
+### text after Definition 11.1 (the reason for not bounded) (version 1 only)
 
 **Informal statement** (printed text):
 
-> An example of a family that is not bounded comes from a hyperplane of one facet that reaches an edge of another facet. Take the family $F_0,F_1,F_2(u)$ of (1.2) with $u=(c,0,0)$ over the interval on which $10c^2-c-5>0$ and $0<c<2$. Here $\ell_2=t-2\langle u,x\rangle+2|u|^2-1$ is the form that vanishes on $F_2(u)$. At the vertices of $F_1$ it is $2c^2-1\pm\frac c5$. So at the left end of the interval the hyperplane of $F_2(u)$ reaches an edge of $F_1$. For a vertex $a$ on this edge and a vertex $b$ off it the number $\ell_2(a)\ell_0(b)/(\ell_2(b)\ell_0(a))$ tends to $0$. In a bounded family this is impossible. Indeed, the number does not change under linear bijections and positive factors, and on a compact set of systems it has a positive lower bound.
+> An example of a family that is not bounded comes from a hyperplane of one facet that reaches an edge of another facet. Take the family $F_0,F_1,F_2(u)$ of (1.2) with $u=(c,0,0)$ over the interval on which $10c^2-c-5>0$ and $0<c<2$. Here $\ell_2=t-2\langle u,x\rangle+2|u|^2-1$ is the form that vanishes on $F_2(u)$. At the vertices of $F_1$ it is $2c^2-1\pm\frac c5$. So the condition $10c^2-c-5>0$ says that $\ell_2$ is positive on $F_1$, and at the left end of the interval the hyperplane of $F_2(u)$ reaches an edge of $F_1$. For a vertex $a$ on this edge and a vertex $b$ off it the number $\ell_2(a)\ell_0(b)/(\ell_2(b)\ell_0(a))$ tends to $0$. In a bounded family this is impossible. Indeed, the number does not change under linear bijections and positive factors, and on a compact set of systems it has a positive lower bound.
 
 **Status:** proved.
 
@@ -15622,7 +15968,7 @@ theorem MarkedFacets.Remarks.interval_reason_all_pairs :
 - `interval_reason` alone says less than the print: it has the limit for one pair only.
 - Reader, against the printed text: `interval_reason` WEAKER: the limit for one pair of vertices only. `interval_reason_all_pairs` has the rest.
 
-### text of Section 13 (the rings of functions, after Question 13.4)
+### text of Section 13 of version 1 (the rings of functions, after Question 13.4 there) (version 1 only)
 
 **Informal statement** (printed text):
 
@@ -15659,7 +16005,7 @@ theorem MarkedFacets.Marked.function_rings {d n : ℕ} (hd : 4 ≤ d) (I : Ideal
   - `4 ≤ d` (named `hd`)
   - `(MarkedFacets.Marked.realZeros I).Nonempty` (named `ne`)
 
-**Definitions of the project:** [`MarkedFacets.Marked.realZeros`](#def-markedfacets-marked-realzeros), [`MarkedFacets.Challenge.ShapeSpace`](VERIFY.md#def-markedfacets-challenge-shapespace), [`MarkedFacets.Challenge.instTopologicalSpaceShapeSpace`](VERIFY.md#def-markedfacets-challenge-insttopologicalspaceshapespace), [`MarkedFacets.Challenge.IsPolytope`](VERIFY.md#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsBiregular`](VERIFY.md#def-markedfacets-challenge-isbiregular), [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.GConv.SpanForest`](#def-pt4-gconv-spanforest), [`PT4.GConv.graph`](#def-pt4-gconv-graph), [`MarkedFacets.Marked.functionRing`](#def-markedfacets-marked-functionring), [`PT4.GConv.NF`](#def-pt4-gconv-nf), [`MarkedFacets.Challenge.Realization`](VERIFY.md#def-markedfacets-challenge-realization), [`PT4.GConv.IsSlack`](#def-pt4-gconv-isslack), [`MarkedFacets.Challenge.IsCombIso`](VERIFY.md#def-markedfacets-challenge-iscombiso), [`MarkedFacets.Challenge.classOf`](VERIFY.md#def-markedfacets-challenge-classof).
+**Definitions of the project:** [`MarkedFacets.Marked.realZeros`](#def-markedfacets-marked-realzeros), [`MarkedFacets.Challenge.ShapeSpace`](VERIFY.md#def-markedfacets-challenge-shapespace), [`MarkedFacets.Challenge.instTopologicalSpaceShapeSpace`](VERIFY.md#def-markedfacets-challenge-insttopologicalspaceshapespace), [`MarkedFacets.Challenge.IsPolytope`](VERIFY.md#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsBiregular`](VERIFY.md#def-markedfacets-challenge-isbiregular), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.SpanForest`](VERIFY.md#def-pt4-gconv-spanforest), [`PT4.GConv.graph`](VERIFY.md#def-pt4-gconv-graph), [`MarkedFacets.Marked.functionRing`](#def-markedfacets-marked-functionring), [`PT4.GConv.NF`](VERIFY.md#def-pt4-gconv-nf), [`MarkedFacets.Challenge.Realization`](VERIFY.md#def-markedfacets-challenge-realization), [`PT4.GConv.IsSlack`](#def-pt4-gconv-isslack), [`MarkedFacets.Challenge.IsCombIso`](VERIFY.md#def-markedfacets-challenge-iscombiso), [`MarkedFacets.Challenge.classOf`](VERIFY.md#def-markedfacets-challenge-classof).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -16120,7 +16466,7 @@ theorem MarkedFacets.Remarks.joint_null_contractible {S J : Type} [TopologicalSp
 
 **Informal statement** (printed text):
 
-> We replace the second equation in (A.1) by one that a single cap can express, the square cap of Section A.3. This needs some constants, and for them we add names $c_1,\dots,c_6$ with $c_1+c_1=c_2$, $c_2+c_2=c_3$, $c_2+c_3=c_4$, $c_1+c_4=c_5$, $c_3+c_3=c_6$, $c_5+c_5=c_2+1$. All are multiples of $c_1$ and $14c_1=2c_1+1$. So they are $\frac1{12},\frac16,\frac13,\frac12,\frac7{12},\frac23$. The square cap contains three numbers that sums compute from the two names of the equation. For each equation $2(x'+3)=(x+2)^2$ we add seven names, for these three numbers and for four partial results, with $\varsigma+c_2=x$, $\varrho+\varsigma=c_6$, $x'+x'=h_1+1$, $h_2+x=h_1+1$, $h_2+h_2=h_3$, $h_3+h_2=h_4+1$, $c_1+h_4=\chi$.
+> We replace the second equation in (A.1) by one that a single cap can express, the square cap of Section A.3. The aim is the last equation below, in which a sum of two squares equals a product of two sums. The new names serve only to write it. This needs some constants, and for them we add names $c_1,\dots,c_6$ with $c_1+c_1=c_2$, $c_2+c_2=c_3$, $c_2+c_3=c_4$, $c_1+c_4=c_5$, $c_3+c_3=c_6$, $c_5+c_5=c_2+1$. All are multiples of $c_1$ and $14c_1=2c_1+1$. So they are $\frac1{12},\frac16,\frac13,\frac12,\frac7{12},\frac23$. The square cap contains three numbers that sums compute from the two names of the equation. For each equation $2(x'+3)=(x+2)^2$ we add seven names, for these three numbers and for four partial results, with $\varsigma+c_2=x$, $\varrho+\varsigma=c_6$, $x'+x'=h_1+1$, $h_2+x=h_1+1$, $h_2+h_2=h_3$, $h_3+h_2=h_4+1$, $c_1+h_4=\chi$.
 >
 > So $\varsigma=x-\frac16$, $\varrho=\frac56-x$ and $\chi=6x'-3x-\frac{11}{12}$. At $x=\frac23$ the values of $(\varsigma,\varrho,h_1,h_2,h_3,h_4,\chi)$ are $(\frac12,\frac16,\frac19,\frac49,\frac89,\frac13,\frac5{12})$. For $x=\frac23+a$ with $|a|<\frac1{1000}$ we have $\chi=\frac5{12}+13a+3a^2$, so all values are in $(0,1)$ and
 >
@@ -16458,7 +16804,7 @@ theorem PL.M1.Base.allowed {B : PL.M1.Base} (O : B.Ok) (y : B.Y) (q : B.Q) :
 - Conditions of the statement itself:
   - `B.Ok` (named `O`)
 
-**Definitions of the project:** [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.Ok`](#def-pl-m1-base-ok), [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PL.M1.Base.pl`](#def-pl-m1-base-pl), [`PL.M1.Base.k0`](#def-pl-m1-base-k0), [`PL.M1.Base.Q`](#def-pl-m1-base-q), [`PT4.Cls.Ch`](#def-pt4-cls-ch), [`PT4.Per.cv`](#def-pt4-per-cv), [`PL.M1.Base.ξ`](#def-pl-m1-base), [`PL.M1.Base.o`](#def-pl-m1-base-o).
+**Definitions of the project:** [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.Ok`](#def-pl-m1-base-ok), [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PL.M1.Base.pl`](#def-pl-m1-base-pl), [`PL.M1.Base.k0`](#def-pl-m1-base-k0), [`PL.M1.Base.Q`](#def-pl-m1-base-q), [`PT4.Cls.Ch`](#def-pt4-cls-ch), [`PT4.Per.cv`](#def-pt4-per-cv), [`PL.M1.Base.ξ`](#def-pl-m1-base-2), [`PL.M1.Base.o`](#def-pl-m1-base-o).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -16561,7 +16907,7 @@ theorem MarkedFacets.Remarks.column_order {B : PL.M1.Base} (O : B.Ok) (y y' : B.
 - Conditions of the statement itself:
   - `B.Ok` (named `O`)
 
-**Definitions of the project:** [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.Ok`](#def-pl-m1-base-ok), [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PL.M1.Base.ξ`](#def-pl-m1-base), [`PL.M1.Base.pl`](#def-pl-m1-base-pl), [`PL.M1.Base.P`](#def-pl-m1-base-p), [`PL.M1.Base.K`](#def-pl-m1-base-k), [`PL.M1.Base.cn`](#def-pl-m1-base-cn), [`PT4.Per.cv`](#def-pt4-per-cv), [`PL.M1.Base.k0`](#def-pl-m1-base-k0).
+**Definitions of the project:** [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.Ok`](#def-pl-m1-base-ok), [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PL.M1.Base.ξ`](#def-pl-m1-base-2), [`PL.M1.Base.pl`](#def-pl-m1-base-pl), [`PL.M1.Base.P`](#def-pl-m1-base-p), [`PL.M1.Base.K`](#def-pl-m1-base-k), [`PL.M1.Base.cn`](#def-pl-m1-base-cn), [`PT4.Per.cv`](#def-pt4-per-cv), [`PL.M1.Base.k0`](#def-pl-m1-base-k0).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -16720,7 +17066,7 @@ theorem MarkedFacets.Remarks.square_table {ϖ χ : ℝ} (h1 : 1.2392 < ϖ) (h2 :
 
 **Informal statement** (printed text):
 
-> Let $(h^0;p^1)$, $p^1_i=p^0_i+c_i(p^0)h^0$, be the star in Theorem 4.2, with $D=d-1=r+3$. Choose a vector $u_0\in E$ with rational coordinates, $h^0(u_0)<0$ and $p^1_i(u_0)>0$, and a rational hyperplane $E_0$ of $E$ with $u_0\notin E_0$. For $h$ near $h^0$, scaled by $h(u_0)=-1$, the map $e\mapsto e+h(e)u_0$ takes $E_0$ to $\ker h$. On $E_0$ we take rational linear coordinates $(c,f)$, $f\in\mathbb R^{r+3}$, such that for $h^0$ the cone $\Phi$ lies in $c>0$ apart from its apex and contains the point $c=1,f=0$ in its interior. So $B_h(c,f,t)=e+h(e)u_0+tu_0$ is a linear bijection $\mathbb R\times\mathbb R^{r+3}\times\mathbb R\to E$ that depends regularly on $h$, and for a star $(h;p)$ near $(h^0;p^1)$, with a suitable positive factor at each $p_i$,
+> Let $(h^0;p^1)$, $p^1_i=p^0_i+c_i(p^0)h^0$, be the star in Theorem 4.2, with $D=d-1=r+3$. Choose a vector $u_0\in E$ with rational coordinates, $h^0(u_0)<0$ and $p^1_i(u_0)>0$, and a rational hyperplane $E_0$ of $E$ with $u_0\notin E_0$. By the definition of a star some vector satisfies these inequalities, and they are strict, so a rational one does too. For $h$ near $h^0$, scaled by $h(u_0)=-1$, the map $e\mapsto e+h(e)u_0$ takes $E_0$ to $\ker h$. On $E_0$ we take rational linear coordinates $(c,f)$, $f\in\mathbb R^{r+3}$, such that for $h^0$ the cone $\Phi$ lies in $c>0$ apart from its apex and contains the point $c=1,f=0$ in its interior. Let $e\in E_0$ be the point with the coordinates $(c,f)$. Then $B_h(c,f,t)=e+h(e)u_0+tu_0$ is a linear bijection $\mathbb R\times\mathbb R^{r+3}\times\mathbb R\to E$ that depends regularly on $h$, and for a star $(h;p)$ near $(h^0;p^1)$, with a suitable positive factor at each $p_i$,
 >
 > $$h\circ B_h=-t,\qquad p_i\circ B_h=c+m^i\!\cdot f+s_i^\circ t,\qquad m^i\in\mathbb R^{r+3},\ s_i^\circ>0 .\qquad (A.8)$$
 >
@@ -17355,7 +17701,7 @@ theorem MarkedFacets.Remarks.window_conditions {r : ℕ} {E : Type} [NormedAddCo
 
 **Informal statement** (printed text):
 
-> The window for $d=5$, $r=1$, at the start values [...] (a) The point $q_0$, one $r_i$ for each of the five facets of $\Phi$, and the pins (squares, five at each). [...] Dotted: the strips $|x-x_0|<1/n_*$ of four of the $50$ pins. Each thick line shows the three discs of (c), and its circle the $15$ rim cells. [...] (c) The steep caps of one pin $\pi$, with $\xi=K(x-x_0)$. Each is $\le0$ in one disc, which depends only slightly on the level. A circle stands for five rim cells [...]. (d) The zeros of $Y_2$ near the rim rows, against $\xi$. The rim cells are both zeros in $R_1$ and the larger ones in $R_2,R_3$ for $J=\emptyset$, and the larger one in $R_4$ for $J=\{1\}$.
+> The window for $d=5$, $r=1$ and a simplex $\Phi$, at the start values [...] (a) The point $q_0$, one $r_i$ for each of the five facets of $\Phi$, and the pins (squares; five are drawn near $x=-1$ and five near $x=1$, of the $50$). [...] Dotted: the strips $|x-x_0|<1/n_*$ of four of the $50$ pins. Each thick line shows the three discs of (c), and its circle the $15$ rim cells. [...] (c) The steep caps of one pin $\pi$, with $\xi=K(x-x_0)$. Each is $\le0$ in one disc, which depends only slightly on the level. A circle stands for five rim cells [...]. (d) The zeros of $Y_2$ near the rim rows, against $\xi$. The rim cells are both zeros in $R_1$ and the larger ones in $R_2,R_3$ for $J=\emptyset$, and the larger one in $R_4$ for $J=\{1\}$.
 
 **Status:** proved.
 
@@ -17713,6 +18059,169 @@ def MarkedFacets.Remarks.SteinitzOpenBall : Prop :=
 - The proof of `shapes_connected` uses another choice of the four vertices: `always_independent` gives some `d + 1` vertices from a complete flag, and `class_with_fixed` is the projective form. Alone these two say less than the print.
 - `conv_connected` has the word preconnected in Lean; that the set is not empty is not stated.
 - Reader, against the printed text: `SteinitzOpenBall` SAME: a cited theorem as a named hypothesis, not a theorem of the folder. `always_independent` WEAKER: some d + 1 vertices, not the printed four. `four_vertices_independent` has the rest. `class_with_fixed` WEAKER: a projective map, not an affine one. `four_vertices_fixed` has the rest.
+
+### example after Theorem J (the ideal (y^m))
+
+**Informal statement** (printed text):
+
+> For example, let $I=(y^m)$ in $\mathbb Q[y]$, $m\ge1$. The only real zero is $0$, and a polynomial that is not $0$ there is already a unit modulo $y^m$. So for each $d\ge4$ there is a projectively unique $d$-polytope $P$ with $A_P\cong\mathbb Q[y]/(y^m)$: the equations of $P$ have exactly one real solution whose entries are positive outside the prescribed zeros, and it has the multiplicity $m$. This polytope has a realization with rational coordinates, because $\mathcal M(P)$ is one point that corresponds to the rational point $0$.
+
+**Status:** proved for d = 4 only.
+
+**Lean theorem** `PT4.SlackRing.truncated_ring` (file `Library/SlackRing/TruncatedRing.lean`):
+
+```lean
+theorem PT4.SlackRing.truncated_ring (m : ℕ) (hm : 1 ≤ m) (N : ℕ) :
+  ∃ (V : Type) (x : Fintype V) (v : V → Fin 4 → ℝ),
+    N < Fintype.card V ∧
+      PU6.IsPolytope v ∧
+        PU6.ProjectivelyUnique v ∧
+          (∀ (i : V) (k : Fin 4), ∃ (q : ℚ), v i k = ↑q) ∧
+            ∀ (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)),
+              PT4.GConv.SpanForest T (PT4.GConv.graph v) →
+                Nonempty (PT4.SlackRing.AP v T ≃ₐ[ℚ] Polynomial ℚ ⧸ Ideal.span {Polynomial.X ^ m})
+```
+
+```text
+'PT4.SlackRing.truncated_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `1 ≤ m` (named `hm`)
+
+**Lean theorem** `PT4.SlackRing.question_pow` (file `Library/SlackRing/TruncatedRing.lean`):
+
+```lean
+theorem PT4.SlackRing.question_pow (m : ℕ) (hm : 1 ≤ m) (N : ℕ) :
+  ∃ (V : Type) (x : Fintype V) (v : V → Fin 4 → ℝ),
+    N < Fintype.card V ∧
+      PU6.IsPolytope v ∧
+        PU6.ProjectivelyUnique v ∧
+          (∀ (i : V) (k : Fin 4), ∃ (q : ℚ), v i k = ↑q) ∧
+            ∀ (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)),
+              PT4.GConv.SpanForest T (PT4.GConv.graph v) →
+                Nonempty (PT4.SlackRing.AP v T ≃ₐ[ℚ] PT4.SlackRing.BI (Ideal.span {MvPolynomial.X 0 ^ m}))
+```
+
+```text
+'PT4.SlackRing.question_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `1 ≤ m` (named `hm`)
+
+**Lean theorem** `PT4.SlackRing.bi_pow` (file `Library/SlackRing/TruncatedRing.lean`):
+
+```lean
+theorem PT4.SlackRing.bi_pow (m : ℕ) (hm : 1 ≤ m) :
+  Nonempty (PT4.SlackRing.BI (Ideal.span {MvPolynomial.X 0 ^ m}) ≃ₐ[ℚ] Polynomial ℚ ⧸ Ideal.span {Polynomial.X ^ m})
+```
+
+```text
+'PT4.SlackRing.bi_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `1 ≤ m` (named `hm`)
+
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.SpanForest`](VERIFY.md#def-pt4-gconv-spanforest), [`PT4.GConv.graph`](VERIFY.md#def-pt4-gconv-graph), [`PT4.SlackRing.AP`](VERIFY.md#def-pt4-slackring-ap), [`PT4.SlackRing.CP`](VERIFY.md#def-pt4-slackring-cp), [`PT4.SlackRing.slackEqs`](VERIFY.md#def-pt4-slackring-slackeqs), [`PT4.SlackRing.NoZero`](VERIFY.md#def-pt4-slackring-nozero), [`PT4.SlackRing.MP`](VERIFY.md#def-pt4-slackring-mp), [`PT4.SlackRing.BI`](VERIFY.md#def-pt4-slackring-bi).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- `truncated_ring` has the projectively unique 4-polytope with rational vertices and `A_P ≅ ℚ[X]/(X^m)`, for each `m ≥ 1`, each spanning forest, and with more than `N` vertices. `question_pow` is the same with `B_I` for `I = (t^m)`, and `bi_pow` says that this `B_I` is `ℚ[X]/(X^m)`.
+- For `d > 4` there is no formal statement, as for Theorem J.
+- The paper deduces the example from Theorem J. The formal proof is a separate one, and it takes the polytope from the first paper of the series.
+- The words "multiplicity `m`" are the sentence on the ring, so they have no statement of their own.
+- Reader: a separate AI reader compared these theorems with a description in words, not with the printed example: SAME.
+
+### text of Appendix A.10 (the fact (L), and the identity (A.14))
+
+**Informal statement** (printed text):
+
+> (L) Let $a_1,\dots,a_k$ be vectors in $R^n$ and $\psi_1,\dots,\psi_l$, $l\ge0$, linear forms on $R^n$ with $\psi_i(a_j)=0$ for all $i,j$. Suppose that at each point the vectors $a_j$ are independent and span the common kernel of the forms $\psi_i$. Then the $a_j$ are a basis of the common kernel of the $\psi_i$ over $R$. Vectors in $R^n$ that are independent at each point are independent over $R$.
+>
+> $$\delta_l\theta_{ql}=-\delta_q\theta_{lq}\qquad(q\ne l).$$ [...] So $\delta_1=-\kappa\delta_1$, where $\kappa$ is a product of positive units. Then $(1+\kappa)\delta_1=0$, and $1+\kappa$ is a positive unit. So $\delta_1=0$, hence $\delta_3=\delta_2=0$, and all $\varepsilon_l$ are $0$.
+
+**Status:** proved.
+
+**Lean theorem** `PT4.SlackRing.ker_eq` (file `Library/SlackRing/CyclicIdentity.lean`):
+
+```lean
+theorem PT4.SlackRing.ker_eq.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] {X : Set (R →+* ℝ)} {n : Type u_2}
+  {k : Type u_3} {l : Type u_4} [Fintype n] [Fintype k] [Fintype l] [DecidableEq n] [DecidableEq k]
+  (h : PT4.SlackRing.RealPointed R X) (E : Matrix n k R) (Φ : Matrix l n R) (h0 : Φ * E = 0)
+  (hE : ∀ p ∈ X, ∀ (y : k → ℝ), (E.map ⇑p).mulVec y = 0 → y = 0)
+  (hK : ∀ p ∈ X, ∀ (w : n → ℝ), (Φ.map ⇑p).mulVec w = 0 → ∃ (y : k → ℝ), w = (E.map ⇑p).mulVec y) {z : n → R}
+  (hz : Φ.mulVec z = 0) : ∃ (y : k → R), z = E.mulVec y
+```
+
+```text
+'PT4.SlackRing.ker_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PT4.SlackRing.RealPointed R X` (named `h`)
+  - `Φ * E = 0` (named `h0`)
+  - `∀ p ∈ X, ∀ (y : k → ℝ), (E.map ⇑p).mulVec y = 0 → y = 0` (named `hE`)
+  - `∀ p ∈ X, ∀ (w : n → ℝ), (Φ.map ⇑p).mulVec w = 0 → ∃ (y : k → ℝ), w = (E.map ⇑p).mulVec y` (named `hK`)
+  - `Φ.mulVec z = 0` (named `hz`)
+
+**Lean theorem** `PT4.SlackRing.ker_inj` (file `Library/SlackRing/CyclicIdentity.lean`):
+
+```lean
+theorem PT4.SlackRing.ker_inj.{u_1, u_2, u_3} {R : Type u_1} [CommRing R] {X : Set (R →+* ℝ)} {n : Type u_2} {k : Type u_3}
+  [Fintype n] [Fintype k] [DecidableEq n] [DecidableEq k] (h : PT4.SlackRing.RealPointed R X) (E : Matrix n k R)
+  (hE : ∀ p ∈ X, ∀ (y : k → ℝ), (E.map ⇑p).mulVec y = 0 → y = 0) {y : k → R} (hy : E.mulVec y = 0) : y = 0
+```
+
+```text
+'PT4.SlackRing.ker_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PT4.SlackRing.RealPointed R X` (named `h`)
+  - `∀ p ∈ X, ∀ (y : k → ℝ), (E.map ⇑p).mulVec y = 0 → y = 0` (named `hE`)
+  - `E.mulVec y = 0` (named `hy`)
+
+**Lean theorem** `PT4.SlackRing.cyc3` (file `Library/SlackRing/CyclicIdentity.lean`):
+
+```lean
+theorem PT4.SlackRing.cyc3.{u_1} {R : Type u_1} [CommRing R] {X : Set (R →+* ℝ)} (h : PT4.SlackRing.RealPointed R X)
+  {e1 e2 e3 t12 t21 t23 t32 t31 t13 : R} (h1 : e1 * t21 = -(e2 * t12)) (h2 : e2 * t32 = -(e3 * t23))
+  (h3 : e3 * t13 = -(e1 * t31)) (p12 : ∀ p ∈ X, 0 < p t12) (p21 : ∀ p ∈ X, 0 < p t21) (p23 : ∀ p ∈ X, 0 < p t23)
+  (p32 : ∀ p ∈ X, 0 < p t32) (p31 : ∀ p ∈ X, 0 < p t31) (p13 : ∀ p ∈ X, 0 < p t13) : e1 = 0 ∧ e2 = 0 ∧ e3 = 0
+```
+
+```text
+'PT4.SlackRing.cyc3' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PT4.SlackRing.RealPointed R X` (named `h`)
+  - `e1 * t21 = -(e2 * t12)` (named `h1`)
+  - `e2 * t32 = -(e3 * t23)` (named `h2`)
+  - `e3 * t13 = -(e1 * t31)` (named `h3`)
+  - `∀ p ∈ X, 0 < p t12` (named `p12`)
+  - `∀ p ∈ X, 0 < p t21` (named `p21`)
+  - `∀ p ∈ X, 0 < p t23` (named `p23`)
+  - `∀ p ∈ X, 0 < p t32` (named `p32`)
+  - `∀ p ∈ X, 0 < p t31` (named `p31`)
+  - `∀ p ∈ X, 0 < p t13` (named `p13`)
+
+**Definitions of the project:** [`PT4.SlackRing.RealPointed`](#def-pt4-slackring-realpointed).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- `RealPointed R X` is the notion of a ring with points, for any commutative ring and any homomorphisms of rings to `ℝ`. The vectors `a_j` are the columns of `E`, and the forms `ψ_i` are the rows of `Φ`. `ker_inj` says that the vectors are independent over `R`, and `ker_eq` that they span the common kernel.
+- `cyc3` has the three equations (A.14) for the pairs (1,2), (2,3) and (3,1), with `e_l` for `δ_l`, and the conclusion that all three elements are 0.
+- The formal proof of Theorem J for `d = 4` does not use these three theorems; it takes the local route. The other steps of Section A.10, (R1) and (R2), have no Lean statement in the printed form.
+- Reader: a separate AI reader compared these theorems with a description in words, not with the printed text: SAME.
 
 ## The further definitions
 
@@ -18141,24 +18650,6 @@ PT4.Ca.Cl.any : PT4.Ca.Cl
 
 ### File `Library/DimSix/Main.lean`
 
-<a id="def-pu6-ispolytope"></a>
-**`PU6.IsPolytope`** (line 54). `v` lists, without repetition, the vertices of a `d`-dimensional convex polytope in `ℝ^d`.
-
-```lean
-def PU6.IsPolytope : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop :=
-fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) ↦ affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
-```
-
-<a id="def-pu6-isface"></a>
-**`PU6.IsFace`** (line 58). `Z` is the vertex set of a face of the polytope with vertices `v`: the set where a valid affine inequality is tight.
-
-```lean
-def PU6.IsFace : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop :=
-fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) ↦
-  ∃ (b : ℝ) (a : Fin d → ℝ),
-    (∀ (i : ι), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : ι | b + ∑ k : Fin d, a k * v i k = 0}
-```
-
 <a id="def-pu6-iscombiso"></a>
 **`PU6.IsCombIso`** (line 62). The bijection `σ` of the vertices is an isomorphism of the face lattices: it carries faces to faces, in both directions.
 
@@ -18168,7 +18659,7 @@ fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → �
   ∀ (Z : Set ι), PU6.IsFace v Z ↔ PU6.IsFace w (⇑σ '' Z)
 ```
 
-Uses: [`PU6.IsFace`](#def-pu6-isface).
+Uses: [`PU6.IsFace`](VERIFY.md#def-pu6-isface).
 
 <a id="def-pu6-isprojiso"></a>
 **`PU6.IsProjIso`** (line 70). A projective transformation carries each vertex `v i` to the vertex `w (σ i)`: an invertible linear map of `ℝ × ℝ^d` carries the homogenized vertex `(1, v i)` to a positive multiple of the homogenized vertex `(1, w (σ i))`, for each `i`.
@@ -18199,7 +18690,7 @@ fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) ↦
     PU6.IsPolytope w → ∀ (σ : ι ≃ κ), PU6.IsCombIso v w σ → PU6.IsProjIso v w σ
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pu6-hpoly"></a>
 **`PU6.HPoly`** (line 103). Homogeneous polytopes: the vectors span, lie in an open half-space, and each of them is an exposed ray.
@@ -18244,7 +18735,7 @@ fun {j d : ℕ} {ν I V : Type} {S : Set (ν → ℝ)} {g : I → Fin j → ℝ}
       ∀ (w : PT4.G.Real v), PT4.G.FaceAs (↑(F (Th (PT4.G.cl w)))) (↑w) e
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Over`](#def-pt4-g-over), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Over`](#def-pt4-g-over), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-hd-faceoccurs"></a>
 **`PT4.Hd.FaceOccurs`** (line 50). (i) EVERY regular map from a non-empty basic set to the shapes of g is the restriction map of a d-polytope with more than N vertices to one marked face.
@@ -18263,7 +18754,7 @@ fun (j d : ℕ) ↦
                   N < Fintype.card V ∧ PU6.IsPolytope v ∧ PT4.Hd.IsFaceMap F v e Th
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.Hd.IsFaceMap`](#def-pt4-hd-isfacemap), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.Hd.IsFaceMap`](#def-pt4-hd-isfacemap), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-hd-faceonly"></a>
 **`PT4.Hd.FaceOnly`** (line 55). (ii) NOTHING ELSE occurs.
@@ -18283,7 +18774,7 @@ fun (j d : ℕ) ↦
                     PT4.Hd.IsFaceMap F v e Th
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.Hd.IsFaceMap`](#def-pt4-hd-isfacemap), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.Hd.IsFaceMap`](#def-pt4-hd-isfacemap), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-hd-oneface"></a>
 **`PT4.Hd.OneFace`** (line 60). ONE MARKED FACE OF DIMENSION j IN DIMENSION d, EXACT.
@@ -18327,7 +18818,7 @@ fun {d : ℕ} {ν J : Type} {I : J → Type} {r : J → ℕ} {g : (j : J) → I 
       ∀ (w : PT4.G.Real v) (j : J), PT4.G.FaceAs (↑(F j (Th (PT4.G.cl w)))) (↑w) (e j)
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Over`](#def-pt4-g-over), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Over`](#def-pt4-g-over), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-dma-facesonly"></a>
 **`PT4.Dma.FacesOnly`** (line 49). (ii) NOTHING ELSE occurs; the marked faces can overlap.
@@ -18349,7 +18840,7 @@ fun (d : ℕ) ↦
                     PT4.Dma.IsFacesMap F v e Th
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.Dma.IsFacesMap`](#def-pt4-dma-isfacesmap), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.Dma.IsFacesMap`](#def-pt4-dma-isfacesmap), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 ### File `Library/FacetAllDim/Def.lean`
 
@@ -18364,7 +18855,7 @@ fun {I : Type} {d : ℕ} (G : I → Fin d → ℝ) ↦
       PU6.IsPolytope G' ∧ PU6.IsProjIso G G' (Equiv.refl I) ∧ ∀ (i : I) (a : Fin d), IsAlgebraic ℚ (G' i a)
 ```
 
-Uses: [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-dim-theorema"></a>
 **`PT4.Dim.TheoremA`** (line 53). THEOREM A for the dimension d (a statement).
@@ -18379,7 +18870,7 @@ fun (d : ℕ) ↦
           PU6.ProjectivelyUnique v ∧ PT4Fin.IsFacet v (Set.range e) ∧ ∀ (c : PT4.G.Cls v), PT4.G.Restr v e c G
 ```
 
-Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.Dim.AlgPoly`](#def-pt4-dim-algpoly), [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Restr`](#def-pt4-g-restr), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.Dim.AlgPoly`](#def-pt4-dim-algpoly), [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Restr`](#def-pt4-g-restr), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-dim-theoremadim"></a>
 **`PT4.Dim.TheoremADim`** (line 59). THEOREM A (a statement): all dimensions d ≥ 4.
@@ -19204,6 +19695,16 @@ fun {μ : Type} (q : μ → ℝ) (x : Fin 3 ⊕ μ) ↦
   | Sum.inr m => q m
 ```
 
+### File `Library/FacetFamilyEveryType/Good.lean`
+
+<a id="def-pt4-fa-rq"></a>
+**`PT4.Fa.RQ`** (line 131). The rational numbers in R.
+
+```lean
+def PT4.Fa.RQ : Subfield ℝ :=
+(Rat.castHom ℝ).fieldRange
+```
+
 ### File `Library/FacetKAllDim/Host.lean`
 
 <a id="def-pt4-dim-k-mx"></a>
@@ -19582,7 +20083,7 @@ fun {J : Type} {V : J → Type} {s : Type} (E H : Finset (MvPolynomial s ℚ)) (
                             ∀ (w : PT4.G.Real (Q y0)), PT4.Mf.JointM (g (Θ (PT4.G.cl w))) (↑w) e
 ```
 
-Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.G.Real`](#def-pt4-g-real), [`PU6.IsFace`](#def-pu6-isface), [`PT4.Mf.JointM`](#def-pt4-mf-jointm), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.Jc.IsModel`](#def-pt4-jc-ismodel), [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.G.Real`](#def-pt4-g-real), [`PU6.IsFace`](VERIFY.md#def-pu6-isface), [`PT4.Mf.JointM`](#def-pt4-mf-jointm), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.Jc.IsModel`](#def-pt4-jc-ismodel), [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-mf-sgm"></a>
 **`PT4.Mf.sgm`** (line 68). sigma, the sum of the forms.
@@ -19710,17 +20211,6 @@ Uses: [`PT4.Mf.NFrM`](#def-pt4-mf-nfrm), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 @[reducible] def PT4Fin.Eh : ℕ → Type :=
 fun (d : ℕ) ↦ ℝ × (Fin d → ℝ)
 ```
-
-<a id="def-pt4fin-isfacet"></a>
-**`PT4Fin.IsFacet`** (line 409). `Z` is the vertex set of a facet: a maximal proper face.
-
-```lean
-def PT4Fin.IsFacet : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop :=
-fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) ↦
-  PU6.IsFace v Z ∧ Z ≠ Set.univ ∧ ∀ (Z' : Set ι), PU6.IsFace v Z' → Z ⊆ Z' → Z' = Z ∨ Z' = Set.univ
-```
-
-Uses: [`PU6.IsFace`](#def-pu6-isface).
 
 <a id="def-pt4fin-hom"></a>
 **`PT4Fin.hom`** (line 414). The homogenized vertices.
@@ -20222,7 +20712,7 @@ fun (d k : ℕ) (K : Fin k → Subfield ℝ) (J : Type) (I : J → Type) (r : J 
                   ∀ (i : Fin k) (j : J) (w : PT4.G.Real v), PT4.G.cl w = c i → PT4.G.FaceAs (F i j) (↑w) (e j)
 ```
 
-Uses: [`PT4.G.NoSym`](#def-pt4-g-nosym), [`PT4.G.Apart`](#def-pt4-g-apart), [`PT4.G.Cls0`](#def-pt4-g-cls0), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Over`](#def-pt4-g-over), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PT4.G.NoSym`](#def-pt4-g-nosym), [`PT4.G.Apart`](#def-pt4-g-apart), [`PT4.G.Cls0`](#def-pt4-g-cls0), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Over`](#def-pt4-g-over), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-cor-fieldstheorem"></a>
 **`PT4.Cor.FieldsTheorem`** (line 57). COROLLARY C, first part.
@@ -20245,7 +20735,7 @@ def PT4.Cor.FieldsTheorem : Prop :=
                           (∀ (x : I j) (a : Fin (r j)), G x a ∈ K i) ∧ PU6.IsProjIso (F i j) G (Equiv.refl (I j)))
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Cor.FieldsPrescribed`](#def-pt4-cor-fieldsprescribed), [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Cor.FieldsPrescribed`](#def-pt4-cor-fieldsprescribed), [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-cor-leastfields"></a>
 **`PT4.Cor.LeastFields`** (line 63). COROLLARY C, second part: finitely many classes have least fields of finite degree.
@@ -20258,7 +20748,7 @@ def PT4.Cor.LeastFields : Prop :=
       ∀ (c : PT4.G.Cls v), ∃ (K : Subfield ℝ), FiniteDimensional ℚ ↥K ∧ ∀ (L : Subfield ℝ), PT4.G.Over c L ↔ K ≤ L
 ```
 
-Uses: [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Over`](#def-pt4-g-over), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Over`](#def-pt4-g-over), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 ### File `Library/MarkedFacesEveryDim/Definitions.lean`
 
@@ -20670,7 +21160,7 @@ fun (B : PL.M1.Base) (y : B.Y) (x : B.L) ↦
 
 Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PL.M1.Base.nam`](#def-pl-m1-base-nam).
 
-<a id="def-pl-m1-base"></a>
+<a id="def-pl-m1-base-2"></a>
 **`PL.M1.Base.ξ`** (line 160). THE COLUMNS that are not integers.
 
 ```lean
@@ -20723,7 +21213,7 @@ fun (B : PL.M1.Base) ↦ B.Q ⊕ Fin B.m2
 
 Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.Q`](#def-pl-m1-base-q).
 
-<a id="def-pl-m1-base"></a>
+<a id="def-pl-m1-base-3"></a>
 **`PL.M1.Base.Δ`** (line 177). Delta = p - P_i of a copy.
 
 ```lean
@@ -20741,7 +21231,7 @@ def PL.M1.Base.pi : (B : PL.M1.Base) → B.K → Fin 2 → ℕ :=
 fun (B : PL.M1.Base) (c : B.K) (ε : Fin 2) ↦ B.P (B.cn c) + B.Δ c / 3 + (2 + ↑ε)
 ```
 
-Uses: [`PL.M1.Base.cn`](#def-pl-m1-base-cn), [`PL.M1.Base.P`](#def-pl-m1-base-p), [`PL.M1.Base.Δ`](#def-pl-m1-base), [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.K`](#def-pl-m1-base-k).
+Uses: [`PL.M1.Base.cn`](#def-pl-m1-base-cn), [`PL.M1.Base.P`](#def-pl-m1-base-p), [`PL.M1.Base.Δ`](#def-pl-m1-base-3), [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.K`](#def-pl-m1-base-k).
 
 <a id="def-pl-m1-base-o"></a>
 **`PL.M1.Base.o`** (line 183). The four columns xi_1, xi_2, xi_3, xi_4 of the chord cap H[xi_1, xi_2 | xi_3, xi_4] (integers `inl`, further columns `inr`).
@@ -20760,7 +21250,7 @@ fun (B : PL.M1.Base) (x : B.Q) ↦
       Sum.inr (Sum.inr (Sum.inl (Sum.inl j, 1))), Sum.inr (Sum.inr (Sum.inl (Sum.inl j, 2)))]
 ```
 
-Uses: [`PL.M1.Base.cn`](#def-pl-m1-base-cn), [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.Po`](#def-pl-m1-base-po), [`PL.M1.Base.P`](#def-pl-m1-base-p), [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PL.M1.Base.Δ`](#def-pl-m1-base), [`PL.M1.Base.K`](#def-pl-m1-base-k), [`PL.M1.Base.Q`](#def-pl-m1-base-q), [`PL.M1.Base.pi`](#def-pl-m1-base-pi).
+Uses: [`PL.M1.Base.cn`](#def-pl-m1-base-cn), [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.Po`](#def-pl-m1-base-po), [`PL.M1.Base.P`](#def-pl-m1-base-p), [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PL.M1.Base.Δ`](#def-pl-m1-base-3), [`PL.M1.Base.K`](#def-pl-m1-base-k), [`PL.M1.Base.Q`](#def-pl-m1-base-q), [`PL.M1.Base.pi`](#def-pl-m1-base-pi).
 
 <a id="def-pl-m1-base-ce"></a>
 **`PL.M1.Base.ce`** (line 191). The centre rows 10, 30, 50, ..
@@ -20785,7 +21275,7 @@ fun (B : PL.M1.Base) (y : B.Y) (x : B.AC) ↦
   | Sum.inr j => PT4.Gf.sqc (↑(B.Po (Sum.inr j) + 5)) (B.v y (B.vs j)) (B.v y (B.vc j)) ↑(B.ce (Sum.inr j))
 ```
 
-Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PT4.Cls.chord`](#def-pt4-cls-chord), [`PL.M1.Base.Po`](#def-pl-m1-base-po), [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PT4.Gf.sqc`](#def-pt4-gf-sqc), [`PL.M1.Base.AC`](#def-pl-m1-base-ac), [`PL.M1.Base.ξ`](#def-pl-m1-base), [`PL.M1.Base.o`](#def-pl-m1-base-o), [`PL.M1.Base.Q`](#def-pl-m1-base-q), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.Per.cv`](#def-pt4-per-cv), [`PL.M1.Base.ce`](#def-pl-m1-base-ce).
+Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PT4.Cls.chord`](#def-pt4-cls-chord), [`PL.M1.Base.Po`](#def-pl-m1-base-po), [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PT4.Gf.sqc`](#def-pt4-gf-sqc), [`PL.M1.Base.AC`](#def-pl-m1-base-ac), [`PL.M1.Base.ξ`](#def-pl-m1-base-2), [`PL.M1.Base.o`](#def-pl-m1-base-o), [`PL.M1.Base.Q`](#def-pl-m1-base-q), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.Per.cv`](#def-pt4-per-cv), [`PL.M1.Base.ce`](#def-pl-m1-base-ce).
 
 <a id="def-pl-m1-base-ee"></a>
 **`PL.M1.Base.ee`** (line 475). The integer e of an equation (square).
@@ -20835,7 +21325,7 @@ Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.cL`](#def-pl-m1-base-cl), [`
 fun (B : PL.M1.Base) (y : B.Y) ↦ PL.M1.xs B.N1 (PT4.Per.XF (B.ξ y)) B.cL
 ```
 
-Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PL.M1.Base.nC`](#def-pl-m1-base-nc), [`PL.M1.Base.ξ`](#def-pl-m1-base), [`PL.M1.xs`](#def-pl-m1-xs), [`PL.M1.Base.cL`](#def-pl-m1-base-cl), [`PL.M1.Base.N1`](#def-pl-m1-base-n1), [`PT4.Per.XF`](#def-pt4-per-xf).
+Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PL.M1.Base.nC`](#def-pl-m1-base-nc), [`PL.M1.Base.ξ`](#def-pl-m1-base-2), [`PL.M1.xs`](#def-pl-m1-xs), [`PL.M1.Base.cL`](#def-pl-m1-base-cl), [`PL.M1.Base.N1`](#def-pl-m1-base-n1), [`PT4.Per.XF`](#def-pt4-per-xf).
 
 <a id="def-pl-m1-base-zc"></a>
 **`PL.M1.Base.zc`** (line 897). The rows 0, .., M.
@@ -20858,7 +21348,7 @@ fun (B : PL.M1.Base) (y : B.Y) (x : B.Cp) ↦
   | Sum.inr d => PL.M1.frameF B.N1 B.M1 (PT4.Per.XF (B.ξ y)) B.cL d
 ```
 
-Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.frameF`](#def-pl-m1-framef), [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PL.M1.Base.Cp`](#def-pl-m1-base-cp), [`PL.M1.Base.AC`](#def-pl-m1-base-ac), [`PL.M1.Base.ξ`](#def-pl-m1-base), [`PL.M1.Base.cL`](#def-pl-m1-base-cl), [`PL.M1.Base.C`](#def-pl-m1-base-c), [`PL.M1.E4`](#def-pl-m1-e4), [`PL.M1.Base.N1`](#def-pl-m1-base-n1), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PL.M1.capF`](#def-pl-m1-capf), [`PT4.Per.XF`](#def-pt4-per-xf), [`PL.M1.Base.M1`](#def-pl-m1-base-m1), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0).
+Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.frameF`](#def-pl-m1-framef), [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PL.M1.Base.Cp`](#def-pl-m1-base-cp), [`PL.M1.Base.AC`](#def-pl-m1-base-ac), [`PL.M1.Base.ξ`](#def-pl-m1-base-2), [`PL.M1.Base.cL`](#def-pl-m1-base-cl), [`PL.M1.Base.C`](#def-pl-m1-base-c), [`PL.M1.E4`](#def-pl-m1-e4), [`PL.M1.Base.N1`](#def-pl-m1-base-n1), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PL.M1.capF`](#def-pl-m1-capf), [`PT4.Per.XF`](#def-pt4-per-xf), [`PL.M1.Base.M1`](#def-pl-m1-base-m1), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0).
 
 <a id="def-pl-m1-base-win"></a>
 **`PL.M1.Base.Win`** (line 905). The window.
@@ -20936,7 +21426,7 @@ fun (r : ℕ) ↦ PL.M1.E4 × (Fin r → ℝ)
 
 Uses: [`PL.M1.E4`](#def-pl-m1-e4).
 
-<a id="def-pl-m1-pt"></a>
+<a id="def-pl-m1-pt-2"></a>
 **`PL.M1.pt`** (line 65). The point (x, x^2) of the parabola.
 
 ```lean
@@ -20985,7 +21475,7 @@ def PL.M1.poly : {n : ℕ} → (Fin n → ℝ) → Set PL.M1.Pla :=
 fun {n : ℕ} (x : Fin n → ℝ) ↦ (convexHull ℝ) (Set.range fun (t : Fin n) ↦ PL.M1.pt (x t))
 ```
 
-Uses: [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.pt`](#def-pl-m1-pt).
+Uses: [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.pt`](#def-pl-m1-pt-2).
 
 <a id="def-pl-m1-cell"></a>
 **`PL.M1.Cell`** (line 85). A cell: a column number and a row number.
@@ -21003,7 +21493,7 @@ def PL.M1.cel : {n m : ℕ} → (Fin n → ℝ) → (Fin m → ℝ) → PL.M1.Ce
 fun {n m : ℕ} (x : Fin n → ℝ) (z : Fin m → ℝ) (σ : PL.M1.Cell n m) ↦ (PL.M1.pt (x σ.1), PL.M1.pt (z σ.2))
 ```
 
-Uses: [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.Cell`](#def-pl-m1-cell), [`PL.M1.E4`](#def-pl-m1-e4), [`PL.M1.pt`](#def-pl-m1-pt).
+Uses: [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.Cell`](#def-pl-m1-cell), [`PL.M1.E4`](#def-pl-m1-e4), [`PL.M1.pt`](#def-pl-m1-pt-2).
 
 <a id="def-pl-m1-nb"></a>
 **`PL.M1.Nb`** (line 91). neighbours: the same column and consecutive rows, or the same row and consecutive columns (cyclic order).
@@ -21255,7 +21745,7 @@ fun {D : ℕ} {W : Type} (x : W → Fin (D + 1) → ℝ) (V0 : Set W) (v v' : W)
   v ∈ V0 ∧ v' ∈ V0 ∧ v ≠ v' ∧ PU6.IsFace x {v, v'}
 ```
 
-Uses: [`PU6.IsFace`](#def-pu6-isface).
+Uses: [`PU6.IsFace`](VERIFY.md#def-pu6-isface).
 
 <a id="def-paperm-car-carrier"></a>
 **`PaperM.Car.Carrier`** (line 58). A CARRIER over the basic set `S = Basic E H`, of dimension `d = D + 1`: a family of `d`-polytopes with vertices regular in `y` and one face lattice, and a set `V0` of names with (P1), (P2), (P3).
@@ -21302,7 +21792,7 @@ constructor:
     PaperM.Car.Carrier E H X V0
 ```
 
-Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PaperM.Car.Eg`](#def-paperm-car-eg), [`PaperM.Car.IsForm`](#def-paperm-car-isform), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PaperM.Car.Eg`](#def-paperm-car-eg), [`PaperM.Car.IsForm`](#def-paperm-car-isform), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 ### File `Library/MarkedFacetSteps/CarrierSum.lean`
 
@@ -22579,7 +23069,7 @@ fun {s J : Type} {V : J → Type} (E H : Finset (MvPolynomial s ℚ))
               PT4.G.Biregular Θ'.toEquiv ∧ ∀ (w : PT4.G.Real P), PT4.Mf.JointM (F (θ (Θ' (PT4.G.cl w)))) (↑w) e
 ```
 
-Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.Mf.JointM`](#def-pt4-mf-jointm), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.Jc.IsModel`](#def-pt4-jc-ismodel), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.Mf.JointM`](#def-pt4-mf-jointm), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.Jc.IsModel`](#def-pt4-jc-ismodel), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pl4j-ischoice"></a>
 **`PL4J.IsChoice`** (line 104). A choice of the forms, in the class C, and of the corners.
@@ -23040,7 +23530,7 @@ fun {I K R Wn Y : Type} [Fintype I] [Fintype K] [Fintype R] [Fintype Wn] (E : PT
 
 Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PaperM.Dw`](#def-paperm-dw), [`PaperM.Mp`](#def-paperm-mp), [`PaperM.kz`](#def-paperm-kz), [`PaperM.HB`](#def-paperm-hb), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PaperM.capP`](#def-paperm-capp), [`PaperM.Nw`](#def-paperm-nw), [`PaperM.bz`](#def-paperm-bz), [`PT4.Dim.Base`](#def-pt4-dim-base), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PaperM.Np`](#def-paperm-np), [`PaperM.colP`](#def-paperm-colp), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0).
 
-<a id="def-paperm-np"></a>
+<a id="def-paperm-np-2"></a>
 **`PaperM.nP`** (line 54). The number of the columns.
 
 ```lean
@@ -23143,7 +23633,7 @@ fun (d : ℕ) ↦
                               ∀ (w : PT4.G.Real P) (j : Fin m), PT4.G.FaceAs (↑(F j (Θ (PT4.G.cl w)))) (↑w) (e j)
 ```
 
-Uses: [`PT4.G.Apart`](#def-pt4-g-apart), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PT4.G.Apart`](#def-pt4-g-apart), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pl4f-bonly"></a>
 **`PL4F.BOnly`** (line 71). Clause (ii) of Theorem B for the dimension d; the marked faces can have common vertices.
@@ -23165,7 +23655,7 @@ fun (d : ℕ) ↦
                       ∀ (w : PT4.G.Real P) (j : Fin m), PT4.G.FaceAs (↑(F j (Θ (PT4.G.cl w)))) (↑w) (e j)
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pl4f-mapsi"></a>
 **`PL4F.MapsI`** (line 138). Part (i) for the dimension d.
@@ -23193,7 +23683,7 @@ fun (d : ℕ) ↦
                                 PT4.Mp.IsRes (G j) P (e j) (res j) ∧ ∀ (c : PT4.G.Cls P), (Ψ j) (res j c) = f j (Θ c)
 ```
 
-Uses: [`PT4.Mp.RegMap`](#def-pt4-mp-regmap), [`PT4.Mp.IsRes`](#def-pt4-mp-isres), [`PT4.G.Apart`](#def-pt4-g-apart), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PT4.Mp.RegMap`](#def-pt4-mp-regmap), [`PT4.Mp.IsRes`](#def-pt4-mp-isres), [`PT4.G.Apart`](#def-pt4-g-apart), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pl4f-mapsii"></a>
 **`PL4F.MapsII`** (line 144). Part (ii) for the dimension d.
@@ -23218,7 +23708,7 @@ fun (d : ℕ) ↦
                             PT4.G.Biregular Ψ.toEquiv ∧ ∀ (c : PT4.G.Cls P), Ψ (res c) = f (Θ c)
 ```
 
-Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.Mp.RegMap`](#def-pt4-mp-regmap), [`PT4.Mp.IsRes`](#def-pt4-mp-isres), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.Mp.RegMap`](#def-pt4-mp-regmap), [`PT4.Mp.IsRes`](#def-pt4-mp-isres), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 ### File `Library/MarkedFacetSteps/Motions.lean`
 
@@ -23414,7 +23904,7 @@ constructor:
     PL.M6.Prep.Prepared w Mk x l Z i
 ```
 
-Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PL.M6.Prep.PFace`](#def-pl-m6-prep-pface), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4.Dma.C1.ve`](#def-pt4-dma-c1-ve), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PU6.IsFace`](#def-pu6-isface), [`PT4.Dm.Pol`](#def-pt4-dm-pol), [`PT4.NocE.Ed`](#def-pt4-noce-ed).
+Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PL.M6.Prep.PFace`](#def-pl-m6-prep-pface), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4.Dma.C1.ve`](#def-pt4-dma-c1-ve), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PU6.IsFace`](VERIFY.md#def-pu6-isface), [`PT4.Dm.Pol`](#def-pt4-dm-pol), [`PT4.NocE.Ed`](#def-pt4-noce-ed).
 
 ### File `Library/MarkedFacetSteps/Prism.lean`
 
@@ -23765,7 +24255,7 @@ fun {J : Type} {I : J → Type} {r : J → ℕ} {G : (j : J) → I j → Fin (r 
       (fun (j : J) ↦ PT4.G.cl (w j)) ∈ X ∧ ∀ (j : J) (i : I j) (a : Fin (r j)), ↑(w j) i a = z ⟨j, (i, a)⟩}
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 ### File `Library/MarkedFacetSteps/SlabBase.lean`
 
@@ -23795,7 +24285,7 @@ constructor:
     PaperM.Body F D
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.CV`](#def-pt4-jl-cv), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.CV`](#def-pt4-jl-cv), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-paperm-isslab"></a>
 **`PaperM.IsSlab`** (line 54). X IS A SLAB FROM D TO D'.
@@ -23966,7 +24456,7 @@ fun {V : Type} {n : ℕ} [Fintype V] {v : V → Fin (n + 1) → ℝ} (w : V → 
   PL.M5.ng w (↑p.2) (k p.2) (w p.1)
 ```
 
-Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PL.M5.ng`](#def-pl-m5-ng).
+Uses: [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PL.M5.ng`](#def-pl-m5-ng).
 
 <a id="def-pl-m5-cflag"></a>
 **`PL.M5.CFlag`** (line 246). A complete flag of faces: d + 2 faces t 0 = {} < t 1 < ... < t (d + 1) = V.
@@ -23985,7 +24475,7 @@ constructor:
     (top : t (Fin.last (d + 1)) = Set.univ) : PL.M5.CFlag v t
 ```
 
-Uses: [`PU6.IsFace`](#def-pu6-isface).
+Uses: [`PU6.IsFace`](VERIFY.md#def-pu6-isface).
 
 <a id="def-pl-m5-along"></a>
 **`PL.M5.Along`** (line 253). The choice of the paper: a_i in tau_i but not in tau_{i-1}, and a facet g_i that contains tau_{i-1} but not a_i.
@@ -24006,7 +24496,7 @@ constructor:
     (out : ∀ (i : Fin (d + 1)), a i ∉ ↑(g i)) : PL.M5.Along v t a g
 ```
 
-Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.GConv.Fac`](#def-pt4-gconv-fac).
+Uses: [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac).
 
 ### File `Library/MarkedFacetSteps/StarFrame.lean`
 
@@ -24383,7 +24873,7 @@ fun {V Φ : Type} [Fintype V] [Fintype Φ] (T : Φ → V → Prop) (Mk : Set Φ)
 
 Uses: [`PL.M6.Trunc.Nm`](#def-pl-m6-trunc-nm).
 
-<a id="def-pl-m6-trunc-fa"></a>
+<a id="def-pl-m6-trunc-fa-2"></a>
 **`PL.M6.Trunc.fA`** (line 63). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
 
 ```lean
@@ -24503,7 +24993,7 @@ fun {r : ℕ} (K x0 z0 Z0 : ℝ) (s0 : Fin r → ℝ) (p : PaperM.SP r) ↦
 
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PaperM.SP`](#def-paperm-sp).
 
-<a id="def-paperm-dl"></a>
+<a id="def-paperm-dl-2"></a>
 **`PaperM.Dl`** (line 46). Δ(z,Z,s).
 
 ```lean
@@ -24536,7 +25026,7 @@ fun {r : ℕ} (R : PaperM.RP r → ℝ) (z0 Z0 : ℝ) (s0 : Fin r → ℝ) (p : 
   PaperM.Dl z0 Z0 s0 p (R k) (R k ^ 2) (PaperM.lev k)
 ```
 
-Uses: [`PaperM.Dl`](#def-paperm-dl), [`PaperM.lev`](#def-paperm-lev), [`PaperM.RP`](#def-paperm-rp), [`PaperM.SP`](#def-paperm-sp).
+Uses: [`PaperM.Dl`](#def-paperm-dl-2), [`PaperM.lev`](#def-paperm-lev), [`PaperM.RP`](#def-paperm-rp), [`PaperM.SP`](#def-paperm-sp).
 
 <a id="def-paperm-rc"></a>
 **`PaperM.rc`** (line 64). The evaluation at the cell with the column x0 + ξ/K in the rim place k.
@@ -24799,7 +25289,7 @@ fun {r : ℕ} {B J : Type} (D : PaperM.LD r B J) ↦ Set.Icc (-↑(D.n * D.H0)) 
 
 Uses: [`PaperM.LD`](#def-paperm-ld).
 
-<a id="def-paperm-cn"></a>
+<a id="def-paperm-cn-2"></a>
 **`PaperM.Cn`** (line 153). The names of the local columns: the numbers i, and the rim columns: pin, steep cap, rim cell (none = the smaller zero in the place 1).
 
 ```lean
@@ -24844,7 +25334,7 @@ fun {r : ℕ} {B J : Type} (D : PaperM.LD r B J) (Z : J → ℝ) (x : PaperM.Cn 
   | Sum.inr (j, i, k) => D.x0 j + D.rn j i (Z j) k / D.K
 ```
 
-Uses: [`PaperM.LD.rn`](#def-paperm-ld-rn), [`PaperM.LD`](#def-paperm-ld), [`PaperM.RP`](#def-paperm-rp), [`PaperM.Gr`](#def-paperm-gr), [`PaperM.Cn`](#def-paperm-cn).
+Uses: [`PaperM.LD.rn`](#def-paperm-ld-rn), [`PaperM.LD`](#def-paperm-ld), [`PaperM.RP`](#def-paperm-rp), [`PaperM.Gr`](#def-paperm-gr), [`PaperM.Cn`](#def-paperm-cn-2).
 
 <a id="def-paperm-ld-row"></a>
 **`PaperM.LD.row`** (line 169). The local rows.
@@ -24864,7 +25354,7 @@ Uses: [`PaperM.LD`](#def-paperm-ld), [`PaperM.Gr`](#def-paperm-gr).
 fun {r : ℕ} {B J : Type} (D : PaperM.LD r B J) ↦ PaperM.Cn D ⊕ ↑(PaperM.Gr D) ⊕ Fin r × Bool ⊕ J × Fin (r + 2)
 ```
 
-Uses: [`PaperM.LD`](#def-paperm-ld), [`PaperM.Gr`](#def-paperm-gr), [`PaperM.Cn`](#def-paperm-cn).
+Uses: [`PaperM.LD`](#def-paperm-ld), [`PaperM.Gr`](#def-paperm-gr), [`PaperM.Cn`](#def-paperm-cn-2).
 
 <a id="def-paperm-ld-core"></a>
 **`PaperM.LD.core`** (line 175). The sides, the s_j, 1 - s_j and the steep caps, for the heights Z of the pins.
@@ -24880,7 +25370,7 @@ fun {r : ℕ} {B J : Type} (D : PaperM.LD r B J) (Z : J → ℝ) (x : PaperM.Kn 
   | Sum.inr (Sum.inr (Sum.inr (j, i))) => PaperM.Yc D.K (D.x0 j) (D.z0 j) (Z j) (D.s0 j) (D.par j i (Z j))
 ```
 
-Uses: [`PaperM.sB`](#def-paperm-sb), [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PaperM.LD`](#def-paperm-ld), [`PaperM.LD.col`](#def-paperm-ld-col), [`PaperM.Yc`](#def-paperm-yc), [`PaperM.sdc`](#def-paperm-sdc), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PaperM.sA`](#def-paperm-sa), [`PaperM.one1`](#def-paperm-one1), [`PaperM.Kn`](#def-paperm-kn), [`PaperM.Gr`](#def-paperm-gr), [`PaperM.Cn`](#def-paperm-cn), [`PaperM.LD.row`](#def-paperm-ld-row), [`PaperM.sJ`](#def-paperm-sj), [`PaperM.LD.par`](#def-paperm-ld-par).
+Uses: [`PaperM.sB`](#def-paperm-sb), [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PaperM.LD`](#def-paperm-ld), [`PaperM.LD.col`](#def-paperm-ld-col), [`PaperM.Yc`](#def-paperm-yc), [`PaperM.sdc`](#def-paperm-sdc), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PaperM.sA`](#def-paperm-sa), [`PaperM.one1`](#def-paperm-one1), [`PaperM.Kn`](#def-paperm-kn), [`PaperM.Gr`](#def-paperm-gr), [`PaperM.Cn`](#def-paperm-cn-2), [`PaperM.LD.row`](#def-paperm-ld-row), [`PaperM.sJ`](#def-paperm-sj), [`PaperM.LD.par`](#def-paperm-ld-par).
 
 <a id="def-paperm-ld-ht"></a>
 **`PaperM.LD.ht`** (line 183). The height of the pin j:
@@ -25488,7 +25978,7 @@ constructor:
     (gr : ∀ (i i' : I), i' ≠ i → 0 < (PaperM.evr D.ka D.δ D.K0 (la i)) (b (Sum.inr i'))) : PaperM.WinAt D la b
 ```
 
-Uses: [`PaperM.sB`](#def-paperm-sb), [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PaperM.evr`](#def-paperm-evr), [`PaperM.LD.pin`](#def-paperm-ld-pin), [`PaperM.LD`](#def-paperm-ld), [`PaperM.sdc`](#def-paperm-sdc), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PaperM.ev`](#def-paperm-ev), [`PaperM.FV`](#def-paperm-fv), [`PaperM.LD.Rim`](#def-paperm-ld-rim), [`PaperM.Kn`](#def-paperm-kn), [`PaperM.LD.ht`](#def-paperm-ld-ht), [`PaperM.Gr`](#def-paperm-gr), [`PaperM.LD.core`](#def-paperm-ld-core), [`PaperM.Cn`](#def-paperm-cn), [`PaperM.LD.row`](#def-paperm-ld-row), [`PaperM.evq`](#def-paperm-evq).
+Uses: [`PaperM.sB`](#def-paperm-sb), [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PaperM.evr`](#def-paperm-evr), [`PaperM.LD.pin`](#def-paperm-ld-pin), [`PaperM.LD`](#def-paperm-ld), [`PaperM.sdc`](#def-paperm-sdc), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PaperM.ev`](#def-paperm-ev), [`PaperM.FV`](#def-paperm-fv), [`PaperM.LD.Rim`](#def-paperm-ld-rim), [`PaperM.Kn`](#def-paperm-kn), [`PaperM.LD.ht`](#def-paperm-ld-ht), [`PaperM.Gr`](#def-paperm-gr), [`PaperM.LD.core`](#def-paperm-ld-core), [`PaperM.Cn`](#def-paperm-cn-2), [`PaperM.LD.row`](#def-paperm-ld-row), [`PaperM.evq`](#def-paperm-evq).
 
 <a id="def-paperm-cf"></a>
 **`PaperM.cf`** (line 443). A form on the coordinates (c,f,t) as a form on E.
@@ -25965,7 +26455,7 @@ fun {I V : Type} {r d : ℕ} (q : I → Fin r → ℝ) (v : V → Fin d → ℝ)
       ∀ (G : PT4.G.Real q), PT4.G.FaceAs (↑G) (↑w) e → ρ (PT4.G.cl w) = PT4.G.cl G
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-mp-resregular"></a>
 **`PT4.Mp.ResRegular`** (line 88). (5) in every dimension, for each marked face of any dimension and ALL coordinate systems, the restriction map is regular.
@@ -25981,7 +26471,7 @@ def PT4.Mp.ResRegular : Prop :=
             ∀ (ρ : PT4.G.Cls v → PT4.G.Cls q), PT4.Mp.IsRes q v e ρ → PT4.Mp.RegMap fun (x : ↑S) ↦ Ψ (ρ (Θ.symm x))
 ```
 
-Uses: [`PT4.Mp.RegMap`](#def-pt4-mp-regmap), [`PT4.Mp.IsRes`](#def-pt4-mp-isres), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PT4.Mp.RegMap`](#def-pt4-mp-regmap), [`PT4.Mp.IsRes`](#def-pt4-mp-isres), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 ### File `Library/Restrict/Core.lean`
 
@@ -26003,16 +26493,6 @@ fun {V E : Type} [AddCommGroup E] [_root_.Module ℝ E] (x : V → E) (Z : Set V
   Module.finrank ℝ ↥(Submodule.span ℝ (x '' Z))
 ```
 
-### File `Library/Restrict/Lin.lean`
-
-<a id="def-pt4-gconv-spanforest"></a>
-**`PT4.GConv.SpanForest`** (line 99). T is a spanning forest of G.
-
-```lean
-def PT4.GConv.SpanForest : {W : Type} → SimpleGraph W → SimpleGraph W → Prop :=
-fun {W : Type} (T G : SimpleGraph W) ↦ T ≤ G ∧ T.IsAcyclic ∧ T.Reachable = G.Reachable
-```
-
 ### File `Library/Restrict/Main.lean`
 
 <a id="def-pt4-gconv-ch"></a>
@@ -26027,7 +26507,7 @@ fun {V : Type} [Finite V] {d r : ℕ} {v : V → Fin d → ℝ} (z : Fin r → P
   M (i, z k) / ∑ Z : PT4.GConv.Fac v, M (i, Z)
 ```
 
-Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.GConv.instFintypeFacOfFinite`](#def-pt4-gconv-instfintypefacoffinite).
+Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.instFintypeFacOfFinite`](VERIFY.md#def-pt4-gconv-instfintypefacoffinite).
 
 <a id="def-pt4-gconv-ps"></a>
 **`PT4.GConv.ps`** (line 62). The linear map behind `ch`.
@@ -26042,7 +26522,7 @@ fun {V : Type} [Finite V] {d r : ℕ} {v : V → Fin d → ℝ} (z : Fin r → P
   LinearMap.prod (∑ Z : PT4.GConv.Fac v, PT4.GConv.fr M Z) (LinearMap.pi fun (k : Fin r) ↦ PT4.GConv.fr M (z k))
 ```
 
-Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.GConv.R`](#def-pt4-gconv-r), [`PT4.GConv.instFintypeFacOfFinite`](#def-pt4-gconv-instfintypefacoffinite), [`PT4.GConv.fr`](#def-pt4-gconv-fr), [`PT4Fin.Eh`](#def-pt4fin-eh).
+Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.R`](#def-pt4-gconv-r), [`PT4.GConv.instFintypeFacOfFinite`](VERIFY.md#def-pt4-gconv-instfintypefacoffinite), [`PT4.GConv.fr`](#def-pt4-gconv-fr), [`PT4Fin.Eh`](#def-pt4fin-eh).
 
 <a id="def-pt4-gconv-ischart"></a>
 **`PT4.GConv.IsChart`** (line 73). The columns z are a chart of the face K in every matrix of the pattern.
@@ -26057,47 +26537,9 @@ fun {V : Type} [Finite V] {d r : ℕ} (v : V → Fin d → ℝ) (K : Set V) (z :
         ∀ y ∈ Submodule.span ℝ (PT4.GConv.xr M '' K), (PT4.GConv.ps z M) y = 0 → y = 0
 ```
 
-Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.GConv.R`](#def-pt4-gconv-r), [`PT4.GConv.Pos`](#def-pt4-gconv-pos), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.GConv.xr`](#def-pt4-gconv-xr), [`PT4.GConv.ps`](#def-pt4-gconv-ps).
+Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.R`](#def-pt4-gconv-r), [`PT4.GConv.Pos`](VERIFY.md#def-pt4-gconv-pos), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.GConv.xr`](#def-pt4-gconv-xr), [`PT4.GConv.ps`](#def-pt4-gconv-ps).
 
 ### File `Library/Restrict/Slack.lean`
-
-<a id="def-pt4-gconv-fac"></a>
-**`PT4.GConv.Fac`** (line 47). The facets of the polytope v (maximal proper faces).
-
-```lean
-def PT4.GConv.Fac : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
-fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ { Z : Set V // PT4Fin.IsFacet v Z }
-```
-
-Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet).
-
-<a id="def-pt4-gconv-instfintypefacoffinite"></a>
-**`PT4.GConv.instFintypeFacOfFinite`** (line 52). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
-
-```lean
-@[instance_reducible] def PT4.GConv.instFintypeFacOfFinite : {V : Type} →
-  [Finite V] → {d : ℕ} → (v : V → Fin d → ℝ) → Fintype (PT4.GConv.Fac v) :=
-fun {V : Type} [Finite V] {d : ℕ} (v : V → Fin d → ℝ) ↦ Fintype.ofFinite (PT4.GConv.Fac v)
-```
-
-Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac).
-
-<a id="def-pt4-gconv-pos"></a>
-**`PT4.GConv.Pos`** (line 102). The pattern: 0 at the incidences, positive elsewhere.
-
-```lean
-structure PT4.GConv.Pos {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (M : V × PT4.GConv.Fac v → ℝ) : Prop
-number of parameters: 4
-fields:
-  PT4.GConv.Pos.zero : ∀ (i : V) (Z : PT4.GConv.Fac v), i ∈ ↑Z → M (i, Z) = 0
-  PT4.GConv.Pos.pos : ∀ (i : V) (Z : PT4.GConv.Fac v), i ∉ ↑Z → 0 < M (i, Z)
-constructor:
-  PT4.GConv.Pos.mk {V : Type} {d : ℕ} {v : V → Fin d → ℝ} {M : V × PT4.GConv.Fac v → ℝ}
-    (zero : ∀ (i : V) (Z : PT4.GConv.Fac v), i ∈ ↑Z → M (i, Z) = 0)
-    (pos : ∀ (i : V) (Z : PT4.GConv.Fac v), i ∉ ↑Z → 0 < M (i, Z)) : PT4.GConv.Pos v M
-```
-
-Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.GConv.Fac`](#def-pt4-gconv-fac).
 
 <a id="def-pt4-gconv-r"></a>
 **`PT4.GConv.R`** (line 110). The span of the rows.
@@ -26109,7 +26551,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (M : V × PT4.GConv.Fac v →
   Submodule.span ℝ (Set.range fun (i : V) (Z : PT4.GConv.Fac v) ↦ M (i, Z))
 ```
 
-Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac).
+Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac).
 
 <a id="def-pt4-gconv-xr"></a>
 **`PT4.GConv.xr`** (line 113). The row i.
@@ -26120,7 +26562,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (M : V × PT4.GConv.Fac v →
   ⟨fun (Z : PT4.GConv.Fac v) ↦ M (i, Z), PT4.GConv.xr._proof_1 M i⟩
 ```
 
-Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.GConv.R`](#def-pt4-gconv-r).
+Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.R`](#def-pt4-gconv-r).
 
 <a id="def-pt4-gconv-fr"></a>
 **`PT4.GConv.fr`** (line 116). The coordinate Z on the rows.
@@ -26132,34 +26574,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (M : V × PT4.GConv.Fac v →
   LinearMap.proj Z ∘ₗ (PT4.GConv.R M).subtype
 ```
 
-Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.GConv.R`](#def-pt4-gconv-r).
-
-<a id="def-pt4-gconv-graph"></a>
-**`PT4.GConv.graph`** (line 149). The graph of the places that are not 0: vertex i and facet Z are joined when i is not on Z.
-
-```lean
-def PT4.GConv.graph : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ PT4.GConv.Fac v) :=
-fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
-  SimpleGraph.fromRel fun (a b : V ⊕ PT4.GConv.Fac v) ↦
-    ∃ (i : V) (Z : PT4.GConv.Fac v), a = Sum.inl i ∧ b = Sum.inr Z ∧ i ∉ ↑Z
-```
-
-Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.GConv.Fac`](#def-pt4-gconv-fac).
-
-<a id="def-pt4-gconv-nf"></a>
-**`PT4.GConv.NF`** (line 159). The set of the normal forms: the zero pattern, positive elsewhere, rank at most d + 1, and 1 on the forest T.
-
-```lean
-def PT4.GConv.NF : {V : Type} →
-  {d : ℕ} → (v : V → Fin d → ℝ) → [Finite V] → SimpleGraph (V ⊕ PT4.GConv.Fac v) → Set (V × PT4.GConv.Fac v → ℝ) :=
-fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) [Finite V] (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)) ↦
-  {M : V × PT4.GConv.Fac v → ℝ |
-    PT4.GConv.Pos v M ∧
-      (Matrix.of fun (i : V) (Z : PT4.GConv.Fac v) ↦ M (i, Z)).rank ≤ d + 1 ∧
-        ∀ (i : V) (Z : PT4.GConv.Fac v), T.Adj (Sum.inl i) (Sum.inr Z) → M (i, Z) = 1}
-```
-
-Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.GConv.instFintypeFacOfFinite`](#def-pt4-gconv-instfintypefacoffinite), [`PT4.GConv.Pos`](#def-pt4-gconv-pos).
+Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.R`](#def-pt4-gconv-r).
 
 <a id="def-pt4-gconv-isslack"></a>
 **`PT4.GConv.IsSlack`** (line 198). M is a slack matrix of w: the row i is a positive multiple of the values of affine forms a Z (one for each facet) at the vertex w i.
@@ -26172,7 +26587,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : V → Fin d → ℝ) (M 
     (∀ (i : V), 0 < k i) ∧ ∀ (i : V) (Z : PT4.GConv.Fac v), M (i, Z) = k i * (a Z) (1, w i)
 ```
 
-Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4Fin.Eh`](#def-pt4fin-eh).
+Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4Fin.Eh`](#def-pt4fin-eh).
 
 <a id="def-pt4-gconv-mt"></a>
 **`PT4.GConv.mt`** (line 378). The entry, with 1 at the incidences.
@@ -26183,7 +26598,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (M : V × PT4.GConv.Fac v →
   if p.1 ∈ ↑p.2 then 1 else M p
 ```
 
-Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.GConv.Fac`](#def-pt4-gconv-fac).
+Uses: [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac).
 
 <a id="def-pt4-gconv-mon"></a>
 **`PT4.GConv.mon`** (line 381). The monomial with the exponents e in the entries that are not 0.
@@ -26196,7 +26611,7 @@ fun {V : Type} {d : ℕ} [Finite V] {v : V → Fin d → ℝ} (M : V × PT4.GCon
   ∏ p : V × PT4.GConv.Fac v, PT4.GConv.mt M p ^ e p
 ```
 
-Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.GConv.mt`](#def-pt4-gconv-mt), [`PT4.GConv.instFintypeFacOfFinite`](#def-pt4-gconv-instfintypefacoffinite).
+Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.mt`](#def-pt4-gconv-mt), [`PT4.GConv.instFintypeFacOfFinite`](VERIFY.md#def-pt4-gconv-instfintypefacoffinite).
 
 <a id="def-pt4-gconv-ex1"></a>
 **`PT4.GConv.ex1`** (line 405). The exponent 1 at the place p.
@@ -26206,7 +26621,7 @@ def PT4.GConv.ex1 : {V : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → V
 fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (p q : V × PT4.GConv.Fac v) ↦ if q = p then 1 else 0
 ```
 
-Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac).
+Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac).
 
 <a id="def-pt4-gconv-nrm"></a>
 **`PT4.GConv.nrm`** (line 416). The matrix scaled by the monomials q.
@@ -26222,7 +26637,7 @@ fun {V : Type} {d : ℕ} [Finite V] {v : V → Fin d → ℝ} (q : V ⊕ PT4.GCo
   PT4.GConv.mon M (q (Sum.inl p.1)) * M p * PT4.GConv.mon M (-q (Sum.inr p.2))
 ```
 
-Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.GConv.mon`](#def-pt4-gconv-mon).
+Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.mon`](#def-pt4-gconv-mon).
 
 <a id="def-pt4-gconv-expo"></a>
 **`PT4.GConv.Expo`** (line 420). The exponents that belong to a forest.
@@ -26236,7 +26651,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (T : SimpleGraph (V ⊕ PT4.G
   ∀ (i : V) (Z : PT4.GConv.Fac v), T.Adj (Sum.inl i) (Sum.inr Z) → q (Sum.inr Z) = q (Sum.inl i) + PT4.GConv.ex1 (i, Z)
 ```
 
-Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.GConv.ex1`](#def-pt4-gconv-ex1).
+Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.ex1`](#def-pt4-gconv-ex1).
 
 ### File `Library/Restriction/Defs.lean`
 
@@ -26249,7 +26664,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
   { w : V → Fin d → ℝ // PU6.IsPolytope w ∧ PU6.IsCombIso v w (Equiv.refl V) }
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-g-insttopologicalspacereal"></a>
 **`PT4.G.instTopologicalSpaceReal`** (line 82). The topology of the space of the realizations: the subspace topology of the lists of points.
@@ -26274,7 +26689,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
   { r := fun (w w' : PT4.G.Real v) ↦ PU6.IsProjIso (↑w) (↑w') (Equiv.refl V), iseqv := PT4.G.setoid._proof_1 v }
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-g-cls"></a>
 **`PT4.G.Cls`** (line 126). M(v): the space of the projective classes with names, with the quotient topology.
@@ -26319,7 +26734,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
   { r := fun (w w' : PT4.G.Real v) ↦ PU6.ProjEquiv ↑w ↑w', iseqv := PT4.G.setoid0._proof_1 v }
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PU6.ProjEquiv`](#def-pu6-projequiv), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PU6.ProjEquiv`](#def-pu6-projequiv), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-g-cls0"></a>
 **`PT4.G.Cls0`** (line 139). M'(v): the classes with the names forgotten.
@@ -26340,7 +26755,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (c : PT4.G.Cls v) (L : Subfie
   ∃ (w : PT4.G.Real v), PT4.G.cl w = c ∧ ∀ (x : V) (i : Fin d), ↑w x i ∈ L
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-g-nosym"></a>
 **`PT4.G.NoSym`** (line 145). The identity is the only automorphism of the face lattice.
@@ -26364,7 +26779,7 @@ fun {I V : Type} {r d : ℕ} (G : I → Fin r → ℝ) (w : V → Fin d → ℝ)
         Function.Injective ⇑φ ∧ ∀ (i : I), 0 < c i ∧ φ (1, G i) = c i • (1, w (e i))
 ```
 
-Uses: [`PU6.IsFace`](#def-pu6-isface).
+Uses: [`PU6.IsFace`](VERIFY.md#def-pu6-isface).
 
 <a id="def-pt4-g-restr"></a>
 **`PT4.G.Restr`** (line 186). THE RESTRICTION: the marked face e is projectively G in every realization of the class c.
@@ -26375,7 +26790,7 @@ fun {I V : Type} {r d : ℕ} (v : V → Fin d → ℝ) (e : I → V) (c : PT4.G.
   ∀ (w : PT4.G.Real v), PT4.G.cl w = c → PT4.G.FaceAs G (↑w) e
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-g-basic"></a>
 **`PT4.G.Basic`** (line 241). S is the set of the real solutions of finitely many polynomial equations and strict inequalities with rational coefficients.
@@ -26405,7 +26820,7 @@ def PT4.G.coord : {V : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → PT4
 fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : PT4.G.Real v) (p : V × Fin d) ↦ ↑w p.1 p.2
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-g-homeo"></a>
 **`PT4.G.Homeo`** (line 264). The bijection is a homeomorphism.
@@ -26430,7 +26845,7 @@ fun {V ν : Type} {d : ℕ} {v : V → Fin d → ℝ} {S : Set (ν → ℝ)} (Θ
         ∀ (x : V) (i : Fin d), PT4.G.Reg Subtype.val fun (y : { x : ν → ℝ // x ∈ S }) ↦ ↑(W y) x i
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.coord`](#def-pt4-g-coord), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.coord`](#def-pt4-g-coord), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-g-apart"></a>
 **`PT4.G.Apart`** (line 284). The marked faces have no common vertex.
@@ -26452,6 +26867,22 @@ fun {ν : Type} (S : Set (ν → ℝ)) ↦ ∃ (F : Set (Set (ν → ℝ))), F.F
 ```
 
 Uses: [`PT4.G.Basic`](#def-pt4-g-basic).
+
+### File `Library/SlackRing/CyclicIdentity.lean`
+
+<a id="def-pt4-slackring-realpointed"></a>
+**`PT4.SlackRing.RealPointed`** (line 31). (R, X) is real-pointed: X is a non-empty set of homomorphisms to ℝ, and each element without a zero on X is a unit.
+
+```lean
+structure PT4.SlackRing.RealPointed.{u_1} (R : Type u_1) [CommRing R] (X : Set (R →+* ℝ)) : Prop
+number of parameters: 3
+fields:
+  PT4.SlackRing.RealPointed.ne : X.Nonempty
+  PT4.SlackRing.RealPointed.unit : ∀ (r : R), (∀ p ∈ X, p r ≠ 0) → IsUnit r
+constructor:
+  PT4.SlackRing.RealPointed.mk.{u_1} {R : Type u_1} [CommRing R] {X : Set (R →+* ℝ)} (ne : X.Nonempty)
+    (unit : ∀ (r : R), (∀ p ∈ X, p r ≠ 0) → IsUnit r) : PT4.SlackRing.RealPointed R X
+```
 
 ### File `Library/TwoFacetsJoint/CornerCut.lean`
 
@@ -27259,7 +27690,7 @@ Uses: [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.Cls.chord`](#def-pt4-cls-chord), [`
 ### File `Library/Universal/Lay.lean`
 
 <a id="def-pt4-gf-es"></a>
-**`PT4.Gf.ES`** (line 42). A system of steps on the names I: sums K, square steps R.
+**`PT4.Gf.ES`** (line 41). A system of steps on the names I: sums K, square steps R.
 
 ```lean
 structure PT4.Gf.ES (I K R : Type) : Type
@@ -27277,7 +27708,7 @@ constructor:
 ```
 
 <a id="def-pt4-gf-es-sl"></a>
-**`PT4.Gf.ES.Sl`** (line 52). The solutions.
+**`PT4.Gf.ES.Sl`** (line 51). The solutions.
 
 ```lean
 structure PT4.Gf.ES.Sl {I K R : Type} (E : PT4.Gf.ES I K R) (v : I → ℝ) : Prop
@@ -27295,7 +27726,7 @@ constructor:
 Uses: [`PT4.Gf.ES`](#def-pt4-gf-es).
 
 <a id="def-pt4-gf-es-nr"></a>
-**`PT4.Gf.ES.Nr`** (line 58). The bounds at the given points.
+**`PT4.Gf.ES.Nr`** (line 57). The bounds at the given points.
 
 ```lean
 def PT4.Gf.ES.Nr : {I K R : Type} → PT4.Gf.ES I K R → (I → ℝ) → Prop :=
@@ -27306,7 +27737,7 @@ fun {I K R : Type} (E : PT4.Gf.ES I K R) (v : I → ℝ) ↦
 Uses: [`PT4.Gf.ES`](#def-pt4-gf-es).
 
 <a id="def-pt4-gf-es-ok"></a>
-**`PT4.Gf.ES.Ok`** (line 61). The facts on the steps.
+**`PT4.Gf.ES.Ok`** (line 60). The facts on the steps.
 
 ```lean
 structure PT4.Gf.ES.Ok {I K R : Type} (E : PT4.Gf.ES I K R) : Prop
@@ -27328,7 +27759,7 @@ constructor:
 Uses: [`PT4.Gf.ES`](#def-pt4-gf-es).
 
 <a id="def-pt4-gf-th"></a>
-**`PT4.Gf.Th`** (line 66). A set with three elements, named `x`, `y` and `z`.
+**`PT4.Gf.Th`** (line 65). A set with three elements, named `x`, `y` and `z`.
 
 ```lean
 inductive PT4.Gf.Th : Type
@@ -27340,7 +27771,7 @@ PT4.Gf.Th.z : PT4.Gf.Th
 ```
 
 <a id="def-pt4-gf-instdecidableeqth"></a>
-**`PT4.Gf.instDecidableEqTh`** (line 67). An instance: Lean can decide if two elements of this set are equal.
+**`PT4.Gf.instDecidableEqTh`** (line 66). An instance: Lean can decide if two elements of this set are equal.
 
 ```lean
 @[instance_reducible] def PT4.Gf.instDecidableEqTh : DecidableEq PT4.Gf.Th :=
@@ -27352,7 +27783,7 @@ fun (x y : PT4.Gf.Th) ↦
 Uses: [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-instfintypeth"></a>
-**`PT4.Gf.instFintypeTh`** (line 69). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
+**`PT4.Gf.instFintypeTh`** (line 68). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
 
 ```lean
 @[instance_reducible] def PT4.Gf.instFintypeTh : Fintype PT4.Gf.Th :=
@@ -27362,7 +27793,7 @@ Uses: [`PT4.Gf.Th`](#def-pt4-gf-th).
 Uses: [`PT4.Gf.instDecidableEqTh`](#def-pt4-gf-instdecidableeqth), [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-ix"></a>
-**`PT4.Gf.ix`** (line 75). The number of the name `i` in a fixed list of all names.
+**`PT4.Gf.ix`** (line 74). The number of the name `i` in a fixed list of all names.
 
 ```lean
 def PT4.Gf.ix : {I : Type} → [Fintype I] → I → ℕ :=
@@ -27370,7 +27801,7 @@ fun {I : Type} [Fintype I] (i : I) ↦ ↑((Fintype.equivFin I) i)
 ```
 
 <a id="def-pt4-gf-hp"></a>
-**`PT4.Gf.hp`** (line 82). The home place of a name.
+**`PT4.Gf.hp`** (line 81). The home place of a name.
 
 ```lean
 def PT4.Gf.hp : {I : Type} → [Fintype I] → I → ℕ :=
@@ -27380,7 +27811,7 @@ fun {I : Type} [Fintype I] (i : I) ↦ 12 * PT4.Gf.ix i + 15
 Uses: [`PT4.Gf.ix`](#def-pt4-gf-ix).
 
 <a id="def-pt4-gf-bk"></a>
-**`PT4.Gf.bk`** (line 85). The block of a step.
+**`PT4.Gf.bk`** (line 84). The block of a step.
 
 ```lean
 def PT4.Gf.bk : {K R : Type} → [Fintype K] → [Fintype R] → (I : Type) → [Fintype I] → K ⊕ R → ℕ :=
@@ -27391,7 +27822,7 @@ fun {K R : Type} [Fintype K] [Fintype R] (I : Type) [Fintype I] (t : K ⊕ R) �
 Uses: [`PT4.Gf.ix`](#def-pt4-gf-ix).
 
 <a id="def-pt4-gf-off"></a>
-**`PT4.Gf.off`** (line 88). The places in a block.
+**`PT4.Gf.off`** (line 87). The places in a block.
 
 ```lean
 def PT4.Gf.off : {K R : Type} → K ⊕ R → PT4.Gf.Th → ℕ :=
@@ -27408,7 +27839,7 @@ fun {K R : Type} (x : K ⊕ R) (x_1 : PT4.Gf.Th) ↦
 Uses: [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-es-nt"></a>
-**`PT4.Gf.ES.nt`** (line 97). The names in a block.
+**`PT4.Gf.ES.nt`** (line 96). The names in a block.
 
 ```lean
 def PT4.Gf.ES.nt : {I K R : Type} → PT4.Gf.ES I K R → K ⊕ R → PT4.Gf.Th → I :=
@@ -27425,7 +27856,7 @@ fun {I K R : Type} (E : PT4.Gf.ES I K R) (x : K ⊕ R) (x_1 : PT4.Gf.Th) ↦
 Uses: [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-sl"></a>
-**`PT4.Gf.sl`** (line 110). A slot.
+**`PT4.Gf.sl`** (line 109). A slot.
 
 ```lean
 def PT4.Gf.sl : {K R : Type} → [Fintype K] → [Fintype R] → (I : Type) → [Fintype I] → K ⊕ R → PT4.Gf.Th → ℕ :=
@@ -27436,7 +27867,7 @@ fun {K R : Type} [Fintype K] [Fintype R] (I : Type) [Fintype I] (t : K ⊕ R) (s
 Uses: [`PT4.Gf.off`](#def-pt4-gf-off), [`PT4.Gf.bk`](#def-pt4-gf-bk), [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-jc"></a>
-**`PT4.Gf.Jc`** (line 113). All columns: two for a name, three for a step.
+**`PT4.Gf.Jc`** (line 112). All columns: two for a name, three for a step.
 
 ```lean
 @[reducible] def PT4.Gf.Jc : Type → Type → Type → Type :=
@@ -27446,7 +27877,7 @@ fun (I K R : Type) ↦ I × Bool ⊕ (K ⊕ R) × PT4.Gf.Th
 Uses: [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-pl"></a>
-**`PT4.Gf.pl`** (line 116). The place of a column: `hp i` and `hp i + 4` for the two columns of a name, and the slot for a column of a step.
+**`PT4.Gf.pl`** (line 115). The place of a column: `hp i` and `hp i + 4` for the two columns of a name, and the slot for a column of a step.
 
 ```lean
 def PT4.Gf.pl : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → PT4.Gf.Jc I K R → ℕ :=
@@ -27460,7 +27891,7 @@ fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (x : PT4.Gf.Jc I K R) ↦
 Uses: [`PT4.Gf.hp`](#def-pt4-gf-hp), [`PT4.Gf.sl`](#def-pt4-gf-sl), [`PT4.Gf.Jc`](#def-pt4-gf-jc), [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-es-nm"></a>
-**`PT4.Gf.ES.nm`** (line 121). The name that belongs to a column.
+**`PT4.Gf.ES.nm`** (line 120). The name that belongs to a column.
 
 ```lean
 def PT4.Gf.ES.nm : {I K R : Type} → PT4.Gf.ES I K R → PT4.Gf.Jc I K R → I :=
@@ -27473,7 +27904,7 @@ fun {I K R : Type} (E : PT4.Gf.ES I K R) (x : PT4.Gf.Jc I K R) ↦
 Uses: [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.Jc`](#def-pt4-gf-jc), [`PT4.Gf.ES.nt`](#def-pt4-gf-es-nt), [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-qc-prime"></a>
-**`PT4.Gf.Qc'`** (line 146). Chord caps: home caps, copy caps, sum caps.
+**`PT4.Gf.Qc'`** (line 145). Chord caps: home caps, copy caps, sum caps.
 
 ```lean
 @[reducible] def PT4.Gf.Qc' : Type → Type → Type → Type :=
@@ -27483,7 +27914,7 @@ fun (I K R : Type) ↦ I × PT4.Gf.Th ⊕ (K ⊕ R) × PT4.Gf.Th × Bool ⊕ K
 Uses: [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-cm"></a>
-**`PT4.Gf.cm`** (line 149). The inner integer of a copy cap.
+**`PT4.Gf.cm`** (line 148). The inner integer of a copy cap.
 
 ```lean
 def PT4.Gf.cm : {I K R : Type} →
@@ -27495,7 +27926,7 @@ fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : PT4.Gf.ES I K R) (t 
 Uses: [`PT4.Gf.hp`](#def-pt4-gf-hp), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.sl`](#def-pt4-gf-sl), [`PT4.Gf.ES.nt`](#def-pt4-gf-es-nt), [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-o1"></a>
-**`PT4.Gf.o1`** (line 152). The first of the four integers that the pattern gives to each chord cap.
+**`PT4.Gf.o1`** (line 151). The first of the four integers that the pattern gives to each chord cap.
 
 ```lean
 def PT4.Gf.o1 : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → PT4.Gf.ES I K R → PT4.Gf.Qc' I K R → ℤ :=
@@ -27511,7 +27942,7 @@ fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : PT4.Gf.ES I K R) (x 
 Uses: [`PT4.Gf.hp`](#def-pt4-gf-hp), [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.sl`](#def-pt4-gf-sl), [`PT4.Gf.Th`](#def-pt4-gf-th), [`PT4.Gf.ES.nt`](#def-pt4-gf-es-nt).
 
 <a id="def-pt4-gf-o2"></a>
-**`PT4.Gf.o2`** (line 159). The second of the four integers that the pattern gives to each chord cap.
+**`PT4.Gf.o2`** (line 158). The second of the four integers that the pattern gives to each chord cap.
 
 ```lean
 def PT4.Gf.o2 : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → PT4.Gf.ES I K R → PT4.Gf.Qc' I K R → ℤ :=
@@ -27525,7 +27956,7 @@ fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : PT4.Gf.ES I K R) (x 
 Uses: [`PT4.Gf.hp`](#def-pt4-gf-hp), [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.sl`](#def-pt4-gf-sl), [`PT4.Gf.cm`](#def-pt4-gf-cm), [`PT4.Gf.ES.nt`](#def-pt4-gf-es-nt), [`PT4.Gf.bk`](#def-pt4-gf-bk), [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-o3"></a>
-**`PT4.Gf.o3`** (line 164). The third of the four integers that the pattern gives to each chord cap.
+**`PT4.Gf.o3`** (line 163). The third of the four integers that the pattern gives to each chord cap.
 
 ```lean
 def PT4.Gf.o3 : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → PT4.Gf.ES I K R → PT4.Gf.Qc' I K R → ℤ :=
@@ -27541,7 +27972,7 @@ fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : PT4.Gf.ES I K R) (x 
 Uses: [`PT4.Gf.hp`](#def-pt4-gf-hp), [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.sl`](#def-pt4-gf-sl), [`PT4.Gf.cm`](#def-pt4-gf-cm), [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-o4"></a>
-**`PT4.Gf.o4`** (line 171). The fourth of the four integers that the pattern gives to each chord cap.
+**`PT4.Gf.o4`** (line 170). The fourth of the four integers that the pattern gives to each chord cap.
 
 ```lean
 def PT4.Gf.o4 : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → PT4.Gf.Qc' I K R → ℤ :=
@@ -27557,7 +27988,7 @@ fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (x : PT4.Gf.Qc' I K R) �
 Uses: [`PT4.Gf.hp`](#def-pt4-gf-hp), [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.sl`](#def-pt4-gf-sl), [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-lay"></a>
-**`PT4.Gf.lay`** (line 178). THE PATTERN.
+**`PT4.Gf.lay`** (line 177). THE PATTERN.
 
 ```lean
 def PT4.Gf.lay : {I K R : Type} →
@@ -27572,7 +28003,7 @@ fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : PT4.Gf.ES I K R) (N 
 Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.Gf.o4`](#def-pt4-gf-o4), [`PT4.Gf.pl`](#def-pt4-gf-pl), [`PT4.Gf.o1`](#def-pt4-gf-o1), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.instFintypeTh`](#def-pt4-gf-instfintypeth), [`PT4.Gf.o2`](#def-pt4-gf-o2), [`PT4.Gf.o3`](#def-pt4-gf-o3), [`PT4.Gf.Jc`](#def-pt4-gf-jc), [`PT4.Gf.ix`](#def-pt4-gf-ix), [`PT4.Gf.bk`](#def-pt4-gf-bk), [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-fv"></a>
-**`PT4.Gf.fv`** (line 275). The number of the column at the place p.
+**`PT4.Gf.fv`** (line 274). The number of the column at the place p.
 
 ```lean
 def PT4.Gf.fv : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → PT4.Gf.ES I K R → (I → ℝ) → ℤ → ℝ :=
@@ -27955,7 +28386,7 @@ fun (ord : LinearOrder (Fin 3 → Bool)) ↦
         (MarkedFacets.Remarks.Collar.sq f) σ}
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.E4`](#def-markedfacets-remarks-collar-e4), [`MarkedFacets.Remarks.Collar.Wb`](#def-markedfacets-remarks-collar-wb), [`MarkedFacets.Remarks.Collar.Faces`](#def-markedfacets-remarks-collar-faces), [`MarkedFacets.Remarks.Collar.sq`](#def-markedfacets-remarks-collar-sq), [`MarkedFacets.Remarks.Collar.Pull`](#def-markedfacets-remarks-collar-pull).
+Uses: [`MarkedFacets.Remarks.Collar.E4`](#def-markedfacets-remarks-collar-e4), [`MarkedFacets.Remarks.Collar.Wb`](#def-markedfacets-remarks-collar-wb), [`MarkedFacets.Remarks.Collar.Faces`](#def-markedfacets-remarks-collar-faces-2), [`MarkedFacets.Remarks.Collar.sq`](#def-markedfacets-remarks-collar-sq), [`MarkedFacets.Remarks.Collar.Pull`](#def-markedfacets-remarks-collar-pull).
 
 <a id="def-markedfacets-remarks-collar-filling"></a>
 **`MarkedFacets.Remarks.Collar.Filling`** (line 1536). **The filling of the box** `B(y) = c + r N B`, for all `y ∈ S` with one table `Q`: `PN y` are the rays, `ei` the names of the vertices of the small copy `c + r'(F - c)` of the body, `eo` those of the outer boundary `c + 2r'(F - c)` of its collar, `bn` those of the vertices of the box.
@@ -28076,7 +28507,7 @@ fun {W : Type} {d : ℕ} (x : W → Fin d → ℝ) (V0 G : Set W) ↦
   PU6.IsFace x G ∧ G ⊆ V0 ∧ G ≠ V0 ∧ ∀ (G' : Set W), PU6.IsFace x G' → G ⊆ G' → G' ⊆ V0 → G' = G ∨ G' = V0
 ```
 
-Uses: [`PU6.IsFace`](#def-pu6-isface).
+Uses: [`PU6.IsFace`](VERIFY.md#def-pu6-isface).
 
 ### File `MarkedFacets/CollarCoordinates.lean`
 
@@ -28362,7 +28793,7 @@ fun {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {S J : Type} {V 
           Set.InjOn n ↑σ ∧ t = n '' ↑σ ∧ ∀ (y : S), ∀ i ∈ σ, v y (n i) = MarkedFacets.Remarks.Collar.place (P y) i
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.Edge`](#def-markedfacets-remarks-collar-edge), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.faces`](#def-markedfacets-remarks-collar-faces), [`MarkedFacets.Remarks.Collar.wholePos`](#def-markedfacets-remarks-collar-wholepos), [`MarkedFacets.Remarks.Collar.place`](#def-markedfacets-remarks-collar-place), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists), [`MarkedFacets.Remarks.Collar.Whole`](#def-markedfacets-remarks-collar-whole).
+Uses: [`MarkedFacets.Remarks.Collar.Edge`](#def-markedfacets-remarks-collar-edge), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.faces`](#def-markedfacets-remarks-collar-faces), [`MarkedFacets.Remarks.Collar.wholePos`](#def-markedfacets-remarks-collar-wholepos), [`MarkedFacets.Remarks.Collar.place`](#def-markedfacets-remarks-collar-place), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists), [`MarkedFacets.Remarks.Collar.Whole`](#def-markedfacets-remarks-collar-whole).
 
 ### File `MarkedFacets/CollaredPolytope.lean`
 
@@ -28378,7 +28809,7 @@ fun {n : ℕ} (u : PT4.Dm.EV n) ↦
 
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
-<a id="def-markedfacets-remarks-collar-cx"></a>
+<a id="def-markedfacets-remarks-collar-cx-2"></a>
 **`MarkedFacets.Remarks.Collar.cX`** (line 53). The vertices: the old ones, and `(1 - δ, c_j + r (p_j v - c_j))` for each vertex `v` of the body `j`.
 
 ```lean
@@ -29698,7 +30129,7 @@ fun {V : Type} [Fintype V] (A : Finset V) (b₁ b₂ : Prop) ↦
     (∃ a ∈ A, w = MarkedFacets.Remarks.Collar.inn a ∧ b₁) ∨ ∃ a ∈ A, w = MarkedFacets.Remarks.Collar.out a ∧ b₂}
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.inn`](#def-markedfacets-remarks-collar-inn), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out).
+Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.inn`](#def-markedfacets-remarks-collar-inn), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out).
 
 <a id="def-markedfacets-remarks-collar-frusta"></a>
 **`MarkedFacets.Remarks.Collar.Frusta`** (line 144). The outer frusta, one over each triangle of `K`.
@@ -29710,7 +30141,7 @@ fun {V : Type} [Fintype V] (T : Set (Finset V)) ↦
   {X : Finset (MarkedFacets.Remarks.Collar.Two V) | ∃ B ∈ T, X = MarkedFacets.Remarks.Collar.cell B True True}
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.cell`](#def-markedfacets-remarks-collar-cell).
+Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.cell`](#def-markedfacets-remarks-collar-cell).
 
 ### File `MarkedFacets/FullSentences.lean`
 
@@ -30130,7 +30561,7 @@ fun {J : Type} {V : J → Type} {W : Type} (o : (j : J) → V j → W) (j : J) �
   Sum.elim (fun (a : V j) ↦ Sum.inr ⟨j, a⟩) fun (a : V j) ↦ Sum.inl (o j a)
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.Names`](#def-markedfacets-remarks-collar-names).
+Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.Names`](#def-markedfacets-remarks-collar-names).
 
 <a id="def-markedfacets-remarks-collar-pieces"></a>
 **`MarkedFacets.Remarks.Collar.Pieces`** (line 50). **The simplicial cones before the edgewise subdivision**: the cones outside the collars, and the outer frusta divided by the order of the names.
@@ -30157,7 +30588,7 @@ fun {J : Type} {V : J → Type} [(j : J) → Fintype (V j)] {W : Type} (e o : (j
       (MarkedFacets.Remarks.Collar.Stair (MarkedFacets.Remarks.Collar.faces (T j)))
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.Others`](#def-markedfacets-remarks-collar-others), [`MarkedFacets.Remarks.Collar.oldName`](#def-markedfacets-remarks-collar-oldname), [`MarkedFacets.Remarks.Collar.faces`](#def-markedfacets-remarks-collar-faces), [`MarkedFacets.Remarks.Collar.Rename`](#def-markedfacets-remarks-collar-rename), [`MarkedFacets.Remarks.Collar.outerNames`](#def-markedfacets-remarks-collar-outernames), [`MarkedFacets.Remarks.Collar.Names`](#def-markedfacets-remarks-collar-names), [`MarkedFacets.Remarks.Collar.Stair`](#def-markedfacets-remarks-collar-stair).
+Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.Others`](#def-markedfacets-remarks-collar-others), [`MarkedFacets.Remarks.Collar.oldName`](#def-markedfacets-remarks-collar-oldname), [`MarkedFacets.Remarks.Collar.faces`](#def-markedfacets-remarks-collar-faces), [`MarkedFacets.Remarks.Collar.Rename`](#def-markedfacets-remarks-collar-rename), [`MarkedFacets.Remarks.Collar.outerNames`](#def-markedfacets-remarks-collar-outernames), [`MarkedFacets.Remarks.Collar.Names`](#def-markedfacets-remarks-collar-names), [`MarkedFacets.Remarks.Collar.Stair`](#def-markedfacets-remarks-collar-stair).
 
 <a id="def-markedfacets-remarks-collar-piecepos"></a>
 **`MarkedFacets.Remarks.Collar.piecePos`** (line 55). The generators before the edgewise subdivision.
@@ -30225,7 +30656,7 @@ fun {J : Type} [Fintype J] {V : J → Type} [(j : J) → Fintype (V j)] [(j : J)
       fun (B : Finset (V j)) ↦ ⟨j, B⟩)
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.NewNames`](#def-markedfacets-remarks-collar-newnames), [`MarkedFacets.Remarks.Collar.instFintypeNames`](#def-markedfacets-remarks-collar-instfintypenames), [`MarkedFacets.Remarks.Collar.extL`](#def-markedfacets-remarks-collar-extl), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.outerNames`](#def-markedfacets-remarks-collar-outernames), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.Names`](#def-markedfacets-remarks-collar-names), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
+Uses: [`MarkedFacets.Remarks.Collar.NewNames`](#def-markedfacets-remarks-collar-newnames), [`MarkedFacets.Remarks.Collar.instFintypeNames`](#def-markedfacets-remarks-collar-instfintypenames), [`MarkedFacets.Remarks.Collar.extL`](#def-markedfacets-remarks-collar-extl), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.outerNames`](#def-markedfacets-remarks-collar-outernames), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.Names`](#def-markedfacets-remarks-collar-names), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
 
 <a id="def-markedfacets-remarks-collar-newsimplices"></a>
 **`MarkedFacets.Remarks.Collar.NewSimplices`** (line 80). **The table of the simplicial cones of the new fan**: the edgewise subdivision of the pieces, and the thin collars divided by the rule.
@@ -30263,7 +30694,7 @@ fun {J : Type} [Fintype J] {V : J → Type} [(j : J) → Fintype (V j)] [(j : J)
           MarkedFacets.Remarks.Collar.lowCar MarkedFacets.Remarks.Collar.lowTop σ}
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.lowTop`](#def-markedfacets-remarks-collar-lowtop), [`MarkedFacets.Remarks.Collar.Edge`](#def-markedfacets-remarks-collar-edge), [`MarkedFacets.Remarks.Collar.NewNames`](#def-markedfacets-remarks-collar-newnames), [`MarkedFacets.Remarks.Collar.thinNames`](#def-markedfacets-remarks-collar-thinnames), [`MarkedFacets.Remarks.Collar.instFintypeNames`](#def-markedfacets-remarks-collar-instfintypenames), [`MarkedFacets.Remarks.Collar.Simplex`](#def-markedfacets-remarks-collar-simplex), [`MarkedFacets.Remarks.Collar.Pieces`](#def-markedfacets-remarks-collar-pieces), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.faces`](#def-markedfacets-remarks-collar-faces), [`MarkedFacets.Remarks.Collar.Rename`](#def-markedfacets-remarks-collar-rename), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.instFintypeLists`](#def-markedfacets-remarks-collar-instfintypelists), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.lowCar`](#def-markedfacets-remarks-collar-lowcar), [`MarkedFacets.Remarks.Collar.LowTable`](#def-markedfacets-remarks-collar-lowtable), [`MarkedFacets.Remarks.Collar.Names`](#def-markedfacets-remarks-collar-names), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
+Uses: [`MarkedFacets.Remarks.Collar.lowTop`](#def-markedfacets-remarks-collar-lowtop), [`MarkedFacets.Remarks.Collar.Edge`](#def-markedfacets-remarks-collar-edge), [`MarkedFacets.Remarks.Collar.NewNames`](#def-markedfacets-remarks-collar-newnames), [`MarkedFacets.Remarks.Collar.thinNames`](#def-markedfacets-remarks-collar-thinnames), [`MarkedFacets.Remarks.Collar.instFintypeNames`](#def-markedfacets-remarks-collar-instfintypenames), [`MarkedFacets.Remarks.Collar.Simplex`](#def-markedfacets-remarks-collar-simplex), [`MarkedFacets.Remarks.Collar.Pieces`](#def-markedfacets-remarks-collar-pieces), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.faces`](#def-markedfacets-remarks-collar-faces), [`MarkedFacets.Remarks.Collar.Rename`](#def-markedfacets-remarks-collar-rename), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.instFintypeLists`](#def-markedfacets-remarks-collar-instfintypelists), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.lowCar`](#def-markedfacets-remarks-collar-lowcar), [`MarkedFacets.Remarks.Collar.LowTable`](#def-markedfacets-remarks-collar-lowtable), [`MarkedFacets.Remarks.Collar.Names`](#def-markedfacets-remarks-collar-names), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
 
 <a id="def-markedfacets-remarks-collar-newtable"></a>
 **`MarkedFacets.Remarks.Collar.NewTable`** (line 85). **The table of the new fan**: the cones over the `K_j`, which are not divided, and the simplicial cones.
@@ -30293,7 +30724,7 @@ fun {J : Type} [Fintype J] {V : J → Type} [(j : J) → Fintype (V j)] [(j : J)
       ∃ σ ∈ ⋃ (i : Option J), MarkedFacets.Remarks.Collar.NewSimplices e o oi T 𝒦 r i, s = ↑σ}
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.NewNames`](#def-markedfacets-remarks-collar-newnames), [`MarkedFacets.Remarks.Collar.NewSimplices`](#def-markedfacets-remarks-collar-newsimplices), [`MarkedFacets.Remarks.Collar.instFintypeNames`](#def-markedfacets-remarks-collar-instfintypenames), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.Names`](#def-markedfacets-remarks-collar-names), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
+Uses: [`MarkedFacets.Remarks.Collar.NewNames`](#def-markedfacets-remarks-collar-newnames), [`MarkedFacets.Remarks.Collar.NewSimplices`](#def-markedfacets-remarks-collar-newsimplices), [`MarkedFacets.Remarks.Collar.instFintypeNames`](#def-markedfacets-remarks-collar-instfintypenames), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.Names`](#def-markedfacets-remarks-collar-names), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
 
 <a id="def-markedfacets-remarks-collar-newpos"></a>
 **`MarkedFacets.Remarks.Collar.newPos`** (line 89). The generators of the new fan.
@@ -30333,7 +30764,7 @@ fun {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {J : Type} [Fint
             MarkedFacets.Remarks.Collar.lowTop x.snd))
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.lowTop`](#def-markedfacets-remarks-collar-lowtop), [`MarkedFacets.Remarks.Collar.NewNames`](#def-markedfacets-remarks-collar-newnames), [`MarkedFacets.Remarks.Collar.mid`](#def-markedfacets-remarks-collar-mid), [`MarkedFacets.Remarks.Collar.level`](#def-markedfacets-remarks-collar-level), [`MarkedFacets.Remarks.Collar.instFintypeNames`](#def-markedfacets-remarks-collar-instfintypenames), [`MarkedFacets.Remarks.Collar.piecePos`](#def-markedfacets-remarks-collar-piecepos), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.place`](#def-markedfacets-remarks-collar-place), [`MarkedFacets.Remarks.Collar.Names`](#def-markedfacets-remarks-collar-names), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
+Uses: [`MarkedFacets.Remarks.Collar.lowTop`](#def-markedfacets-remarks-collar-lowtop), [`MarkedFacets.Remarks.Collar.NewNames`](#def-markedfacets-remarks-collar-newnames), [`MarkedFacets.Remarks.Collar.mid`](#def-markedfacets-remarks-collar-mid), [`MarkedFacets.Remarks.Collar.level`](#def-markedfacets-remarks-collar-level), [`MarkedFacets.Remarks.Collar.instFintypeNames`](#def-markedfacets-remarks-collar-instfintypenames), [`MarkedFacets.Remarks.Collar.piecePos`](#def-markedfacets-remarks-collar-piecepos), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.place`](#def-markedfacets-remarks-collar-place), [`MarkedFacets.Remarks.Collar.Names`](#def-markedfacets-remarks-collar-names), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
 
 ### File `MarkedFacets/NewFans.lean`
 
@@ -30345,7 +30776,7 @@ def MarkedFacets.Remarks.Collar.two : {V W : Type} → (V → W) → (V → W) �
 fun {V W : Type} (e o : V → W) ↦ Sum.elim e o
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two).
+Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2).
 
 <a id="def-markedfacets-remarks-collar-frustum"></a>
 **`MarkedFacets.Remarks.Collar.Frustum`** (line 121). The names of the vertices of the frustum over the triangle `B`.
@@ -30408,7 +30839,7 @@ constructor:
     MarkedFacets.Remarks.Collar.CollarFan e o T 𝒦 u c g N d h ϱ
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.Body3`](#def-markedfacets-remarks-collar-body3), [`PL.M6.Secant.IsFan`](#def-pl-m6-secant-isfan), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.Frustum`](#def-markedfacets-remarks-collar-frustum), [`MarkedFacets.Remarks.Collar.two`](#def-markedfacets-remarks-collar-two).
+Uses: [`MarkedFacets.Remarks.Collar.Body3`](#def-markedfacets-remarks-collar-body3), [`PL.M6.Secant.IsFan`](#def-pl-m6-secant-isfan), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.Frustum`](#def-markedfacets-remarks-collar-frustum), [`MarkedFacets.Remarks.Collar.two`](#def-markedfacets-remarks-collar-two).
 
 <a id="def-markedfacets-remarks-collar-others"></a>
 **`MarkedFacets.Remarks.Collar.Others`** (line 145). The simplicial cones outside the collars: the cones without a vertex of a `K_j`.
@@ -30434,7 +30865,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (M N : V × PT4.GConv.Fac v �
       (∀ (g : PT4.GConv.Fac v), 0 < s g) ∧ ∀ (a : V) (g : PT4.GConv.Fac v), N (a, g) = r a * s g * M (a, g)
 ```
 
-Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac).
+Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac).
 
 <a id="def-markedfacets-remarks-oneon"></a>
 **`MarkedFacets.Remarks.OneOn`** (line 35). `N` has the entry `1` at all edges of `T`.
@@ -30446,7 +30877,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (T : SimpleGraph (V ⊕ PT4.G
   ∀ (a : V) (g : PT4.GConv.Fac v), T.Adj (Sum.inl a) (Sum.inr g) → N (a, g) = 1
 ```
 
-Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac).
+Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac).
 
 ### File `MarkedFacets/OuterFrusta.lean`
 
@@ -30458,7 +30889,7 @@ def MarkedFacets.Remarks.Collar.Rename : {N N' : Type} → (N → N') → Set (F
 fun {N N' : Type} (j : N → N') (𝒯 : Set (Finset N)) ↦ {σ : Finset N' | ∃ τ ∈ 𝒯, σ = Finset.image j τ}
 ```
 
-<a id="def-markedfacets-remarks-collar-two"></a>
+<a id="def-markedfacets-remarks-collar-two-2"></a>
 **`MarkedFacets.Remarks.Collar.Two`** (line 185). The names of the vertices of the outer frusta: `inn a` on the level `1 + ϱ₀`, `out a` on the level `1 + ϱ`, for the vertices `a` of `K`.
 
 ```lean
@@ -30477,7 +30908,7 @@ fun {V : Type} [Fintype V] ↦
     complete := MarkedFacets.Remarks.Collar.instFintypeTwo._proof_3 }
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two).
+Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2).
 
 <a id="def-markedfacets-remarks-collar-inn"></a>
 **`MarkedFacets.Remarks.Collar.inn`** (line 190). The first copy of the element `a` in the two copies of `V`.
@@ -30487,7 +30918,7 @@ def MarkedFacets.Remarks.Collar.inn : {V : Type} → V → MarkedFacets.Remarks.
 fun {V : Type} (a : V) ↦ Sum.inl a
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two).
+Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2).
 
 <a id="def-markedfacets-remarks-collar-out"></a>
 **`MarkedFacets.Remarks.Collar.out`** (line 191). The second copy of the element `a` in the two copies of `V`.
@@ -30497,7 +30928,7 @@ def MarkedFacets.Remarks.Collar.out : {V : Type} → V → MarkedFacets.Remarks.
 fun {V : Type} (a : V) ↦ Sum.inr a
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two).
+Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2).
 
 <a id="def-markedfacets-remarks-collar-first"></a>
 **`MarkedFacets.Remarks.Collar.First`** (line 203). The first of the four vertices of the side over the edge `{a, b}` is `a` or `b'`: so the side is divided by the diagonal `{a, b'}`.
@@ -30513,7 +30944,7 @@ fun {V : Type} [LinearOrder (MarkedFacets.Remarks.Collar.Two V)] (a b : V) ↦
         MarkedFacets.Remarks.Collar.out b < MarkedFacets.Remarks.Collar.out a
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.inn`](#def-markedfacets-remarks-collar-inn), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out).
+Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.inn`](#def-markedfacets-remarks-collar-inn), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out).
 
 <a id="def-markedfacets-remarks-collar-under"></a>
 **`MarkedFacets.Remarks.Collar.under`** (line 207). The vertices of `K` below a set of names.
@@ -30525,7 +30956,7 @@ fun {V : Type} [Fintype V] (σ : Finset (MarkedFacets.Remarks.Collar.Two V)) ↦
   {a : V | MarkedFacets.Remarks.Collar.inn a ∈ σ ∨ MarkedFacets.Remarks.Collar.out a ∈ σ}
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.inn`](#def-markedfacets-remarks-collar-inn), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out).
+Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.inn`](#def-markedfacets-remarks-collar-inn), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out).
 
 <a id="def-markedfacets-remarks-collar-stair"></a>
 **`MarkedFacets.Remarks.Collar.Stair`** (line 212). **The table of the outer frusta, divided by the order of the names.**.
@@ -30544,7 +30975,7 @@ fun {V : Type} [Fintype V] [LinearOrder (MarkedFacets.Remarks.Collar.Two V)] (F 
             MarkedFacets.Remarks.Collar.out b ∈ σ → MarkedFacets.Remarks.Collar.First a b}
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.First`](#def-markedfacets-remarks-collar-first), [`MarkedFacets.Remarks.Collar.under`](#def-markedfacets-remarks-collar-under), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.inn`](#def-markedfacets-remarks-collar-inn), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out).
+Uses: [`MarkedFacets.Remarks.Collar.First`](#def-markedfacets-remarks-collar-first), [`MarkedFacets.Remarks.Collar.under`](#def-markedfacets-remarks-collar-under), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.inn`](#def-markedfacets-remarks-collar-inn), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out).
 
 <a id="def-markedfacets-remarks-collar-level"></a>
 **`MarkedFacets.Remarks.Collar.level`** (line 265). The positions on the two levels.
@@ -30556,7 +30987,7 @@ fun {V E : Type} [AddCommGroup E] [_root_.Module ℝ E] (p : V → E) (c : E) (s
   Sum.elim (fun (a : V) ↦ c + (1 + s) • (p a - c)) fun (a : V) ↦ c + (1 + t) • (p a - c)
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two).
+Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2).
 
 <a id="def-markedfacets-remarks-collar-shell"></a>
 **`MarkedFacets.Remarks.Collar.Shell`** (line 268). The part of the collar between the levels `1 + s` and `1 + t`, in the coordinates of the faces.
@@ -30586,7 +31017,7 @@ fun (V : Type) [Fintype V] (r : ℕ) ↦
     ∀ (a : V), n.at (MarkedFacets.Remarks.Collar.out a) = 0 }
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
+Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
 
 <a id="def-markedfacets-remarks-collar-lowcar"></a>
 **`MarkedFacets.Remarks.Collar.lowCar`** (line 385). The face of `K` below such a vertex.
@@ -30598,7 +31029,7 @@ fun {V : Type} [Fintype V] {r : ℕ} (u : MarkedFacets.Remarks.Collar.Low V r) �
   {a : V | (↑u).at (MarkedFacets.Remarks.Collar.inn a) ≠ 0}
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.inn`](#def-markedfacets-remarks-collar-inn), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
+Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.inn`](#def-markedfacets-remarks-collar-inn), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
 
 <a id="def-markedfacets-remarks-collar-lowtop"></a>
 **`MarkedFacets.Remarks.Collar.lowTop`** (line 393). The copy of the vertex `a` of `K`.
@@ -30614,7 +31045,7 @@ fun {V : Type} [Fintype V] [LinearOrder V] [LinearOrder (MarkedFacets.Remarks.Co
     MarkedFacets.Remarks.Collar.lowTop._proof_3 a⟩
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.inn`](#def-markedfacets-remarks-collar-inn), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
+Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.inn`](#def-markedfacets-remarks-collar-inn), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
 
 <a id="def-markedfacets-remarks-collar-lowtable"></a>
 **`MarkedFacets.Remarks.Collar.LowTable`** (line 403). The division of the outer boundary of the thin collar: the part of the edgewise subdivision on the level `1 + ϱ₀`.
@@ -30629,7 +31060,7 @@ fun {V : Type} [Fintype V] [LinearOrder (MarkedFacets.Remarks.Collar.Two V)] (F 
     Finset.image Subtype.val β ∈ MarkedFacets.Remarks.Collar.Edge (MarkedFacets.Remarks.Collar.Stair F) r}
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.Edge`](#def-markedfacets-remarks-collar-edge), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists), [`MarkedFacets.Remarks.Collar.Stair`](#def-markedfacets-remarks-collar-stair).
+Uses: [`MarkedFacets.Remarks.Collar.Edge`](#def-markedfacets-remarks-collar-edge), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists), [`MarkedFacets.Remarks.Collar.Stair`](#def-markedfacets-remarks-collar-stair).
 
 <a id="def-markedfacets-remarks-collar-thinname"></a>
 **`MarkedFacets.Remarks.Collar.thinName`** (line 515). The names of the thin collar among all names.
@@ -30643,7 +31074,7 @@ def MarkedFacets.Remarks.Collar.thinName : {V : Type} →
 fun {V : Type} [Fintype V] {r : ℕ} ↦ Sum.map id (Sum.map Subtype.val id)
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
+Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
 
 <a id="def-markedfacets-remarks-collar-outername"></a>
 **`MarkedFacets.Remarks.Collar.outerName`** (line 518). The names of the outer part among all names.
@@ -30658,7 +31089,7 @@ fun {V : Type} [Fintype V] {r : ℕ} (n : MarkedFacets.Remarks.Collar.Lists (Mar
   Sum.inr (Sum.inl n)
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
+Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
 
 <a id="def-markedfacets-remarks-collar-whole"></a>
 **`MarkedFacets.Remarks.Collar.Whole`** (line 521). **THE RULE FOR THE COLLAR.** The names are the vertices of `K`, the vertices of the edgewise subdivision, and one mean for each triangle of `K`.
@@ -30681,7 +31112,7 @@ fun {V : Type} [Fintype V] [LinearOrder V] [LinearOrder (MarkedFacets.Remarks.Co
       (MarkedFacets.Remarks.Collar.Edge (MarkedFacets.Remarks.Collar.Stair F) r)
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.lowTop`](#def-markedfacets-remarks-collar-lowtop), [`MarkedFacets.Remarks.Collar.Edge`](#def-markedfacets-remarks-collar-edge), [`MarkedFacets.Remarks.Collar.Simplex`](#def-markedfacets-remarks-collar-simplex), [`MarkedFacets.Remarks.Collar.thinName`](#def-markedfacets-remarks-collar-thinname), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.Rename`](#def-markedfacets-remarks-collar-rename), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.instFintypeLists`](#def-markedfacets-remarks-collar-instfintypelists), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.lowCar`](#def-markedfacets-remarks-collar-lowcar), [`MarkedFacets.Remarks.Collar.LowTable`](#def-markedfacets-remarks-collar-lowtable), [`MarkedFacets.Remarks.Collar.outerName`](#def-markedfacets-remarks-collar-outername), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists), [`MarkedFacets.Remarks.Collar.Stair`](#def-markedfacets-remarks-collar-stair).
+Uses: [`MarkedFacets.Remarks.Collar.lowTop`](#def-markedfacets-remarks-collar-lowtop), [`MarkedFacets.Remarks.Collar.Edge`](#def-markedfacets-remarks-collar-edge), [`MarkedFacets.Remarks.Collar.Simplex`](#def-markedfacets-remarks-collar-simplex), [`MarkedFacets.Remarks.Collar.thinName`](#def-markedfacets-remarks-collar-thinname), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.Rename`](#def-markedfacets-remarks-collar-rename), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.instFintypeLists`](#def-markedfacets-remarks-collar-instfintypelists), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.lowCar`](#def-markedfacets-remarks-collar-lowcar), [`MarkedFacets.Remarks.Collar.LowTable`](#def-markedfacets-remarks-collar-lowtable), [`MarkedFacets.Remarks.Collar.outerName`](#def-markedfacets-remarks-collar-outername), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists), [`MarkedFacets.Remarks.Collar.Stair`](#def-markedfacets-remarks-collar-stair).
 
 <a id="def-markedfacets-remarks-collar-wholepos"></a>
 **`MarkedFacets.Remarks.Collar.wholePos`** (line 525). The position of each name.
@@ -30710,7 +31141,7 @@ fun {V : Type} [Fintype V] [LinearOrder V] {E : Type} [AddCommGroup E] [_root_.M
         MarkedFacets.Remarks.Collar.lowTop))
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.lowTop`](#def-markedfacets-remarks-collar-lowtop), [`MarkedFacets.Remarks.Collar.mid`](#def-markedfacets-remarks-collar-mid), [`MarkedFacets.Remarks.Collar.level`](#def-markedfacets-remarks-collar-level), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.place`](#def-markedfacets-remarks-collar-place), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
+Uses: [`MarkedFacets.Remarks.Collar.lowTop`](#def-markedfacets-remarks-collar-lowtop), [`MarkedFacets.Remarks.Collar.mid`](#def-markedfacets-remarks-collar-mid), [`MarkedFacets.Remarks.Collar.level`](#def-markedfacets-remarks-collar-level), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.place`](#def-markedfacets-remarks-collar-place), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
 
 ### File `MarkedFacets/PairsWithFirst.lean`
 
@@ -31017,7 +31448,7 @@ constructor:
 
 Uses: [`MarkedFacets.Remarks.Collar.coneOf`](#def-markedfacets-remarks-collar-coneof), [`MarkedFacets.Remarks.Collar.IsFace`](#def-markedfacets-remarks-collar-isface).
 
-<a id="def-markedfacets-remarks-collar-faces"></a>
+<a id="def-markedfacets-remarks-collar-faces-2"></a>
 **`MarkedFacets.Remarks.Collar.Faces`** (line 256). All faces of the cones of a list.
 
 ```lean
@@ -32221,7 +32652,7 @@ fun [LinearOrder MarkedFacets.Remarks.Collar.CubeV] ↦
         ∃ (i : Fin 3) (s : Bool), Q = MarkedFacets.Remarks.Collar.square i s})
 ```
 
-Uses: [`MarkedFacets.Remarks.Collar.Pulled`](#def-markedfacets-remarks-collar-pulled), [`MarkedFacets.Remarks.Collar.CubeV`](#def-markedfacets-remarks-collar-cubev), [`MarkedFacets.Remarks.Collar.cubePt`](#def-markedfacets-remarks-collar-cubept), [`MarkedFacets.Remarks.Collar.Faces`](#def-markedfacets-remarks-collar-faces), [`MarkedFacets.Remarks.Collar.square`](#def-markedfacets-remarks-collar-square).
+Uses: [`MarkedFacets.Remarks.Collar.Pulled`](#def-markedfacets-remarks-collar-pulled), [`MarkedFacets.Remarks.Collar.CubeV`](#def-markedfacets-remarks-collar-cubev), [`MarkedFacets.Remarks.Collar.cubePt`](#def-markedfacets-remarks-collar-cubept), [`MarkedFacets.Remarks.Collar.Faces`](#def-markedfacets-remarks-collar-faces-2), [`MarkedFacets.Remarks.Collar.square`](#def-markedfacets-remarks-collar-square).
 
 <a id="def-markedfacets-remarks-fans-ht"></a>
 **`MarkedFacets.Remarks.Fans.ht`** (line 643). The first coordinate for the matrix `M`.
@@ -32866,7 +33297,7 @@ Uses: [`MarkedFacets.Remarks.vec`](#def-markedfacets-remarks-vec).
 ### File `MarkedFacets/ThreeSphere.lean`
 
 <a id="def-markedfacets-marked-unitquaternions"></a>
-**`MarkedFacets.Marked.unitQuaternions`** (line 52). The sphere of the unit quaternions `q = (q₀, q₁, q₂, q₃)`.
+**`MarkedFacets.Marked.unitQuaternions`** (line 53). The sphere of the unit quaternions `q = (q₀, q₁, q₂, q₃)`.
 
 ```lean
 def MarkedFacets.Marked.unitQuaternions : Set (Fin 4 → ℝ) :=
@@ -32874,7 +33305,7 @@ def MarkedFacets.Marked.unitQuaternions : Set (Fin 4 → ℝ) :=
 ```
 
 <a id="def-markedfacets-marked-t1q"></a>
-**`MarkedFacets.Marked.T1q`** (line 55). The tetrahedron `T₁(q)` in `ℝ³ × {1}`: the vertices `0, e₁, e₂, e₃` of `ℝ³` after the rotation `x ↦ q x q⁻¹`, whose matrix has the columns below.
+**`MarkedFacets.Marked.T1q`** (line 56). The tetrahedron `T₁(q)` in `ℝ³ × {1}`: the vertices `0, e₁, e₂, e₃` of `ℝ³` after the rotation `x ↦ q x q⁻¹`, whose matrix has the columns below.
 
 ```lean
 def MarkedFacets.Marked.T1q : (Fin 4 → ℝ) → Fin 4 → Fin 4 → ℝ :=
@@ -32886,7 +33317,7 @@ fun (q : Fin 4 → ℝ) ↦
 ```
 
 <a id="def-markedfacets-marked-rotatedpair"></a>
-**`MarkedFacets.Marked.rotatedPair`** (line 61). The pair `T₀, T₁(q)` as two lists of vectors of `ℝ⁵`.
+**`MarkedFacets.Marked.rotatedPair`** (line 62). The pair `T₀, T₁(q)` as two lists of vectors of `ℝ⁵`.
 
 ```lean
 def MarkedFacets.Marked.rotatedPair : (Fin 4 → ℝ) → Fin 2 → Fin 4 → Fin 5 → ℝ :=
@@ -32895,6 +33326,18 @@ fun (q : Fin 4 → ℝ) (j : Fin 2) (v : Fin 4) ↦
 ```
 
 Uses: [`MarkedFacets.Examples.T0`](#def-markedfacets-examples-t0), [`MarkedFacets.Examples.hom`](#def-markedfacets-examples-hom), [`MarkedFacets.Marked.T1q`](#def-markedfacets-marked-t1q).
+
+### File `MarkedFacets/TouchingFaces.lean`
+
+<a id="def-markedfacets-marked-touching-boundarywithout"></a>
+**`MarkedFacets.Marked.Touching.boundaryWithout`** (line 45). The boundary of the polytope with the vertices `X a`, without the marked faces, whose vertex sets are the `B j`.
+
+```lean
+def MarkedFacets.Marked.Touching.boundaryWithout : {A J : Type} →
+  {d : ℕ} → (A → Fin d → ℝ) → (J → Set A) → Set (Fin d → ℝ) :=
+fun {A J : Type} {d : ℕ} (X : A → Fin d → ℝ) (B : J → Set A) ↦
+  frontier ((convexHull ℝ) (Set.range X)) \ ⋃ (j : J), (convexHull ℝ) (X '' B j)
+```
 
 ### File `MarkedFacets/Towers.lean`
 
@@ -32997,6 +33440,94 @@ def MarkedFacets.Remarks.ray : Set (Fin 1 → ℝ) :=
 {y : Fin 1 → ℝ | 1 < y 0}
 ```
 
+### File `MarkedFacets/VertexCountSteps/Hosts.lean`
+
+<a id="def-pt4-fdm-fservedcard"></a>
+**`PT4.Fdm.FServedCard`** (line 33). `FServedR` WITH AN EXACT NUMBER: a family of hosts over S, each with exactly `n` vertices, with one table, regular vertices and a lock that gives the point of S.
+
+```lean
+def PT4.Fdm.FServedCard : {m : ℕ} →
+  {s : Type} →
+    (E H : Finset (MvPolynomial s ℚ)) →
+      ℕ →
+        {I : Type} →
+          [Fintype I] → (↑(PT4.Ari.Basic E H) → PT4.Dm.EV m) → (↑(PT4.Ari.Basic E H) → I → PT4.Dm.EV m) → Prop :=
+fun {m : ℕ} {s : Type} (E H : Finset (MvPolynomial s ℚ)) (n : ℕ) {I : Type} [Fintype I]
+    (h : ↑(PT4.Ari.Basic E H) → PT4.Dm.EV m) (p : ↑(PT4.Ari.Basic E H) → I → PT4.Dm.EV m) ↦
+  ∃ (U : Type) (S : Type) (x : Fintype U) (x_1 : Fintype S) (x_2 : ↑(PT4.Ari.Basic E H) → U → PT4.Dm.EV m) (f :
+    ↑(PT4.Ari.Basic E H) → S → PT4.Dm.EV m) (Z : Option I ⊕ S → U → Prop),
+    Fintype.card U = n ∧
+      (∀ (y : ↑(PT4.Ari.Basic E H)), PT4.Dm.Pol (x_2 y) (PT4.Dm.fct (h y) (p y) (f y))) ∧
+        (∀ (y : ↑(PT4.Ari.Basic E H)) (g : Option I ⊕ S) (u : U),
+            PT4.Dm.fct (h y) (p y) (f y) g ⬝ᵥ x_2 y u = 0 ↔ Z g u) ∧
+          (∀ (y : ↑(PT4.Ari.Basic E H)) (z : Fin m → ℝ),
+              h y ⬝ᵥ z = 0 → (∀ (e : I), 0 ≤ p y e ⬝ᵥ z) → ∀ (σ : S), 0 ≤ f y σ ⬝ᵥ z) ∧
+            (∀ (u u' : U),
+                Z (Sum.inl none) u → (∀ (e : I), Z (Sum.inl (some e)) u → Z (Sum.inl (some e)) u') → u' = u) ∧
+              (∀ (u : U),
+                  ∃ (κ : ↑(PT4.Ari.Basic E H) → ℝ),
+                    (∀ (y : ↑(PT4.Ari.Basic E H)), 0 < κ y) ∧
+                      ∀ (a : Fin m), PT4.Fp.Reg E H fun (y : ↑(PT4.Ari.Basic E H)) ↦ κ y * x_2 y u a) ∧
+                ∀ (w : U → PT4.Dm.EV m) (t : S → PT4.Dm.EV m),
+                  (∀ (σ : S) (u : U), 0 ≤ t σ ⬝ᵥ w u ∧ (t σ ⬝ᵥ w u = 0 ↔ Z (Sum.inr σ) u)) →
+                    ∃ (y : ↑(PT4.Ari.Basic E H)) (Ψ : PT4.Dm.EV m ≃ₗ[ℝ] PT4.Dm.EV m) (c : U → ℝ),
+                      (∀ (u : U), 0 < c u ∧ w u = c u • Ψ (x_2 y u)) ∧
+                        ∀ (L : Subfield ℝ), (∀ (u : U) (a : Fin m), w u a ∈ L) → ∀ (i : s), ↑y i ∈ L
+```
+
+Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dm.Pol`](#def-pt4-dm-pol), [`PT4.Dm.fct`](#def-pt4-dm-fct).
+
+<a id="def-pt4-fdm-fservedlarge"></a>
+**`PT4.Fdm.FServedLarge`** (line 44). The family has such hosts for every number `n` from some number on.
+
+```lean
+def PT4.Fdm.FServedLarge : {m : ℕ} →
+  {s : Type} →
+    (E H : Finset (MvPolynomial s ℚ)) →
+      {I : Type} →
+        [Fintype I] → (↑(PT4.Ari.Basic E H) → PT4.Dm.EV m) → (↑(PT4.Ari.Basic E H) → I → PT4.Dm.EV m) → Prop :=
+fun {m : ℕ} {s : Type} (E H : Finset (MvPolynomial s ℚ)) {I : Type} [Fintype I] (h : ↑(PT4.Ari.Basic E H) → PT4.Dm.EV m)
+    (p : ↑(PT4.Ari.Basic E H) → I → PT4.Dm.EV m) ↦
+  ∃ (n1 : ℕ), ∀ (n : ℕ), n1 ≤ n → PT4.Fdm.FServedCard E H n h p
+```
+
+Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fdm.FServedCard`](#def-pt4-fdm-fservedcard), [`PT4.Dm.EV`](#def-pt4-dm-ev).
+
+<a id="def-pt4-fdm-fgoodstarlarge"></a>
+**`PT4.Fdm.FGoodStarLarge`** (line 48). AN EXACTLY GOOD STAR: one number ε for all basic sets S and all regular families of stars near it; each such family has hosts with exactly `n` vertices for every `n` from some number on, and this number may depend on the family.
+
+```lean
+def PT4.Fdm.FGoodStarLarge : {m : ℕ} → {I : Type} → [Fintype I] → PT4.Dm.EV m → (I → PT4.Dm.EV m) → Prop :=
+fun {m : ℕ} {I : Type} [Fintype I] (h0 : PT4.Dm.EV m) (p0 : I → PT4.Dm.EV m) ↦
+  PT4.Dm.Star h0 p0 ∧
+    ∃ (ε : ℝ),
+      0 < ε ∧
+        ∀ (s : Type) [Fintype s] (E H : Finset (MvPolynomial s ℚ)),
+          (PT4.Ari.Basic E H).Nonempty →
+            ∀ (h : ↑(PT4.Ari.Basic E H) → PT4.Dm.EV m) (p : ↑(PT4.Ari.Basic E H) → I → PT4.Dm.EV m),
+              (∀ (a : Fin m), PT4.Fp.Reg E H fun (y : ↑(PT4.Ari.Basic E H)) ↦ h y a) →
+                (∀ (e : I) (a : Fin m), PT4.Fp.Reg E H fun (y : ↑(PT4.Ari.Basic E H)) ↦ p y e a) →
+                  (∀ (y : ↑(PT4.Ari.Basic E H)) (a : Fin m), |h y a - h0 a| < ε) →
+                    (∀ (y : ↑(PT4.Ari.Basic E H)) (e : I) (a : Fin m), |p y e a - p0 e a| < ε) →
+                      PT4.Fdm.FServedLarge E H h p
+```
+
+Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dm.Star`](#def-pt4-dm-star), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Fdm.FServedLarge`](#def-pt4-fdm-fservedlarge).
+
+<a id="def-pt4-fdm-famhostlarge"></a>
+**`PT4.Fdm.FamHostLarge`** (line 53). The host lemma for families in R^m, with exact numbers of vertices.
+
+```lean
+def PT4.Fdm.FamHostLarge : ℕ → Prop :=
+fun (m : ℕ) ↦
+  ∀ (I : Type) [inst : Fintype I] (h0 : PT4.Dm.EV m) (p0 : I → PT4.Dm.EV m) (c : (I → PT4.Dm.EV m) → I → ℝ),
+    (∀ᶠ (p : I → PT4.Dm.EV m) in nhds p0, ContinuousAt c p) →
+      (PT4.Dm.Star h0 fun (e : I) ↦ p0 e + c p0 e • h0) →
+        p0 ∈ closure (interior {p : I → PT4.Dm.EV m | PT4.Fdm.FGoodStarLarge h0 fun (e : I) ↦ p e + c p e • h0})
+```
+
+Uses: [`PT4.Dm.Star`](#def-pt4-dm-star), [`PT4.Fdm.FGoodStarLarge`](#def-pt4-fdm-fgoodstarlarge), [`PT4.Dm.EV`](#def-pt4-dm-ev).
+
 ### File `MarkedFacets/WindowConditions.lean`
 
 <a id="def-markedfacets-remarks-plc"></a>
@@ -33064,7 +33595,7 @@ constructor:
     MarkedFacets.Remarks.RimAndBox D b
 ```
 
-Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PaperM.LD`](#def-paperm-ld), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PaperM.ev`](#def-paperm-ev), [`PaperM.RP`](#def-paperm-rp), [`MarkedFacets.Remarks.rimCell`](#def-markedfacets-remarks-rimcell), [`PaperM.LD.ht`](#def-paperm-ld-ht), [`PaperM.Gr`](#def-paperm-gr), [`PaperM.LD.core`](#def-paperm-ld-core), [`PaperM.Cn`](#def-paperm-cn).
+Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PaperM.LD`](#def-paperm-ld), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PaperM.ev`](#def-paperm-ev), [`PaperM.RP`](#def-paperm-rp), [`MarkedFacets.Remarks.rimCell`](#def-markedfacets-remarks-rimcell), [`PaperM.LD.ht`](#def-paperm-ld-ht), [`PaperM.Gr`](#def-paperm-gr), [`PaperM.LD.core`](#def-paperm-ld-core), [`PaperM.Cn`](#def-paperm-cn-2).
 
 ### File `MarkedFacets/WindowDrawn.lean`
 

@@ -10,7 +10,7 @@ import Library.MarkedFacetSteps.SlabTools
 === HAND PROOF
 cuts. If Z is empty, D ∩ {λ ≥ 0} = D, and the prism over D is a slab from D to D. Else take the prism over D and one more form that is λ on the end α = 0 and λ + N on the end β = 0, with an explicit N so large that it is positive on that end. It is negative exactly at the copies of the vertices in Z on the end α = 0. The cut of a cone by a form that is not 0 at a vertex has as rays the positive vertices and one ray on each edge with two signs, and its facets are the new one and the old facets that have a positive vertex. So its table is read from the table of the prism and the signs, and it does not depend on y; the new rays λ(v) v' - λ(v') v are explicit. The end α = 0 of the cut is D ∩ {λ ≥ 0}.
 
-to_tetrahedron. Take a vertex a of D, a facet A₀ at a, and three neighbours b₁, b₂, b₃ of a: b₁, b₂ in A₀, and b₁, b₃ in the second facet at the edge a b₁. Library.MarkedFacetSteps.CutBounds off all vertices but a and its neighbours by one cut near a, and again near the new vertex on the edge a b₁; the last body is a tetrahedron whose vertices are positive combinations of the vectors of a, b₁, b₂, b₃, and a chain of cuts of tetrahedra joins it to the tetrahedron a, b₁, b₂, b₃. So D ~ conv(a, b₁, b₂, b₃) = A T₀ + b with b = a and A = (b₁ - a, b₂ - a, b₃ - a).
+to_tetrahedron. Take a vertex a of D, a facet A₀ at a, and three neighbours b₁, b₂, b₃ of a: b₁, b₂ in A₀, and b₁, b₃ in the second facet at the edge a b₁. Cut off all vertices but a and its neighbours by one cut near a, and again near the new vertex on the edge a b₁; the last body is a tetrahedron whose vertices are positive combinations of the vectors of a, b₁, b₂, b₃, and a chain of cuts of tetrahedra joins it to the tetrahedron a, b₁, b₂, b₃. So D ~ conv(a, b₁, b₂, b₃) = A T₀ + b with b = a and A = (b₁ - a, b₂ - a, b₃ - a).
 
 Definitions. `tet`: The vertices 0, e₁, e₂, e₃ of T₀.
 
@@ -181,7 +181,7 @@ def tet : Fin 4 → EV 3 := Fin.cons 0 fun i => Pi.single i 1
 /-- **Step "to a tetrahedron" (st:corner3).**
 SOURCE: In words: let T₀ be the tetrahedron with the vertices 0, e₁, e₂, e₃. For each body D there are an
 explicit A : S → GL₃(ℝ) and an explicit b with D ~ A T₀ + b.
-HAND PROOF. Take a vertex a of D, a facet A₀ at a, and three neighbours b₁, b₂, b₃ of a: b₁, b₂ in A₀, and b₁, b₃ in the second facet at the edge a b₁. Library.MarkedFacetSteps.CutBounds off all vertices but a and its
+HAND PROOF. Take a vertex a of D, a facet A₀ at a, and three neighbours b₁, b₂, b₃ of a: b₁, b₂ in A₀, and b₁, b₃ in the second facet at the edge a b₁. Cut off all vertices but a and its
 neighbours by one cut near a, and again near the new vertex on the edge a b₁; the last body is a tetrahedron whose vertices are positive combinations of the
 vectors of a, b₁, b₂, b₃, and a chain of cuts of tetrahedra joins it to the tetrahedron a, b₁, b₂, b₃. So D ~ conv(a, b₁, b₂, b₃) = A T₀ + b with b = a and A = (b₁ - a, b₂ - a, b₃ - a).
 FIDELITY. F is any class of functions closed as the explicit functions are, S any non-empty set. The tetrahedron A T₀ + b has the vertices A t + b in the order of T₀. -/

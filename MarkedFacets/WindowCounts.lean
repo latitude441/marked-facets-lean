@@ -17,8 +17,8 @@ For two facets i' and i there is a vertex on i' and off i. So this is a bijectio
 place the two zeros are different, because the root in the formula is positive. There are r + 2 = 3 caps with r + 4 = 5 cells each.
 
 === FIDELITY
-Printed: "The window for $d=5$, $r=1$, at the start values: the steep caps of different pins are $\le0$ only in disjoint strips, and the linking caps only beside the local cells."
-Printed: "(a) The point $q_0$, one $r_i$ for each of the five facets of $\Phi$, and the pins (squares, five at each). They have $(z,Z)$ near $(0,1)$, so they are not cells."
+Printed: "The window for $d=5$, $r=1$ and a simplex $\Phi$, at the start values: the steep caps of different pins are $\le0$ only in disjoint strips, and the linking caps only beside the local cells."
+Printed: "(a) The point $q_0$, one $r_i$ for each of the five facets of $\Phi$, and the pins (squares; five are drawn near $x=-1$ and five near $x=1$, of the $50$). They have $(z,Z)$ near $(0,1)$, so they are not cells."
 Printed: "Dotted: the strips $|x-x_0|<1/n_*$ of four of the $50$ pins. Each thick line shows the three discs of (c), and its circle the $15$ rim cells."
 Lean: `window_counts`, first part: Phi is the polytope of a star (`StarPoly` of the library, the structure used for the host) in dimension 4 with the facets I, |I| = 5, and the vertices N; the names of the list B are N and I
 together; J is the set of the pins and b(pi) is the element of B to which pi belongs. If each element of B has 5 pins there are 50 pins. Second part: for the rows and pins of

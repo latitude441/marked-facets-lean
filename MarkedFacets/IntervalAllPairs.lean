@@ -16,7 +16,7 @@ import MarkedFacets.IntervalReason
 
 === FIDELITY
 Printed: "An example of a family that is not bounded is the family $F_0,F_1,F_2(u)$ of \eqref{eq:ex2} with $u=(c,0,0)$ over the interval on which $10c^2-c-5>0$ and $0<c<2$. Here $\ell_2=t-2\langle u,x\rangle+2|u|^2-1$ is the form
-that vanishes on $F_2(u)$. At the vertices of $F_1$ it is $2c^2-1\pm\frac c5$. So at the left end of the interval the hyperplane of $F_2(u)$ reaches an edge of $F_1$. For a vertex $a$ on this edge and a vertex $b$ off it the
+that vanishes on $F_2(u)$. At the vertices of $F_1$ it is $2c^2-1\pm\frac c5$. So the condition $10c^2-c-5>0$ says that $\ell_2$ is positive on $F_1$, and at the left end of the interval the hyperplane of $F_2(u)$ reaches an edge of $F_1$. For a vertex $a$ on this edge and a vertex $b$ off it the
 number $\ell_2(a)\ell_0(b)/(\ell_2(b)\ell_0(a))$ tends to $0$. It does not change under linear bijections and positive factors, and on a compact set of systems it has a positive lower bound."
 Lean: `second_form`: l_2 has the printed formula and is 0 on F_2(u), for every real c. `interval_reason_all_pairs`: the interval is c_0 < c < 2; for each c of it the three tetrahedra are a system and l_0, l_1, l_2 are its position
 forms; at c_0 the form l_2 is 0 at exactly the vertices 0, 1 of the

@@ -1,6 +1,6 @@
 # Specification audit: the definitions
 
-This file compares each definition of `Challenge.lean`, and the definitions of a star and of a large layout, with the definition of the paper, and with the literature where the notion is a standard one. It is a reading of definitions. It
+This file compares each definition of `Challenge.lean`, and the definitions of a star and of a large layout, with the definition of the paper and, where the notion is a standard one, with the usual definition from general knowledge; these definitions were not compared with a textbook (Section 15). It is a reading of definitions. It
 does not check proofs; Lean does that. The test examples are stated here; where a test is a theorem in Lean, its name is given. `CORRESPONDENCE.md` compares the theorems with the printed text.
 
 ## 1. Result
@@ -31,6 +31,16 @@ does not check proofs; Lean does that. The test examples are stated here; where 
 | 22 | star | `IsConeOver`, `IsStar` (`Library/LargeLayout/Stars.lean`) | the paper, Definition 4.1 | SAME (any real vector space) |
 | 23 | hosts, good star | `IsHostFamily`, `IsNearFamily`, `IsGood` (`Library/LargeLayout/Hosts.lean`) | the paper, Section 4, (H1) to (H3) | SAME WITH A CONVENTION (coordinates of `ℝ^(d+1)`) |
 | 24 | large layout | `ContainsCorner`, `IsValid`, `IsEmptyCell`, `IsCap`, `IsLargeLayout`, `HasHostsOfEveryLargeSize` (`Library/LargeLayout/Hosts.lean`) | the paper, Definition A.1 and the text before Proposition A.2 | SAME WITH A CONVENTION (names of the numbers, count from 0) |
+| 25 | facet, system and regular family in every dimension | `IsFacetList`, `ArePositionForms`, `IsSystem`, `IsRegularFamily` (`EveryDimension`) | the paper, Section 1.5 and Section 12.1 | SAME WITH A CONVENTION (names of the facets) |
+| 26 | realized family in every dimension | `IsRealized` (`EveryDimension`) | the paper, Definition 1.5 | SAME |
+| 27 | vertex flag | `IsVertexFlag` | the paper, Section 1.5 | SAME |
+| 28 | joint frame map in every dimension | `scale`, `facetMean`, `centre`, `frame`, `IsChoice`, `IsFrameMap` | the paper, Section 12.1 | SAME WITH A CONVENTION (any facet can be the first one) |
+| 29 | the space `W_m`, homotopic to one constant | `InW`, `HomotopicToOneConstant` (`EveryDimension`) | the paper, Section 12.1 | SAME WITH A CONVENTION (direction of time) |
+| 30 | realized without a model | `IsExactlyRealized` (`CompactEveryDimension`) | the paper, Theorem H, last sentence | SAME |
+| 31 | normalized slack matrices | `Fac`, `graph`, `SpanForest`, `NF` (`Library/Restrict/`) | the paper, Section 3 | SAME |
+| 32 | elements without a zero are inverted | `NoZero`, `At`, `atPt` (`Library/SlackRing/Definitions.lean`) | the paper, text before Theorem J | SAME |
+| 33 | the ring `A_P` | `slackEqs`, `CP`, `MP`, `AP` (same file) | the paper, text before Theorem J | SAME WITH A CONVENTION (minors for all maps of numbers) |
+| 34 | the ring `B_I` | `BI` (same file) | the paper, text before Theorem J | SAME |
 
 This reading found no hidden hypothesis that makes a printed theorem weaker than its words. Sections 8, 9 and 11 need care.
 
@@ -41,7 +51,7 @@ This reading found no hidden hypothesis that makes a printed theorem weaker than
 - `ν → ℝ` is the space `ℝ^n` with a finite set `ν` of names of the coordinates. `aeval x f` is the value of the polynomial `f` at `x`. `l ⬝ᵥ x` is the sum of the products `l_a x_a`.
 - `unitInterval` is `[0, 1]`.
 
-The definitions 1 to 21 are those of `Challenge.lean`, which imports Mathlib only. `Library/` has its own copies. `Solution.lean` proves the theorems for the definitions of `Challenge.lean`; where the
+The definitions 1 to 21 and 25 to 30 are those of `Challenge.lean`, which imports Mathlib only. `Library/` has its own copies. `Solution.lean` proves the theorems for the definitions of `Challenge.lean`; where the
 two forms do not unfold to the same term it proves that they are equivalent (`system_iff`, `realized_iff`, `corner_iff`, `choice_iff`, `frameMap_iff`, `pairFrameMap_iff`).
 
 ## 3. Polytopes, faces, projective maps (definitions 1 to 5)
@@ -197,11 +207,37 @@ each vertex is on exactly `D` facets; and some vector has `h < 0` and `p_i > 0` 
 
 **Test.** For each `r` there is a star that has hosts of every large size (`exists_large`), so the definitions are not empty. Each such star is good (`HasHostsOfEveryLargeSize.good`).
 
-## 13. Sources and limits
+## 13. Every dimension (definitions 25 to 30)
 
-**Compared with the paper.** The definitions of the introduction, of Sections 2, 4, 7, 8 and 11, and Definitions 1.5, 4.1, 8.1, 11.1 and A.1.
+These definitions are at the end of `Challenge.lean`, in the namespaces `MarkedFacets.Marked.EveryDimension` and `MarkedFacets.Marked.CompactEveryDimension`. Theorem H uses them. They have the names of Sections 8 to 10, with `ℝ^(d+1)` in the place of `ℝ^5` and `d × d` matrices in the place of `4 × 4` matrices.
 
-"Textbook" means the standard definition from general knowledge. No book page was opened for these.
+**Systems and families.** `IsFacetList d L g` is `IsThreePolytope` with the rank `d`: the vectors span a space of dimension `d` in `ℝ^(d+1)`, so they are the vertices of a `(d-1)`-polytope, up to positive factors. `IsRealized d F` is Definition 1.5 with a `d`-polytope. For `d = 4` the regular families and the word "realized" are those of Section 8: `family_four` and `realized_four` in `JointEveryDimension.lean`.
+
+**Vertex flags.** `IsVertexFlag L v`: faces `φ_0 ⊂ ... ⊂ φ_(d-1)`, the last one the whole facet, with `v_i` in `φ_i` and `v_i` not in `φ_(i-1)`. There are `d` faces with proper inclusions, and `φ_0` is not empty. So the dimensions are 0 to `d-1`, and the flag is complete.
+
+**The joint frame map.** `frame` is the list `c_j - p, v_1 - v_0, ..., v_(d-1) - v_0`, with all vectors scaled to `σ = 1`. `IsFrameMap F l v j0 A` says `M_j = M_(j0) A_j` at each point. `InW j0 B` is the space `W_m`: invertible matrices, `B_(j0) = 1`, and first columns that are not positive multiples of each other. `HomotopicToOneConstant` is a homotopy in `W_m` from one constant list, with entries in a class of functions.
+
+**Without a model.** `IsExactlyRealized d F` is Definition 1.5 with `S' = S` and `θ = id`. For `d = 4` it is the notion of the last sentence of Theorem G (a): `exactly_four` in `CompactExactEveryDimension.lean`.
+
+**The number `d`.** `NeZero d` says `d ≠ 0`. Theorem H has `d ≥ 4`, so this is no further condition; it gives the index 0 in `Fin d`.
+
+## 14. The ring of a polytope (definitions 31 to 34)
+
+These definitions are in `Library/SlackRing/Definitions.lean`, `Library/Restrict/Slack.lean` and `Library/Restrict/Lin.lean`. Theorem J uses them; `question_all` is Theorem J for `d = 4`, but the definitions are for each `d`.
+
+**Normalized slack matrices.** `Fac v` is the type of the facets of `v`. `graph v` joins the vertex `a` to the facet `g` if `a` is not on `g`. `SpanForest T G`: `T` is a subgraph of `G` without cycles, with the same connected components. `NF v T` is the set of the real matrices that are 0 at the incidences, positive elsewhere, 1 at the edges of `T`, and of rank at most `d + 1`. This is the set `S` of Section 3 and, in Theorem J, `M(P)`.
+
+**The equations.** `slackEqs v T` has the equation "entry = 0" for each incidence, "entry = 1" for each edge of `T`, and the determinants for all maps from `d + 2` numbers to the rows and to the columns. A determinant with a repeated row or column is the polynomial 0. `CP v T` is the ring of the polynomials with rational coefficients modulo these equations, without saturation.
+
+**Inverted elements.** A real point of a `ℚ`-algebra is a homomorphism to `ℝ`. `NoZero S` is the set of the elements that are not 0 at any point of `S`, and `At S` is the localization at this set. `MP v T` is the set of the real points of `CP v T` with positive entries off the incidences, and `AP v T` is `At (MP v T)`; this is `A_P`. `BI I` is the ring of the polynomials modulo `I`, localized at the elements without a zero at any real point. The real points of this ring are the real zeros of `I`, so `BI I` is `B_I`.
+
+**Test.** For `I = (t^m)` the only real point is 0, and `BI I` is `ℚ[X]/(X^m)` (`bi_pow`). The points of `MP v T` are the matrices of `NF v T` (`mp_nf`, `nf_mp`).
+
+## 15. Sources and limits
+
+**Compared with the paper.** The definitions of the introduction, of Sections 2, 3, 4, 7, 8, 11 and 12.1, and Definitions 1.5, 4.1, 8.1, 11.1 and A.1.
+
+"Textbook" means the standard definition from general knowledge. It was not compared with a printed textbook.
 
 **Not covered.** Whether the theorems are proved: that is the work of `check.sh`. The definitions that only the steps use are not in `Challenge.lean`;
 `CORRESPONDENCE.md` describes them.

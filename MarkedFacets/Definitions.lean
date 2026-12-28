@@ -113,7 +113,7 @@ end
 /-- **Definition 8.1, the last sentence.** For a regular family over a non-empty basic set there is a joint frame map with continuous semialgebraic forms. -/
 theorem semialgebraic_frame_map {ν : Type} [Fintype ν] {S : Set (ν → ℝ)} (hS : IsBasic S) (ne : S.Nonempty) {J : Type} [Fintype J] (J2 : 2 ≤ Fintype.card J) {V : J → Type} [∀ j, Fintype (V j)]
     {L : ∀ j, Set (Set (V j))} {F : S → ∀ j, V j → Fin 5 → ℝ} (hF : IsRegularFamily L F) (j0 : J) : ∃ A, IsJointFrameMap (SemialgebraicFunctions S) L F j0 A :=
-  frameMapsExist.1 ν S hS ne J J2 V L F hF j0
+  systems_frame_maps.1 ν S hS ne J J2 V L F hF j0
 
 /-! ## Definition 11.1 -/
 

@@ -26,7 +26,7 @@ joint frame map is homotopic to one constant, for each choice. By the statement 
 Printed (the remark after Example 8.4, last sentence): "The space of two different points of ℝ³ has the homotopy type of S², and π₂(GL₃(ℝ))=0."
 Lean: `two_points_homotopy_type`. `P3` is the space of the pairs (x, y) of points of ℝ³ with x ≠ y, `sphere` the set u₀² + u₁² + u₂² = 1 in ℝ³, both with the topology of a subspace. The two maps are given by their formulas, and both composites are homotopic to the identity.
 `two_points_homotopy_equiv` says the same with the homotopy equivalences of Mathlib. The second half of the sentence is `sphere_gl_null` of `PairsWithFirst.lean`.
-Printed (the same remark): "With F_i as reference facet the frame map of the pair (F_i,F_j) is homotopic to γ(A_i⁻¹A_j), as we saw for two facets."
+Printed (the same remark): "With F_i as reference facet the frame map of the pair (F_i,F_j) is homotopic to γ(A_i⁻¹A_j), by the comparison after (8.2), with F_i in place of F_1."
 Lean: `pair_frame_homotopic`. S is any topological space, F a continuous family of systems of m ≥ 2 facets with fixed face lists. `IsJointFrameMapFor F l a b c d j0 A`: A is the joint frame map of Section 8.2 for the continuous forms l, the corners (a; b, c, d) and the first facet
 j0; `IsPairFrameMapFor`: M is the frame map of the pair for the forms l'. These are the formulas of `IsJointFrameMap` and `IsPairFrameMap` in `Challenge.lean`, with the choice named (`joint_for`, `pair_for`). In both definitions the corners are chosen, one for each facet; the
 theorem has the same corners of F_i and F_j in both maps, and any continuous forms l' for the pair. `HomotopicInGL3 M M'`: M and M' are continuous maps S → GL₃(ℝ), joined by a homotopy in GL₃(ℝ). i ≠ j are any two facets, also the first one. `gam` is γ. `pair_frame_exists`: such a map M exists.
@@ -444,8 +444,8 @@ theorem contractible_realized {ν : Type} [Fintype ν] {S : Set (ν → ℝ)} (h
   have N : ∀ j0 A, IsJointFrameMap (ContinuousFunctions S) L F j0 A → HomotopicToOneConstant j0 (ContinuousFunctions (unitInterval × S)) A := fun j0 A hA => joint_null_contractible J2 cF hF.2 hA
   refine ⟨N, star_contractible J2 cF hF.2, ?_⟩
   obtain ⟨j0⟩ : Nonempty J := Fintype.card_pos_iff.1 (by omega)
-  obtain ⟨A, l, a, b, c, d, h, r⟩ := frameMapsExist.1 ν S hS ne J J2 V L F hF j0
+  obtain ⟨A, l, a, b, c, d, h, r⟩ := systems_frame_maps.1 ν S hS ne J J2 V L F hF j0
   have hA : IsJointFrameMap (ContinuousFunctions S) L F j0 A := ⟨l, a, b, c, d, ⟨fun j i => (h.1 j i).1, h.2⟩, r⟩
-  exact ((theorem_G_a ν S hS ne co J J2 V L F hF).1 j0 A hA).2 (N j0 A hA)
+  exact ((systems_theorem_G_a ν S hS ne co J J2 V L F hF).1 j0 A hA).2 (N j0 A hA)
 
 end MarkedFacets.Remarks

@@ -65,7 +65,7 @@ def FacetAllC : Prop := ∀ (s : Type) [Fintype s] (E H : Finset (MvPolynomial s
       Cor (fun (f : Ft L) v => v ∈ f.1) a b c d A B → Cor (fun (f : Ft L') v => v ∈ f.1) a' b' c' d' A' B' →
       (∀ y j, frm (l2 y) (g' y) a' b' c' d' j = ∑ i, M y i j • frm (l1 y) (g y) a b c d i) → NullG {f : I × Basic E H → ℝ | Continuous f} M)
 
-/-- THE THEOREM OF THE ROW: (1) the exact criterion, every non-empty basic S, semialgebraic homotopy; (2) the exact criterion, S compact, continuous homotopy; (3) which pairs occur at one point; (4), (5) the same two criteria for every choice of the forms and corners; (6) the control: the condition can fail -/
+/-- THE MAIN THEOREM OF THIS FILE: (1) the exact criterion, every non-empty basic S, semialgebraic homotopy; (2) the exact criterion, S compact, continuous homotopy; (3) which pairs occur at one point; (4), (5) the same two criteria for every choice of the forms and corners; (6) the control: the condition can fail -/
 theorem two_facets_joint : FacetIffS ∧ FacetIffC ∧ SysIff ∧ FacetAllS ∧ FacetAllC ∧ TurnControl := ⟨PT4.Jk.facetIffS, PT4.Jk.facetIffC, sysIff, facetAllS, facetAllC, turn_control⟩
 
 end PT4.Jf

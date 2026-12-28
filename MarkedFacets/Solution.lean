@@ -4,14 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import MarkedFacets.Challenge
 import MarkedFacets.Statements
+import MarkedFacets.SolutionSystems
+import MarkedFacets.CompactExactEveryDimension
 
 /-!
 # Hand proof and fidelity statement
 
 === HAND PROOF
-Printed: Theorems A to G and Corollaries 1.1 to 1.4 of the paper Universality for projective realization spaces of polytopes and the joint position of marked facets. (The file also proves that the frame maps of Theorems E, F and G exist.)
+Printed: Theorems A to H and Corollaries 1.1 to 1.4 of the paper Universality for projective realization spaces of polytopes and the joint position of marked facets. (The file also proves that the frame maps of Theorems E, F and G exist.)
 
-The file connects two lists of definitions. MarkedFacets.Challenge states the theorems with its own definitions, made only from the basic library. The files of the library use other names. For polytopes, faces, realizations, shape spaces, basic sets and regular functions the two forms unfold to the same terms, so a theorem for one list is a theorem for the other. For the systems of facets the two lists have different records with the same fields, so the file proves that the notions are equivalent, one by one (threePolytope_iff, forms_iff, system_iff, realized_iff, edge_iff, corner_iff, choice_iff, frameMap_iff, pairFrameMap_iff, explicit_of, bounded_of). In each of these proofs the fields of one record are put into the places of the other one.
+The file connects two lists of definitions. MarkedFacets.Challenge states the theorems with its own definitions, made only from the basic library. The files of the library use other names. For polytopes, faces, realizations, shape spaces, basic sets and regular functions the two forms unfold to the same terms, so a theorem for one list is a theorem for the other. For the systems of facets the two lists have different records with the same fields, so the file `SolutionSystems.lean` proves that the notions are equivalent, one by one (threePolytope_iff, forms_iff, system_iff, realized_iff, edge_iff, corner_iff, choice_iff, frameMap_iff, pairFrameMap_iff, explicit_of, bounded_of). In each of these proofs the fields of one record are put into the places of the other one.
 
 classOf_eq. The relation "projectively equivalent, name by name" is reflexive (the identity), symmetric (the inverse linear map, the inverse factors) and transitive (the composition, the products of the factors). So two realizations have one class in the quotient if and only if they are equivalent.
 
@@ -21,7 +23,9 @@ corollary_1_1. This is the library theorem theoremADim. For G equivalent to a po
 
 corollary_1_3. This is the statement on several marked faces and k classes for one marked face. All F_i are realizations of one G, so they have the same faces, as the general statement asks. In the class number i the marked face has the shape F_i, and the class is over L if and only if K_i is contained in L.
 
-theorem_E, theorem_F, theorem_G_a, theorem_G_b. A basic set is written with its two finite sets of polynomials. Then the theorems of the library on the systems over this set apply, and the equivalences above translate the hypotheses and the conclusions. In theorem_G_b the explicit functions are translated by induction on their construction.
+theorem_E, theorem_F, theorem_G_a, theorem_G_b. A basic set is written with its two finite sets of polynomials. Then the theorems of the library on the systems over this set apply, and the equivalences above translate the hypotheses and the conclusions. In theorem_G_b the explicit functions are translated by induction on their construction. The proofs of theorem_F, theorem_G_a and frameMapsExist are in `SolutionSystems.lean`. These proofs do not use Theorem H. The deduction of Theorems E, F and G from Theorem H, which the paper prints, is in `StepTwelveContains.lean`.
+
+theorem_H. The first two clauses are the theorem joint_every_dimension, and the clause on a compact S is the theorem compact_every_dimension. Both use the definitions of `Challenge.lean`, so nothing has to be translated. Their hand proofs are in the first comments of `JointEveryDimension.lean` and `CompactExactEveryDimension.lean`.
 
 frameMapsExist. The forms: for each facet F_j the sum over the other facets of the forms of Step 2.d is a form that is 0 on F_j and positive on the others, with regular, so semialgebraic, coefficients. The corners: each 3-polytope has a vertex with two neighbouring 2-faces, and their common edge and the two next edges at this vertex are a corner; it is read from the face lists, so it serves for all y. The four vectors of the first facet are independent, so the matrices A_j are the solutions of linear systems, and they exist.
 
@@ -39,13 +43,14 @@ frameMapsExist. The forms: for each facet F_j the sum over the other facets of t
 * theorem_F : Let `S` be a non-empty basic set and let `F` be a regular family of systems of two facets on `S`. For each semialgebraic choice of the forms and each choice of the corners, `F` is realized if and only if its frame map `S → GL_3(ℝ)` is homotopic to one constant by a semialgebraic homotopy. If `S` is compact, every continuous choice and every continuous homotopy can be used.
 * theorem_G_a : Let `S` be a compact non-empty basic set and let `F` be a regular family of systems of at least two facets on `S`. For each continuous choice of the forms and each choice of the corners, `F` is realized if and only if its joint frame map is homotopic to one constant. If `S` is also contractible, every such family is realized. (The paper does not print this last sentence.)
 * theorem_G_b : Let `S` be a non-empty basic set and let `F` be a bounded regular family of systems of at least two facets on `S`. Then `F` is realized if and only if, for some semialgebraic choice of the forms and some choice of the corners, its joint frame map is homotopic to one constant by a semialgebraic homotopy. If a semialgebraic homotopy `c` contracts `S` to a point, every bounded family is realized.
+* theorem_H : Let `d ≥ 4`, let `S` be a non-empty basic set, and let `F` be a regular family of systems of at least two facets of `d`-polytopes on `S`. Then `F` is realized if and only if, for some continuous semialgebraic choice of the forms and some choice of a vertex flag of each facet, its joint frame map is homotopic to one constant by a semialgebraic homotopy. If this holds for one choice, it holds for every choice. If `S` is compact, then for each continuous choice of the forms and each choice of the vertex flags, `F` is realized if and only if the joint frame map is homotopic to one constant, and then `F` is realized without a model.
 * frameMapsExist : The frame maps in Theorems E, F and G exist, for some semialgebraic choice of the forms and some choice of the corners. So these theorems are not empty. The paper proves this where it defines the frame map.
 -/
 
 /-!
 # The theorems of `Challenge.lean`, proved
 
-Each theorem here has a statement of `Challenge.lean` as its type. The first lemmas compare the notions of `Challenge.lean` with those of `Library/`; all other
+Each theorem here has a statement of `Challenge.lean` as its type. The file `SolutionSystems.lean` compares the notions of Theorems E, F and G with those of `Library/`; all other
 definitions agree by unfolding.
 -/
 
@@ -79,69 +84,7 @@ theorem corollary_1_4 : Corollary_1_4 := fun d hd m I _ r G hr hG X => corollary
 
 theorem theorem_D : Theorem_D := fun d hd n S hS ne A _ X Xr hX Xf F hF dis N => one_lattice d hd n S hS ne A X Xr hX Xf F hF dis N
 
-/-! ## The notions of Theorems E, F and G -/
-section compare
-variable {s J : Type} {V : J → Type} {E H : Finset (MvPolynomial s ℚ)} {L : ∀ j, Set (Set (V j))}
-
-lemma threePolytope_iff {A : Type} {L : Set (Set A)} {g : A → Fin 5 → ℝ} : IsThreePolytope L g ↔ PT4.Jl.Fac3 L g :=
-  ⟨fun h => ⟨h.rank, (h.faces _).1 h.pointed, fun v => (h.faces _).1 (h.vertices v), fun Z => (h.faces Z).symm⟩,
-    fun h => ⟨h.rk, (h.ls _).1 h.pt, fun v => (h.ls _).1 (h.vt v), fun Z => (h.ls Z).symm⟩⟩
-
-lemma forms_iff {F : ∀ j, V j → Fin 5 → ℝ} {l : J → Fin 5 → ℝ} : ArePositionForms F l ↔ PT4.Mf.PosM F l := ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.z, h.p⟩⟩
-
-lemma system_iff {F : ∀ j, V j → Fin 5 → ℝ} : IsSystem L F ↔ PL4J.Sys L F :=
-  ⟨fun h => ⟨fun j => threePolytope_iff.1 (h.1 j), h.2.imp fun _ => forms_iff.1⟩, fun h => ⟨fun j => threePolytope_iff.2 (h.fac j), h.frm.imp fun _ => forms_iff.2⟩⟩
-
-lemma family_of {F : Basic E H → ∀ j, V j → Fin 5 → ℝ} (h : IsRegularFamily L F) : PL4J.SysFam E H L F := ⟨h.1, fun y => system_iff.1 (h.2 y)⟩
-
-lemma realized_iff {F : Basic E H → ∀ j, V j → Fin 5 → ℝ} : IsRealized F ↔ PL4J.Realized E H F := by
-  constructor
-  · rintro ⟨U, fU, P, e, s', fs, S', θ, Θ', h1, h2, h3, h4, ⟨E', H', h5⟩, h6, h7, h8⟩
-    have h5' : S' = Basic E' H' := h5
-    subst h5'
-    exact ⟨U, fU, P, e, s', fs, E', H', θ, Θ', h1, h2, h3, h4, h6, h7, h8⟩
-  · rintro ⟨U, fU, P, e, s', fs, E', H', θ, Θ', h1, h2, h3, h4, h6, h7, h8⟩
-    exact ⟨U, fU, P, e, s', fs, _, θ, Θ', h1, h2, h3, h4, ⟨E', H', rfl⟩, h6, h7, h8⟩
-
-lemma edge_iff {A : Type} {L : Set (Set A)} {u v : A} : IsEdge L u v ↔ PT4.Jl.Ed (fun (f : PT4.Jl.Ft L) v => v ∈ f.1) u v :=
-  ⟨fun h => ⟨h.1.symm, fun w hw => h.2 w fun Z hZ => hw ⟨Z, hZ⟩⟩, fun h => ⟨h.1.symm, fun w hw => h.2 w fun Z => hw Z.1 Z.2⟩⟩
-
-lemma corner_iff {A : Type} {L : Set (Set A)} {a b c d : A} :
-    IsCorner L a b c d ↔ ∃ B B', PT4.Jl.Cor (fun (f : PT4.Jl.Ft L) v => v ∈ f.1) a b c d B B' := by
-  constructor
-  · rintro ⟨e1, e2, e3, n1, n2, n3, Z, Z', hZ, hZ', ⟨a1, a2, a3⟩, ⟨b1, b2, b3⟩, t, i1, i2⟩
-    exact ⟨⟨Z, hZ⟩, ⟨Z', hZ'⟩, edge_iff.1 e1, edge_iff.1 e2, edge_iff.1 e3, n1, n2, n3, a1, a2, a3, b1, b2, b3,
-      fun f h h' => (t f.1 f.2 h h').imp Subtype.ext Subtype.ext, fun w hw => i1 w (edge_iff.2 hw), fun w hw => i2 w (edge_iff.2 hw)⟩
-  · rintro ⟨B, B', h⟩
-    exact ⟨edge_iff.2 h.eb, edge_iff.2 h.ec, edge_iff.2 h.ed, h.bc, h.bd, h.cd, B.1, B'.1, B.2, B'.2, ⟨h.Aa, h.Ab, h.Ac⟩, ⟨h.Ba, h.Bb, h.Bd⟩,
-      fun Z hZ p q => (h.two ⟨Z, hZ⟩ p q).imp (congrArg Subtype.val) (congrArg Subtype.val), fun w hw => h.inA w (edge_iff.1 hw), fun w hw => h.inB w (edge_iff.1 hw)⟩
-
-lemma choice_iff {S : Type} {C : Set (S → ℝ)} {F : S → ∀ j, V j → Fin 5 → ℝ} {l : J → S → Fin 5 → ℝ} {a b c d : ∀ j, V j} :
-    IsChoice C L F l a b c d ↔ PL4J.IsChoice C L F l a b c d :=
-  ⟨fun h => ⟨h.1, fun y => forms_iff.1 (h.2.1 y), fun j => corner_iff.1 (h.2.2 j)⟩, fun h => ⟨h.1, fun y => forms_iff.2 (h.2.1 y), fun j => corner_iff.2 (h.2.2 j)⟩⟩
-
-lemma frameMap_iff [Fintype J] [∀ j, Fintype (V j)] {S : Type} {C : Set (S → ℝ)} {F : S → ∀ j, V j → Fin 5 → ℝ} {j0 : J} {A : J → S → Matrix (Fin 4) (Fin 4) ℝ} :
-    IsJointFrameMap C L F j0 A ↔ PL4J.IsFrameMap C L F j0 A :=
-  ⟨fun ⟨l, a, b, c, d, h, r⟩ => ⟨l, a, b, c, d, choice_iff.1 h, r⟩, fun ⟨l, a, b, c, d, h, r⟩ => ⟨l, a, b, c, d, choice_iff.2 h, r⟩⟩
-
-lemma pairFrameMap_iff {S : Type} {V : Fin 2 → Type} [∀ j, Fintype (V j)] {L : ∀ j, Set (Set (V j))} {C : Set (S → ℝ)} {F : S → ∀ j, V j → Fin 5 → ℝ}
-    {M : S → Matrix (Fin 3) (Fin 3) ℝ} : IsPairFrameMap C L F M ↔ PL4J.IsFrame2 C L F M :=
-  ⟨fun ⟨l, a, b, c, d, h, r⟩ => ⟨l, a, b, c, d, choice_iff.1 h, r⟩, fun ⟨l, a, b, c, d, h, r⟩ => ⟨l, a, b, c, d, choice_iff.2 h, r⟩⟩
-
-lemma explicit_of {f : Basic E H → ℝ} (h : IsExplicit (Basic E H) f) : PT4.Jc.Expl E H f := by
-  induction h with
-  | regular h => exact .reg h
-  | constant h => exact .con h
-  | add _ _ h h' => exact .add h h'
-  | mul _ _ h h' => exact .mul h h'
-  | inv _ h0 h => exact .inv h h0
-  | sqrt _ h0 h => exact .sqrt h h0
-
-lemma bounded_of {F : Basic E H → ∀ j, V j → Fin 5 → ℝ} (h : IsBounded L F) : PL4J.Bounded E H L F :=
-  let ⟨U, k, K, h1, h2, h3, h4, h5, h6, h7⟩ := h
-  ⟨U, k, K, h1, fun i n => explicit_of (h2 i n), fun j v => explicit_of (h3 j v), h4, h5, fun x hx => system_iff.1 (h6 x hx), h7⟩
-
-end compare
+/-! ## Theorems E to H -/
 
 theorem theorem_E : Theorem_E := by
   rintro ν _ S ⟨E, H, hS⟩ ne J _ J2 V _ L F hF R j0
@@ -150,19 +93,9 @@ theorem theorem_E : Theorem_E := by
   obtain ⟨h1, A, h2, h3⟩ := theorem_onlyif ne J2 (family_of hF) (realized_iff.1 R) j0
   exact ⟨fun A hA => h1 A (frameMap_iff.1 hA), A, frameMap_iff.2 h2, h3⟩
 
-theorem theorem_F : Theorem_F := by
-  rintro ν _ S ⟨E, H, hS⟩ ne V _ L F hF
-  have hS' : S = Basic E H := hS
-  subst hS'
-  obtain ⟨h1, h2⟩ := theorem_two ne (family_of hF)
-  exact ⟨fun M hM => realized_iff.trans (h1 M (pairFrameMap_iff.1 hM)), fun co M hM => realized_iff.trans (h2 co M (pairFrameMap_iff.1 hM))⟩
+theorem theorem_F : Theorem_F := systems_theorem_F
 
-theorem theorem_G_a : Theorem_G_a := by
-  rintro ν _ S ⟨E, H, hS⟩ ne co J _ J2 V _ L F hF
-  have hS' : S = Basic E H := hS
-  subst hS'
-  obtain ⟨h1, h2⟩ := theorem_compact ne co J2 (family_of hF)
-  exact ⟨fun j0 A hA => realized_iff.trans (h1 j0 A (frameMap_iff.1 hA)), fun h => realized_iff.2 (h2 h)⟩
+theorem theorem_G_a : Theorem_G_a := systems_theorem_G_a
 
 theorem theorem_G_b : Theorem_G_b := by
   rintro ν _ S ⟨E, H, hS⟩ ne J _ J2 V _ L F hF hB
@@ -173,18 +106,11 @@ theorem theorem_G_b : Theorem_G_b := by
   · rintro ⟨A, h3, h4⟩; exact ⟨A, frameMap_iff.2 h3, h4⟩
   · rintro ⟨A, h3, h4⟩; exact ⟨A, frameMap_iff.1 h3, h4⟩
 
-theorem frameMapsExist : FrameMapsExist := by
-  constructor
-  · rintro ν _ S ⟨E, H, hS⟩ ne J _ J2 V _ L F hF j0
-    have hS' : S = Basic E H := hS
-    subst hS'
-    obtain ⟨l, a, b, c, d, h⟩ := PL4J.choice_ex ne J2 (family_of hF)
-    obtain ⟨A, r, -⟩ := PL4J.frame_ex J2 (family_of hF) j0 ⟨fun j i => (h.1 j i).1, h.2⟩
-    exact ⟨A, l, a, b, c, d, choice_iff.2 h, r⟩
-  · rintro ν _ S ⟨E, H, hS⟩ ne V _ L F hF
-    have hS' : S = Basic E H := hS
-    subst hS'
-    obtain ⟨M, h⟩ := PL4J.frame2_ex ne (family_of hF)
-    exact ⟨M, pairFrameMap_iff.2 h⟩
+/-- Theorem H is `joint_every_dimension` (`JointEveryDimension.lean`), and its last sentence is `compact_every_dimension` (`CompactExactEveryDimension.lean`). -/
+theorem theorem_H : Theorem_H := fun d _ hd _ _ _ hS ne _ _ J2 _ _ _ _ hF j0 =>
+  have h := Marked.EveryDimension.joint_every_dimension d hd hS ne J2 hF j0
+  ⟨h.1, h.2, fun co _ _ _ c hA => Marked.CompactEveryDimension.compact_every_dimension d hd hS ne co J2 hF j0 c hA⟩
+
+theorem frameMapsExist : FrameMapsExist := systems_frame_maps
 
 end MarkedFacets.Solution

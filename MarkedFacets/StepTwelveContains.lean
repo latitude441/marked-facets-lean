@@ -82,7 +82,7 @@ theorem null_of_open {T : Type} {C : Set (I × T → ℝ)} (hC : FunCls C) {A : 
   · have a1 := h1 y
     simp only [G1, a1, inv_one, one_mul]
 
-/-- **Step 8.d for the space W_m, over a compact set.** Printed (Section 12, "The case d = 4"): "Indeed Step 8.d turns a continuous homotopy into a semialgebraic one, if the forms are semialgebraic".
+/-- **Step 8.d for the space W_m, over a compact set.** Version 2 of the paper does not print this sentence; it takes the case of a compact S from the last sentence of Theorem H.
 Hand proof. Without the condition that the first matrix is 1, the lists with determinants that are not 0 and with first columns on different rays form an open set of lists of 16 m numbers. By Step 8.d for a compact set S (polynomial approximation of the homotopy, `PL.M5.sa_homotopy_compact`) there is a semialgebraic homotopy G in this open set from a constant to A. Then G_{j0}⁻¹ G_j is a homotopy in W_m; it ends at A, because A_{j0} = 1.
 Fidelity. S is a compact semialgebraic set, and A is any list of semialgebraic maps. The constant can be another one, as in Step 8.d. For S that is not compact, Step 8.d uses a published theorem; this case is not here, and Theorems E, F and G do not need it. -/
 theorem semialgebraic_homotopy (cS : IsCompact S) (hS : IsSemialgebraic S) {A : J → S → Matrix (Fin 4) (Fin 4) ℝ} (hA : ∀ j a b, (fun y => A j y a b) ∈ SemialgebraicFunctions S)
@@ -200,9 +200,9 @@ theorem realized_iff_continuous (T : TheoremHFour) (hS : IsBasic S) (ne : S.None
 theorem choice_continuous {F : S → ∀ j, V j → Fin 5 → ℝ} {l : J → S → Fin 5 → ℝ} {v : ∀ j, Fin 4 → V j} (c : IsChoice (d := 4) (SemialgebraicFunctions S) L F l v) : IsChoice (d := 4) (ContinuousFunctions S) L F l v :=
   ⟨fun j i => (c.1 j i).1, c.2⟩
 
-/-- **Theorem H contains Theorem E.** Printed (Section 12, "The case d = 4"): "For d = 4 the theorem contains Theorems E and F".
+/-- **Theorem H contains Theorem E.** Printed (Section 12.6, the proof of Theorem E): "Let F be realized. By Theorem H its joint frame map is homotopic to one constant by a semialgebraic homotopy, for each continuous semialgebraic choice of the forms ℓ_j and each choice of the corners. By Step 8.b it is then homotopic to one constant for each choice of continuous forms and of corners."
 Hand proof. Let F be realized. By Theorem H the joint frame map A of a semialgebraic choice of forms and vertex flags is null, by a semialgebraic homotopy, which is also continuous. By `corners_iff_vertex_flags_continuous` the joint frame map of each continuous choice of forms and corners is null with A, and by `corners_iff_vertex_flags` the one of a semialgebraic choice of forms and corners, which exists, is null by a semialgebraic homotopy.
-Fidelity. The hypothesis is the statement of Theorem H for d = 4, and the conclusion is the full statement of Theorem E in `Challenge.lean`. The print gives no other proof than the words after this sentence. -/
+Fidelity. The hypothesis is the statement of Theorem H for d = 4, and the conclusion is the full statement of Theorem E in `Challenge.lean`. -/
 theorem contains_E (T : TheoremHFour) : Challenge.Theorem_E := by
   intro ν _ S hS ne J _ J2 V _ L F hF R j0
   have hF4 := family_four.2 hF
@@ -210,12 +210,12 @@ theorem contains_E (T : TheoremHFour) : Challenge.Theorem_E := by
   obtain ⟨⟨l, v, c⟩, h⟩ := joint_frame_map_exists 4 hS ne J2 hF4 j0
   obtain ⟨A, hA, -⟩ := h _ l v c
   have nA := (realized_iff_choice T hS ne J2 hF4 c hA).1 (realized_four.2 R)
-  obtain ⟨B, hB⟩ := Solution.frameMapsExist.1 ν S hS ne J J2 V L F hF j0
+  obtain ⟨B, hB⟩ := Solution.systems_frame_maps.1 ν S hS ne J J2 V L F hF j0
   exact ⟨fun A' hA' => (corners_iff_vertex_flags_continuous J2 (fun j v a => (tF j v a).1) hF.2 hA' (choice_continuous c) hA).2 (null_continuous nA), B, hB, (corners_iff_vertex_flags sS J2 tF hF.2 hB c hA).2 nA⟩
 
-/-- **Theorem H contains Theorem F.** Printed (Section 12, "The case d = 4"): "For d = 4 the theorem contains Theorems E and F [...]. Indeed Step 8.d turns a continuous homotopy into a semialgebraic one, if the forms are semialgebraic, and by [the formula of the joint frame map for two facets] the condition of Theorem F is the one of Theorem H for m = 2."
+/-- **Theorem H contains Theorem F.** Printed (Section 12.6, the proof of Theorem F): "So Theorem H for d = 4 and m = 2 gives the first statement. If S is compact and some homotopy joins M to one constant, the same formula gives a homotopy from Ω to one constant, and the last sentence of Theorem H applies." Before this the proof shows that Ω = (1, (-1) ⊕ M).
 Hand proof. For a semialgebraic choice, the frame map M of the pair is null in GL₃ if and only if the joint frame map of a semialgebraic choice of vertex flags is null in W_2 (`pairs_iff_vertex_flags`), and by Theorem H this says that F is realized. Let S be compact. For a continuous choice, M is null if and only if the same joint frame map is null by a continuous homotopy (`pairs_iff_vertex_flags_continuous`); by Step 8.d (`semialgebraic_homotopy`) this is the condition of Theorem H.
-Fidelity. The hypothesis is the statement of Theorem H for d = 4, and the conclusion is the full statement of Theorem F in `Challenge.lean`. -/
+Fidelity. The hypothesis is the statement of Theorem H for d = 4 without its last sentence, and the conclusion is the full statement of Theorem F in `Challenge.lean`. So for a compact S this proof uses Step 8.d where the paper uses the last sentence of Theorem H. -/
 theorem contains_F (T : TheoremHFour) : Challenge.Theorem_F := by
   intro ν _ S hS ne V _ L F hF
   have hF4 := family_four.2 hF
@@ -226,7 +226,7 @@ theorem contains_F (T : TheoremHFour) : Challenge.Theorem_F := by
   exact ⟨fun M hM => (realized_iff_choice T hS ne J2 hF4 c hA).trans (pairs_iff_vertex_flags sS tF hF.2 hM c hA).symm,
     fun co M hM => (realized_iff_continuous T hS ne co J2 hF4 c hA).trans (pairs_iff_vertex_flags_continuous (fun j v a => (tF j v a).1) hF.2 hM (choice_continuous c) hA).symm⟩
 
-/-- **Theorem H contains Theorem G (a).** Printed (Section 12, "The case d = 4"): "For d = 4 the theorem contains Theorems E, F and G. Indeed Step 8.d turns a continuous homotopy into a semialgebraic one, if the forms are semialgebraic".
+/-- **Theorem H contains Theorem G (a).** Printed (Section 12.6, the proof of Theorem G): "(a) 'Only if' is Theorem E. 'If', without a model, is the last sentence of Theorem H."
 Hand proof. Take a semialgebraic choice of forms and vertex flags, with the joint frame map A. By Theorem H and Step 8.d (`semialgebraic_homotopy`), F is realized if and only if A is null by a continuous homotopy, and by `corners_iff_vertex_flags_continuous` this holds if and only if the joint frame map of a given continuous choice of forms and corners is null. If S is contractible, each joint frame map is null (`joint_null_contractible`).
 Fidelity. The hypothesis is the statement of Theorem H for d = 4, and the conclusion is the full statement of Theorem G (a) in `Challenge.lean`, where "realized" allows a model of S. `TheoremHFour` does not have the last sentence of Theorem H, on a compact S. That sentence gives the words "without a model": it is `compact_every_dimension` in CompactExactEveryDimension.lean, and by `exactly_four` its conclusion for d = 4 is the one of `compact_exact` in CompactExact.lean. -/
 theorem contains_G_a (T : TheoremHFour) : Challenge.Theorem_G_a := by
@@ -239,7 +239,7 @@ theorem contains_G_a (T : TheoremHFour) : Challenge.Theorem_G_a := by
     exact (realized_iff_continuous T hS ne co J2 hF4 c hA).trans (corners_iff_vertex_flags_continuous J2 (fun j v a => (tF j v a).1) hF.2 hA' (choice_continuous c) hA).symm
   refine ⟨key, fun _ => ?_⟩
   obtain ⟨j0⟩ : Nonempty J := Fintype.card_pos_iff.1 (by omega)
-  obtain ⟨B, l, a, b, c, d, ch, hB⟩ := Solution.frameMapsExist.1 ν S hS ne J J2 V L F hF j0
+  obtain ⟨B, l, a, b, c, d, ch, hB⟩ := Solution.systems_frame_maps.1 ν S hS ne J J2 V L F hF j0
   have hB' : IsJointFrameMap (ContinuousFunctions S) L F j0 B := ⟨l, a, b, c, d, ⟨fun j i => (ch.1 j i).1, ch.2⟩, hB⟩
   exact (key j0 B hB').2 (Remarks.joint_null_contractible J2 (continuous_pi fun j => continuous_pi fun v => continuous_pi fun a => (tF j v a).1) hF.2 hB')
 
@@ -252,7 +252,7 @@ theorem comp_tame (hS : IsSemialgebraic S) {c : I × S → S} (hc : ∀ i, (fun 
   choose c1 t t1 t2 using hc
   exact ⟨c0.comp (Continuous.subtype_mk (continuous_pi c1) _), _, a1.comp t1, fun x => (congrArg a (funext fun i => t2 i x)).trans (a2 _)⟩
 
-/-- **A contractible parameter set.** Printed (Section 12, "The case d = 4"): "If a semialgebraic homotopy contracts S to a point, each regular family is realized, bounded or not."
+/-- **A contractible parameter set.** Printed (Section 12.6, the proof of Theorem G (b)): "Now let h : S × [0,1] → S be a semialgebraic homotopy from the identity to a constant map. If the forms are continuous and semialgebraic, (y,t) ↦ Ω(h(y,t)) is a semialgebraic homotopy from Ω to one constant. So each regular family on S is realized. The proof does not use that F is bounded."
 Hand proof. Take a semialgebraic choice of forms and vertex flags, with the joint frame map A. If c contracts S to the point y₀, then A(c(t, y)) is a semialgebraic homotopy in W_m from the constant A(y₀) to A. So A is null, and by Theorem H the family is realized.
 Fidelity. d = 4, with the statement of Theorem H for d = 4 as the hypothesis. `c` is a continuous map [0,1] × S → S with semialgebraic graph, c(0, y) = y₀ and c(1, y) = y. No condition says that F is bounded. "Realized" is the word of Theorem H (a model of S is allowed). -/
 theorem contraction_realized (T : TheoremHFour) (hS : IsBasic S) (J2 : 2 ≤ Fintype.card J) {F : S → ∀ j, V j → Fin 5 → ℝ} (hF : Challenge.IsRegularFamily L F)
@@ -266,7 +266,7 @@ theorem contraction_realized (T : TheoremHFour) (hS : IsBasic S) (J2 : 2 ≤ Fin
   · simp only [c0]
   · simp only [c1]
 
-/-- **Theorem H contains Theorem G (b).** Printed (Section 12, "The case d = 4"): "For d = 4 the theorem contains Theorems E, F and G."
+/-- **Theorem H contains Theorem G (b).** Printed (Section 12.6, the proof of Theorem G): "(b) The equivalence is the one of Theorem H."
 Hand proof. If F is realized, some semialgebraic choice of forms and corners is null, by `contains_E`. Conversely let the joint frame map of a semialgebraic choice of corners be null. By `corners_iff_vertex_flags` the one of a semialgebraic choice of vertex flags is null, so F is realized by Theorem H. The last sentence of the theorem is `contraction_realized`.
 Fidelity. The hypothesis is the statement of Theorem H for d = 4, and the conclusion is the full statement of Theorem G (b) in `Challenge.lean`. The proof does not use that F is bounded. -/
 theorem contains_G_b (T : TheoremHFour) : Challenge.Theorem_G_b := by

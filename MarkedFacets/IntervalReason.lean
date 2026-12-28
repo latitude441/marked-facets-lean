@@ -16,7 +16,7 @@ number is (2c² - 1 - c/5)/(2c² - 1 + c/5) ≤ 13(c - c_0), so it tends to 0.
 
 === FIDELITY
 Printed: "An example of a family that is not bounded is the family $F_0,F_1,F_2(u)$ of \eqref{eq:ex2} with $u=(c,0,0)$ over the interval on which $10c^2-c-5>0$ and $0<c<2$. Here $\ell_2=t-2\langle u,x\rangle+2|u|^2-1$ is
-the form that vanishes on $F_2(u)$. At the vertices of $F_1$ it is $2c^2-1\pm\frac c5$. So at the left end of the interval the hyperplane of $F_2(u)$ reaches an edge of $F_1$. For a vertex $a$ on this edge and a vertex
+the form that vanishes on $F_2(u)$. At the vertices of $F_1$ it is $2c^2-1\pm\frac c5$. So the condition $10c^2-c-5>0$ says that $\ell_2$ is positive on $F_1$, and at the left end of the interval the hyperplane of $F_2(u)$ reaches an edge of $F_1$. For a vertex $a$ on this edge and a vertex
 $b$ off it the number $\ell_2(a)\ell_0(b)/(\ell_2(b)\ell_0(a))$ tends to $0$. It does not change under linear bijections and positive factors, and on a compact set of systems it has a positive lower bound."
 Printed: "The form $\ell_j$ is unique up to a positive factor."
 Lean: `interval_reason`: c_0 is the left end of the interval; at c_0 the form ℓ_2 is 0 at two vertices of the tetrahedron F_1 (so on an edge) and positive at the other two; and for each δ > 0 the number for a = the first

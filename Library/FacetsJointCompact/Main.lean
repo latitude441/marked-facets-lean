@@ -77,7 +77,7 @@ def CircleSphere : Prop :=
     (∀ (y y' : Basic Eci ∅) (T : EV 5 ≃ₗ[ℝ] EV 5) (k : Fin 3 → Fin 4 → ℝ), (∀ j v, 0 < k j v ∧ T (g3 (eqt y.1) j v) = k j v • g3 (eqt y'.1) j v) → y = y') ∧
     RealizedM Eci ∅ (fun _ : Fin 3 => (Set.univ : Set (Set (Fin 4)))) (fun y => g3 (eqt y.1)) ∧ ¬ RealizedM Esp ∅ (fun _ : Fin 3 => (Set.univ : Set (Set (Fin 4)))) fun u => g3 u.1
 
-/-- THE THEOREM OF THE ROW: m >= 2 disjoint marked facets of one 4-polytope with their relative position over a compact non-empty basic S; the seven statements in one conjunction -/
+/-- THE MAIN THEOREM OF THIS FILE: m >= 2 disjoint marked facets of one 4-polytope with their relative position over a compact non-empty basic S; the seven statements in one conjunction -/
 theorem facets_joint_compact : ExactOne ∧ ExactAll ∧ BaseFree ∧ ExactSemialg ∧ ContractibleAll ∧ RealizedAll ∧ CircleSphere := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro s _ E H ne co J _ V _ L g J2 gr j0; exact (exactC s E H ne co J j0 V L g J2 gr).1

@@ -22,7 +22,7 @@ is homotopic to a function of the two different points u_i and u_j. By (3) this 
 
 === FIDELITY
 Printed (the remark after Example 8.4): "In general only the pairs with the first facet enter condition (b) of Step 8.c. If these pairs satisfy their conditions, so do all others. Indeed let i,j≥2 be different. By (b) and the proof of Step 8.c we can deform A_i and A_j into
-(x | τ_x⁻¹(0;G)), with x=x_i or x_j and with constant matrices G, so that the directions of x_i and x_j stay as they are. With F_i as reference facet the frame map of the pair (F_i,F_j) is homotopic to γ(A_i⁻¹A_j), as we saw for two facets. After the deformation this is a function of the two
+(x | τ_x⁻¹(0;G)), with x=x_i or x_j and with constant matrices G, so that the directions of x_i and x_j stay as they are. With F_i as reference facet the frame map of the pair (F_i,F_j) is homotopic to γ(A_i⁻¹A_j), by the comparison after (8.2), with F_i in place of F_1. After the deformation this is a function of the two
 different points x_i/|x_i| and x_j/|x_j| of S³∖{e₁}≅ℝ³. The space of two different points of ℝ³ has the homotopy type of S², and π₂(GL₃(ℝ))=0."
 Lean: S is any topological space, F a continuous family of systems of m ≥ 2 facets with fixed face lists, j0 the first facet. `PairCondition L F i j`: the frame map of the pair (F_i, F_j), for each continuous choice of the forms and each choice of the corners, is homotopic to one
 constant in GL₃(ℝ); the frame map of a pair is `IsPairFrameMap` of `Challenge.lean`. `condition_b_iff`: condition (b) for j says exactly that the pair (F_{j0}, F_j) satisfies its condition. `joint_iff_first_pairs`: so the joint frame map is homotopic to one constant if and only if
@@ -612,7 +612,7 @@ end pairs
 theorem pairs_with_first_facet_regular {ν : Type} [Fintype ν] {S : Set (ν → ℝ)} (hS : IsBasic S) (ne : S.Nonempty) {J : Type} [Fintype J] (J2 : 2 ≤ Fintype.card J) {V : J → Type} [∀ j, Fintype (V j)] {L : ∀ j, Set (Set (V j))}
     {F : S → ∀ j, V j → Fin 5 → ℝ} (hF : IsRegularFamily L F) (j0 : J) (H : ∀ j, j ≠ j0 → PairCondition L F j0 j) : ∀ i j, i ≠ j → PairCondition L F i j := by
   have cF : Continuous F := continuous_pi fun j => continuous_pi fun v => continuous_pi fun a => regular_continuous (hF.1 j v a)
-  obtain ⟨A, l, a, b, c, d, h, r⟩ := frameMapsExist.1 ν S hS ne J J2 V L F hF j0
+  obtain ⟨A, l, a, b, c, d, h, r⟩ := systems_frame_maps.1 ν S hS ne J J2 V L F hF j0
   have hA : IsJointFrameMap (ContinuousFunctions S) L F j0 A := ⟨l, a, b, c, d, ⟨fun j i => (h.1 j i).1, h.2⟩, r⟩
   intro i j ij
   by_cases hi : i = j0

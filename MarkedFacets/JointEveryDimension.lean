@@ -42,7 +42,7 @@ The proof of the two theorems of the library (the walk of the pairs of a point a
 === FIDELITY
 Printed (Theorem H): "Let $d\ge4$ and $m\ge2$, let $S$ be a non-empty basic set, and let $F$ be a regular family of systems of $m$ facets of $d$-polytopes on $S$. Then $F$ is realized if and only if, for some
 continuous semialgebraic choice of the forms $\ell_j$ and some choice of a vertex flag of each facet, its joint frame map $S\to\mathcal W_m$ is homotopic to one constant by a semialgebraic homotopy. If this holds for one choice, it holds for every choice."
-Lean: `joint_every_dimension` has the two sentences as its two clauses. The definitions are in JointStatement.lean and Challenge.lean. The facets are named by a finite set J with at least two elements, and j0 is the facet that the paper calls the
+Lean: `joint_every_dimension` has the two sentences as its two clauses. The definitions are in Challenge.lean, and `Theorem_H` there has this statement and the one on a compact S. The facets are named by a finite set J with at least two elements, and j0 is the facet that the paper calls the
 first one; the theorem holds for each j0. S is a subset of ℝ^ν, ν finite. "Semialgebraic" for a function on S or on [0,1] × S means continuous with a semialgebraic graph over the real algebraic numbers, as in Theorems E, F and G.
 `NeZero d` says d ≠ 0 and follows from d ≥ 4; it gives the index 0 in `Fin d`.
 `joint_frame_map_exists` says that semialgebraic forms, flags and the map A exist, that A is unique, and that its values are in W_m. So neither clause is empty.

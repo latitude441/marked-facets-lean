@@ -2,7 +2,7 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MarkedFacets.Solution
+import MarkedFacets.SolutionSystems
 import Library.FacetsJointCompact.Exact
 import Library.TwoFacetsJoint.FullTurn
 
@@ -329,7 +329,7 @@ theorem loop_iff (k : ℕ) : MatrixHomotopicToOneConstant (ContinuousFunctions (
 
 /-- **Example 8.3.** The family `T₀, T₁(u_k, w_k)` over the circle is realized if and only if `k` is even. -/
 theorem turns_realized_iff (k : ℕ) : IsRealized (S := circle) (fun y => turnPair (re k y.1) (im k y.1)) ↔ Even k :=
-  ((theorem_F (Fin 2) circle circle_basic circle_ne _ _ _ (turn_family le_rfl k)).2 circle_compact _ (turn_frame (fun _ => continuous_const) k)).trans (loop_iff k)
+  ((systems_theorem_F (Fin 2) circle circle_basic circle_ne _ _ _ (turn_family le_rfl k)).2 circle_compact _ (turn_frame (fun _ => continuous_const) k)).trans (loop_iff k)
 
 /-- **Example 8.2, the circle.** The family `T₀, T₁(u, w)` over the circle is not realized. -/
 theorem circle_not_realized : ¬ IsRealized (S := circle) fun y => turnPair (y.1 0) (y.1 1) := by
@@ -338,7 +338,7 @@ theorem circle_not_realized : ¬ IsRealized (S := circle) fun y => turnPair (y.1
 
 /-- **Example 8.2, the half circle.** Over the half circle `u > 0` the family is realized. -/
 theorem half_realized : IsRealized (S := halfCircle) fun y => turnPair (y.1 0) (y.1 1) := by
-  have key := (theorem_F (Fin 2) halfCircle half_basic half_ne _ _ _ (turn_family (show halfCircle ⊆ circle from fun _ h => h.1) 1)).1 (fun y => M (re 1 y.1) (im 1 y.1)) (turn_frame (fun q => ?_) 1)
+  have key := (systems_theorem_F (Fin 2) halfCircle half_basic half_ne _ _ _ (turn_family (show halfCircle ⊆ circle from fun _ h => h.1) 1)).1 (fun y => M (re 1 y.1) (im 1 y.1)) (turn_frame (fun q => ?_) 1)
   · simp only [re_one, im_one] at key
     refine key.2 ?_
     have dn : PT4.Jc.Dn fun y => y ∈ halfCircle := by rw [half_eq]; exact PT4.Jc.basic_dn _ _
@@ -398,7 +398,7 @@ def SameJointClass {U J : Type} {V : J → Type} (e : ∀ j, V j → U) (w w' : 
 
 /-- The joint class of the marked facets is determined by the class of the realization. -/
 theorem class_joint {U J : Type} {V : J → Type} (e : ∀ j, V j → U) {P : U → Fin 4 → ℝ} {w w' : Realization P} (h : classOf w = classOf w') : SameJointClass e w.1 w'.1 := by
-  obtain ⟨T, k, hk⟩ := classOf_eq.1 h
+  obtain ⟨T, k, hk⟩ := systems_classOf_eq.1 h
   exact ⟨T, fun j v => k (e j v), fun j v => hk (e j v)⟩
 
 /-- For `k = 2` the points `(u, w)` and `(-u, -w)` give the same two tetrahedra. -/
@@ -509,7 +509,7 @@ theorem pair_realized {i j : Fin 3} (h : i < j) : IsRealized (S := sphere) fun u
 /-- **Example 8.4, the frame maps of the pairs.** Each frame map of a pair, for a continuous choice of the forms, is homotopic to one constant in `GL₃(ℝ)`. -/
 theorem pair_frame_null {i j : Fin 3} (h : i < j) {A : sphere → Matrix (Fin 3) (Fin 3) ℝ} (hA : IsPairFrameMap (ContinuousFunctions sphere) allFaces (fun u : sphere => pair i j u.1) A) :
     MatrixHomotopicToOneConstant (ContinuousFunctions (unitInterval × sphere)) A :=
-  ((theorem_F (Fin 3) sphere sphere_basic sphere_ne _ _ _ (pair_family h.ne)).2 sphere_compact A hA).1 (pair_realized h)
+  ((systems_theorem_F (Fin 3) sphere sphere_basic sphere_ne _ _ _ (pair_family h.ne)).2 sphere_compact A hA).1 (pair_realized h)
 
 /-- **Example 8.4, all three.** The family of the three tetrahedra over the sphere is not realized. -/
 theorem three_not_realized : ¬ IsRealized (S := sphere) fun u => three u.1 := by
@@ -570,7 +570,7 @@ theorem equator_realized : IsRealized (S := circle) fun y => three (equator y).1
 /-- On the circle each joint frame map, for a continuous choice of the forms, is homotopic to one constant. -/
 theorem equator_null (j0 : Fin 3) {A : Fin 3 → circle → Matrix (Fin 4) (Fin 4) ℝ} (hA : IsJointFrameMap (ContinuousFunctions circle) allFaces (fun y : circle => three (equator y).1) j0 A) :
     HomotopicToOneConstant j0 (ContinuousFunctions (unitInterval × circle)) A :=
-  ((theorem_G_a (Fin 2) circle circle_basic circle_ne circle_compact (Fin 3) (by simp) _ _ _ equator_family).1 j0 A hA).1 equator_realized
+  ((systems_theorem_G_a (Fin 2) circle circle_basic circle_ne circle_compact (Fin 3) (by simp) _ _ _ equator_family).1 j0 A hA).1 equator_realized
 
 /-- A joint frame map of the family over the sphere restricts to a joint frame map of the family over the circle. -/
 theorem equator_restrict (j0 : Fin 3) {A : Fin 3 → sphere → Matrix (Fin 4) (Fin 4) ℝ} (hA : IsJointFrameMap (ContinuousFunctions sphere) allFaces (fun u : sphere => three u.1) j0 A) :

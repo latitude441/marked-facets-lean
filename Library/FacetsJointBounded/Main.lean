@@ -60,7 +60,7 @@ def IntervalNotBounded : Prop :=
 def BoundedMembers : Prop := ∀ {s : Type} [Fintype s] {E H : Finset (MvPolynomial s ℚ)} {J : Type} [Fintype J] {V : J → Type} [∀ j, Fintype (V j)] {L : ∀ j, Set (Set (V j))} {g : Basic E H → ∀ j, V j → EV 5} (J2 : 2 ≤ Fintype.card J) (D : BndG L g),
     (∀ y j, Fac3 (L j) (g y j)) ∧ ∀ y, IsSysM (g y)
 
-/-- THE THEOREM OF THE ROW: m >= 2 disjoint marked facets of one 4-polytope with their relative position, bounded families over any non-empty basic S; the seven statements in one conjunction -/
+/-- THE MAIN THEOREM OF THIS FILE: m >= 2 disjoint marked facets of one 4-polytope with their relative position, bounded families over any non-empty basic S; the seven statements in one conjunction -/
 theorem facets_joint_bounded : BoundedExact ∧ BoundedContractible ∧ SphereLine ∧ HalfCircle ∧ CompactBounded ∧ IntervalNotBounded ∧ BoundedMembers := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro s _ E H ne J _ V _ L g J2 gr D j0; exact PT4.JrT.bnd_iff ne j0 J2 gr (fac_of D) D
