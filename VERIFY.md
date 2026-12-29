@@ -1,19 +1,19 @@
 # Verification guide: *Universality for projective realization spaces of polytopes and the joint position of marked facets*
 
-This guide says, for each theorem of the paper that this release has, what Lean has proved and how you can check it yourself. It is for release `marked-facets-v2`.
+This guide says, for each theorem of the paper that this release has, what Lean has proved and how you can check it yourself. It is for release `marked-facets-v2.1`.
 The statements and the axiom lists below were printed by Lean from the compiled files. `CORRESPONDENCE.md` compares each statement with the printed text.
 
 What you must trust, and what you need not:
 
 - **Read these.** The statement of a theorem and the definitions that it uses. Lean cannot tell you if they say what the paper says. For the main theorems all of this
-  is in one file, `MarkedFacets/Challenge.lean`, which imports Mathlib only. The last seven entries of Section 1 are not in that file: the last sentence of Theorem G (a), Theorems I, J and K and Corollaries 1.6 and 1.7. Theorem K uses only definitions of `Challenge.lean`. The others also use definitions of `MarkedFacets/CompactExact.lean`, `MarkedFacets/JointFaces.lean`, `MarkedFacets/JointPositionSets.lean`, and, for Theorem J, of `Library/SlackRing/Definitions.lean` and `Library/Restrict/`; Section 3 prints them.
+  is in one file, `MarkedFacets/Challenge.lean`, which imports Mathlib only. The last eight entries of Section 1 are not in that file: the last sentence of Theorem G (a), Theorems I, J and K and Corollaries 1.6 and 1.7. Theorem K uses only definitions of `Challenge.lean`. The others also use definitions of `MarkedFacets/CompactExact.lean`, `MarkedFacets/JointFaces.lean`, `MarkedFacets/JointPositionSets.lean`, and, for Theorem J, of `Library/SlackRing/Definitions.lean`, `Library/Restrict/` and `Library/Restriction/Defs.lean`; Section 3 prints them.
 - **You need not read the proofs.** Lean checks them. Section 5 has the commands, and an independent comparison of `Challenge.lean` with `Solution.lean`.
 
 | Section | Content |
 |---|---|
-| 1 | The main theorems (21 Lean theorems for the eleven theorems (A to K; Theorem J for d = 4 only) and six corollaries (1.1 to 1.4, 1.6 and 1.7) of the introduction) |
+| 1 | The main theorems (22 Lean theorems for the eleven theorems (A to K) and six corollaries (1.1 to 1.4, 1.6 and 1.7) of the introduction) |
 | 2 | The other statements of the paper: in the file [`VERIFY-OTHER.md`](VERIFY-OTHER.md) |
-| 3 | The definitions that the main theorems use (101); the 981 other ones are in `VERIFY-OTHER.md` |
+| 3 | The definitions that the main theorems use (114); the 978 other ones are in `VERIFY-OTHER.md` |
 | 4 | Commit, toolchain and versions |
 | 5 | How to repeat the check |
 | 6 | What this does not show |
@@ -84,7 +84,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.1` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -155,7 +155,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.1` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -227,7 +227,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.1` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -303,7 +303,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.1` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -325,7 +325,7 @@ lake env lean .lake/look.lean
 
 **1. Informal statement** (the printed text).
 
-> Let $d\ge4$ and let $S$ be a non-empty basic set. For $1\le j\le m$ let $G_j$ be a polytope of dimension less than $d$, let $\Psi_j\colon\mathcal M(G_j)\to T_j$ be a homeomorphism onto a set in some $\mathbb R^{n_j}$ that is regular in both directions, and let $f_j\colon S\to T_j$ be regular. There are a $d$-polytope $P$ with pairwise disjoint marked faces $e_j$ of the types of $G_j$ and a homeomorphism $\Theta\colon\mathcal M(P)\to S$, regular in both directions, with $\Psi_j\circ\mathrm{res}_{e_j}=f_j\circ\Theta$ for all $j$.
+> Let $d\ge4$, let $m\ge0$, and let $S$ be a non-empty basic set. For $1\le j\le m$ let $G_j$ be a polytope of dimension less than $d$, let $\Psi_j\colon\mathcal M(G_j)\to T_j$ be a homeomorphism onto a set in some $\mathbb R^{n_j}$ that is regular in both directions, and let $f_j\colon S\to T_j$ be regular. There are a $d$-polytope $P$ with pairwise disjoint marked faces $e_j$ of the types of $G_j$ and a homeomorphism $\Theta\colon\mathcal M(P)\to S$, regular in both directions, with $\Psi_j\circ\mathrm{res}_{e_j}=f_j\circ\Theta$ for all $j$.
 
 **2. Lean theorem.** `MarkedFacets.Solution.corollary_1_2`, in the file `MarkedFacets/Solution.lean`. The same content with the definitions of `Library/`: `MarkedFacets.corollary_maps` (`VERIFY-OTHER.md` uses these definitions).
 
@@ -402,7 +402,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.1` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -484,7 +484,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.1` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -571,7 +571,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.1` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -680,7 +680,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.1` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -788,7 +788,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.1` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -888,7 +888,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.1` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -994,7 +994,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.1` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1109,7 +1109,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.1` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1242,7 +1242,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.1` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1328,7 +1328,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the statement assumes no published result.
 
-**7. Commit and toolchain.** Release `marked-facets-v2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.1` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1413,7 +1413,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.1` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1518,7 +1518,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.1` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1535,9 +1535,9 @@ lake env lean .lake/look.lean
 
 **Differences from the print.** The bound `a_j < d` is not written as a hypothesis: it follows from `m ≥ 2` and the forms. "Only if" is the printed walk. "If" differs from the print: the paper replaces the new vectors by regular ones and uses Theorem H, and Lean keeps them semialgebraic and makes the vertices regular at the end. The remark that for facets this is Theorem H has no Lean statement. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it; `check.sh` does. Its definitions are in `MarkedFacets/JointFaces.lean` and at the end of `Challenge.lean`.
 
-### 1.17 Theorem J, for d = 4 only
+### 1.17 Theorem J
 
-**1. Informal statement** (the printed text). **This Lean theorem is the case `d = 4`.** The paper goes from `d = 4` to each larger `d` by pyramids, at the end of Section A.10. This step has no formal statement, so for `d > 4` nothing is checked by Lean.
+**1. Informal statement** (the printed text).
 
 Printed text (the definitions before the theorem, and the theorem):
 
@@ -1547,30 +1547,37 @@ Printed text (the definitions before the theorem, and the theorem):
 >
 > Let $d\ge4$, let $I$ be an ideal of $\mathbb Q[y_1,\dots,y_n]$ whose set $S$ of real zeros is not empty, and let $N$ be a natural number. There are a $d$-polytope $P$ with more than $N$ vertices and an isomorphism of $\mathbb Q$-algebras $A_P\cong B_I$ that induces a homeomorphism $\mathcal M(P)\to S$, regular in both directions.
 
-**2. Lean theorem.** `PT4.SlackRing.question_all`, in the file `Library/SlackRing/AllIdeals.lean`.
+**2. Lean theorem.** `PT4.SlackRing.theorem_J`, in the file `Library/SlackRing/EveryDimension.lean`.
 
 **3. Exact Lean statement**, printed by Lean:
 
 ```lean
-theorem PT4.SlackRing.question_all {n : ℕ} (I : Ideal (MvPolynomial (Fin n) ℚ))
+theorem PT4.SlackRing.theorem_J {d : ℕ} (hd : 4 ≤ d) {n : ℕ} (I : Ideal (MvPolynomial (Fin n) ℚ))
   (hI : ∃ (y : Fin n → ℝ), ∀ f ∈ I, (MvPolynomial.aeval y) f = 0) (N : ℕ) :
-  ∃ (V : Type) (x : Fintype V) (v : V → Fin 4 → ℝ),
+  ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ),
     N < Fintype.card V ∧
       PU6.IsPolytope v ∧
         ∀ (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)),
           PT4.GConv.SpanForest T (PT4.GConv.graph v) →
             ∃ (φ : PT4.SlackRing.AP v T ≃ₐ[ℚ] PT4.SlackRing.BI I) (Θ :
               ↑(PT4.GConv.NF v T) ≃ₜ ↑{y : Fin n → ℝ | ∀ f ∈ I, (MvPolynomial.aeval y) f = 0}),
-              ∀ (c : ↑(PT4.GConv.NF v T)) (p : PT4.SlackRing.CP v T →ₐ[ℚ] ℝ) (hp : p ∈ PT4.SlackRing.MP v T)
-                (q : MvPolynomial (Fin n) ℚ ⧸ I →ₐ[ℚ] ℝ),
-                (∀ (s : V × PT4.GConv.Fac v), p ((PT4.SlackRing.mk v T) (MvPolynomial.X s)) = ↑c s) →
-                  (∀ (j : Fin n), q ((Ideal.Quotient.mk I) (MvPolynomial.X j)) = ↑(Θ c) j) →
-                    ∀ (r : PT4.SlackRing.AP v T),
-                      (PT4.SlackRing.atPt Set.univ q (Set.mem_univ q)) (φ r) =
-                        (PT4.SlackRing.atPt (PT4.SlackRing.MP v T) p hp) r
+              (∀ (c : ↑(PT4.GConv.NF v T)) (p : PT4.SlackRing.CP v T →ₐ[ℚ] ℝ) (hp : p ∈ PT4.SlackRing.MP v T)
+                  (q : MvPolynomial (Fin n) ℚ ⧸ I →ₐ[ℚ] ℝ),
+                  (∀ (s : V × PT4.GConv.Fac v), p ((PT4.SlackRing.mk v T) (MvPolynomial.X s)) = ↑c s) →
+                    (∀ (j : Fin n), q ((Ideal.Quotient.mk I) (MvPolynomial.X j)) = ↑(Θ c) j) →
+                      ∀ (r : PT4.SlackRing.AP v T),
+                        (PT4.SlackRing.atPt Set.univ q (Set.mem_univ q)) (φ r) =
+                          (PT4.SlackRing.atPt (PT4.SlackRing.MP v T) p hp) r) ∧
+                (∀ (j : Fin n),
+                    PT4.G.Reg Subtype.val fun (c : { x_1 : V × PT4.GConv.Fac v → ℝ // x_1 ∈ PT4.GConv.NF v T }) ↦
+                      ↑(Θ c) j) ∧
+                  ∀ (s : V × PT4.GConv.Fac v),
+                    PT4.G.Reg Subtype.val
+                      fun (y : { x : Fin n → ℝ // x ∈ {y : Fin n → ℝ | ∀ f ∈ I, (MvPolynomial.aeval y) f = 0} }) ↦
+                      ↑(Θ.symm y) s
 ```
 
-**4. The principal definitions, in words.** A `d`-polytope is the family `v : V → Fin d → ℝ` of its vertices (`PU6.IsPolytope`, with the same text as `IsPolytope` in `Challenge.lean`). `Fac v` is the type of its facets, and `graph v` joins a vertex to each facet on which it does not lie. `SpanForest T G`: `T` is a spanning forest of `G`. `NF v T` is the set of the normalized slack matrices: 0 at the incidences, positive elsewhere, 1 at the edges of `T`, and of rank at most `d + 1`. `CP v T` is the ring of the polynomials with rational coefficients in the entries, modulo "0 at the incidences", "1 at the edges of `T`" and all minors of size `d + 2`; `mk v T` takes a polynomial to its class. `MP v T` is the set of the homomorphisms `CP v T → ℝ` with positive values at the other entries, that is, of the points of `M(P)`. `At S` is a ring with all elements inverted that have no zero on the set `S` of real points, and `atPt S p hp` is the value at the point `p`. `AP v T` is `A_P`, and `BI I` is `B_I`. 
+**4. The principal definitions, in words.** A `d`-polytope is the family `v : V → Fin d → ℝ` of its vertices (`PU6.IsPolytope`, with the same text as `IsPolytope` in `Challenge.lean`). `Fac v` is the type of its facets, and `graph v` joins a vertex to each facet on which it does not lie. `SpanForest T G`: `T` is a spanning forest of `G`. `NF v T` is the set of the normalized slack matrices: 0 at the incidences, positive elsewhere, 1 at the edges of `T`, and of rank at most `d + 1`. `CP v T` is the ring of the polynomials with rational coefficients in the entries, modulo "0 at the incidences", "1 at the edges of `T`" and all minors of size `d + 2`; `mk v T` takes a polynomial to its class. `MP v T` is the set of the homomorphisms `CP v T → ℝ` with positive values at the other entries, that is, of the points of `M(P)`. `At S` is a ring with all elements inverted that have no zero on the set `S` of real points, and `atPt S p hp` is the value at the point `p`. `AP v T` is `A_P`, and `BI I` is `B_I`. `Reg co f` says that `f` is one quotient of two polynomials with rational coefficients in the coordinates `co`, with a denominator that has no zero. 
 
 The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
 
@@ -1585,6 +1592,7 @@ The project definitions that the statement uses, with links to their Lean text i
 - [`PT4.SlackRing.AP`](#def-pt4-slackring-ap): A_P: C_P with all elements inverted that have no zero on M(P).
 - [`PT4.SlackRing.At`](#def-pt4-slackring-at): C with all elements inverted that have no zero on S.
 - [`PT4.GConv.SpanForest`](#def-pt4-gconv-spanforest): T is a spanning forest of G.
+- [`PT4.G.Reg`](#def-pt4-g-reg): f is one quotient of two polynomials over ℚ in the coordinates co, and the denominator has no zero.
 - [`PT4.SlackRing.NoZero`](#def-pt4-slackring-nozero): The elements without a zero on S.
 - [`PU6.IsPolytope`](#def-pu6-ispolytope): `v` lists, without repetition, the vertices of a `d`-dimensional convex polytope in `ℝ^d`.
 - [`PT4.SlackRing.mk`](#def-pt4-slackring-mk): The class of a polynomial in C_P.
@@ -1596,35 +1604,142 @@ The project definitions that the statement uses, with links to their Lean text i
 **5. Output of `#print axioms`:**
 
 ```text
-'PT4.SlackRing.question_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PT4.SlackRing.theorem_J' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 **6. Hypotheses.**
 
 - Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
   - `∃ (y : Fin n → ℝ), ∀ f ∈ I, (MvPolynomial.aeval y) f = 0` (named `hI`)
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.1` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
 ```bash
 cat > .lake/look.lean <<'EOF'
-import Library.SlackRing.AllIdeals
-#check @PT4.SlackRing.question_all
-#print axioms PT4.SlackRing.question_all
+import Library.SlackRing.EveryDimension
+#check @PT4.SlackRing.theorem_J
+#print axioms PT4.SlackRing.theorem_J
 EOF
 lake env lean .lake/look.lean
 ```
 
-**Hand proof.** In words in the first comment of `Library/SlackRing/AllIdeals.lean`. The files of `Library/SlackRing/` that it imports have the hand proofs of the steps. They use the files of `Library/LocalStructure/`, which come from the formal proof of the first paper of the series.
+**Hand proof.** In words in the first comment of `Library/SlackRing/EveryDimension.lean`; the step from a polytope to its pyramid is in `Library/SlackRing/PyramidRing.lean`, and the case `d = 4` in `Library/SlackRing/AllIdeals.lean`. The files that these files import have the hand proofs of the steps. They use the files of `Library/LocalStructure/`, which come from the formal proof of the first paper of the series.
 
-**Differences from the print.** For `d = 4` Lean says more than the print: the isomorphism exists for each spanning forest. `forest_ex` (in the entry of Theorem J in `CORRESPONDENCE.md`) says that there is one. The last clause says that the isomorphism `φ` induces the homeomorphism `Θ`. "Regular in both directions" is not written; it follows, because the coordinates of `Θ(c)` and of `c` are values of elements of the two rings. The set `M(P)` is `NF v T`; `slack_homeo` in `MarkedFacets/SlackShapeSpace.lean` is the homeomorphism from the shape space to it. The formal proof takes another route than Section A.10, and another polytope: that of a step system of the first paper, not the base host. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it; `check.sh` does. Its definitions are in `Library/SlackRing/Definitions.lean` and `Library/Restrict/`.
+**Differences from the print.** Lean says more than the print: the isomorphism exists for each spanning forest. `forest_ex` (in the entry of Theorem J in `CORRESPONDENCE.md`) says that there is one. The first clause after `φ` and `Θ` says that `φ` induces `Θ`, and the last two clauses say that `Θ` is regular in both directions. The set `M(P)` is `NF v T`; `slack_homeo` in `MarkedFacets/SlackShapeSpace.lean` is the homeomorphism from the shape space to it, and the next entry is the theorem for the shape space itself. The step from `d` to `d + 1` is the printed one, by pyramids. For `d = 4` (`PT4.SlackRing.question_all`) the formal proof takes another route than Section A.10, and another polytope: that of a step system of the first paper, not the base host. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it; `check.sh` does. Its definitions are in `Library/SlackRing/Definitions.lean`, `Library/Restrict/` and `Library/Restriction/Defs.lean`.
 
-### 1.18 Theorem K
+### 1.18 Theorem J, for the shape space
+
+**1. Informal statement** (the printed text). This Lean theorem is the same with the space of the projective classes of the realizations in the place of the set of the normalized slack matrices.
+
+Printed text (the definitions before the theorem, and the theorem):
+
+> Let $P$ be a $d$-polytope. By Section 3 the points of $\mathcal M(P)$ correspond to the *normalized slack matrices* of $P$. These are the real matrices with a row for each vertex and a column for each facet that have the entry $0$ if the vertex lies on the facet and a positive entry otherwise, that have the entry $1$ at certain fixed places, and whose minors of size $d+2$ are all $0$. The fixed places are the edges of a spanning forest of the graph that joins each vertex to the facets on which it does not lie. We take the ring of the polynomials with rational coefficients in the entries of such a matrix, modulo these equations. Let $A_P$ be the ring that we get from it when all elements without a zero on $\mathcal M(P)$ are inverted. Another spanning forest gives an isomorphic ring (Section A.10).
+>
+> In the same way, let $I$ be an ideal of $\mathbb Q[y_1,\dots,y_n]$ with a non-empty set $S\subseteq\mathbb R^n$ of real zeros, and let $B_I$ be the ring $\mathbb Q[y_1,\dots,y_n]/I$ with all elements without a zero on $S$ inverted.
+>
+> Let $d\ge4$, let $I$ be an ideal of $\mathbb Q[y_1,\dots,y_n]$ whose set $S$ of real zeros is not empty, and let $N$ be a natural number. There are a $d$-polytope $P$ with more than $N$ vertices and an isomorphism of $\mathbb Q$-algebras $A_P\cong B_I$ that induces a homeomorphism $\mathcal M(P)\to S$, regular in both directions.
+
+**2. Lean theorem.** `PT4.SlackRing.theorem_J_shape`, in the file `Library/SlackRing/EveryDimension.lean`.
+
+**3. Exact Lean statement**, printed by Lean:
+
+```lean
+theorem PT4.SlackRing.theorem_J_shape {d : ℕ} (hd : 4 ≤ d) {n : ℕ} (I : Ideal (MvPolynomial (Fin n) ℚ))
+  (hI : ∃ (y : Fin n → ℝ), ∀ f ∈ I, (MvPolynomial.aeval y) f = 0) (N : ℕ) :
+  ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ),
+    N < Fintype.card V ∧
+      PU6.IsPolytope v ∧
+        ∀ (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)),
+          PT4.GConv.SpanForest T (PT4.GConv.graph v) →
+            ∃ (φ : PT4.SlackRing.AP v T ≃ₐ[ℚ] PT4.SlackRing.BI I) (Θ :
+              PT4.G.Cls v ≃ₜ ↑{y : Fin n → ℝ | ∀ f ∈ I, (MvPolynomial.aeval y) f = 0}),
+              (∀ (w : PT4.G.Real v) (c : ↑(PT4.GConv.NF v T)),
+                  PT4.GConv.IsSlack ↑w ↑c →
+                    ∀ (p : PT4.SlackRing.CP v T →ₐ[ℚ] ℝ) (hp : p ∈ PT4.SlackRing.MP v T)
+                      (q : MvPolynomial (Fin n) ℚ ⧸ I →ₐ[ℚ] ℝ),
+                      (∀ (s : V × PT4.GConv.Fac v), p ((PT4.SlackRing.mk v T) (MvPolynomial.X s)) = ↑c s) →
+                        (∀ (j : Fin n), q ((Ideal.Quotient.mk I) (MvPolynomial.X j)) = ↑(Θ (PT4.G.cl w)) j) →
+                          ∀ (r : PT4.SlackRing.AP v T),
+                            (PT4.SlackRing.atPt Set.univ q (Set.mem_univ q)) (φ r) =
+                              (PT4.SlackRing.atPt (PT4.SlackRing.MP v T) p hp) r) ∧
+                PT4.G.Biregular Θ.toEquiv
+```
+
+**4. The principal definitions, in words.** The words of the entry before, and: `PT4.G.Real v` is the space of the realizations of `v`, `PT4.G.Cls v` is the space of their projective classes with the quotient topology, that is, the shape space, and `PT4.G.cl w` is the class of `w`. `IsSlack w M`: `M` is a slack matrix of `w`, that is, `M(i, Z) = k_i a_Z(1, w_i)` with factors `k_i > 0` and linear forms `a_Z`. `PT4.G.Biregular Θ`: the coordinates of `Θ [w]` are regular functions of the coordinates of `w`, and some choice of one realization in each class has coordinates that are regular on `S`.
+
+The project definitions that the statement uses, with links to their Lean text in Section 3 (everything else is from Mathlib):
+
+- [`PT4.SlackRing.slackEqs`](#def-pt4-slackring-slackeqs): The equations of the normalized slack matrices: 0 at the incidences, 1 on the forest, all minors of size d + 2.
+- [`PT4.GConv.graph`](#def-pt4-gconv-graph): The graph of the places that are not 0: vertex i and facet Z are joined when i is not on Z.
+- [`PT4.SlackRing.atPt`](#def-pt4-slackring-atpt): The point p of S as a homomorphism of the localized ring.
+- [`PT4.GConv.Fac`](#def-pt4-gconv-fac): The facets of the polytope v (maximal proper faces).
+- [`PT4.SlackRing.BI`](#def-pt4-slackring-bi): The ring B_I of Theorem J for an ideal I: the polynomials modulo I, with all elements inverted that have no zero on the real zeros of I.
+- [`PT4.GConv.NF`](#def-pt4-gconv-nf): The set of the normal forms: the zero pattern, positive elsewhere, rank at most d + 1, and 1 on the forest T.
+- [`PU6.IsCombIso`](#def-pu6-iscombiso): The bijection `σ` of the vertices is an isomorphism of the face lattices: it carries faces to faces, in both directions.
+- [`PT4.G.Real`](#def-pt4-g-real): The realizations, with the names V, of the type of v.
+- [`PT4.SlackRing.MP`](#def-pt4-slackring-mp): M(P): the real points of C_P with all entries off the incidences positive.
+- [`PT4.SlackRing.CP`](#def-pt4-slackring-cp): C_P.
+- [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls): The topology of the space of the classes with names: the quotient topology.
+- [`PT4.SlackRing.AP`](#def-pt4-slackring-ap): A_P: C_P with all elements inverted that have no zero on M(P).
+- [`PT4.GConv.IsSlack`](#def-pt4-gconv-isslack): M is a slack matrix of w: the row i is a positive multiple of the values of affine forms a Z (one for each facet) at the vertex w i.
+- [`PT4.SlackRing.At`](#def-pt4-slackring-at): C with all elements inverted that have no zero on S.
+- [`PT4.G.Biregular`](#def-pt4-g-biregular): The bijection is regular over ℚ in both directions: the point Θ(class of w) is regular in the coordinates of w, and there is a section y ↦ W y (a realization in the class of y) whose coordinates are regular on S.
+- [`PT4.GConv.SpanForest`](#def-pt4-gconv-spanforest): T is a spanning forest of G.
+- [`PT4.G.Cls`](#def-pt4-g-cls): M(v): the space of the projective classes with names, with the quotient topology.
+- [`PT4.G.cl`](#def-pt4-g-cl): The class of a realization.
+- [`PT4.SlackRing.NoZero`](#def-pt4-slackring-nozero): The elements without a zero on S.
+- [`PU6.IsPolytope`](#def-pu6-ispolytope): `v` lists, without repetition, the vertices of a `d`-dimensional convex polytope in `ℝ^d`.
+- [`PT4.SlackRing.mk`](#def-pt4-slackring-mk): The class of a polynomial in C_P.
+- [`PT4Fin.IsFacet`](#def-pt4fin-isfacet): `Z` is the vertex set of a facet: a maximal proper face.
+- [`PU6.IsFace`](#def-pu6-isface): `Z` is the vertex set of a face of the polytope with vertices `v`: the set where a valid affine inequality is tight.
+- [`PT4.GConv.instFintypeFacOfFinite`](#def-pt4-gconv-instfintypefacoffinite): An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
+- [`PT4.GConv.Pos`](#def-pt4-gconv-pos): The pattern: 0 at the incidences, positive elsewhere.
+- [`PT4.G.setoid`](#def-pt4-g-setoid): Projectively equivalent with names.
+- [`PT4.G.instTopologicalSpaceReal`](#def-pt4-g-insttopologicalspacereal): The topology of the space of the realizations: the subspace topology of the lists of points.
+- [`PU6.IsProjIso`](#def-pu6-isprojiso): A projective transformation carries each vertex `v i` to the vertex `w (σ i)`: an invertible linear map of `ℝ × ℝ^d` carries the homogenized vertex `(1, v i)` to a positive multiple of the homogenized vertex `(1, w (σ i))`, for each `i`.
+- [`PT4Fin.Eh`](#def-pt4fin-eh): The space `ℝ × ℝ^d`, in which the point `x` of `ℝ^d` is the vector `(1, x)`.
+- [`PT4.G.Reg`](#def-pt4-g-reg): f is one quotient of two polynomials over ℚ in the coordinates co, and the denominator has no zero.
+- [`PT4.G.coord`](#def-pt4-g-coord): The coordinates of a realization in one list.
+
+**5. Output of `#print axioms`:**
+
+```text
+'PT4.SlackRing.theorem_J_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**6. Hypotheses.**
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `∃ (y : Fin n → ℝ), ∀ f ∈ I, (MvPolynomial.aeval y) f = 0` (named `hI`)
+
+So the theorem assumes no published result. The conditions above are those of the printed theorem.
+
+**7. Commit and toolchain.** Release `marked-facets-v2.1` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+
+**8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
+
+```bash
+cat > .lake/look.lean <<'EOF'
+import Library.SlackRing.EveryDimension
+#check @PT4.SlackRing.theorem_J_shape
+#print axioms PT4.SlackRing.theorem_J_shape
+EOF
+lake env lean .lake/look.lean
+```
+
+**Hand proof.** In words in the first comment of `Library/SlackRing/EveryDimension.lean`, part (3).
+
+**Differences from the print.** This theorem and the one before each give their own polytope `P`; no theorem says that it is the same one. The print needs only one of the two. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it; `check.sh` does.
+
+### 1.19 Theorem K
 
 **1. Informal statement** (the printed text).
 
@@ -1688,7 +1803,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.1` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1705,7 +1820,7 @@ lake env lean .lake/look.lean
 
 **Differences from the print.** The number `n₀` comes after `d`, `G`, `S` and the family and before `n`. Lean gives no explicit `n₀`, and the paper gives none. The formula (A.11) for the number of the vertices of a host, and the sum over the hosts in Section 5, have no formal statement; they are steps inside the formal proof. This theorem uses the definitions of `Challenge.lean`, but it has no copy there, so the comparison program of Section 5 does not cover it; `check.sh` does.
 
-### 1.19 Corollary 1.6
+### 1.20 Corollary 1.6
 
 **1. Informal statement** (the printed text).
 
@@ -1768,7 +1883,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.1` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1785,13 +1900,13 @@ lake env lean .lake/look.lean
 
 **Differences from the print.** The proof is the printed one, with one difference: the paper sums the forms over all vertex flags, and Lean over one flag for each vertex. The sentences after the corollary have no Lean statement. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it; `check.sh` does.
 
-### 1.20 Corollary 1.7
+### 1.21 Corollary 1.7
 
 **1. Informal statement** (the printed text). This Lean theorem is the equivalence. The last sentence, on condition (4), is the next entry.
 
 > The next corollary is the analogue of Corollary 1.4 for the joint position. Let $d\ge4$ and $m\ge2$, and let $G_1,\dots,G_m$ be polytopes of dimensions less than $d$. We look at lists $F=(F_1,\dots,F_m)$, where $F_j$ has one vector of $\mathbb R^{d+1}$ for each vertex of $G_j$. Let $w$ be a $d$-polytope with pairwise disjoint marked faces of the types of $G_1,\dots,G_m$. Its marked faces are *in the position* $F$ if one linear bijection of $\mathbb R^{d+1}$ takes all vectors $(a,1)$, for the vertices $a$ of the marked faces, to positive multiples of the corresponding vectors of $F$. For two marked facets $F_i$, $F_j$ with vertex flags $v_0,\dots,v_{d-1}$ and $v'_0,\dots,v'_{d-1}$ the *relative orientation* is the sign of \[ \det\bigl(F_j(v'_0),F_i(v_0),\dots,F_i(v_{d-1})\bigr)\cdot\det\bigl(F_i(v_0),F_j(v'_0),\dots,F_j(v'_{d-1})\bigr). \]
 
-> Let $Z$ be a set of such lists. There is a $d$-polytope $P$ with pairwise disjoint marked faces of the types of $G_1,\dots,G_m$ such that $Z$ is exactly the set of the positions of the marked faces in all realizations of $P$, if and only if
+> Let $d\ge4$ and $m\ge2$, let $G_1,\dots,G_m$ be polytopes of dimensions less than $d$, and let $Z$ be a set of lists $F=(F_1,\dots,F_m)$ as above. There is a $d$-polytope $P$ with pairwise disjoint marked faces of the types of $G_1,\dots,G_m$ such that $Z$ is exactly the set of the positions of the marked faces in all realizations of $P$, if and only if
 >
 > (1) $Z$ is not empty, and with $F$ it contains each list to which one linear bijection takes $F$, up to positive factors;
 >
@@ -1857,7 +1972,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.1` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1874,13 +1989,13 @@ lake env lean .lake/look.lean
 
 **Differences from the print.** The hypotheses that `G j` is a polytope of dimension less than `d` are in the Lean theorem, but its proof does not use them. In (2) the polytope can be another one for each `F`. The formal proof takes another route in places: it proves (4) with the homotopy of Theorem I, and the paper uses the flags of the face lattice. This theorem has no copy in `Challenge.lean`, so the comparison program of Section 5 does not cover it; `check.sh` does.
 
-### 1.21 Corollary 1.7, last sentence
+### 1.22 Corollary 1.7, last sentence
 
 **1. Informal statement** (the printed text). This Lean theorem is the last sentence: for `d = 4` and two tetrahedra condition (4) cannot be left out.
 
 > The next corollary is the analogue of Corollary 1.4 for the joint position. Let $d\ge4$ and $m\ge2$, and let $G_1,\dots,G_m$ be polytopes of dimensions less than $d$. We look at lists $F=(F_1,\dots,F_m)$, where $F_j$ has one vector of $\mathbb R^{d+1}$ for each vertex of $G_j$. Let $w$ be a $d$-polytope with pairwise disjoint marked faces of the types of $G_1,\dots,G_m$. Its marked faces are *in the position* $F$ if one linear bijection of $\mathbb R^{d+1}$ takes all vectors $(a,1)$, for the vertices $a$ of the marked faces, to positive multiples of the corresponding vectors of $F$. For two marked facets $F_i$, $F_j$ with vertex flags $v_0,\dots,v_{d-1}$ and $v'_0,\dots,v'_{d-1}$ the *relative orientation* is the sign of \[ \det\bigl(F_j(v'_0),F_i(v_0),\dots,F_i(v_{d-1})\bigr)\cdot\det\bigl(F_i(v_0),F_j(v'_0),\dots,F_j(v'_{d-1})\bigr). \]
 
-> Let $Z$ be a set of such lists. There is a $d$-polytope $P$ with pairwise disjoint marked faces of the types of $G_1,\dots,G_m$ such that $Z$ is exactly the set of the positions of the marked faces in all realizations of $P$, if and only if
+> Let $d\ge4$ and $m\ge2$, let $G_1,\dots,G_m$ be polytopes of dimensions less than $d$, and let $Z$ be a set of lists $F=(F_1,\dots,F_m)$ as above. There is a $d$-polytope $P$ with pairwise disjoint marked faces of the types of $G_1,\dots,G_m$ such that $Z$ is exactly the set of the positions of the marked faces in all realizations of $P$, if and only if
 >
 > (1) $Z$ is not empty, and with $F$ it contains each list to which one linear bijection takes $F$, up to positive factors;
 >
@@ -1937,7 +2052,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.1` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.1^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -2938,7 +3053,35 @@ fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) ↦
     (∀ (i : ι), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : ι | b + ∑ k : Fin d, a k * v i k = 0}
 ```
 
+<a id="def-pu6-iscombiso"></a>
+**`PU6.IsCombIso`** (line 62). The bijection `σ` of the vertices is an isomorphism of the face lattices: it carries faces to faces, in both directions.
+
+```lean
+def PU6.IsCombIso : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop :=
+fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) ↦
+  ∀ (Z : Set ι), PU6.IsFace v Z ↔ PU6.IsFace w (⇑σ '' Z)
+```
+
+Uses: [`PU6.IsFace`](#def-pu6-isface).
+
+<a id="def-pu6-isprojiso"></a>
+**`PU6.IsProjIso`** (line 70). A projective transformation carries each vertex `v i` to the vertex `w (σ i)`: an invertible linear map of `ℝ × ℝ^d` carries the homogenized vertex `(1, v i)` to a positive multiple of the homogenized vertex `(1, w (σ i))`, for each `i`.
+
+```lean
+def PU6.IsProjIso : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop :=
+fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) ↦
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : ι → ℝ), ∀ (i : ι), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+```
+
 ### File `Library/FinitelyManyFacets/Main.lean`
+
+<a id="def-pt4fin-eh"></a>
+**`PT4Fin.Eh`** (line 85). The space `ℝ × ℝ^d`, in which the point `x` of `ℝ^d` is the vector `(1, x)`.
+
+```lean
+@[reducible] def PT4Fin.Eh : ℕ → Type :=
+fun (d : ℕ) ↦ ℝ × (Fin d → ℝ)
+```
 
 <a id="def-pt4fin-isfacet"></a>
 **`PT4Fin.IsFacet`** (line 409). `Z` is the vertex set of a facet: a maximal proper face.
@@ -3027,6 +3170,125 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) [Finite V] (T : SimpleGraph (
 ```
 
 Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.GConv.instFintypeFacOfFinite`](#def-pt4-gconv-instfintypefacoffinite), [`PT4.GConv.Pos`](#def-pt4-gconv-pos).
+
+<a id="def-pt4-gconv-isslack"></a>
+**`PT4.GConv.IsSlack`** (line 198). M is a slack matrix of w: the row i is a positive multiple of the values of affine forms a Z (one for each facet) at the vertex w i.
+
+```lean
+def PT4.GConv.IsSlack : {V : Type} →
+  {d : ℕ} → {v : V → Fin d → ℝ} → (V → Fin d → ℝ) → (V × PT4.GConv.Fac v → ℝ) → Prop :=
+fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : V → Fin d → ℝ) (M : V × PT4.GConv.Fac v → ℝ) ↦
+  ∃ (k : V → ℝ) (a : PT4.GConv.Fac v → Module.Dual ℝ (PT4Fin.Eh d)),
+    (∀ (i : V), 0 < k i) ∧ ∀ (i : V) (Z : PT4.GConv.Fac v), M (i, Z) = k i * (a Z) (1, w i)
+```
+
+Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4Fin.Eh`](#def-pt4fin-eh).
+
+### File `Library/Restriction/Defs.lean`
+
+<a id="def-pt4-g-real"></a>
+**`PT4.G.Real`** (line 79). The realizations, with the names V, of the type of v.
+
+```lean
+def PT4.G.Real : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
+  { w : V → Fin d → ℝ // PU6.IsPolytope w ∧ PU6.IsCombIso v w (Equiv.refl V) }
+```
+
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+
+<a id="def-pt4-g-insttopologicalspacereal"></a>
+**`PT4.G.instTopologicalSpaceReal`** (line 82). The topology of the space of the realizations: the subspace topology of the lists of points.
+
+```lean
+@[instance_reducible] def PT4.G.instTopologicalSpaceReal : {V : Type} →
+  {d : ℕ} → (v : V → Fin d → ℝ) → TopologicalSpace (PT4.G.Real v) :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
+  { IsOpen := PT4.G.instTopologicalSpaceReal._aux_1 v, isOpen_univ := PT4.G.instTopologicalSpaceReal._proof_3 v,
+    isOpen_inter := PT4.G.instTopologicalSpaceReal._proof_4 v,
+    isOpen_sUnion := PT4.G.instTopologicalSpaceReal._proof_5 v }
+```
+
+Uses: [`PT4.G.Real`](#def-pt4-g-real).
+
+<a id="def-pt4-g-setoid"></a>
+**`PT4.G.setoid`** (line 121). Projectively equivalent with names.
+
+```lean
+def PT4.G.setoid : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → Setoid (PT4.G.Real v) :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
+  { r := fun (w w' : PT4.G.Real v) ↦ PU6.IsProjIso (↑w) (↑w') (Equiv.refl V), iseqv := PT4.G.setoid._proof_1 v }
+```
+
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+
+<a id="def-pt4-g-cls"></a>
+**`PT4.G.Cls`** (line 126). M(v): the space of the projective classes with names, with the quotient topology.
+
+```lean
+def PT4.G.Cls : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ Quotient (PT4.G.setoid v)
+```
+
+Uses: [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.setoid`](#def-pt4-g-setoid).
+
+<a id="def-pt4-g-insttopologicalspacecls"></a>
+**`PT4.G.instTopologicalSpaceCls`** (line 129). The topology of the space of the classes with names: the quotient topology.
+
+```lean
+@[instance_reducible] def PT4.G.instTopologicalSpaceCls : {V : Type} →
+  {d : ℕ} → (v : V → Fin d → ℝ) → TopologicalSpace (PT4.G.Cls v) :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
+  { IsOpen := PT4.G.instTopologicalSpaceCls._aux_1 v, isOpen_univ := PT4.G.instTopologicalSpaceCls._proof_3 v,
+    isOpen_inter := PT4.G.instTopologicalSpaceCls._proof_4 v,
+    isOpen_sUnion := PT4.G.instTopologicalSpaceCls._proof_5 v }
+```
+
+Uses: [`PT4.G.Cls`](#def-pt4-g-cls).
+
+<a id="def-pt4-g-cl"></a>
+**`PT4.G.cl`** (line 131). The class of a realization.
+
+```lean
+def PT4.G.cl : {V : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → PT4.G.Real v → PT4.G.Cls v :=
+fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : PT4.G.Real v) ↦ ⟦w⟧
+```
+
+Uses: [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.setoid`](#def-pt4-g-setoid), [`PT4.G.Cls`](#def-pt4-g-cls).
+
+<a id="def-pt4-g-reg"></a>
+**`PT4.G.Reg`** (line 245). f is one quotient of two polynomials over ℚ in the coordinates co, and the denominator has no zero.
+
+```lean
+def PT4.G.Reg : {X ν : Type} → (X → ν → ℝ) → (X → ℝ) → Prop :=
+fun {X ν : Type} (co : X → ν → ℝ) (f : X → ℝ) ↦
+  ∃ (p : MvPolynomial ν ℚ) (q : MvPolynomial ν ℚ),
+    ∀ (x : X), (MvPolynomial.aeval (co x)) q ≠ 0 ∧ f x = (MvPolynomial.aeval (co x)) p / (MvPolynomial.aeval (co x)) q
+```
+
+<a id="def-pt4-g-coord"></a>
+**`PT4.G.coord`** (line 248). The coordinates of a realization in one list.
+
+```lean
+def PT4.G.coord : {V : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → PT4.G.Real v → V × Fin d → ℝ :=
+fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : PT4.G.Real v) (p : V × Fin d) ↦ ↑w p.1 p.2
+```
+
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PU6.IsPolytope`](#def-pu6-ispolytope).
+
+<a id="def-pt4-g-biregular"></a>
+**`PT4.G.Biregular`** (line 267). The bijection is regular over ℚ in both directions: the point Θ(class of w) is regular in the coordinates of w, and there is a section y ↦ W y (a realization in the class of y) whose coordinates are regular on S.
+
+```lean
+def PT4.G.Biregular : {V ν : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → {S : Set (ν → ℝ)} → PT4.G.Cls v ≃ ↑S → Prop :=
+fun {V ν : Type} {d : ℕ} {v : V → Fin d → ℝ} {S : Set (ν → ℝ)} (Θ : PT4.G.Cls v ≃ ↑S) ↦
+  (∀ (n : ν), PT4.G.Reg PT4.G.coord fun (w : PT4.G.Real v) ↦ ↑(Θ (PT4.G.cl w)) n) ∧
+    ∃ (W : ↑S → PT4.G.Real v),
+      (∀ (y : ↑S), PT4.G.cl (W y) = Θ.symm y) ∧
+        ∀ (x : V) (i : Fin d), PT4.G.Reg Subtype.val fun (y : { x : ν → ℝ // x ∈ S }) ↦ ↑(W y) x i
+```
+
+Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.coord`](#def-pt4-g-coord), [`PU6.IsPolytope`](#def-pu6-ispolytope).
 
 ### File `Library/SlackRing/Definitions.lean`
 
@@ -3475,7 +3737,7 @@ Uses: [`MarkedFacets.Challenge.IsFace`](#def-markedfacets-challenge-isface), [`M
 
 | What | Value |
 |---|---|
-| Release tag | `marked-facets-v2` |
+| Release tag | `marked-facets-v2.1` |
 | Lean toolchain | `leanprover/lean4:v4.36.0-rc1` |
 | Mathlib | `957aaac3eedba59f06dde6e25469a7a0c556097c` |
 | Address | <https://github.com/latitude441/marked-facets-lean> |
@@ -3499,13 +3761,13 @@ All packages, from `lake-manifest.json`:
 1. Ask git for the commit of the tag. If you have the hash from another source, for example from the author or from an archive copy, compare the two:
 
 ```bash
-git rev-parse 'marked-facets-v2^{commit}'
+git rev-parse 'marked-facets-v2.1^{commit}'
 ```
 
 2. Compare the files with this guide. This guide lies outside the two folders of Lean files, so it can hold their hashes. The command must print exactly the lines below:
 
 ```bash
-for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library MarkedFacets; do echo "$(git rev-parse "marked-facets-v2:$f")  $f"; done
+for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library MarkedFacets; do echo "$(git rev-parse "marked-facets-v2.1:$f")  $f"; done
 ```
 
 ```text
@@ -3513,31 +3775,33 @@ for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library Marked
 da8b21986a0bfc6ce4bc55c5ec5e8883fbbb674e  lakefile.toml
 786b7235f99e858fe8ef77a0d9dc716a89a4b708  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
-8d7403671495f08657c4c1de16c5e1d08fe92b58  Library
-af3d1a46eb92bdfde57ce5aeaf17abba24262b06  MarkedFacets
+5da2f2ad658d58652abc84a053c54eb8df84a71a  Library
+19e89eb0820c1742af95e1d7cbdb60fb5590f0ba  MarkedFacets
 ```
 
 If step 2 agrees, the Lean files, the settings and the check script are the ones that this guide describes, whatever the commit is. Run it before you build. Only the commit hash covers this guide, `README.md` and the licences.
-If only step 1 fails, the tag was moved or a different revision was cited; `git log --oneline marked-facets-v2` and the changes of this file show what is new. A later revision gets a new tag (`-v3`, `-v4`); a published tag is not moved.
+If only step 1 fails, the tag was moved or a different revision was cited; `git log --oneline marked-facets-v2.1` and the changes of this file show what is new. A later revision gets a new tag, as this one did after `marked-facets-v2`; a published tag is not moved.
 
 ## 5. How to repeat the check
 
-You need Linux or macOS, `git`, `curl`, `bash` and [elan](https://github.com/leanprover/elan). elan installs the Lean version that `lean-toolchain` names. The comparison program below also needs Linux and `bwrap` (package `bubblewrap`).
+You need Linux or macOS, `git`, `curl`, `bash` and [elan](https://github.com/leanprover/elan). elan installs the Lean version that `lean-toolchain` names. On a machine without elan the first two lines below install it. Have 25 GB of free disk and 16 GB of memory. The comparison program below also needs Linux and `bwrap` (package `bubblewrap`).
 
 ```bash
+curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y   # only if you have no elan
+. "$HOME/.elan/env"                                                # puts lake on the PATH of this shell
 git clone https://github.com/latitude441/marked-facets-lean
 cd marked-facets-lean
-git checkout marked-facets-v2
+git checkout marked-facets-v2.1
 # now compare the hashes of Section 4
 lake exe cache get                          # compiled Mathlib
 bash check.sh MarkedFacets
 ```
 
-The last line must be `CHECK PASS: MarkedFacets`. The script builds the paper and its library, lists the axioms of 579 theorems, and compares the list with `MarkedFacets/AXIOMS.txt`.
+The last line must be `CHECK PASS: MarkedFacets`. The script builds the paper and its library, lists the axioms of 586 theorems, and compares the list with `MarkedFacets/AXIOMS.txt`.
 
-The first step prints nothing until the build ends; its progress is in `.lake/build-MarkedFacets.log`. The warnings in that file are about style and old names, not about the proofs. `LEAN_NUM_THREADS=10 bash check.sh MarkedFacets` limits the number of build threads to 10.
+The first step prints nothing until the build ends; its progress is in `.lake/build-MarkedFacets.log`. The warnings in that file are about style and old names, not about the proofs. `LEAN_NUM_THREADS=10 bash check.sh MarkedFacets` limits the number of build threads to 10; without it Lean starts one for each processor.
 
-**What it costs.** We ran `check.sh` on the last state of this release before Theorem H came into `Challenge.lean`, with 10 build threads on a shared Linux machine with 32 processors that also ran other jobs, from an empty build folder, with the compiled Mathlib in place. It took 20 minutes and 51 seconds of wall time and 163 minutes of processor time, for 990 Lean files. The build folder has 6.9 GB. On top of this: 7.4 GB for the compiled Mathlib and its packages, and 3.1 GB for the Lean toolchain. After that we added three files and changed others. Then `check.sh` ran again on the same build folder: it compiled the changed files and all files that import them (88 of the 993 files), took the other compiled files from the run before, and passed. Later we added the 55 files for Theorems J and K and Proposition A.3 and changed 4 others, and `check.sh` passed again in the same way: it compiled these 59 files and 2 files that import them, and took the others from the run before. Last, we changed comments in three files of `Library/`. `check.sh` compiled these files and all files that import them again (728 files), and passed. We did not repeat the run from an empty folder. The release has 1048 Lean files.
+**What it costs.** We built the Lean files of this release from an empty build folder, with 16 build threads on a shared Linux machine with 32 processors that also ran other jobs (load 85 to 130), with the compiled Mathlib in place. It took 23 minutes and 47 seconds of wall time, 134 minutes of user time and 86 minutes of system time, for 1052 Lean files. The build folder has 6.7 GB. Then `check.sh` ran in the same folder with the files of this release and passed. The resident memory of one Lean process was at most 6.0 GB (`Library/Classes/Host.lean`), and that of all Lean processes together at most 6.6 GB, with shared pages counted once; we read these figures every few seconds, so a short peak can be higher. Most files need less than 4 GB. On top of the build folder: 7.3 GB for the compiled Mathlib and its packages, 3.1 GB for the Lean toolchain and 0.5 GB for the download cache, about 18 GB in all; with the exports of the comparison below 19 GB. The same test of `marked-facets-v2` (1048 files), from a clone of the public repository and with 8 threads, took 25 minutes and 47 seconds for the whole of `check.sh`.
 
 **Look at one theorem yourself.** This prints the type, the statement and the axioms from the compiled files:
 
@@ -3550,6 +3814,8 @@ import MarkedFacets.Solution
 EOF
 lake env lean .lake/look.lean
 ```
+
+**A test with a false statement.** Lean must refuse a proof of another statement. We copied the statement of `PT4.SlackRing.theorem_J` (Section 1.17) twice into a new file and gave both copies the proof `theorem_J hd I hI N`. In the second copy we wrote `Fintype.card V < N` in the place of `N < Fintype.card V`. That is false: take `N = 0`; Lean proved this too. Lean accepted the first copy, with the three standard axioms, and refused the second one with the message "Type mismatch". If you repeat this, give your theorems names that these files do not declare: `control`, for example, is taken, and Lean then refuses the file for that reason only.
 
 **Optional: compare the solution with the challenge.** `check.sh` does not need this step. The Lean toolchain has a program for this, `lake comparator`. It checks that each main theorem of `Solution.lean` has exactly the statement in
 `Challenge.lean`, that it uses only the three standard axioms, and that the kernel of Lean accepts the whole proof again from an export. The first file below states the main theorems again, from `Challenge.lean` only, without a proof.
@@ -3590,7 +3856,9 @@ unset LEAN_PATH
 lake comparator --config .lake/compare/comparator.json --challenge-from-export .lake/compare/VerifyChallenge.ndjson --solution-from-export .lake/compare/Solution.ndjson
 ```
 
-Our run ended with `Your solution is okay!` for the 14 theorems of `Solution.lean`. As a test we put the statement of Theorem E in the place of that of Theorem H; the program refused it. After these two runs only comments in three files of `Library/` changed. In this Lean version `lake comparator` runs on Linux only and needs the program `bwrap` (package `bubblewrap`). Our machine did not have `bwrap`, so we ran it with the option `--inadvisably-no-sandbox`. Lean itself then prints that the run is not trustworthy, because the sandbox protects the verdict against hostile files. Run it with the sandbox, as above. The exported files need 1.2 GB of disk.
+Our run ended with `Your solution is okay!` for the 14 theorems of `Solution.lean`. It ran on the files of `marked-facets-v2`; `Solution.lean` and all files that it imports are the same in this release. As a test we put the statement of Theorem E in the place of that of Theorem H; the program refused it. The exported files need 1.3 GB of disk, and the comparison took 6 minutes. With the further option `--paranoid` the program also runs the other checkers that come with this Lean version: `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche` and `con-ron`. Each of the five accepted the proofs of the 14 theorems, without the sandbox. This run then began the kernel of Lean again and was stopped by our time limit, before a last line; the kernel of Lean had accepted the same export in the run above. The five took about 22 minutes. It is the best answer here to the doubt that the kernel of Lean itself has a fault. It does not cover Theorems I, J and K, because they are not in `Solution.lean`.
+
+**The sandbox, and containers.** In this Lean version `lake comparator` runs on Linux only and needs the program `bwrap` (package `bubblewrap`; on a new Ubuntu image run `apt-get update` first). In most containers (Docker, rented machines) `bwrap` is there but cannot start: "No permissions to create new namespace", and then the last line is `Lean default kernel rejected the solution`, although no kernel has looked at the proof. Then use a real or virtual machine that allows unprivileged user namespaces, or add the option `--inadvisably-no-sandbox`. We could only do the second. Lean then prints that the run is not trustworthy, because the sandbox protects the verdict against hostile files. A run with the sandbox is still missing.
 
 **Optional: run the kernel again on the compiled files.**
 
@@ -3608,7 +3876,7 @@ LEAN_PATH="$PWD/.lake/one:$(for p in .lake/packages/*/; do printf '%s:' "$PWD/${
 
 Reckon with more than one hour for the first command with `-P 4`. In a test on a shared machine, with 4 to 12 processes, it took 42 minutes. You can raise the number after `-P`. The command prints nothing before the line `END:`, unless a module fails.
 
-We ran this program on each of the 990 modules of the state before Theorem H came into `Challenge.lean`, in several groups at the same time, then again on each of the 88 modules that were compiled later, and then on each of the 61 modules that were compiled for Theorems J and K; it refused none. The last change, of comments in three files, came after these runs. It compiled 728 modules again; 591 of the compiled files are, byte for byte, the files that the program had accepted. It accepted the other 137 again. As a test we gave it a file with a false theorem that was added without the kernel; it refused that file. The line `END:` must name 1047 modules, no line may start with `FAIL`, and the last line must be `OK Library/ThirdParty/Analysis/Normed/Module/Ball`. The list leaves this module out, because `leanchecker` takes with a name also the modules in the folder of the same name (here `Ball/Homeomorph.lean`), and for the two together the program ended with a segmentation fault on our machine. Each of the two alone passes.
+For `marked-facets-v2` we ran this program on each of its modules, in several groups and in part on earlier states of the same files; it refused none (the first guide of that release has the details). For this release we ran it on the 4 new modules, on the 5 modules whose file changed and on the 3 further modules that import a changed one; it refused none. We did not repeat it on all 1052 modules of the new build. A new build does not give the same compiled files byte for byte, so hashes of compiled files are no test. As a test we gave the program a file with a false theorem that was added without the kernel; it refused that file. The line `END:` must name 1051 modules, no line may start with `FAIL`, and the last line must be `OK Library/ThirdParty/Analysis/Normed/Module/Ball`. The list leaves this module out, because `leanchecker` takes with a name also the modules in the folder of the same name (here `Ball/Homeomorph.lean`), and for the two together the program ended with a segmentation fault on our machine. Each of the two alone passes.
 
 This is the same kernel, not an independent one. It finds a file in which something other than the kernel put a theorem.
 
@@ -3618,7 +3886,7 @@ This is the same kernel, not an independent one. It finds a file in which someth
 
 **Who wrote and who compared.** AI systems wrote the formal statements, the formal proofs and the hand proofs in the comments. "Reader verdict" in the Lean files, and "Reader" in `CORRESPONDENCE.md`, mean that another AI system, which had not written the statement, read the Lean statement, and that this reading was compared with the sentence in the file or with the printed text. This is not a check by a person. For the main theorems, please compare Section 1 with the paper yourself.
 
-**What the files record.** For each main theorem `CORRESPONDENCE.md` has the verdict of such a reader. It is "the same statement" for all but these: Theorem E, and the clause of Theorem H on a compact `S`, say more in Lean than the print; `Theorem_H` as one statement has no verdict yet, only its two parts have; and `theorem_G_a` alone lacks the last sentence of part (a), which is the theorem `compact_exact`. Theorem K was read before the paper printed it: "the same statement" as the question that it answers, with the properties of Theorem A (i). Theorem J was read in the same way: for `d = 4` it says more than the question, and for `d > 4` there is no formal statement. A second AI reader, who knew these results, compared both with the printed theorems. Many lemmas of `Library/` have no sentence of their own and no verdict.
+**What the files record.** For each main theorem `CORRESPONDENCE.md` has the verdict of such a reader. It is "the same statement" for all but these: Theorem E, and the clause of Theorem H on a compact `S`, say more in Lean than the print; `Theorem_H` as one statement has no verdict yet, only its two parts have; and `theorem_G_a` alone lacks the last sentence of part (a), which is the theorem `compact_exact`. Theorem K was read before the paper printed it: "the same statement" as the question that it answers, with the properties of Theorem A (i). A second AI reader, who knew that result, compared it with the printed theorem. Theorem J for every `d ≥ 4` (`theorem_J` and `theorem_J_shape`) was read against the printed theorem, without the proofs: "faithful", and Lean says more, because it has each spanning forest. Proposition A.3 was read only for the first claim of (ii); the example after Theorem J was read with the scope that `CORRESPONDENCE.md` gives. Many lemmas of `Library/` have no sentence of their own and no verdict.
 
 **Published theorems that are assumed.** No main theorem uses them. They are conditions of the only or the first proof in these entries:
 
@@ -3630,10 +3898,12 @@ Two further second proofs, of Steps 7.a and 7.c, each have a published theorem a
 - `st_prep_alexander`, for Step 7.a: Corollary 3.45 of Hatcher, Algebraic Topology (2002), in degree 0 (`AlexanderConn`).
 - `extRealC_of`, for Step 7.c: 2.6.9, 2.7.3, 8.4.4 and 8.8.4 of Bochnak, Coste and Roy (1998) (`NashArtinMazur`).
 
-**Printed text without a Lean statement.** Each numbered theorem, corollary, proposition, definition and example and each lettered step has an entry, and each of these entries has the status "proved" or "definition", or, for Theorem J, "proved for d = 4 only", for Proposition A.3, "proved in part", or, for the four entries of the first list above, "proved relative to a cited hypothesis". These limits remain:
+**Printed text without a Lean statement.** Each numbered theorem, corollary, proposition, definition and example and each lettered step has an entry, and each of these entries has the status "proved" or "definition", or, for Steps 8.d and 9.f, "proved relative to a cited hypothesis". These limits remain:
 
-- **Theorem J is formal for `d = 4` only**, and so is the example after it, the ideal `(y^m)`. The step to larger `d` by pyramids (end of Section A.10) has no formal statement.
-- **The formula for the number of the vertices has no formal statement.** Theorem K itself is proved. The formula (A.11) for one host and the sum over the hosts in Section 5 are steps inside its formal proof. Proposition A.3 (i) is proved; the first claim of (ii) is proved only for stars with the same form `h`.
+- **Proposition A.3 has one more clause in Lean.** The lock (H3) also says there: if the given vectors have coordinates in a subfield `L` of `ℝ`, then so has the point `y`. This makes (i) stronger, and (ii) is proved for hosts with this clause.
+- **Two sentences of the example after Theorem J have no formal statement**: that the ring of the slack ideal with its variables inverted is a ring of Laurent polynomials, and that `A_P` is a localization of its ring of coefficients. The results of the example are proved for every `d ≥ 4`, also that the slack ideal is not radical.
+- **The facts (R1) and (R2) of Section A.10 are not formal.** The formal proof of Theorem J for `d = 4` does not use them. The sentence that another spanning forest gives an isomorphic ring, for every polytope, has no formal statement either.
+- **The formula for the number of the vertices has no formal statement.** Theorem K itself is proved. The formula (A.11) for one host and the sum over the hosts in Section 5 are steps inside its formal proof.
 - *Some connecting sentences have no Lean statement*, for example the remark after Theorem I (for facets it is Theorem H) and the sentences after Corollaries 1.6 and 1.7. We do not say that the list of `CLAIMS.tsv` is complete for text without a number.
 - *An entry can need all its theorems together.* `CORRESPONDENCE.md` marks a theorem WEAKER if it alone says less than the print, and then names the theorem that has the rest.
 - *Another route.* The statement (∗) of Section 10 of version 1 is proved without a hypothesis on slabs, by another route than the one printed there (`MarkedFacets.Remarks.star`). The parts (1) to (4) of that proof have their own entries; a few of their sentences occur only inside longer formal proofs.
@@ -3647,6 +3917,6 @@ Two further second proofs, of Steps 7.a and 7.c, each have a published theorem a
 
 **Where Lean and print differ.** The vectors are `(1, x)` in Lean and `(x, 1)` in print. Some library names have the letters of another numbering, for example `theorem_B` for Theorem C. The numbers of this guide, of `CLAIMS.tsv` and of `CORRESPONDENCE.md` are the printed ones.
 
-**Two sets of definitions.** The theorems of Section 1, except the last seven, use only the definitions of `Challenge.lean`; many entries of `VERIFY-OTHER.md` use those of `Library/`. `Solution.lean` proves each theorem of `Challenge.lean` from the theorem with the definitions of `Library/`, and `SolutionSystems.lean` and `Solution.lean` prove that the two sets of definitions agree.
+**Two sets of definitions.** The theorems of Section 1, except the last eight, use only the definitions of `Challenge.lean`; many entries of `VERIFY-OTHER.md` use those of `Library/`. `Solution.lean` proves each theorem of `Challenge.lean` from the theorem with the definitions of `Library/`, and `SolutionSystems.lean` and `Solution.lean` prove that the two sets of definitions agree.
 
 **What the check of the proofs trusts.** The kernel of Lean, the three standard axioms, Mathlib's definitions, and the compiled Mathlib files that `lake exe cache get` downloads. To remove the last point, build Mathlib yourself (`lake build` without the cache step; this takes hours).

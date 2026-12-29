@@ -1,6 +1,6 @@
 # Specification: what the Lean statements say
 
-This page is for a referee who wants to check by eye that the Lean statements are the printed ones. It has the exact text of the basic definitions, the exact statements of Theorems A to K (Theorem J for `d = 4` only), and the axioms that Lean reports. It has no proofs.
+This page is for a referee who wants to check by eye that the Lean statements are the printed ones. It has the exact text of the basic definitions, the exact statements of Theorems A to K, and the axioms that Lean reports. It has no proofs.
 
 **How to read it.** All definitions of Section 1 are in one file, `MarkedFacets/Challenge.lean`. That file imports Mathlib and nothing else. A list of points is a function `v : V → Fin d → ℝ`; the finite set `V` holds the names of the vertices. A space `ℝ^n` is written `ν → ℝ` with a finite set `ν`. `aeval x f` is the value of the polynomial `f` at `x`, `≃ₜ` is a homeomorphism, `≃ₗ[ℝ]` a linear bijection, and `l ⬝ᵥ x` the value of the linear form `l` at `x`. The comments of the source are left out here.
 
@@ -295,7 +295,7 @@ theorem joint_faces_every_dimension (d : ℕ) (hd : 4 ≤ d) (hS : IsBasic S) (n
       IsBasic S' ∧ IsRegularMap θ ∧ IsRegularFamilyOfFaces d a L F' ∧ IsContractible d a L F' ∧ ∀ y', SameJointClass (F' y') (F (θ y'))
 ```
 
-**Theorem J, for `d = 4` only.** The case `d > 4` has no formal statement; the paper gets it by pyramids. The set `NF v T` is the set of the normalized slack matrices for the spanning forest `T`, and `Fac v` is the type of the facets.
+**Theorem J.** The set `NF v T` is the set of the normalized slack matrices for the spanning forest `T`, and `Fac v` is the type of the facets.
 
 `Library/Restrict/Slack.lean`, lines 48, 103, 150, 160
 
@@ -337,17 +337,29 @@ def MP : Set (CP v T →ₐ[ℚ] ℝ) := {p | ∀ i, ∀ Z : Fac v, i ∉ Z.1 �
 abbrev AP : Type := At (MP v T)
 ```
 
-The theorem has the isomorphism `φ` and the homeomorphism `Θ`; the last clause says that `φ` induces `Θ`.
+`Reg co f` says that `f` is one quotient of two polynomials with rational coefficients in the coordinates `co`, and that the denominator has no zero.
 
-`Library/SlackRing/AllIdeals.lean`, line 324
+`Library/Restriction/Defs.lean`, line 246
 
 ```lean
-theorem question_all {n : ℕ} (I : Ideal (MvPolynomial (Fin n) ℚ)) (hI : ∃ y : Fin n → ℝ, ∀ f ∈ I, aeval y f = 0) (N : ℕ) :
-    ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ), N < Fintype.card V ∧ PU6.IsPolytope v ∧
-      ∀ T : SimpleGraph (V ⊕ Fac v), SpanForest T (graph v) → ∃ (φ : AP v T ≃ₐ[ℚ] BI I) (Θ : NF v T ≃ₜ {y : Fin n → ℝ | ∀ f ∈ I, aeval y f = 0}),
-        ∀ (c : NF v T) (p : CP v T →ₐ[ℚ] ℝ) (hp : p ∈ MP v T) (q : (MvPolynomial (Fin n) ℚ ⧸ I) →ₐ[ℚ] ℝ), (∀ s, p (mk v T (X s)) = c.1 s) →
-          (∀ j, q (Ideal.Quotient.mk _ (X j)) = (Θ c).1 j) → ∀ r, atPt Set.univ q (Set.mem_univ q) (φ r) = atPt (MP v T) p hp r
+def Reg {X ν : Type} (co : X → ν → ℝ) (f : X → ℝ) : Prop := ∃ p q : MvPolynomial ν ℚ, ∀ x, aeval (co x) q ≠ 0 ∧ f x = aeval (co x) p / aeval (co x) q
 ```
+
+The theorem has the isomorphism `φ` and the homeomorphism `Θ`. Its first clause says that `φ` induces `Θ`, and the last two say that `Θ` is regular in both directions.
+
+`Library/SlackRing/EveryDimension.lean`, line 68
+
+```lean
+theorem theorem_J {d : ℕ} (hd : 4 ≤ d) {n : ℕ} (I : Ideal (MvPolynomial (Fin n) ℚ)) (hI : ∃ y : Fin n → ℝ, ∀ f ∈ I, aeval y f = 0) (N : ℕ) :
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ), N < Fintype.card V ∧ IsPolytope v ∧
+      ∀ T : SimpleGraph (V ⊕ Fac v), SpanForest T (graph v) → ∃ (φ : AP v T ≃ₐ[ℚ] BI I) (Θ : NF v T ≃ₜ {y : Fin n → ℝ | ∀ f ∈ I, aeval y f = 0}),
+        (∀ (c : NF v T) (p : CP v T →ₐ[ℚ] ℝ) (hp : p ∈ MP v T) (q : (MvPolynomial (Fin n) ℚ ⧸ I) →ₐ[ℚ] ℝ), (∀ s, p (mk v T (X s)) = c.1 s) →
+          (∀ j, q (Ideal.Quotient.mk _ (X j)) = (Θ c).1 j) → ∀ r, atPt Set.univ q (Set.mem_univ q) (φ r) = atPt (MP v T) p hp r) ∧
+        (∀ j, PT4.G.Reg (Subtype.val : NF v T → V × Fac v → ℝ) fun c => (Θ c).1 j) ∧
+        ∀ s, PT4.G.Reg (Subtype.val : {y : Fin n → ℝ | ∀ f ∈ I, aeval y f = 0} → Fin n → ℝ) fun y => (Θ.symm y).1 s
+```
+
+`theorem_J_shape` in the same file is the same with the space of the projective classes of the realizations in the place of `NF v T`.
 
 **Theorem K.** `PrescribesFace` is the predicate of Theorem A (i). The number `n₀` comes before `n`.
 
@@ -394,8 +406,9 @@ Output of `#print axioms` in Lean 4.36.0-rc1, run on 28 December 2026. The three
 'MarkedFacets.Marked.FacesEveryDimension.independent_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MarkedFacets.Marked.JointPositions.sets_of_joint_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MarkedFacets.Marked.JointPositions.orientation_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PT4.SlackRing.question_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PT4.SlackRing.theorem_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PT4.SlackRing.theorem_J_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MarkedFacets.VertexCounts.every_large_number' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-For these 26 names the list in `MarkedFacets/AXIOMS.txt` is the same. `bash check.sh MarkedFacets` builds the repository and makes that list again.
+For these 27 names the list in `MarkedFacets/AXIOMS.txt` is the same. `bash check.sh MarkedFacets` builds the repository and makes that list again.

@@ -171,7 +171,7 @@ theorem MarkedFacets.fields_and_topology_automatic {V ν : Type} {d : ℕ} {v : 
   - `∀ (y : ↑S), PT4.G.cl (W y) = Θ.symm y` (named `hW`)
   - `∀ (x : V) (i : Fin d), PT4.G.Reg Subtype.val fun (y : { x : ν → ℝ // x ∈ S }) ↦ ↑(W y) x i` (named `Wr`)
 
-**Definitions of the project:** [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.coord`](#def-pt4-g-coord), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Over`](#def-pt4-g-over).
+**Definitions of the project:** [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PT4.G.Reg`](VERIFY.md#def-pt4-g-reg), [`PT4.G.coord`](VERIFY.md#def-pt4-g-coord), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Over`](#def-pt4-g-over).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -229,7 +229,7 @@ theorem MarkedFacets.closed_model_and_bounded_coordinates {s α β : Type} [Fini
   - `Finite α` (instance)
   - `Finite β` (instance)
 
-**Definitions of the project:** [`PT4.G.Basic`](#def-pt4-g-basic), [`PaperM.modelSet`](#def-paperm-modelset), [`PaperM.sysSet`](#def-paperm-sysset), [`PaperM.toModel`](#def-paperm-tomodel), [`PT4.G.Reg`](#def-pt4-g-reg), [`PaperM.uCoord`](#def-paperm-ucoord).
+**Definitions of the project:** [`PT4.G.Basic`](#def-pt4-g-basic), [`PaperM.modelSet`](#def-paperm-modelset), [`PaperM.sysSet`](#def-paperm-sysset), [`PaperM.toModel`](#def-paperm-tomodel), [`PT4.G.Reg`](VERIFY.md#def-pt4-g-reg), [`PaperM.uCoord`](#def-paperm-ucoord).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -349,7 +349,7 @@ theorem MarkedFacets.slack1 {V : Type} [Fintype V] {n : ℕ} {v : V → Fin (n +
   - `PU6.IsPolytope v` (named `hv`)
   - `∀ (g : PT4.GConv.Fac v), k g ∉ ↑g` (named `hk`)
 
-**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.G.Real`](#def-pt4-g-real), [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PL.M5.Mw`](#def-pl-m5-mw).
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PU6.IsProjIso`](VERIFY.md#def-pu6-isprojiso), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PL.M5.Mw`](#def-pl-m5-mw).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -391,7 +391,7 @@ theorem MarkedFacets.flag_step {V : Type} {d : ℕ} {v : V → Fin d → ℝ} [F
   - `PL.M5.CFlag v t` (named `F`)
   - `PL.M5.Along v t a g` (named `A`)
 
-**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PL.M5.CFlag`](#def-pl-m5-cflag), [`PL.M5.Along`](#def-pl-m5-along), [`PT4.GConv.NF`](VERIFY.md#def-pt4-gconv-nf), [`PT4.GConv.instFintypeFacOfFinite`](VERIFY.md#def-pt4-gconv-instfintypefacoffinite), [`PT4.G.Reg`](#def-pt4-g-reg).
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PL.M5.CFlag`](#def-pl-m5-cflag), [`PL.M5.Along`](#def-pl-m5-along), [`PT4.GConv.NF`](VERIFY.md#def-pt4-gconv-nf), [`PT4.GConv.instFintypeFacOfFinite`](VERIFY.md#def-pt4-gconv-instfintypefacoffinite), [`PT4.G.Reg`](VERIFY.md#def-pt4-g-reg).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -441,7 +441,7 @@ theorem MarkedFacets.slack2 {V : Type} [Fintype V] {n : ℕ} {v : V → Fin (n +
   - `PL.M5.Along v t a g` (named `A`)
   - `m ∈ PT4.GConv.NF v T` (named `hm`)
 
-**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.SpanForest`](VERIFY.md#def-pt4-gconv-spanforest), [`PT4.GConv.graph`](VERIFY.md#def-pt4-gconv-graph), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PL.M5.CFlag`](#def-pl-m5-cflag), [`PL.M5.Along`](#def-pl-m5-along), [`PT4.GConv.NF`](VERIFY.md#def-pt4-gconv-nf), [`PT4.G.Real`](#def-pt4-g-real), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PL.M5.Mw`](#def-pl-m5-mw).
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.SpanForest`](VERIFY.md#def-pt4-gconv-spanforest), [`PT4.GConv.graph`](VERIFY.md#def-pt4-gconv-graph), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PL.M5.CFlag`](#def-pl-m5-cflag), [`PL.M5.Along`](#def-pl-m5-along), [`PT4.GConv.NF`](VERIFY.md#def-pt4-gconv-nf), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PL.M5.Mw`](#def-pl-m5-mw).
 
 **Second proof** `MarkedFacetsShort.SlackRealization.slack2` (file `MarkedFacets/ShortProofs/SlackRealization.lean`):
 
@@ -606,6 +606,7 @@ theorem MarkedFacets.LargeLayouts.cone_pol {V Φ : Type} [Fintype V] [Fintype Φ
 - A cone over a polytope is given by one vector on each of its edges (`IsConeOver`). The set `Φ` is the cone that these vectors generate, and "simple" means that each vertex is on exactly `D` facets.
 - `star_iff` says that a star in this sense is a star in the sense of the library (`PT4.Dm.Star`), the form that Theorem 4.2 and the steps of Section 4 use. It needs `D ≥ 2`; the paper has `d ≥ 4`.
 - `cone_pol` compares the cones with the notion `Pol` of the library. The paper has no such sentence.
+- Reader: a separate AI reader compared the statements of this entry, without the names and the proofs, with an earlier text of this paper: they cover the printed definition.
 
 ### 4.2, theorem
 
@@ -781,7 +782,7 @@ theorem MarkedFacets.prism_table {σ : Type} [Fintype σ] {E0 H0 : Finset (MvPol
   - `∀ (g : PLM3.Facets (F y0)), PT4.Fdm.RegF E0 H0 fun (y : ↑(PT4.Ari.Basic E0 H0)) ↦ n y g` (named `nr`)
   - `∀ (y : ↑(PT4.Ari.Basic E0 H0)) (g : PLM3.Facets (F y0)) (i : O), 0 ≤ (n y g) (1, F y i) ∧ ((n y g) (1, F y i) = 0 ↔ i ∈ ↑g)` (named `hn`)
 
-**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.Small`](#def-plm3-small), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.PrismAt`](#def-plm3-prismat), [`PLM3.Faces`](#def-plm3-faces), [`PLM3.pf`](#def-plm3-pf), [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PT4.Dm.Rlz`](#def-pt4-dm-rlz), [`PT4.Dm.Prm.sht`](#def-pt4-dm-prm-sht), [`PT4.Dm.Prm.em`](#def-pt4-dm-prm-em).
+**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.Small`](#def-plm3-small), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.PrismAt`](#def-plm3-prismat), [`PLM3.Faces`](#def-plm3-faces), [`PLM3.pf`](#def-plm3-pf), [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PT4.Dm.Rlz`](#def-pt4-dm-rlz), [`PT4.Dm.Prm.sht`](#def-pt4-dm-prm-sht), [`PT4.Dm.Prm.em`](#def-pt4-dm-prm-em).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -830,11 +831,12 @@ theorem MarkedFacets.prism {σ : Type} [Fintype σ] {E0 H0 : Finset (MvPolynomia
   - `∀ (g : PLM3.Facets (F y0)), PT4.Fdm.RegF E0 H0 fun (y : ↑(PT4.Ari.Basic E0 H0)) ↦ n y g` (named `nr`)
   - `∀ (y : ↑(PT4.Ari.Basic E0 H0)) (g : PLM3.Facets (F y0)) (i : O), 0 ≤ (n y g) (1, F y i) ∧ ((n y g) (1, F y i) = 0 ↔ i ∈ ↑g)` (named `hn`)
 
-**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.Small`](#def-plm3-small), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.PrismAt`](#def-plm3-prismat).
+**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.Small`](#def-plm3-small), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.PrismAt`](#def-plm3-prismat).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - A part of the Lean theorem of Step 4.b.
+- No separate reader compared this entry alone with the print; the theorem was read as a part of Step 4.b.
 
 ### 4.d, step
 
@@ -1425,7 +1427,7 @@ theorem MarkedFacets.whole {σ : Type} [Fintype σ] {E0 H0 : Finset (MvPolynomia
   - `(↑D + 1) * β + 1 < ↑ω` (named `hω`)
   - `0 < ρ` (named `ρ0`)
 
-**Definitions of the project:** [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PLM3.Gluing`](#def-plm3-gluing), [`PLM3.JAt`](#def-plm3-jat), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.CornerOK`](#def-plm3-cornerok), [`PLM3.Small`](#def-plm3-small), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.PrismAt`](#def-plm3-prismat), [`PLM3.Faces`](#def-plm3-faces), [`PLM3.pf`](#def-plm3-pf), [`PT4.Dm.Prm.sht`](#def-pt4-dm-prm-sht), [`PT4.Dm.Prm.em`](#def-pt4-dm-prm-em), [`PLM3.thp`](#def-plm3-thp), [`PLM3.GoodWith`](#def-plm3-goodwith), [`PLM3.hw`](#def-plm3-hw), [`PT4.Fdm.LSR`](#def-pt4-fdm-lsr), [`PLM3.PV`](#def-plm3-pv), [`PLM3.ShapeAt`](#def-plm3-shapeat), [`PT4.Pa.Tb`](#def-pt4-pa-tb), [`PT4.Fdm.rrR`](#def-pt4-fdm-rrr), [`PT4.Fdm.zfR`](#def-pt4-fdm-zfr), [`PT4.Du.Eqv`](#def-pt4-du-eqv), [`PT4.Dm.XV`](#def-pt4-dm-xv).
+**Definitions of the project:** [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PLM3.Gluing`](#def-plm3-gluing), [`PLM3.JAt`](#def-plm3-jat), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.CornerOK`](#def-plm3-cornerok), [`PLM3.Small`](#def-plm3-small), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.PrismAt`](#def-plm3-prismat), [`PLM3.Faces`](#def-plm3-faces), [`PLM3.pf`](#def-plm3-pf), [`PT4.Dm.Prm.sht`](#def-pt4-dm-prm-sht), [`PT4.Dm.Prm.em`](#def-pt4-dm-prm-em), [`PLM3.thp`](#def-plm3-thp), [`PLM3.GoodWith`](#def-plm3-goodwith), [`PLM3.hw`](#def-plm3-hw), [`PT4.Fdm.LSR`](#def-pt4-fdm-lsr), [`PLM3.PV`](#def-plm3-pv), [`PLM3.ShapeAt`](#def-plm3-shapeat), [`PT4.Pa.Tb`](#def-pt4-pa-tb), [`PT4.Fdm.rrR`](#def-pt4-fdm-rrr), [`PT4.Fdm.zfR`](#def-pt4-fdm-zfr), [`PT4.Du.Eqv`](#def-pt4-du-eqv), [`PT4.Dm.XV`](#def-pt4-dm-xv).
 
 **Second proof** `MarkedFacetsShort.UnionOneLattice.union_one_lattice` (file `MarkedFacets/ShortProofs/UnionOneLattice.lean`):
 
@@ -1759,7 +1761,7 @@ theorem MarkedFacets.whole {σ : Type} [Fintype σ] {E0 H0 : Finset (MvPolynomia
   - `(↑D + 1) * β + 1 < ↑ω` (named `hω`)
   - `0 < ρ` (named `ρ0`)
 
-**Definitions of the project:** [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PLM3.Gluing`](#def-plm3-gluing), [`PT4.Pa.Tb`](#def-pt4-pa-tb), [`PT4.Fdm.rrR`](#def-pt4-fdm-rrr), [`PT4.Fdm.zfR`](#def-pt4-fdm-zfr), [`PLM3.KF`](#def-plm3-kf), [`PT4.Dm.XV`](#def-pt4-dm-xv), [`PT4.Du.Eqv`](#def-pt4-du-eqv), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.CornerOK`](#def-plm3-cornerok), [`PLM3.Small`](#def-plm3-small), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.PrismAt`](#def-plm3-prismat), [`PLM3.Faces`](#def-plm3-faces), [`PLM3.pf`](#def-plm3-pf), [`PT4.Dm.Prm.sht`](#def-pt4-dm-prm-sht), [`PT4.Dm.Prm.em`](#def-pt4-dm-prm-em), [`PLM3.thp`](#def-plm3-thp), [`PLM3.GoodWith`](#def-plm3-goodwith), [`PLM3.hw`](#def-plm3-hw), [`PT4.Fdm.LSR`](#def-pt4-fdm-lsr), [`PLM3.PV`](#def-plm3-pv), [`PLM3.ShapeAt`](#def-plm3-shapeat), [`PLM3.JAt`](#def-plm3-jat).
+**Definitions of the project:** [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PLM3.Gluing`](#def-plm3-gluing), [`PT4.Pa.Tb`](#def-pt4-pa-tb), [`PT4.Fdm.rrR`](#def-pt4-fdm-rrr), [`PT4.Fdm.zfR`](#def-pt4-fdm-zfr), [`PLM3.KF`](#def-plm3-kf), [`PT4.Dm.XV`](#def-pt4-dm-xv), [`PT4.Du.Eqv`](#def-pt4-du-eqv), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.CornerOK`](#def-plm3-cornerok), [`PLM3.Small`](#def-plm3-small), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.PrismAt`](#def-plm3-prismat), [`PLM3.Faces`](#def-plm3-faces), [`PLM3.pf`](#def-plm3-pf), [`PT4.Dm.Prm.sht`](#def-pt4-dm-prm-sht), [`PT4.Dm.Prm.em`](#def-pt4-dm-prm-em), [`PLM3.thp`](#def-plm3-thp), [`PLM3.GoodWith`](#def-plm3-goodwith), [`PLM3.hw`](#def-plm3-hw), [`PT4.Fdm.LSR`](#def-pt4-fdm-lsr), [`PLM3.PV`](#def-plm3-pv), [`PLM3.ShapeAt`](#def-plm3-shapeat), [`PLM3.JAt`](#def-plm3-jat).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -1810,7 +1812,7 @@ theorem MarkedFacets.every_carrier_has_a_polytope {D : ℕ} (hD : 3 ≤ D) {s : 
   - `(PT4.Ari.Basic E H).Nonempty` (named `ne`)
   - `PaperM.Car.Carrier E H X V0` (named `C`)
 
-**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PaperM.Car.Carrier`](#def-paperm-car-carrier), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.cl`](#def-pt4-g-cl), [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsFace`](VERIFY.md#def-pu6-isface).
+**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PaperM.Car.Carrier`](#def-paperm-car-carrier), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4.G.Biregular`](VERIFY.md#def-pt4-g-biregular), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PU6.IsProjIso`](VERIFY.md#def-pu6-isprojiso), [`PU6.IsFace`](VERIFY.md#def-pu6-isface).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -2248,7 +2250,7 @@ theorem MarkedFacets.prep (D : ℕ) (hD : 3 ≤ D) (s : Type) (E H : Finset (MvP
   - `∀ (y : ↑(PT4.Ari.Basic E H)), ∀ F ∈ Mk, PT4Fin.IsFacet (w y) F` (named `mk`)
   - `∀ F ∈ Mk, ∀ F' ∈ Mk, ∀ a ∈ F, a ∈ F' → F = F'` (named `dis`)
 
-**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PL.M6.Prep.Prepared`](#def-pl-m6-prep-prepared).
+**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PL.M6.Prep.Prepared`](#def-pl-m6-prep-prepared).
 
 **Second proof** `MarkedFacetsShort.PreparedBoundary.Pr.st_prep` (file `MarkedFacets/ShortProofs/PreparedBoundary.lean`):
 
@@ -2458,7 +2460,7 @@ theorem MarkedFacets.Remarks.small_list {s : Type} [Fintype s] {E H : Finset (Mv
   - `PT4.Fp.Reg E H K` (named `Kr`)
   - `∀ (y : ↑(PT4.Ari.Basic E H)), 1 ≤ K y` (named `K1`)
 
-**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dm.Pol`](#def-pt4-dm-pol), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PL.M6.Trunc.Fa`](#def-pl-m6-trunc-fa), [`PL.M6.Trunc.mA`](#def-pl-m6-trunc-ma), [`PL.M6.Trunc.InA`](#def-pl-m6-trunc-ina), [`PT4.NocE.Ed`](#def-pt4-noce-ed), [`PL.M6.Trunc.Ep`](#def-pl-m6-trunc-ep), [`PT4.Jc.TopFam`](#def-pt4-jc-topfam), [`PL.M6.Trunc.Flg`](#def-pl-m6-trunc-flg), [`PL.M6.Trunc.Nm`](#def-pl-m6-trunc-nm), [`PL.M6.Trunc.fA`](#def-pl-m6-trunc-fa-2), [`PL.M6.Trunc.fG`](#def-pl-m6-trunc-fg), [`PL.M6.Trunc.fN`](#def-pl-m6-trunc-fn), [`PL.M6.Trunc.Xv`](#def-pl-m6-trunc-xv), [`PL.M6.Trunc.Wf`](#def-pl-m6-trunc-wf), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PL.M6.Trunc.Tb`](#def-pl-m6-trunc-tb), [`PL.M6.Trunc.Vx`](#def-pl-m6-trunc-vx), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PL.M6.Prep.Prepared`](#def-pl-m6-prep-prepared), [`PLM3.Small`](#def-plm3-small).
+**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dm.Pol`](#def-pt4-dm-pol), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PL.M6.Trunc.Fa`](#def-pl-m6-trunc-fa), [`PL.M6.Trunc.mA`](#def-pl-m6-trunc-ma), [`PL.M6.Trunc.InA`](#def-pl-m6-trunc-ina), [`PT4.NocE.Ed`](#def-pt4-noce-ed), [`PL.M6.Trunc.Ep`](#def-pl-m6-trunc-ep), [`PT4.Jc.TopFam`](#def-pt4-jc-topfam), [`PL.M6.Trunc.Flg`](#def-pl-m6-trunc-flg), [`PL.M6.Trunc.Nm`](#def-pl-m6-trunc-nm), [`PL.M6.Trunc.fA`](#def-pl-m6-trunc-fa-2), [`PL.M6.Trunc.fG`](#def-pl-m6-trunc-fg), [`PL.M6.Trunc.fN`](#def-pl-m6-trunc-fn), [`PL.M6.Trunc.Xv`](#def-pl-m6-trunc-xv), [`PL.M6.Trunc.Wf`](#def-pl-m6-trunc-wf), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PL.M6.Trunc.Tb`](#def-pl-m6-trunc-tb), [`PL.M6.Trunc.Vx`](#def-pl-m6-trunc-vx), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PL.M6.Prep.Prepared`](#def-pl-m6-prep-prepared), [`PLM3.Small`](#def-plm3-small).
 
 **Second proof** `MarkedFacetsShort.Truncation.Tr.trunc` (file `MarkedFacets/ShortProofs/Truncation.lean`):
 
@@ -3078,7 +3080,7 @@ theorem MarkedFacets.Marked.not_scribable {d : ℕ} (hd : 4 ≤ d) {n : ℕ} {S 
 
 **Informal statement** (printed text):
 
-> Let $d\ge4$, and let $p_1,\dots,p_r$, $r\ge2$, be points in $\mathbb R^d$ in convex position with real algebraic coordinates. There is a projectively unique $d$-polytope $P$ with vertices $v_1,\dots,v_r$ such that in each realization $w$ of $P$ one projective map takes $p_i$ to $w_{v_i}$ for all $i$. In particular every $d$-polytope with real algebraic coordinates is projectively equivalent to a subpolytope of a projectively unique $d$-polytope.
+> Let $d\ge4$, and let $p_1,\dots,p_r$, $r\ge2$, be points in $\mathbb R^d$ in convex position with real algebraic coordinates. There are a projectively unique $d$-polytope $P$ and different vertices $v_1,\dots,v_r$ of $P$ such that in each realization $w$ of $P$ one projective map takes $p_i$ to $w_{v_i}$ for all $i$. In particular every $d$-polytope with real algebraic coordinates is projectively equivalent to a subpolytope of a projectively unique $d$-polytope.
 
 **Status:** proved.
 
@@ -4096,6 +4098,7 @@ theorem MarkedFacets.Remarks.projection_keeps_directions :
 - The generator of the fundamental group: `fundamentalGroup_rotations`. The base point is the matrix `1`, and `ℤ/2` is written as a multiplicative group. `loop_not` says that the loop is not homotopic to one constant in `GL₃(ℝ)`.
 - The family is not realized: `circle_not_realized`. The half circle: `half_basic`, `half_contraction`, `half_realized`.
 - `turn_forms` and `turn_matrix` hold for all real `u`, `w`. The vector of a point `x` is `(1, x)`; the paper writes `(x, 1)`.
+- Reader: a separate AI reader compared the statements of this entry, without the names and the proofs, with an earlier text of this paper: they cover the example, except that "the projection does not change directions" has no theorem of its own.
 
 ### 8.3, example
 
@@ -4819,6 +4822,7 @@ theorem MarkedFacets.Remarks.three_points_not_null {s : ℝ} :
 - `two_points_bundle`: the first point runs over a contractible space, and the projection to it is a trivial bundle with the printed fibre. `second_point_null`: for each space `S` and each map to the fibre, the map to the space of the two points with a constant first point is
   homotopic to one constant exactly if its projection to `ℝ³ ∖ {0}` is. `three_points_not_null`: for the directions of this example that is not so.
 - `three_points_not_null` has the directions in the coordinates of `ℝ⁴`. The change to the frame of `F₀` is not in it. That the three are not realized is `three_not_realized`.
+- Reader: a separate AI reader compared the statements of this entry, without the names and the proofs, with an earlier text of this paper: they cover each claim. The sentences of the printed argument on the bundle and on the reduction of condition (a) to a projection are not stated in full; `three_points_not_null` is the conclusion.
 
 ### 8.5, example
 
@@ -4959,7 +4963,7 @@ theorem MarkedFacets.Marked.rotated_family :
 >
 > **(b)** If $D\sim D'$, then $D'\sim D$.
 >
-> **(c)** If $D\sim K$ and $K\sim D'$, then $D\sim D'$. The union of the two slabs, one after the other, is a slab from $D$ to $D'$. Its facets are the facets of the two slabs except the common facet $K$.
+> **(c)** If $D\sim K$ and $K\sim D'$, then $D\sim D'$. If the two slabs are first moved by suitable projective maps that bring them to a common end $K$, as in the proof, then their union, one after the other, is a slab from $D$ to $D'$. Its facets are the facets of the two slabs except the common facet $K$.
 
 **Status:** proved.
 
@@ -9095,6 +9099,7 @@ theorem MarkedFacets.LargeLayouts.IsHostFamily.simplex {ν I U K : Type} [Fintyp
 - The indices of the sides are `0, …, n - 1` with the subtraction modulo `n`. The levels are sets of numbers from `0` to `r - 1`; the paper counts from `1`.
 - In (L5) the facets are counted with `Set.ncard`, which is `0` for an infinite set. In Proposition A.2 the set of facets is finite, so there it is the true number.
 - The last sentence of (L8) is not a part of the Lean definition. It is proved: `IsLargeLayout.exact` (exactly these `d` vertices) and `IsHostFamily.simplex` (a facet of a host with `d` vertices is a simplex).
+- Reader: a separate AI reader compared the statements of this entry, without the names and the proofs, with an earlier text of this paper: they cover the printed definition. In (L5) the facets are counted with `ncard`, so finitely many facets are needed.
 
 ### A.2, proposition
 
@@ -9208,6 +9213,7 @@ theorem MarkedFacets.LargeLayouts.exists_large (r : ℕ) :
 - In (ii) "near" means that all coefficients differ by less than some `δ > 0`. The image of a form `g` under `L` is the form `g'` with `g'(L y) = g(y)`.
 - `HasHostsOfEveryLargeSize.good` is the sentence "Such a star is good" before the proposition. `exists_large` is not in the paper; it shows that for each `d ≥ 4` there is such a star.
 - `LargeLayout.lean` cannot be imported together with `Statements.lean`, because two files of the library use one name. `Separate.lean` imports it.
+- Reader: a separate AI reader compared the statements of this entry, without the names and the proofs, with an earlier text of this paper: they cover (i) and (ii).
 
 ### A.3, proposition
 
@@ -9221,7 +9227,7 @@ Printed text (the definition before the proposition, and the proposition):
 >
 > (ii) If a star $\sigma$ has hosts with every large number of vertices, then so has each star near $\sigma$, and so has the image of $\sigma$ under a rational linear bijection of $E$, also after its forms $p_i$ are multiplied by positive rational numbers.
 
-**Status:** proved in part.
+**Status:** proved.
 
 **Lean theorem** `MarkedFacets.VertexCounts.proposition_A_3_i` (file `MarkedFacets/VertexCounts.lean`):
 
@@ -9235,6 +9241,22 @@ theorem MarkedFacets.VertexCounts.proposition_A_3_i (r : ℕ) : PT4.Fdm.FamHostL
 
 - Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `MarkedFacets.VertexCounts.proposition_A_3_ii_near_full` (file `MarkedFacets/VertexCountsNearStars.lean`):
+
+```lean
+theorem MarkedFacets.VertexCounts.proposition_A_3_ii_near_full {m : ℕ} {I : Type} [Fintype I] {h : PT4.Dm.EV m}
+  {p : I → PT4.Dm.EV m} (G : PT4.Fdm.FGoodStarLarge h p) :
+  ∀ᶠ (σ : PT4.Dm.EV m × (I → PT4.Dm.EV m)) in nhds (h, p), PT4.Dm.Star σ.1 σ.2 → PT4.Fdm.FGoodStarLarge σ.1 σ.2
+```
+
+```text
+'MarkedFacets.VertexCounts.proposition_A_3_ii_near_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PT4.Fdm.FGoodStarLarge h p` (named `G`)
 
 **Lean theorem** `MarkedFacets.VertexCounts.proposition_A_3_ii_near` (file `MarkedFacets/VertexCounts.lean`):
 
@@ -9281,14 +9303,15 @@ theorem MarkedFacets.VertexCounts.proposition_A_3_ii_image {m : ℕ} {I : Type} 
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- `FGoodStarLarge h p` says that the star `h`, `p` has hosts with every large number of vertices: the number `ε` comes before the basic set and the family, and `n₁` after them. `FServedCard` has the properties (H1), (H2) and (H3) with exactly `n` vertices, and also a clause on fields.
+- `FGoodStarLarge h p` says that the star `h`, `p` has hosts with every large number of vertices: the number `ε` comes before the basic set and the family, and `n₁` after them. `FServedCard` has the properties (H1), (H2) and (H3) with exactly `n` vertices.
+- **One more clause.** In Lean the lock (H3) also says: if the given vectors have coordinates in a subfield `L` of `ℝ`, then so has the point `y`. The print does not have this clause. It makes (i) stronger. In (ii) it is in the hypothesis and in the conclusion, so (ii) is proved for hosts with this clause.
 - (i) is `proposition_A_3_i`. The space has the dimension `r + 5` with `r = d - 4`. As in the entry of Theorem 4.2, "every neighbourhood of `p^0` contains a non-empty open set" is written as: `p^0` lies in the closure of the interior.
-- (ii), first claim: `proposition_A_3_ii_near` is for the stars `h`, `p'` with `p'` near `p` and the same form `h`. The print also allows a form near `h`. The formal proof of Theorem K uses only the case of the same `h`.
+- (ii), first claim: `proposition_A_3_ii_near_full`. The form `h` and the forms `p_i` vary together, as in the print. `proposition_A_3_ii_near` is the case in which `h` stays the same; the formal proof of Theorem K uses only this case.
 - (ii), second claim: `proposition_A_3_ii_image` is for each invertible matrix with rational entries and rational positive factors at the forms `p_i`.
 - The formula (A.11) for the number of the vertices has no formal statement; it is a step inside the proof of `hostLarge`. `every_residue` is only the arithmetic modulo 6.
 - The proofs are `famHostLarge` in `VertexCountSteps/Hosts.lean` and `largeGood_open` and `largeGood_tr` in `VertexCountSteps/Gluing.lean`.
 - `VertexCounts.lean` cannot be imported together with `Statements.lean`, because two files of the library use one name. `Separate.lean` imports it.
-- The definitions and theorems were not compared word by word with the printed proposition by a separate reader. An AI reader found that the order of the choices is the same.
+- Reader: a separate AI reader read `proposition_A_3_ii_near_full` and its definitions without the proof: FAITHFUL to the first claim of (ii). The scope of this reading is that claim only. The reader did not have the printed definition of "hosts with every large number of vertices", and asked if `n₁` may depend on the family; the printed definition above says that it is chosen after the family, as in Lean. (i) and the second claim of (ii) were not compared word by word with the print by a separate reader. An AI reader found that the order of the choices is the same.
 
 ### remark after Corollary 1.1
 
@@ -11582,7 +11605,7 @@ theorem MarkedFacets.Marked.EveryDimension.which_lists_every_dimension {J : Type
 
 **Informal statement** (printed text):
 
-> In this theorem the frame map is made with semialgebraic forms $\ell_j$, for example with the regular ones of Step 2.d, and with any choice of the corners. By Steps 2.b and 8.d, which are proved later, the last sentence of the theorem then holds for each $S$.
+> In this theorem the frame map is made with continuous semialgebraic forms $\ell_j$, for example with the regular ones of Step 2.d, and with any choice of the corners. By Steps 2.b and 8.d, which are proved later, the last sentence of the theorem then holds for each $S$.
 
 **Status:** proved relative to a cited hypothesis.
 
@@ -12157,7 +12180,7 @@ theorem MarkedFacets.Remarks.slack_homeo {V : Type} [Finite V] {d : ℕ} {v : V 
   - `MarkedFacets.Challenge.IsPolytope v` (named `hv`)
   - `PT4.GConv.SpanForest T (PT4.GConv.graph v)` (named `hT`)
 
-**Definitions of the project:** [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.SpanForest`](VERIFY.md#def-pt4-gconv-spanforest), [`PT4.GConv.graph`](VERIFY.md#def-pt4-gconv-graph), [`PT4.GConv.Pos`](VERIFY.md#def-pt4-gconv-pos), [`MarkedFacets.Remarks.Scaled`](#def-markedfacets-remarks-scaled), [`MarkedFacets.Remarks.OneOn`](#def-markedfacets-remarks-oneon), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.GConv.NF`](VERIFY.md#def-pt4-gconv-nf), [`PT4.GConv.IsSlack`](#def-pt4-gconv-isslack), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.coord`](#def-pt4-g-coord), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Basic`](#def-pt4-g-basic), [`PT4.GConv.Expo`](#def-pt4-gconv-expo), [`PT4.GConv.nrm`](#def-pt4-gconv-nrm), [`PT4.GConv.IsChart`](#def-pt4-gconv-ischart), [`PT4.GConv.ch`](#def-pt4-gconv-ch), [`PT4.G.Over`](#def-pt4-g-over), [`PT4.G.Homeo`](#def-pt4-g-homeo), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`MarkedFacets.Challenge.IsPolytope`](VERIFY.md#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.ShapeSpace`](VERIFY.md#def-markedfacets-challenge-shapespace), [`MarkedFacets.Challenge.instTopologicalSpaceShapeSpace`](VERIFY.md#def-markedfacets-challenge-insttopologicalspaceshapespace), [`MarkedFacets.Challenge.IsBiregular`](VERIFY.md#def-markedfacets-challenge-isbiregular), [`MarkedFacets.Challenge.Realization`](VERIFY.md#def-markedfacets-challenge-realization), [`MarkedFacets.Challenge.classOf`](VERIFY.md#def-markedfacets-challenge-classof), [`MarkedFacets.Challenge.IsCombIso`](VERIFY.md#def-markedfacets-challenge-iscombiso).
+**Definitions of the project:** [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.SpanForest`](VERIFY.md#def-pt4-gconv-spanforest), [`PT4.GConv.graph`](VERIFY.md#def-pt4-gconv-graph), [`PT4.GConv.Pos`](VERIFY.md#def-pt4-gconv-pos), [`MarkedFacets.Remarks.Scaled`](#def-markedfacets-remarks-scaled), [`MarkedFacets.Remarks.OneOn`](#def-markedfacets-remarks-oneon), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.GConv.NF`](VERIFY.md#def-pt4-gconv-nf), [`PT4.GConv.IsSlack`](VERIFY.md#def-pt4-gconv-isslack), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Reg`](VERIFY.md#def-pt4-g-reg), [`PT4.G.coord`](VERIFY.md#def-pt4-g-coord), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PT4.G.Basic`](#def-pt4-g-basic), [`PT4.GConv.Expo`](#def-pt4-gconv-expo), [`PT4.GConv.nrm`](#def-pt4-gconv-nrm), [`PT4.GConv.IsChart`](#def-pt4-gconv-ischart), [`PT4.GConv.ch`](#def-pt4-gconv-ch), [`PT4.G.Over`](#def-pt4-g-over), [`PT4.G.Homeo`](#def-pt4-g-homeo), [`PT4.G.Biregular`](VERIFY.md#def-pt4-g-biregular), [`MarkedFacets.Challenge.IsPolytope`](VERIFY.md#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.ShapeSpace`](VERIFY.md#def-markedfacets-challenge-shapespace), [`MarkedFacets.Challenge.instTopologicalSpaceShapeSpace`](VERIFY.md#def-markedfacets-challenge-insttopologicalspaceshapespace), [`MarkedFacets.Challenge.IsBiregular`](VERIFY.md#def-markedfacets-challenge-isbiregular), [`MarkedFacets.Challenge.Realization`](VERIFY.md#def-markedfacets-challenge-realization), [`MarkedFacets.Challenge.classOf`](VERIFY.md#def-markedfacets-challenge-classof), [`MarkedFacets.Challenge.IsCombIso`](VERIFY.md#def-markedfacets-challenge-iscombiso).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -12465,7 +12488,7 @@ theorem MarkedFacets.Remarks.crossRatio_invariant {D : ℕ} {H H' : Fin D → PT
   - `∀ (s : Fin D) (y : PT4.Dm.EV (D + 2)), H' s ⬝ᵥ g y = l s * H s ⬝ᵥ y` (named `hH`)
   - `∀ (i : Fin 4) (y : PT4.Dm.EV (D + 2)), e' i ⬝ᵥ g y = c i * e i ⬝ᵥ y` (named `he`)
 
-**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.Faces`](#def-plm3-faces), [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PLM3.Gluing`](#def-plm3-gluing), [`PT4.Dm.Prm.em`](#def-pt4-dm-prm-em), [`PLM3.JAt`](#def-plm3-jat), [`PT4.Pa.Tb`](#def-pt4-pa-tb), [`PT4.Fdm.rrR`](#def-pt4-fdm-rrr), [`PT4.Fdm.zfR`](#def-pt4-fdm-zfr), [`PT4.Du.Eqv`](#def-pt4-du-eqv), [`PT4.Dm.XV`](#def-pt4-dm-xv), [`MarkedFacets.Remarks.crossRatio`](#def-markedfacets-remarks-crossratio), [`PLM3.eta`](#def-plm3-eta), [`PLM3.EdgeForms`](#def-plm3-edgeforms), [`PLM3.cut`](#def-plm3-cut).
+**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.Faces`](#def-plm3-faces), [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PLM3.Gluing`](#def-plm3-gluing), [`PT4.Dm.Prm.em`](#def-pt4-dm-prm-em), [`PLM3.JAt`](#def-plm3-jat), [`PT4.Pa.Tb`](#def-pt4-pa-tb), [`PT4.Fdm.rrR`](#def-pt4-fdm-rrr), [`PT4.Fdm.zfR`](#def-pt4-fdm-zfr), [`PT4.Du.Eqv`](#def-pt4-du-eqv), [`PT4.Dm.XV`](#def-pt4-dm-xv), [`MarkedFacets.Remarks.crossRatio`](#def-markedfacets-remarks-crossratio), [`PLM3.eta`](#def-plm3-eta), [`PLM3.EdgeForms`](#def-plm3-edgeforms), [`PLM3.cut`](#def-plm3-cut).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -12722,7 +12745,7 @@ theorem MarkedFacets.Remarks.prisms_are_a_carrier {σ : Type} [Fintype σ] {E0 H
   - `∀ (g : PLM3.Facets (F y0)), PT4.Fdm.RegF E0 H0 fun (y : ↑(PT4.Ari.Basic E0 H0)) ↦ n y g` (named `nr`)
   - `∀ (y : ↑(PT4.Ari.Basic E0 H0)) (g : PLM3.Facets (F y0)) (i : O), 0 ≤ (n y g) (1, F y i) ∧ ((n y g) (1, F y i) = 0 ↔ i ∈ ↑g)` (named `hn`)
 
-**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.Small`](#def-plm3-small), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.PrismAt`](#def-plm3-prismat), [`PaperM.Car.Carrier`](#def-paperm-car-carrier), [`MarkedFacets.Remarks.prismPoints`](#def-markedfacets-remarks-prismpoints).
+**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PLM3.Facets`](#def-plm3-facets), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh), [`PT4.Fdm.RegF`](#def-pt4-fdm-regf), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PLM3.Small`](#def-plm3-small), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.PrismAt`](#def-plm3-prismat), [`PaperM.Car.Carrier`](#def-paperm-car-carrier), [`MarkedFacets.Remarks.prismPoints`](#def-markedfacets-remarks-prismpoints).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -12765,7 +12788,7 @@ theorem MarkedFacets.Remarks.one_facet_top {s : Type} {E H : Finset (MvPolynomia
   - `∀ (y : ↑(PT4.Ari.Basic E H)), PT4Fin.IsFacet (X y) V0` (named `h0`)
   - `∀ (y : ↑(PT4.Ari.Basic E H)), ∀ v ∈ V0, Nat.card { F : Set W // PT4Fin.IsFacet (X y) F ∧ v ∈ F } = D + 1` (named `p1`)
 
-**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`MarkedFacets.Remarks.IsRidge`](#def-markedfacets-remarks-isridge), [`PaperM.Car.Eg`](#def-paperm-car-eg).
+**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`MarkedFacets.Remarks.IsRidge`](#def-markedfacets-remarks-isridge), [`PaperM.Car.Eg`](#def-paperm-car-eg).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -13440,7 +13463,7 @@ theorem MarkedFacets.Remarks.null_homotopic_changes_continuous {S : Type} [Topol
   - `Nonempty S` (instance)
   - `PT4.Jf.NullG {g : ↑unitInterval × S → ℝ | Continuous g} A` (named `N`)
 
-**Definitions of the project:** [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PaperM.Body`](#def-paperm-body), [`MarkedFacets.Remarks.Cont`](#def-markedfacets-remarks-cont), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PaperM.Rel`](#def-paperm-rel), [`PT4.Jf.M3`](#def-pt4-jf-m3), [`PaperM.IsSlab`](#def-paperm-isslab), [`PaperM.IsUnion`](#def-paperm-isunion), [`PaperM.tet`](#def-paperm-tet), [`PaperM.cube`](#def-paperm-cube), [`PT4.Jf.NullG`](#def-pt4-jf-nullg).
+**Definitions of the project:** [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PaperM.Body`](#def-paperm-body), [`MarkedFacets.Remarks.Cont`](#def-markedfacets-remarks-cont), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PaperM.Rel`](#def-paperm-rel), [`PT4.Jf.M3`](#def-pt4-jf-m3), [`PaperM.IsSlab`](#def-paperm-isslab), [`PaperM.IsUnion`](#def-paperm-isunion), [`PaperM.tet`](#def-paperm-tet), [`PaperM.cube`](#def-paperm-cube), [`PT4.Jf.NullG`](#def-pt4-jf-nullg).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -16005,7 +16028,7 @@ theorem MarkedFacets.Marked.function_rings {d n : ℕ} (hd : 4 ≤ d) (I : Ideal
   - `4 ≤ d` (named `hd`)
   - `(MarkedFacets.Marked.realZeros I).Nonempty` (named `ne`)
 
-**Definitions of the project:** [`MarkedFacets.Marked.realZeros`](#def-markedfacets-marked-realzeros), [`MarkedFacets.Challenge.ShapeSpace`](VERIFY.md#def-markedfacets-challenge-shapespace), [`MarkedFacets.Challenge.instTopologicalSpaceShapeSpace`](VERIFY.md#def-markedfacets-challenge-insttopologicalspaceshapespace), [`MarkedFacets.Challenge.IsPolytope`](VERIFY.md#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsBiregular`](VERIFY.md#def-markedfacets-challenge-isbiregular), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.SpanForest`](VERIFY.md#def-pt4-gconv-spanforest), [`PT4.GConv.graph`](VERIFY.md#def-pt4-gconv-graph), [`MarkedFacets.Marked.functionRing`](#def-markedfacets-marked-functionring), [`PT4.GConv.NF`](VERIFY.md#def-pt4-gconv-nf), [`MarkedFacets.Challenge.Realization`](VERIFY.md#def-markedfacets-challenge-realization), [`PT4.GConv.IsSlack`](#def-pt4-gconv-isslack), [`MarkedFacets.Challenge.IsCombIso`](VERIFY.md#def-markedfacets-challenge-iscombiso), [`MarkedFacets.Challenge.classOf`](VERIFY.md#def-markedfacets-challenge-classof).
+**Definitions of the project:** [`MarkedFacets.Marked.realZeros`](#def-markedfacets-marked-realzeros), [`MarkedFacets.Challenge.ShapeSpace`](VERIFY.md#def-markedfacets-challenge-shapespace), [`MarkedFacets.Challenge.instTopologicalSpaceShapeSpace`](VERIFY.md#def-markedfacets-challenge-insttopologicalspaceshapespace), [`MarkedFacets.Challenge.IsPolytope`](VERIFY.md#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsBiregular`](VERIFY.md#def-markedfacets-challenge-isbiregular), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.SpanForest`](VERIFY.md#def-pt4-gconv-spanforest), [`PT4.GConv.graph`](VERIFY.md#def-pt4-gconv-graph), [`MarkedFacets.Marked.functionRing`](#def-markedfacets-marked-functionring), [`PT4.GConv.NF`](VERIFY.md#def-pt4-gconv-nf), [`MarkedFacets.Challenge.Realization`](VERIFY.md#def-markedfacets-challenge-realization), [`PT4.GConv.IsSlack`](VERIFY.md#def-pt4-gconv-isslack), [`MarkedFacets.Challenge.IsCombIso`](VERIFY.md#def-markedfacets-challenge-iscombiso), [`MarkedFacets.Challenge.classOf`](VERIFY.md#def-markedfacets-challenge-classof).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -18064,9 +18087,76 @@ def MarkedFacets.Remarks.SteinitzOpenBall : Prop :=
 
 **Informal statement** (printed text):
 
-> For example, let $I=(y^m)$ in $\mathbb Q[y]$, $m\ge1$. The only real zero is $0$, and a polynomial that is not $0$ there is already a unit modulo $y^m$. So for each $d\ge4$ there is a projectively unique $d$-polytope $P$ with $A_P\cong\mathbb Q[y]/(y^m)$: the equations of $P$ have exactly one real solution whose entries are positive outside the prescribed zeros, and it has the multiplicity $m$. This polytope has a realization with rational coordinates, because $\mathcal M(P)$ is one point that corresponds to the rational point $0$.
+> For example, let $I=(y^m)$ in $\mathbb Q[y]$, $m\ge1$. The only real zero is $0$, and a polynomial that is not $0$ there is already a unit modulo $y^m$. So for each $d\ge4$ there is a projectively unique $d$-polytope $P$ with $A_P\cong\mathbb Q[y]/(y^m)$: the equations of $P$ have exactly one real solution whose entries are positive outside the prescribed zeros, and it has the multiplicity $m$. This polytope has a realization with rational coordinates, because $\mathcal M(P)$ is one point that corresponds to the rational point $0$. For $m\ge2$ the element $y$ of $\mathbb Q[y]/(y^m)$ is nilpotent and not $0$. If the slack ideal of $P$ were radical, $A_P$ would have no such element. Indeed, scaling the rows and the columns makes the entries on the spanning forest equal to $1$. So the polynomial ring modulo the slack ideal, with the entries off the prescribed zeros inverted, is a ring of Laurent polynomials in the entries on the forest. The coefficients form the ring of the normalized matrices with the same entries inverted, and $A_P$ is a localization of this ring. Hence the slack ideal is not radical.
 
-**Status:** proved for d = 4 only.
+**Status:** proved in part.
+
+**Lean theorem** `PT4.SlackRing.example_pow` (file `Library/SlackRing/EveryDimension.lean`):
+
+```lean
+theorem PT4.SlackRing.example_pow {d : ℕ} (hd : 4 ≤ d) (m : ℕ) (hm : 1 ≤ m) (N : ℕ) :
+  ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ),
+    N < Fintype.card V ∧
+      PU6.IsPolytope v ∧
+        PU6.ProjectivelyUnique v ∧
+          (∀ (i : V) (k : Fin d), ∃ (q : ℚ), v i k = ↑q) ∧
+            ∀ (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)),
+              PT4.GConv.SpanForest T (PT4.GConv.graph v) →
+                (∃! M : V × PT4.GConv.Fac v → ℝ, M ∈ PT4.GConv.NF v T) ∧
+                  Nonempty (PT4.SlackRing.AP v T ≃ₐ[ℚ] Polynomial ℚ ⧸ Ideal.span {Polynomial.X ^ m}) ∧
+                    Nonempty (PT4.SlackRing.AP v T ≃ₐ[ℚ] PT4.SlackRing.BI (Ideal.span {MvPolynomial.X 0 ^ m}))
+```
+
+```text
+'PT4.SlackRing.example_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `1 ≤ m` (named `hm`)
+
+**Lean theorem** `PT4.SlackRing.example_not_radical` (file `Library/SlackRing/SlackIdealNotRadical.lean`):
+
+```lean
+theorem PT4.SlackRing.example_not_radical {d : ℕ} (hd : 4 ≤ d) (m : ℕ) (hm : 2 ≤ m) (N : ℕ) :
+  ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ),
+    N < Fintype.card V ∧
+      PU6.IsPolytope v ∧
+        PU6.ProjectivelyUnique v ∧
+          (∀ (i : V) (k : Fin d), ∃ (q : ℚ), v i k = ↑q) ∧
+            (∀ (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)),
+                PT4.GConv.SpanForest T (PT4.GConv.graph v) →
+                  Nonempty (PT4.SlackRing.AP v T ≃ₐ[ℚ] Polynomial ℚ ⧸ Ideal.span {Polynomial.X ^ m})) ∧
+              ∀ (K : Type) [inst : Field K] [CharZero K], ¬(PT4.SlackRing.slackIdeal K v).IsRadical
+```
+
+```text
+'PT4.SlackRing.example_not_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `2 ≤ m` (named `hm`)
+
+**Lean theorem** `PT4.SlackRing.radical_reduced` (file `Library/SlackRing/SlackIdealNotRadical.lean`):
+
+```lean
+theorem PT4.SlackRing.radical_reduced {V : Type} {d : ℕ} {v : V → Fin d → ℝ} [Finite V]
+  {T : SimpleGraph (V ⊕ PT4.GConv.Fac v)} (hT : PT4.GConv.SpanForest T (PT4.GConv.graph v))
+  (h : (PT4.SlackRing.slackIdeal ℚ v).IsRadical) : IsReduced (PT4.SlackRing.AP v T)
+```
+
+```text
+'PT4.SlackRing.radical_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Finite V` (instance)
+  - `PT4.GConv.SpanForest T (PT4.GConv.graph v)` (named `hT`)
+  - `(PT4.SlackRing.slackIdeal ℚ v).IsRadical` (named `h`)
 
 **Lean theorem** `PT4.SlackRing.truncated_ring` (file `Library/SlackRing/TruncatedRing.lean`):
 
@@ -18127,15 +18217,51 @@ theorem PT4.SlackRing.bi_pow (m : ℕ) (hm : 1 ≤ m) :
 - Conditions of the statement itself:
   - `1 ≤ m` (named `hm`)
 
-**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.SpanForest`](VERIFY.md#def-pt4-gconv-spanforest), [`PT4.GConv.graph`](VERIFY.md#def-pt4-gconv-graph), [`PT4.SlackRing.AP`](VERIFY.md#def-pt4-slackring-ap), [`PT4.SlackRing.CP`](VERIFY.md#def-pt4-slackring-cp), [`PT4.SlackRing.slackEqs`](VERIFY.md#def-pt4-slackring-slackeqs), [`PT4.SlackRing.NoZero`](VERIFY.md#def-pt4-slackring-nozero), [`PT4.SlackRing.MP`](VERIFY.md#def-pt4-slackring-mp), [`PT4.SlackRing.BI`](VERIFY.md#def-pt4-slackring-bi).
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.SpanForest`](VERIFY.md#def-pt4-gconv-spanforest), [`PT4.GConv.graph`](VERIFY.md#def-pt4-gconv-graph), [`PT4.GConv.NF`](VERIFY.md#def-pt4-gconv-nf), [`PT4.SlackRing.AP`](VERIFY.md#def-pt4-slackring-ap), [`PT4.SlackRing.CP`](VERIFY.md#def-pt4-slackring-cp), [`PT4.SlackRing.slackEqs`](VERIFY.md#def-pt4-slackring-slackeqs), [`PT4.SlackRing.NoZero`](VERIFY.md#def-pt4-slackring-nozero), [`PT4.SlackRing.MP`](VERIFY.md#def-pt4-slackring-mp), [`PT4.SlackRing.BI`](VERIFY.md#def-pt4-slackring-bi), [`PT4.SlackRing.Off`](#def-pt4-slackring-off), [`PT4.SlackRing.slackIdeal`](#def-pt4-slackring-slackideal).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
+- `example_pow` has, for each `d ≥ 4` and `m ≥ 1`, the projectively unique `d`-polytope with rational vertices, exactly one normalized slack matrix, `A_P ≅ ℚ[X]/(X^m)` and `A_P ≅ B_I`, for each spanning forest, and with more than `N` vertices.
+- `example_not_radical` has, for each `d ≥ 4` and `m ≥ 2`, such a polytope whose slack ideal is not radical, over each field of characteristic 0; the print has the coefficients `ℚ`. `slackIdeal K v` is the ideal of the minors of size `d + 2` of the matrix with a variable at each place off the incidences, saturated by the product of the variables. `radical_reduced` is the sentence "If the slack ideal of `P` were radical, `A_P` would have no such element", for each list of points.
+- **Not stated:** that the inverted ring is a ring of Laurent polynomials over the ring of the normalized matrices, and that `A_P` is a localization of the latter. The formal proof uses maps between the two rings in their place.
 - `truncated_ring` has the projectively unique 4-polytope with rational vertices and `A_P ≅ ℚ[X]/(X^m)`, for each `m ≥ 1`, each spanning forest, and with more than `N` vertices. `question_pow` is the same with `B_I` for `I = (t^m)`, and `bi_pow` says that this `B_I` is `ℚ[X]/(X^m)`.
-- For `d > 4` there is no formal statement, as for Theorem J.
-- The paper deduces the example from Theorem J. The formal proof is a separate one, and it takes the polytope from the first paper of the series.
+- The paper deduces the example from Theorem J. The formal proof for `d = 4` is a separate one, and it takes the polytope from the first paper of the series. Larger `d` follow by pyramids, as in the paper.
 - The words "multiplicity `m`" are the sentence on the ring, so they have no statement of their own.
-- Reader: a separate AI reader compared these theorems with a description in words, not with the printed example: SAME.
+- Reader: a separate AI reader read `example_pow` and `example_not_radical` without the proofs and compared them with the printed example. `example_pow`: FAITHFUL. `example_not_radical`: FAITHFUL on a smaller scope, that is, for the conclusion that the slack ideal is not radical; the sentences on the structure of the ring are outside this scope. That reader did not see `radical_reduced`, so this theorem has no reader verdict.
+- Reader of `truncated_ring`, `question_pow` and `bi_pow`: a separate AI reader compared these theorems with a description in words, not with the printed example: SAME.
+
+### text of Appendix A.10 (larger dimensions: the ring of a pyramid)
+
+**Informal statement** (printed text):
+
+> Let $P$ be a $d$-polytope and let $P'$ be the pyramid over $P$ with the apex $o$. We show that $A_{P'}$ is isomorphic to $A_P$; then $d-4$ pyramids over the $4$-polytope above prove the theorem for each $d\ge4$. The facets of $P'$ are the base $g_0=P$ and the pyramids over the facets of $P$. The apex $o$ is on all facets but $g_0$, and the other vertices are all on $g_0$. So in the graph of the pairs $ag$ with $a\notin g$ the edge $og_0$ is a component, and the rest of this graph is the graph of $P$. Hence a spanning forest for $P'$ consists of this edge and a spanning forest for $P$. The matrix of the unknowns for $P'$ is the matrix for $P$ with one more row and one more column, which are $0$ except for the entry $1$ at their common place. A minor of size $d+3$ of the larger matrix that contains the new row and the new column is, up to the sign, a minor of size $d+2$ of the smaller one, and each minor of size $d+2$ arises in this way. A minor that contains only one of the two is $0$. A minor of size $d+3$ that contains none of them is a combination of minors of size $d+2$ of the smaller matrix. So the two ideals are the same, and so are the sets of normalized matrices. Therefore $A_{P'}=A_P$ and $\mathcal M(P')=\mathcal M(P)$. The number of the vertices grows by $1$.
+
+**Status:** proved.
+
+**Lean theorem** `PT4.SlackRing.ap_pyr` (file `Library/SlackRing/PyramidRing.lean`):
+
+```lean
+theorem PT4.SlackRing.ap_pyr {V : Type} {d : ℕ} {v : V → Fin d → ℝ} {T : SimpleGraph (Option V ⊕ PT4.GConv.Fac (PT4.G.pyr v))}
+  (hT : PT4.GConv.SpanForest T (PT4.GConv.graph (PT4.G.pyr v))) :
+  ∃ (φ : PT4.SlackRing.AP (PT4.G.pyr v) T ≃ₐ[ℚ] PT4.SlackRing.AP v (PT4.SlackRing.dF T)), PT4.SlackRing.PtIso φ
+```
+
+```text
+'PT4.SlackRing.ap_pyr' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `PT4.GConv.SpanForest T (PT4.GConv.graph (PT4.G.pyr v))` (named `hT`)
+
+**Definitions of the project:** [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.G.pyr`](#def-pt4-g-pyr), [`PT4.GConv.SpanForest`](VERIFY.md#def-pt4-gconv-spanforest), [`PT4.GConv.graph`](VERIFY.md#def-pt4-gconv-graph), [`PT4.SlackRing.AP`](VERIFY.md#def-pt4-slackring-ap), [`PT4.SlackRing.dF`](#def-pt4-slackring-df), [`PT4.SlackRing.CP`](VERIFY.md#def-pt4-slackring-cp), [`PT4.SlackRing.slackEqs`](VERIFY.md#def-pt4-slackring-slackeqs), [`PT4.SlackRing.NoZero`](VERIFY.md#def-pt4-slackring-nozero), [`PT4.SlackRing.MP`](VERIFY.md#def-pt4-slackring-mp), [`PT4.SlackRing.PtIso`](#def-pt4-slackring-ptiso).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- `pyr v` is the pyramid over the list `v` of points, and `dF T` is the restriction of the spanning forest `T` of the pyramid to the base. `PtIso φ` says that the isomorphism `φ` takes the points of the one ring to the points of the other, in both directions; this is `M(P') = M(P)`. `dF_span` in the same file says that `dF T` is a spanning forest of the base.
+- The print has the two ideals of minors equal. The formal proof compares the solutions of the two systems of equations over each `ℚ`-algebra, which gives the same isomorphism.
+- Nothing is assumed on the list `v`, so Lean says more than the print. "The number of the vertices grows by 1" is a step inside the proof of `theorem_J`.
+- No separate reader compared this theorem with the print.
 
 ### text of Appendix A.10 (the fact (L), and the identity (A.14))
 
@@ -18220,10 +18346,23 @@ theorem PT4.SlackRing.cyc3.{u_1} {R : Type u_1} [CommRing R] {X : Set (R →+* �
 
 - `RealPointed R X` is the notion of a ring with points, for any commutative ring and any homomorphisms of rings to `ℝ`. The vectors `a_j` are the columns of `E`, and the forms `ψ_i` are the rows of `Φ`. `ker_inj` says that the vectors are independent over `R`, and `ker_eq` that they span the common kernel.
 - `cyc3` has the three equations (A.14) for the pairs (1,2), (2,3) and (3,1), with `e_l` for `δ_l`, and the conclusion that all three elements are 0.
-- The formal proof of Theorem J for `d = 4` does not use these three theorems; it takes the local route. The other steps of Section A.10, (R1) and (R2), have no Lean statement in the printed form.
+- The formal proof of Theorem J does not use these three theorems; for `d = 4` it takes the local route. The other steps of Section A.10, (R1) and (R2), have no Lean statement in the printed form.
 - Reader: a separate AI reader compared these theorems with a description in words, not with the printed text: SAME.
 
 ## The further definitions
+
+### File `Library/AllDims/Base.lean`
+
+<a id="def-pt4-g-pyr"></a>
+**`PT4.G.pyr`** (line 72). THE PYRAMID over v: the names V and one more name `none`; the old points in the hyperplane x_last = 0, the apex (0, .., 0, 1).
+
+```lean
+def PT4.G.pyr : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Option V → Fin (d + 1) → ℝ :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (x : Option V) ↦
+  match (motive := Option V → Fin (d + 1) → ℝ) x with
+  | none => Fin.snoc 0 1
+  | some i => Fin.snoc (v i) 0
+```
 
 ### File `Library/BasicSys/Defs.lean`
 
@@ -18650,26 +18789,6 @@ PT4.Ca.Cl.any : PT4.Ca.Cl
 
 ### File `Library/DimSix/Main.lean`
 
-<a id="def-pu6-iscombiso"></a>
-**`PU6.IsCombIso`** (line 62). The bijection `σ` of the vertices is an isomorphism of the face lattices: it carries faces to faces, in both directions.
-
-```lean
-def PU6.IsCombIso : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop :=
-fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) ↦
-  ∀ (Z : Set ι), PU6.IsFace v Z ↔ PU6.IsFace w (⇑σ '' Z)
-```
-
-Uses: [`PU6.IsFace`](VERIFY.md#def-pu6-isface).
-
-<a id="def-pu6-isprojiso"></a>
-**`PU6.IsProjIso`** (line 70). A projective transformation carries each vertex `v i` to the vertex `w (σ i)`: an invertible linear map of `ℝ × ℝ^d` carries the homogenized vertex `(1, v i)` to a positive multiple of the homogenized vertex `(1, w (σ i))`, for each `i`.
-
-```lean
-def PU6.IsProjIso : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop :=
-fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) ↦
-  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : ι → ℝ), ∀ (i : ι), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
-```
-
 <a id="def-pu6-projequiv"></a>
 **`PU6.ProjEquiv`** (line 76). Projective equivalence: some bijection of the vertices is induced by a projective map.
 
@@ -18678,7 +18797,7 @@ def PU6.ProjEquiv : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → 
 fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) ↦ ∃ (σ : ι ≃ κ), PU6.IsProjIso v w σ
 ```
 
-Uses: [`PU6.IsProjIso`](#def-pu6-isprojiso).
+Uses: [`PU6.IsProjIso`](VERIFY.md#def-pu6-isprojiso).
 
 <a id="def-pu6-projectivelyunique"></a>
 **`PU6.ProjectivelyUnique`** (line 80). A polytope is projectively unique when the projective transformations act transitively on its realizations with labelled vertices: for each polytope `w` and each isomorphism `σ` of the face lattices, a projective transformation carries `v i` to `w (σ i)` for all `i`.
@@ -18690,7 +18809,7 @@ fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) ↦
     PU6.IsPolytope w → ∀ (σ : ι ≃ κ), PU6.IsCombIso v w σ → PU6.IsProjIso v w σ
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PU6.IsProjIso`](VERIFY.md#def-pu6-isprojiso), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pu6-hpoly"></a>
 **`PU6.HPoly`** (line 103). Homogeneous polytopes: the vectors span, lie in an open half-space, and each of them is an exposed ray.
@@ -18735,7 +18854,7 @@ fun {j d : ℕ} {ν I V : Type} {S : Set (ν → ℝ)} {g : I → Fin j → ℝ}
       ∀ (w : PT4.G.Real v), PT4.G.FaceAs (↑(F (Th (PT4.G.cl w)))) (↑w) e
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Over`](#def-pt4-g-over), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](VERIFY.md#def-pt4-g-biregular), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PT4.G.Over`](#def-pt4-g-over), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-hd-faceoccurs"></a>
 **`PT4.Hd.FaceOccurs`** (line 50). (i) EVERY regular map from a non-empty basic set to the shapes of g is the restriction map of a d-polytope with more than N vertices to one marked face.
@@ -18754,7 +18873,7 @@ fun (j d : ℕ) ↦
                   N < Fintype.card V ∧ PU6.IsPolytope v ∧ PT4.Hd.IsFaceMap F v e Th
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.Hd.IsFaceMap`](#def-pt4-hd-isfacemap), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.Hd.IsFaceMap`](#def-pt4-hd-isfacemap), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.Reg`](VERIFY.md#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-hd-faceonly"></a>
 **`PT4.Hd.FaceOnly`** (line 55). (ii) NOTHING ELSE occurs.
@@ -18774,7 +18893,7 @@ fun (j d : ℕ) ↦
                     PT4.Hd.IsFaceMap F v e Th
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.Hd.IsFaceMap`](#def-pt4-hd-isfacemap), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.Hd.IsFaceMap`](#def-pt4-hd-isfacemap), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.Reg`](VERIFY.md#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-hd-oneface"></a>
 **`PT4.Hd.OneFace`** (line 60). ONE MARKED FACE OF DIMENSION j IN DIMENSION d, EXACT.
@@ -18818,7 +18937,7 @@ fun {d : ℕ} {ν J : Type} {I : J → Type} {r : J → ℕ} {g : (j : J) → I 
       ∀ (w : PT4.G.Real v) (j : J), PT4.G.FaceAs (↑(F j (Th (PT4.G.cl w)))) (↑w) (e j)
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Over`](#def-pt4-g-over), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](VERIFY.md#def-pt4-g-biregular), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PT4.G.Over`](#def-pt4-g-over), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-dma-facesonly"></a>
 **`PT4.Dma.FacesOnly`** (line 49). (ii) NOTHING ELSE occurs; the marked faces can overlap.
@@ -18840,7 +18959,7 @@ fun (d : ℕ) ↦
                     PT4.Dma.IsFacesMap F v e Th
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.Dma.IsFacesMap`](#def-pt4-dma-isfacesmap), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.Dma.IsFacesMap`](#def-pt4-dma-isfacesmap), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.Reg`](VERIFY.md#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 ### File `Library/FacetAllDim/Def.lean`
 
@@ -18855,7 +18974,7 @@ fun {I : Type} {d : ℕ} (G : I → Fin d → ℝ) ↦
       PU6.IsPolytope G' ∧ PU6.IsProjIso G G' (Equiv.refl I) ∧ ∀ (i : I) (a : Fin d), IsAlgebraic ℚ (G' i a)
 ```
 
-Uses: [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PU6.IsProjIso`](VERIFY.md#def-pu6-isprojiso), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-dim-theorema"></a>
 **`PT4.Dim.TheoremA`** (line 53). THEOREM A for the dimension d (a statement).
@@ -18870,7 +18989,7 @@ fun (d : ℕ) ↦
           PU6.ProjectivelyUnique v ∧ PT4Fin.IsFacet v (Set.range e) ∧ ∀ (c : PT4.G.Cls v), PT4.G.Restr v e c G
 ```
 
-Uses: [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.Dim.AlgPoly`](#def-pt4-dim-algpoly), [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Restr`](#def-pt4-g-restr), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.Dim.AlgPoly`](#def-pt4-dim-algpoly), [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.Restr`](#def-pt4-g-restr), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-dim-theoremadim"></a>
 **`PT4.Dim.TheoremADim`** (line 59). THEOREM A (a statement): all dimensions d ≥ 4.
@@ -19475,7 +19594,7 @@ fun {D : ℕ} (Df : Module.Dual ℝ (PT4Fin.Eh D)) (a : ℝ) ↦
   PT4.Dm.Prm.em (Df (1, 0), fun (k : Fin D) ↦ Df (0, Pi.single k 1)) a
 ```
 
-Uses: [`PT4.Dm.Prm.em`](#def-pt4-dm-prm-em), [`PT4Fin.Eh`](#def-pt4fin-eh).
+Uses: [`PT4.Dm.Prm.em`](#def-pt4-dm-prm-em), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh).
 
 ### File `Library/FacetEveryType/Alg.lean`
 
@@ -19609,7 +19728,7 @@ fun {σ : Type} {D : ℕ} (E0 H0 : Finset (MvPolynomial σ ℚ)) (f : ↑(PT4.Ar
         PT4.Fp.Reg E0 H0 fun (y : ↑(PT4.Ari.Basic E0 H0)) ↦ (f y) (w y)
 ```
 
-Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4Fin.Eh`](#def-pt4fin-eh).
+Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh).
 
 ### File `Library/FacetFamilyDim/Geo.lean`
 
@@ -20033,7 +20152,7 @@ fun {J : Type} {V : J → Type} {U : Type} (g : (j : J) → V j → PT4.Dm.EV 5)
     ∀ (j : J) (v : V j), 0 < k j v ∧ T (PT4Fin.hom w (e j v)) = k j v • g j v
 ```
 
-Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4Fin.Eh`](#def-pt4fin-eh).
+Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh).
 
 <a id="def-pt4-mf-posm"></a>
 **`PT4.Mf.PosM`** (line 51). The position of the hyperplanes.
@@ -20083,7 +20202,7 @@ fun {J : Type} {V : J → Type} {s : Type} (E H : Finset (MvPolynomial s ℚ)) (
                             ∀ (w : PT4.G.Real (Q y0)), PT4.Mf.JointM (g (Θ (PT4.G.cl w))) (↑w) e
 ```
 
-Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.G.Real`](#def-pt4-g-real), [`PU6.IsFace`](VERIFY.md#def-pu6-isface), [`PT4.Mf.JointM`](#def-pt4-mf-jointm), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.Jc.IsModel`](#def-pt4-jc-ismodel), [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PU6.IsFace`](VERIFY.md#def-pu6-isface), [`PT4.Mf.JointM`](#def-pt4-mf-jointm), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](VERIFY.md#def-pt4-g-biregular), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PT4.Jc.IsModel`](#def-pt4-jc-ismodel), [`PU6.IsProjIso`](VERIFY.md#def-pu6-isprojiso), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-mf-sgm"></a>
 **`PT4.Mf.sgm`** (line 68). sigma, the sum of the forms.
@@ -20204,14 +20323,6 @@ Uses: [`PT4.Mf.NFrM`](#def-pt4-mf-nfrm), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 ### File `Library/FinitelyManyFacets/Main.lean`
 
-<a id="def-pt4fin-eh"></a>
-**`PT4Fin.Eh`** (line 85). The space `ℝ × ℝ^d`, in which the point `x` of `ℝ^d` is the vector `(1, x)`.
-
-```lean
-@[reducible] def PT4Fin.Eh : ℕ → Type :=
-fun (d : ℕ) ↦ ℝ × (Fin d → ℝ)
-```
-
 <a id="def-pt4fin-hom"></a>
 **`PT4Fin.hom`** (line 414). The homogenized vertices.
 
@@ -20220,7 +20331,7 @@ fun (d : ℕ) ↦ ℝ × (Fin d → ℝ)
 fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (i : ι) ↦ (1, v i)
 ```
 
-Uses: [`PT4Fin.Eh`](#def-pt4fin-eh).
+Uses: [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh).
 
 ### File `Library/LargeLayout/Hosts.lean`
 
@@ -20712,7 +20823,7 @@ fun (d k : ℕ) (K : Fin k → Subfield ℝ) (J : Type) (I : J → Type) (r : J 
                   ∀ (i : Fin k) (j : J) (w : PT4.G.Real v), PT4.G.cl w = c i → PT4.G.FaceAs (F i j) (↑w) (e j)
 ```
 
-Uses: [`PT4.G.NoSym`](#def-pt4-g-nosym), [`PT4.G.Apart`](#def-pt4-g-apart), [`PT4.G.Cls0`](#def-pt4-g-cls0), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Over`](#def-pt4-g-over), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PT4.G.NoSym`](#def-pt4-g-nosym), [`PT4.G.Apart`](#def-pt4-g-apart), [`PT4.G.Cls0`](#def-pt4-g-cls0), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PT4.G.Over`](#def-pt4-g-over), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-cor-fieldstheorem"></a>
 **`PT4.Cor.FieldsTheorem`** (line 57). COROLLARY C, first part.
@@ -20735,7 +20846,7 @@ def PT4.Cor.FieldsTheorem : Prop :=
                           (∀ (x : I j) (a : Fin (r j)), G x a ∈ K i) ∧ PU6.IsProjIso (F i j) G (Equiv.refl (I j)))
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Cor.FieldsPrescribed`](#def-pt4-cor-fieldsprescribed), [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.Cor.FieldsPrescribed`](#def-pt4-cor-fieldsprescribed), [`PU6.IsProjIso`](VERIFY.md#def-pu6-isprojiso), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-cor-leastfields"></a>
 **`PT4.Cor.LeastFields`** (line 63). COROLLARY C, second part: finitely many classes have least fields of finite degree.
@@ -20748,7 +20859,7 @@ def PT4.Cor.LeastFields : Prop :=
       ∀ (c : PT4.G.Cls v), ∃ (K : Subfield ℝ), FiniteDimensional ℚ ↥K ∧ ∀ (L : Subfield ℝ), PT4.G.Over c L ↔ K ≤ L
 ```
 
-Uses: [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Over`](#def-pt4-g-over), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.Over`](#def-pt4-g-over), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 ### File `Library/MarkedFacesEveryDim/Definitions.lean`
 
@@ -21792,7 +21903,7 @@ constructor:
     PaperM.Car.Carrier E H X V0
 ```
 
-Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PaperM.Car.Eg`](#def-paperm-car-eg), [`PaperM.Car.IsForm`](#def-paperm-car-isform), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PaperM.Car.Eg`](#def-paperm-car-eg), [`PaperM.Car.IsForm`](#def-paperm-car-isform), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 ### File `Library/MarkedFacetSteps/CarrierSum.lean`
 
@@ -23069,7 +23180,7 @@ fun {s J : Type} {V : J → Type} (E H : Finset (MvPolynomial s ℚ))
               PT4.G.Biregular Θ'.toEquiv ∧ ∀ (w : PT4.G.Real P), PT4.Mf.JointM (F (θ (Θ' (PT4.G.cl w)))) (↑w) e
 ```
 
-Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.Mf.JointM`](#def-pt4-mf-jointm), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.Jc.IsModel`](#def-pt4-jc-ismodel), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.Mf.JointM`](#def-pt4-mf-jointm), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](VERIFY.md#def-pt4-g-biregular), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PT4.Jc.IsModel`](#def-pt4-jc-ismodel), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pl4j-ischoice"></a>
 **`PL4J.IsChoice`** (line 104). A choice of the forms, in the class C, and of the corners.
@@ -23633,7 +23744,7 @@ fun (d : ℕ) ↦
                               ∀ (w : PT4.G.Real P) (j : Fin m), PT4.G.FaceAs (↑(F j (Θ (PT4.G.cl w)))) (↑w) (e j)
 ```
 
-Uses: [`PT4.G.Apart`](#def-pt4-g-apart), [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PT4.G.Apart`](#def-pt4-g-apart), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](VERIFY.md#def-pt4-g-biregular), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PT4.G.Reg`](VERIFY.md#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pl4f-bonly"></a>
 **`PL4F.BOnly`** (line 71). Clause (ii) of Theorem B for the dimension d; the marked faces can have common vertices.
@@ -23655,7 +23766,7 @@ fun (d : ℕ) ↦
                       ∀ (w : PT4.G.Real P) (j : Fin m), PT4.G.FaceAs (↑(F j (Θ (PT4.G.cl w)))) (↑w) (e j)
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](VERIFY.md#def-pt4-g-biregular), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PT4.G.Reg`](VERIFY.md#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pl4f-mapsi"></a>
 **`PL4F.MapsI`** (line 138). Part (i) for the dimension d.
@@ -23683,7 +23794,7 @@ fun (d : ℕ) ↦
                                 PT4.Mp.IsRes (G j) P (e j) (res j) ∧ ∀ (c : PT4.G.Cls P), (Ψ j) (res j c) = f j (Θ c)
 ```
 
-Uses: [`PT4.Mp.RegMap`](#def-pt4-mp-regmap), [`PT4.Mp.IsRes`](#def-pt4-mp-isres), [`PT4.G.Apart`](#def-pt4-g-apart), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PT4.Mp.RegMap`](#def-pt4-mp-regmap), [`PT4.Mp.IsRes`](#def-pt4-mp-isres), [`PT4.G.Apart`](#def-pt4-g-apart), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](VERIFY.md#def-pt4-g-biregular), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pl4f-mapsii"></a>
 **`PL4F.MapsII`** (line 144). Part (ii) for the dimension d.
@@ -23708,7 +23819,7 @@ fun (d : ℕ) ↦
                             PT4.G.Biregular Ψ.toEquiv ∧ ∀ (c : PT4.G.Cls P), Ψ (res c) = f (Θ c)
 ```
 
-Uses: [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.Mp.RegMap`](#def-pt4-mp-regmap), [`PT4.Mp.IsRes`](#def-pt4-mp-isres), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.Mp.RegMap`](#def-pt4-mp-regmap), [`PT4.Mp.IsRes`](#def-pt4-mp-isres), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](VERIFY.md#def-pt4-g-biregular), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 ### File `Library/MarkedFacetSteps/Motions.lean`
 
@@ -23927,7 +24038,7 @@ Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic).
 fun {O : Type} [Finite O] {D : ℕ} (f : O → Fin D → ℝ) ↦ PT4.Dm.Prm.Fcs (PT4Fin.hom f) D
 ```
 
-Uses: [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.Dm.Prm.Fcs`](#def-pt4-dm-prm-fcs).
+Uses: [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh), [`PT4.Dm.Prm.Fcs`](#def-pt4-dm-prm-fcs).
 
 <a id="def-plm3-facets"></a>
 **`PLM3.Facets`** (line 271). The facets: the faces Z with dim + 1 = rank of the vectors (1, f i), i in Z, equal to D.
@@ -23938,7 +24049,7 @@ fun {O : Type} {D : ℕ} (f : O → Fin D → ℝ) ↦
   { Z : Set O // PT4.GConv.Vf (PT4Fin.hom f) Z ∧ PT4.GConv.rk (PT4Fin.hom f) Z = D }
 ```
 
-Uses: [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4Fin.Eh`](#def-pt4fin-eh).
+Uses: [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh).
 
 <a id="def-plm3-flags"></a>
 **`PLM3.Flags`** (line 274). The complete flags c: c.1 (i+1) is the face of dimension i, i = 0, .., D-1.
@@ -23948,7 +24059,7 @@ Uses: [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), 
 fun {O : Type} {D : ℕ} (f : O → Fin D → ℝ) ↦ PT4.Dm.Prm.Flg (PT4Fin.hom f) D
 ```
 
-Uses: [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.Dm.Prm.Flg`](#def-pt4-dm-prm-flg).
+Uses: [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh), [`PT4.Dm.Prm.Flg`](#def-pt4-dm-prm-flg).
 
 <a id="def-plm3-alp"></a>
 **`PLM3.alp`** (line 277). α_τ = the sum of the facet forms n_g over the facets g that contain τ.
@@ -23964,7 +24075,7 @@ fun {O : Type} [Finite O] {D : ℕ} {f : O → Fin D → ℝ} (n : PLM3.Facets f
   ∑ g : PLM3.Facets f, if ↑τ ⊆ ↑g then n g else 0
 ```
 
-Uses: [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PLM3.Faces`](#def-plm3-faces), [`PLM3.Facets`](#def-plm3-facets).
+Uses: [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh), [`PLM3.Faces`](#def-plm3-faces), [`PLM3.Facets`](#def-plm3-facets).
 
 <a id="def-plm3-ei"></a>
 **`PLM3.ei`** (line 281). The numbers e_i = ε^(i+1) for 0 ≤ i ≤ D-2 and e_(D-1) = 0.
@@ -23991,7 +24102,7 @@ fun {O : Type} [Finite O] {D : ℕ} {f : O → Fin D → ℝ} (n : PLM3.Facets f
   | some (Sum.inr val) => PT4.Dm.Prm.nv (LinearMap.fst ℝ ℝ (Fin D → ℝ)) (-1)
 ```
 
-Uses: [`PLM3.ei`](#def-plm3-ei), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PT4.Dm.Prm.nv`](#def-pt4-dm-prm-nv), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PLM3.alp`](#def-plm3-alp), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.Dm.Prm.pht`](#def-pt4-dm-prm-pht), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PLM3.Faces`](#def-plm3-faces), [`PLM3.Facets`](#def-plm3-facets).
+Uses: [`PLM3.ei`](#def-plm3-ei), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PT4.Dm.Prm.nv`](#def-pt4-dm-prm-nv), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PLM3.alp`](#def-plm3-alp), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.Dm.Prm.pht`](#def-pt4-dm-prm-pht), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh), [`PLM3.Faces`](#def-plm3-faces), [`PLM3.Facets`](#def-plm3-facets).
 
 <a id="def-plm3-edge"></a>
 **`PLM3.Edge`** (line 296). a, b are the ends of an edge: the forms of the facets that contain both have as common zeros only the plane of a and b.
@@ -24115,7 +24226,7 @@ constructor:
     PLM3.PrismAt f f' n ε U
 ```
 
-Uses: [`PLM3.ei`](#def-plm3-ei), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PT4.Dm.Prm.Ch`](#def-pt4-dm-prm-ch), [`PT4.Dm.Prm.em`](#def-pt4-dm-prm-em), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PLM3.alp`](#def-plm3-alp), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.Dm.Pol`](#def-pt4-dm-pol), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.Faces`](#def-plm3-faces), [`PLM3.Facets`](#def-plm3-facets), [`PLM3.Edge`](#def-plm3-edge), [`PLM3.pf`](#def-plm3-pf).
+Uses: [`PLM3.ei`](#def-plm3-ei), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PT4.Dm.Prm.Ch`](#def-pt4-dm-prm-ch), [`PT4.Dm.Prm.em`](#def-pt4-dm-prm-em), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PLM3.alp`](#def-plm3-alp), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.Dm.Pol`](#def-pt4-dm-pol), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.Faces`](#def-plm3-faces), [`PLM3.Facets`](#def-plm3-facets), [`PLM3.Edge`](#def-plm3-edge), [`PLM3.pf`](#def-plm3-pf).
 
 ### File `Library/MarkedFacetSteps/SaHomotopy.lean`
 
@@ -24255,7 +24366,7 @@ fun {J : Type} {I : J → Type} {r : J → ℕ} {G : (j : J) → I j → Fin (r 
       (fun (j : J) ↦ PT4.G.cl (w j)) ∈ X ∧ ∀ (j : J) (i : I j) (a : Fin (r j)), ↑(w j) i a = z ⟨j, (i, a)⟩}
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 ### File `Library/MarkedFacetSteps/SlabBase.lean`
 
@@ -24285,7 +24396,7 @@ constructor:
     PaperM.Body F D
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.CV`](#def-pt4-jl-cv), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.CV`](#def-pt4-jl-cv), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-paperm-isslab"></a>
 **`PaperM.IsSlab`** (line 54). X IS A SLAB FROM D TO D'.
@@ -26441,7 +26552,7 @@ fun {m n : Type} {S : Set (m → ℝ)} {T : Set (n → ℝ)} (p : ↑S → ↑T)
   ∀ (k : n), PT4.G.Reg Subtype.val fun (x : { x : m → ℝ // x ∈ S }) ↦ ↑(p x) k
 ```
 
-Uses: [`PT4.G.Reg`](#def-pt4-g-reg).
+Uses: [`PT4.G.Reg`](VERIFY.md#def-pt4-g-reg).
 
 <a id="def-pt4-mp-isres"></a>
 **`PT4.Mp.IsRes`** (line 53). ρ is the restriction map to the marked face e of the type of q: in EVERY realization w of v the list e is a face that is projectively a realization G of q, and ρ carries the class of w to the class of each such G.
@@ -26455,7 +26566,7 @@ fun {I V : Type} {r d : ℕ} (q : I → Fin r → ℝ) (v : V → Fin d → ℝ)
       ∀ (G : PT4.G.Real q), PT4.G.FaceAs (↑G) (↑w) e → ρ (PT4.G.cl w) = PT4.G.cl G
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-mp-resregular"></a>
 **`PT4.Mp.ResRegular`** (line 88). (5) in every dimension, for each marked face of any dimension and ALL coordinate systems, the restriction map is regular.
@@ -26471,7 +26582,7 @@ def PT4.Mp.ResRegular : Prop :=
             ∀ (ρ : PT4.G.Cls v → PT4.G.Cls q), PT4.Mp.IsRes q v e ρ → PT4.Mp.RegMap fun (x : ↑S) ↦ Ψ (ρ (Θ.symm x))
 ```
 
-Uses: [`PT4.Mp.RegMap`](#def-pt4-mp-regmap), [`PT4.Mp.IsRes`](#def-pt4-mp-isres), [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](#def-pt4-g-biregular), [`PT4.G.Cls`](#def-pt4-g-cls), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PT4.Mp.RegMap`](#def-pt4-mp-regmap), [`PT4.Mp.IsRes`](#def-pt4-mp-isres), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](VERIFY.md#def-pt4-g-biregular), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 ### File `Library/Restrict/Core.lean`
 
@@ -26522,7 +26633,7 @@ fun {V : Type} [Finite V] {d r : ℕ} {v : V → Fin d → ℝ} (z : Fin r → P
   LinearMap.prod (∑ Z : PT4.GConv.Fac v, PT4.GConv.fr M Z) (LinearMap.pi fun (k : Fin r) ↦ PT4.GConv.fr M (z k))
 ```
 
-Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.R`](#def-pt4-gconv-r), [`PT4.GConv.instFintypeFacOfFinite`](VERIFY.md#def-pt4-gconv-instfintypefacoffinite), [`PT4.GConv.fr`](#def-pt4-gconv-fr), [`PT4Fin.Eh`](#def-pt4fin-eh).
+Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.R`](#def-pt4-gconv-r), [`PT4.GConv.instFintypeFacOfFinite`](VERIFY.md#def-pt4-gconv-instfintypefacoffinite), [`PT4.GConv.fr`](#def-pt4-gconv-fr), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh).
 
 <a id="def-pt4-gconv-ischart"></a>
 **`PT4.GConv.IsChart`** (line 73). The columns z are a chart of the face K in every matrix of the pattern.
@@ -26537,7 +26648,7 @@ fun {V : Type} [Finite V] {d r : ℕ} (v : V → Fin d → ℝ) (K : Set V) (z :
         ∀ y ∈ Submodule.span ℝ (PT4.GConv.xr M '' K), (PT4.GConv.ps z M) y = 0 → y = 0
 ```
 
-Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.R`](#def-pt4-gconv-r), [`PT4.GConv.Pos`](VERIFY.md#def-pt4-gconv-pos), [`PT4Fin.Eh`](#def-pt4fin-eh), [`PT4.GConv.xr`](#def-pt4-gconv-xr), [`PT4.GConv.ps`](#def-pt4-gconv-ps).
+Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.R`](#def-pt4-gconv-r), [`PT4.GConv.Pos`](VERIFY.md#def-pt4-gconv-pos), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh), [`PT4.GConv.xr`](#def-pt4-gconv-xr), [`PT4.GConv.ps`](#def-pt4-gconv-ps).
 
 ### File `Library/Restrict/Slack.lean`
 
@@ -26575,19 +26686,6 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (M : V × PT4.GConv.Fac v →
 ```
 
 Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.R`](#def-pt4-gconv-r).
-
-<a id="def-pt4-gconv-isslack"></a>
-**`PT4.GConv.IsSlack`** (line 198). M is a slack matrix of w: the row i is a positive multiple of the values of affine forms a Z (one for each facet) at the vertex w i.
-
-```lean
-def PT4.GConv.IsSlack : {V : Type} →
-  {d : ℕ} → {v : V → Fin d → ℝ} → (V → Fin d → ℝ) → (V × PT4.GConv.Fac v → ℝ) → Prop :=
-fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : V → Fin d → ℝ) (M : V × PT4.GConv.Fac v → ℝ) ↦
-  ∃ (k : V → ℝ) (a : PT4.GConv.Fac v → Module.Dual ℝ (PT4Fin.Eh d)),
-    (∀ (i : V), 0 < k i) ∧ ∀ (i : V) (Z : PT4.GConv.Fac v), M (i, Z) = k i * (a Z) (1, w i)
-```
-
-Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4Fin.Eh`](#def-pt4fin-eh).
 
 <a id="def-pt4-gconv-mt"></a>
 **`PT4.GConv.mt`** (line 378). The entry, with 1 at the incidences.
@@ -26655,76 +26753,6 @@ Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.ex1`](#def-pt4
 
 ### File `Library/Restriction/Defs.lean`
 
-<a id="def-pt4-g-real"></a>
-**`PT4.G.Real`** (line 79). The realizations, with the names V, of the type of v.
-
-```lean
-def PT4.G.Real : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
-fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
-  { w : V → Fin d → ℝ // PU6.IsPolytope w ∧ PU6.IsCombIso v w (Equiv.refl V) }
-```
-
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
-
-<a id="def-pt4-g-insttopologicalspacereal"></a>
-**`PT4.G.instTopologicalSpaceReal`** (line 82). The topology of the space of the realizations: the subspace topology of the lists of points.
-
-```lean
-@[instance_reducible] def PT4.G.instTopologicalSpaceReal : {V : Type} →
-  {d : ℕ} → (v : V → Fin d → ℝ) → TopologicalSpace (PT4.G.Real v) :=
-fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
-  { IsOpen := PT4.G.instTopologicalSpaceReal._aux_1 v, isOpen_univ := PT4.G.instTopologicalSpaceReal._proof_3 v,
-    isOpen_inter := PT4.G.instTopologicalSpaceReal._proof_4 v,
-    isOpen_sUnion := PT4.G.instTopologicalSpaceReal._proof_5 v }
-```
-
-Uses: [`PT4.G.Real`](#def-pt4-g-real).
-
-<a id="def-pt4-g-setoid"></a>
-**`PT4.G.setoid`** (line 121). Projectively equivalent with names.
-
-```lean
-def PT4.G.setoid : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → Setoid (PT4.G.Real v) :=
-fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
-  { r := fun (w w' : PT4.G.Real v) ↦ PU6.IsProjIso (↑w) (↑w') (Equiv.refl V), iseqv := PT4.G.setoid._proof_1 v }
-```
-
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
-
-<a id="def-pt4-g-cls"></a>
-**`PT4.G.Cls`** (line 126). M(v): the space of the projective classes with names, with the quotient topology.
-
-```lean
-def PT4.G.Cls : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
-fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ Quotient (PT4.G.setoid v)
-```
-
-Uses: [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.setoid`](#def-pt4-g-setoid).
-
-<a id="def-pt4-g-insttopologicalspacecls"></a>
-**`PT4.G.instTopologicalSpaceCls`** (line 129). The topology of the space of the classes with names: the quotient topology.
-
-```lean
-@[instance_reducible] def PT4.G.instTopologicalSpaceCls : {V : Type} →
-  {d : ℕ} → (v : V → Fin d → ℝ) → TopologicalSpace (PT4.G.Cls v) :=
-fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
-  { IsOpen := PT4.G.instTopologicalSpaceCls._aux_1 v, isOpen_univ := PT4.G.instTopologicalSpaceCls._proof_3 v,
-    isOpen_inter := PT4.G.instTopologicalSpaceCls._proof_4 v,
-    isOpen_sUnion := PT4.G.instTopologicalSpaceCls._proof_5 v }
-```
-
-Uses: [`PT4.G.Cls`](#def-pt4-g-cls).
-
-<a id="def-pt4-g-cl"></a>
-**`PT4.G.cl`** (line 131). The class of a realization.
-
-```lean
-def PT4.G.cl : {V : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → PT4.G.Real v → PT4.G.Cls v :=
-fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : PT4.G.Real v) ↦ ⟦w⟧
-```
-
-Uses: [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.setoid`](#def-pt4-g-setoid), [`PT4.G.Cls`](#def-pt4-g-cls).
-
 <a id="def-pt4-g-setoid0"></a>
 **`PT4.G.setoid0`** (line 134). Projectively equivalent by any bijection of the vertices.
 
@@ -26734,7 +26762,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
   { r := fun (w w' : PT4.G.Real v) ↦ PU6.ProjEquiv ↑w ↑w', iseqv := PT4.G.setoid0._proof_1 v }
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PU6.ProjEquiv`](#def-pu6-projequiv), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PU6.ProjEquiv`](#def-pu6-projequiv), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-g-cls0"></a>
 **`PT4.G.Cls0`** (line 139). M'(v): the classes with the names forgotten.
@@ -26744,7 +26772,7 @@ def PT4.G.Cls0 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
 fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ Quotient (PT4.G.setoid0 v)
 ```
 
-Uses: [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.setoid0`](#def-pt4-g-setoid0).
+Uses: [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.setoid0`](#def-pt4-g-setoid0).
 
 <a id="def-pt4-g-over"></a>
 **`PT4.G.Over`** (line 142). The class c has a realization with all coordinates in L.
@@ -26755,7 +26783,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (c : PT4.G.Cls v) (L : Subfie
   ∃ (w : PT4.G.Real v), PT4.G.cl w = c ∧ ∀ (x : V) (i : Fin d), ↑w x i ∈ L
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-g-nosym"></a>
 **`PT4.G.NoSym`** (line 145). The identity is the only automorphism of the face lattice.
@@ -26765,7 +26793,7 @@ def PT4.G.NoSym : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop :=
 fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ ∀ (σ : V ≃ V), PU6.IsCombIso v v σ → σ = Equiv.refl V
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso).
+Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso).
 
 <a id="def-pt4-g-faceas"></a>
 **`PT4.G.FaceAs`** (line 180). The points w (e i) are the vertices of one face of w, and a projective map carries G to this face, vertex by vertex.
@@ -26790,7 +26818,7 @@ fun {I V : Type} {r d : ℕ} (v : V → Fin d → ℝ) (e : I → V) (c : PT4.G.
   ∀ (w : PT4.G.Real v), PT4.G.cl w = c → PT4.G.FaceAs G (↑w) e
 ```
 
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-g-basic"></a>
 **`PT4.G.Basic`** (line 241). S is the set of the real solutions of finitely many polynomial equations and strict inequalities with rational coefficients.
@@ -26802,26 +26830,6 @@ fun {ν : Type} (S : Set (ν → ℝ)) ↦
     S = {x : ν → ℝ | (∀ f ∈ E, (MvPolynomial.aeval x) f = 0) ∧ ∀ f ∈ P, 0 < (MvPolynomial.aeval x) f}
 ```
 
-<a id="def-pt4-g-reg"></a>
-**`PT4.G.Reg`** (line 245). f is one quotient of two polynomials over ℚ in the coordinates co, and the denominator has no zero.
-
-```lean
-def PT4.G.Reg : {X ν : Type} → (X → ν → ℝ) → (X → ℝ) → Prop :=
-fun {X ν : Type} (co : X → ν → ℝ) (f : X → ℝ) ↦
-  ∃ (p : MvPolynomial ν ℚ) (q : MvPolynomial ν ℚ),
-    ∀ (x : X), (MvPolynomial.aeval (co x)) q ≠ 0 ∧ f x = (MvPolynomial.aeval (co x)) p / (MvPolynomial.aeval (co x)) q
-```
-
-<a id="def-pt4-g-coord"></a>
-**`PT4.G.coord`** (line 248). The coordinates of a realization in one list.
-
-```lean
-def PT4.G.coord : {V : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → PT4.G.Real v → V × Fin d → ℝ :=
-fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : PT4.G.Real v) (p : V × Fin d) ↦ ↑w p.1 p.2
-```
-
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
-
 <a id="def-pt4-g-homeo"></a>
 **`PT4.G.Homeo`** (line 264). The bijection is a homeomorphism.
 
@@ -26831,21 +26839,7 @@ fun {V ν : Type} {d : ℕ} {v : V → Fin d → ℝ} {S : Set (ν → ℝ)} (Θ
   Continuous ⇑Θ ∧ Continuous ⇑Θ.symm
 ```
 
-Uses: [`PT4.G.instTopologicalSpaceCls`](#def-pt4-g-insttopologicalspacecls), [`PT4.G.Cls`](#def-pt4-g-cls).
-
-<a id="def-pt4-g-biregular"></a>
-**`PT4.G.Biregular`** (line 267). The bijection is regular over ℚ in both directions: the point Θ(class of w) is regular in the coordinates of w, and there is a section y ↦ W y (a realization in the class of y) whose coordinates are regular on S.
-
-```lean
-def PT4.G.Biregular : {V ν : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → {S : Set (ν → ℝ)} → PT4.G.Cls v ≃ ↑S → Prop :=
-fun {V ν : Type} {d : ℕ} {v : V → Fin d → ℝ} {S : Set (ν → ℝ)} (Θ : PT4.G.Cls v ≃ ↑S) ↦
-  (∀ (n : ν), PT4.G.Reg PT4.G.coord fun (w : PT4.G.Real v) ↦ ↑(Θ (PT4.G.cl w)) n) ∧
-    ∃ (W : ↑S → PT4.G.Real v),
-      (∀ (y : ↑S), PT4.G.cl (W y) = Θ.symm y) ∧
-        ∀ (x : V) (i : Fin d), PT4.G.Reg Subtype.val fun (y : { x : ν → ℝ // x ∈ S }) ↦ ↑(W y) x i
-```
-
-Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.Cls`](#def-pt4-g-cls), [`PT4.G.cl`](#def-pt4-g-cl), [`PT4.G.Reg`](#def-pt4-g-reg), [`PT4.G.coord`](#def-pt4-g-coord), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls).
 
 <a id="def-pt4-g-apart"></a>
 **`PT4.G.Apart`** (line 284). The marked faces have no common vertex.
@@ -26883,6 +26877,136 @@ constructor:
   PT4.SlackRing.RealPointed.mk.{u_1} {R : Type u_1} [CommRing R] {X : Set (R →+* ℝ)} (ne : X.Nonempty)
     (unit : ∀ (r : R), (∀ p ∈ X, p r ≠ 0) → IsUnit r) : PT4.SlackRing.RealPointed R X
 ```
+
+### File `Library/SlackRing/Points.lean`
+
+<a id="def-pt4-slackring-ptiso"></a>
+**`PT4.SlackRing.PtIso`** (line 29). The isomorphism φ takes the points of S' to points of S, and each point of S is taken.
+
+```lean
+def PT4.SlackRing.PtIso : {C C' : Type} →
+  [inst : CommRing C] →
+    [inst_1 : Algebra ℚ C] →
+      [inst_2 : CommRing C'] →
+        [inst_3 : Algebra ℚ C'] →
+          {S : Set (C →ₐ[ℚ] ℝ)} → {S' : Set (C' →ₐ[ℚ] ℝ)} → (PT4.SlackRing.At S ≃ₐ[ℚ] PT4.SlackRing.At S') → Prop :=
+fun {C C' : Type} [CommRing C] [Algebra ℚ C] [CommRing C'] [Algebra ℚ C'] {S : Set (C →ₐ[ℚ] ℝ)} {S' : Set (C' →ₐ[ℚ] ℝ)}
+    (φ : PT4.SlackRing.At S ≃ₐ[ℚ] PT4.SlackRing.At S') ↦
+  (∀ (x' : C' →ₐ[ℚ] ℝ) (h' : x' ∈ S'),
+      ∃ (x : C →ₐ[ℚ] ℝ) (h : x ∈ S),
+        ∀ (r : PT4.SlackRing.At S), (PT4.SlackRing.atPt S' x' h') (φ r) = (PT4.SlackRing.atPt S x h) r) ∧
+    ∀ (x : C →ₐ[ℚ] ℝ) (h : x ∈ S),
+      ∃ (x' : C' →ₐ[ℚ] ℝ) (h' : x' ∈ S'),
+        ∀ (r : PT4.SlackRing.At S), (PT4.SlackRing.atPt S' x' h') (φ r) = (PT4.SlackRing.atPt S x h) r
+```
+
+Uses: [`PT4.SlackRing.atPt`](VERIFY.md#def-pt4-slackring-atpt), [`PT4.SlackRing.At`](VERIFY.md#def-pt4-slackring-at), [`PT4.SlackRing.NoZero`](VERIFY.md#def-pt4-slackring-nozero).
+
+### File `Library/SlackRing/PyramidRing.lean`
+
+<a id="def-pt4-slackring-pf"></a>
+**`PT4.SlackRing.pf`** (line 102). The pyramid over the facet Z.
+
+```lean
+def PT4.SlackRing.pf : {V : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → PT4.GConv.Fac v → PT4.GConv.Fac (PT4.G.pyr v) :=
+fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (Z : PT4.GConv.Fac v) ↦
+  ⟨insert none (some '' ↑Z), PT4.SlackRing.pf._proof_1 Z⟩
+```
+
+Uses: [`PT4.G.pyr`](#def-pt4-g-pyr), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac).
+
+<a id="def-pt4-slackring-em"></a>
+**`PT4.SlackRing.em`** (line 138). The graph of the base inside the graph of the pyramid.
+
+```lean
+def PT4.SlackRing.em : {V : Type} →
+  {d : ℕ} → (v : V → Fin d → ℝ) → V ⊕ PT4.GConv.Fac v → Option V ⊕ PT4.GConv.Fac (PT4.G.pyr v) :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ Sum.map some PT4.SlackRing.pf
+```
+
+Uses: [`PT4.G.pyr`](#def-pt4-g-pyr), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.SlackRing.pf`](#def-pt4-slackring-pf).
+
+<a id="def-pt4-slackring-df"></a>
+**`PT4.SlackRing.dF`** (line 168). The restriction of a forest of the pyramid to the base.
+
+```lean
+def PT4.SlackRing.dF : {V : Type} →
+  {d : ℕ} →
+    {v : V → Fin d → ℝ} → SimpleGraph (Option V ⊕ PT4.GConv.Fac (PT4.G.pyr v)) → SimpleGraph (V ⊕ PT4.GConv.Fac v) :=
+fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (T : SimpleGraph (Option V ⊕ PT4.GConv.Fac (PT4.G.pyr v))) ↦
+  SimpleGraph.comap (PT4.SlackRing.em v) T
+```
+
+Uses: [`PT4.G.pyr`](#def-pt4-g-pyr), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.SlackRing.em`](#def-pt4-slackring-em).
+
+### File `Library/SlackRing/SlackIdealNotRadical.lean`
+
+<a id="def-pt4-slackring-off"></a>
+**`PT4.SlackRing.Off`** (line 38). The places off the incidences.
+
+```lean
+@[reducible] def PT4.SlackRing.Off : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ { q : V × PT4.GConv.Fac v // q.1 ∉ ↑q.2 }
+```
+
+Uses: [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac).
+
+<a id="def-pt4-slackring-syms"></a>
+**`PT4.SlackRing.symS`** (line 42). The symbolic slack matrix over the field K: 0 at the incidences, a variable at each other place.
+
+```lean
+def PT4.SlackRing.symS : (K : Type) →
+  [inst : Field K] →
+    {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → V → PT4.GConv.Fac v → MvPolynomial (PT4.SlackRing.Off v) K :=
+fun (K : Type) [Field K] {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (i : V) (Z : PT4.GConv.Fac v) ↦
+  if h : i ∈ ↑Z then 0 else MvPolynomial.X ⟨(i, Z), h⟩
+```
+
+Uses: [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.SlackRing.Off`](#def-pt4-slackring-off).
+
+<a id="def-pt4-slackring-minorideal"></a>
+**`PT4.SlackRing.minorIdeal`** (line 45). The ideal of all minors of size d + 2 of the symbolic slack matrix.
+
+```lean
+def PT4.SlackRing.minorIdeal : (K : Type) →
+  [inst : Field K] → {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → Ideal (MvPolynomial (PT4.SlackRing.Off v) K) :=
+fun (K : Type) [Field K] {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
+  Ideal.span
+    {f : MvPolynomial (PT4.SlackRing.Off v) K |
+      ∃ (a : Fin (d + 1 + 1) → V) (b : Fin (d + 1 + 1) → PT4.GConv.Fac v),
+        f = (Matrix.of fun (s l : Fin (d + 1 + 1)) ↦ PT4.SlackRing.symS K v (a s) (b l)).det}
+```
+
+Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.SlackRing.symS`](#def-pt4-slackring-syms), [`PT4.SlackRing.Off`](#def-pt4-slackring-off).
+
+<a id="def-pt4-slackring-instfintypeoff"></a>
+**`PT4.SlackRing.instFintypeOff`** (line 51). An instance: the set of the places off the incidences is finite, as Lean needs it for the product of the variables.
+
+```lean
+@[instance_reducible] def PT4.SlackRing.instFintypeOff : {V : Type} →
+  {d : ℕ} → (v : V → Fin d → ℝ) → [Finite V] → Fintype (PT4.SlackRing.Off v) :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) [Finite V] ↦ Fintype.ofFinite (PT4.SlackRing.Off v)
+```
+
+Uses: [`PT4.SlackRing.Off`](#def-pt4-slackring-off).
+
+<a id="def-pt4-slackring-slackideal"></a>
+**`PT4.SlackRing.slackIdeal`** (line 53). The slack ideal: the ideal of the minors, saturated by the product of all variables.
+
+```lean
+def PT4.SlackRing.slackIdeal : (K : Type) →
+  [inst : Field K] →
+    {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → [Finite V] → Ideal (MvPolynomial (PT4.SlackRing.Off v) K) :=
+fun (K : Type) [inst : Field K] {V : Type} {d : ℕ} (v : V → Fin d → ℝ) [inst_1 : Finite V] ↦
+  {
+    carrier :=
+      {f : MvPolynomial (PT4.SlackRing.Off v) K |
+        ∃ (k : ℕ), (∏ q : PT4.SlackRing.Off v, MvPolynomial.X q) ^ k * f ∈ PT4.SlackRing.minorIdeal K v},
+    add_mem' := @PT4.SlackRing.slackIdeal._proof_1 K inst V d v inst_1,
+    zero_mem' := PT4.SlackRing.slackIdeal._proof_2 K v, smul_mem' := PT4.SlackRing.slackIdeal._proof_3 K v }
+```
+
+Uses: [`PT4.SlackRing.instFintypeOff`](#def-pt4-slackring-instfintypeoff), [`PT4.SlackRing.minorIdeal`](#def-pt4-slackring-minorideal), [`PT4.SlackRing.Off`](#def-pt4-slackring-off).
 
 ### File `Library/TwoFacetsJoint/CornerCut.lean`
 

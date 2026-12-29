@@ -13,7 +13,7 @@ F	thm:D	theorem	MarkedFacets.theorem_two MarkedFacets.Marked.StepTwelve.contains
 G	thm:E	theorem	MarkedFacets.theorem_compact MarkedFacets.theorem_bounded MarkedFacets.Marked.compact_exact MarkedFacets.Marked.StepTwelve.contains_G_a MarkedFacets.Marked.StepTwelve.contains_G_b	MarkedFacets.Solution.theorem_G_a MarkedFacets.Solution.theorem_G_b	proved	none	-
 H	thm:jointall	theorem	MarkedFacets.Marked.EveryDimension.joint_every_dimension MarkedFacets.Marked.EveryDimension.realized_four MarkedFacets.Marked.EveryDimension.family_four MarkedFacets.Marked.CompactEveryDimension.compact_every_dimension MarkedFacets.Marked.CompactEveryDimension.exactly_four	MarkedFacets.Solution.theorem_H	proved	none	-
 I	thm:jointfaces	theorem	MarkedFacets.Marked.FacesEveryDimension.joint_faces_every_dimension	-	proved	none	-
-J	thm:ring	theorem	PT4.SlackRing.question_all PT4.SlackRing.forest_ex	-	proved for d = 4 only	none	-
+J	thm:ring	theorem	PT4.SlackRing.theorem_J PT4.SlackRing.theorem_J_shape PT4.SlackRing.question_all PT4.SlackRing.forest_ex	-	proved	none	-
 K	thm:count	theorem	MarkedFacets.VertexCounts.every_large_number	-	proved	none	-
 1.6	cor:independent	corollary	MarkedFacets.Marked.FacesEveryDimension.independent_faces	-	proved	none	-
 1.7	cor:positions	corollary	MarkedFacets.Marked.JointPositions.sets_of_joint_positions MarkedFacets.Marked.JointPositions.orientation_needed	-	proved	none	-
@@ -112,7 +112,7 @@ A.o	st:onecut	step	MarkedFacets.st_onecut_star	-	proved	none	-
 A.p	st:thin	step	MarkedFacets.st_thin_star	-	proved	none	-
 A.1	def:layout	definition	MarkedFacets.LargeLayouts.IsHostFamily MarkedFacets.LargeLayouts.ContainsCorner MarkedFacets.LargeLayouts.IsValid MarkedFacets.LargeLayouts.IsEmptyCell MarkedFacets.LargeLayouts.IsCap MarkedFacets.LargeLayouts.IsLargeLayout MarkedFacets.LargeLayouts.IsLargeLayout.exact MarkedFacets.LargeLayouts.IsHostFamily.simplex	-	definition	none	-
 A.2	prop:layout	proposition	MarkedFacets.LargeLayouts.proposition_A_2_i MarkedFacets.LargeLayouts.proposition_A_2_ii MarkedFacets.LargeLayouts.HasHostsOfEveryLargeSize MarkedFacets.LargeLayouts.HasHostsOfEveryLargeSize.good MarkedFacets.LargeLayouts.exists_large	-	proved	none	-
-A.3	prop:exact	proposition	MarkedFacets.VertexCounts.proposition_A_3_i MarkedFacets.VertexCounts.proposition_A_3_ii_near MarkedFacets.VertexCounts.proposition_A_3_ii_image	-	proved in part	none	-
+A.3	prop:exact	proposition	MarkedFacets.VertexCounts.proposition_A_3_i MarkedFacets.VertexCounts.proposition_A_3_ii_near_full MarkedFacets.VertexCounts.proposition_A_3_ii_near MarkedFacets.VertexCounts.proposition_A_3_ii_image	-	proved	none	-
 -	-	remark after Corollary 1.1	MarkedFacets.Remarks.infinitely_many_unique MarkedFacets.Remarks.number_field_unique MarkedFacets.Remarks.number_field_many	-	proved	none	-
 -	-	text of Section 8.1 (which lists are systems)	MarkedFacets.Remarks.which_lists	-	proved	none	-
 -	-	text of Section 8.2 (two facets)	MarkedFacets.Marked.joint_iff_pair MarkedFacets.Remarks.first_pair_frame_homotopic	-	proved	none	-
@@ -177,5 +177,6 @@ A.3	prop:exact	proposition	MarkedFacets.VertexCounts.proposition_A_3_i MarkedFac
 -	-	text of Appendix A.5 (the conditions (W1) to (W4))	MarkedFacets.Remarks.window_conditions	-	proved	none	-
 -	-	caption of Figure 17 (50 pins, 15 rim cells)	MarkedFacets.Remarks.window_counts MarkedFacets.Remarks.pin_count MarkedFacets.Remarks.simplex_count MarkedFacets.Remarks.rim_cells_differ MarkedFacets.Remarks.cap_disc MarkedFacets.Remarks.drawn_discs MarkedFacets.Remarks.rim_signs MarkedFacets.Remarks.rim_columns MarkedFacets.Remarks.drawn_columns MarkedFacets.Remarks.cap_disc_slightly MarkedFacets.Remarks.drawn_discs_slightly MarkedFacets.Remarks.rim_cells_are_zeros MarkedFacets.Remarks.drawn_curve_ends	-	proved	none	-
 -	-	published theorem assumed in Section 5	MarkedFacets.Remarks.SteinitzOpenBall	-	hypothesis	-	-
--	-	example after Theorem J (the ideal (y^m))	PT4.SlackRing.truncated_ring PT4.SlackRing.question_pow PT4.SlackRing.bi_pow	-	proved for d = 4 only	none	-
+-	-	example after Theorem J (the ideal (y^m))	PT4.SlackRing.example_pow PT4.SlackRing.example_not_radical PT4.SlackRing.radical_reduced PT4.SlackRing.truncated_ring PT4.SlackRing.question_pow PT4.SlackRing.bi_pow	-	proved in part	none	-
+-	-	text of Appendix A.10 (larger dimensions: the ring of a pyramid)	PT4.SlackRing.ap_pyr	-	proved	none	-
 -	-	text of Appendix A.10 (the fact (L), and the identity (A.14))	PT4.SlackRing.ker_eq PT4.SlackRing.ker_inj PT4.SlackRing.cyc3	-	proved	none	-

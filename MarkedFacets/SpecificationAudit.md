@@ -223,7 +223,7 @@ These definitions are at the end of `Challenge.lean`, in the namespaces `MarkedF
 
 ## 14. The ring of a polytope (definitions 31 to 34)
 
-These definitions are in `Library/SlackRing/Definitions.lean`, `Library/Restrict/Slack.lean` and `Library/Restrict/Lin.lean`. Theorem J uses them; `question_all` is Theorem J for `d = 4`, but the definitions are for each `d`.
+These definitions are in `Library/SlackRing/Definitions.lean`, `Library/Restrict/Slack.lean` and `Library/Restrict/Lin.lean`. Theorem J (`theorem_J`) uses them. The definitions are for each `d`.
 
 **Normalized slack matrices.** `Fac v` is the type of the facets of `v`. `graph v` joins the vertex `a` to the facet `g` if `a` is not on `g`. `SpanForest T G`: `T` is a subgraph of `G` without cycles, with the same connected components. `NF v T` is the set of the real matrices that are 0 at the incidences, positive elsewhere, 1 at the edges of `T`, and of rank at most `d + 1`. This is the set `S` of Section 3 and, in Theorem J, `M(P)`.
 

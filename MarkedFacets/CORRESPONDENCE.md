@@ -13,7 +13,7 @@ The case `d = 3` of the text of Section 5 (`M(P)` is connected) uses the theorem
 Definitions 1.5, 8.1 and 11.1 from Mathlib definitions only, and `Solution.lean` proves them. `SpecificationAudit.md` compares the definitions of `Challenge.lean` with the paper.
 The definitions of Theorem H, for every dimension d ≥ 4, are at the end of `Challenge.lean`; `JointStatement.lean` compares them with the paper, and `JointEveryDimension.lean` and `CompactExactEveryDimension.lean` have the proof.
 
-**What is not formal.** Theorem J and the example after it are formal only for `d = 4`; the step to larger `d` by pyramids has no formal statement. The formula for the number of the vertices of a host, (A.11), has none either, and of Proposition A.3 (ii) the first claim is formal only for stars with the same form `h`. The entries say so.
+**What is not formal.** The formula for the number of the vertices of a host, (A.11), has no formal statement. In the formal version of Proposition A.3 the lock (H3) has one more clause than the print. In the example after Theorem J the sentences on the ring of Laurent polynomials have no formal statement. The entries say so.
 
 **Version 1 only.** Version 2 of the paper proves Theorems E, F and G from Theorem H, so it does not print Steps 8.e to 8.g, 9.c, 10.a to 10.f and 11.a, the statement (∗) of Section 10 with its proof, the examples after Definition 11.1, and the sentence on rings of functions after Question 13.4. The entries of these texts begin with the words "Version 1 only", and they quote version 1. The comments of the Lean files also quote version 1 at these places. No number of a theorem, step, equation or figure of version 1 has another meaning in version 2. Question 13.4 has a new content: Theorem J answers the old one. Theorem K answers a part of the old Question 13.5.
 
@@ -66,7 +66,7 @@ have parts (1) to (3) of the proof of (∗) in Section 10 of version 1. Their st
 
 `JointFaces.lean` has the definitions for marked faces of any dimensions and Theorem I, `IndependentFaces.lean` has Corollary 1.6, and `ModelNeeded.lean` has Example 12.1. Theorem I and Corollary 1.6 are not in `Challenge.lean`. A separate AI reader compared their statements, without the names, the comments and the proofs, with the printed text beside them.
 
-`RingsOfPolytopes.lean` has no declarations. It imports the theorems on Theorem J, which are in `Library/SlackRing/`, and compares them with the paper. `VertexCounts.lean` with the folder `VertexCountSteps/` has Theorem K, and the statements for Proposition A.3. They are not in `Challenge.lean`.
+`RingsOfPolytopes.lean` has no declarations. It imports the theorems on Theorem J, for every `d ≥ 4`, and on the example after it, which are in `Library/SlackRing/`, and compares them with the paper. `VertexCountsNearStars.lean` has the first claim of Proposition A.3 (ii). `VertexCounts.lean` with the folder `VertexCountSteps/` has Theorem K, and the statements for Proposition A.3. They are not in `Challenge.lean`.
 
 `JointPositionSets.lean` with the folder `JointPositionSteps/` has Corollary 1.7, and `TouchingFaces.lean` with the folder `TouchingFaceSteps/` has the statement of Section 7.1 on marked faces that may touch. They are not in `Challenge.lean`. A separate AI reader compared their statements and definitions with the printed text.
 
@@ -369,7 +369,7 @@ Differences and notes:
 
 Printed text:
 
-> Let $d\ge4$ and let $S$ be a non-empty basic set. For $1\le j\le m$ let $G_j$ be a polytope of dimension less than $d$, let $\Psi_j\colon\mathcal M(G_j)\to T_j$ be a homeomorphism onto a set in some $\mathbb R^{n_j}$ that is regular in both directions, and let $f_j\colon S\to T_j$ be regular. There are a $d$-polytope $P$ with pairwise disjoint marked faces $e_j$ of the types of $G_j$ and a homeomorphism $\Theta\colon\mathcal M(P)\to S$, regular in both directions, with $\Psi_j\circ\mathrm{res}_{e_j}=f_j\circ\Theta$ for all $j$.
+> Let $d\ge4$, let $m\ge0$, and let $S$ be a non-empty basic set. For $1\le j\le m$ let $G_j$ be a polytope of dimension less than $d$, let $\Psi_j\colon\mathcal M(G_j)\to T_j$ be a homeomorphism onto a set in some $\mathbb R^{n_j}$ that is regular in both directions, and let $f_j\colon S\to T_j$ be regular. There are a $d$-polytope $P$ with pairwise disjoint marked faces $e_j$ of the types of $G_j$ and a homeomorphism $\Theta\colon\mathcal M(P)\to S$, regular in both directions, with $\Psi_j\circ\mathrm{res}_{e_j}=f_j\circ\Theta$ for all $j$.
 
 Status: proved. Lean: `MarkedFacets.corollary_maps`; in `Challenge.lean`: `Corollary_1_2`.
 
@@ -1162,9 +1162,27 @@ Printed text (the definitions before the theorem, and the theorem):
 >
 > Let $d\ge4$, let $I$ be an ideal of $\mathbb Q[y_1,\dots,y_n]$ whose set $S$ of real zeros is not empty, and let $N$ be a natural number. There are a $d$-polytope $P$ with more than $N$ vertices and an isomorphism of $\mathbb Q$-algebras $A_P\cong B_I$ that induces a homeomorphism $\mathcal M(P)\to S$, regular in both directions.
 
-Status: proved for d = 4 only. The case d > 4 has no formal statement. Lean: `PT4.SlackRing.question_all`, `PT4.SlackRing.forest_ex`.
+Status: proved. Lean: `PT4.SlackRing.theorem_J`, `PT4.SlackRing.theorem_J_shape`, `PT4.SlackRing.question_all`, `PT4.SlackRing.forest_ex`.
 
-In `Library/SlackRing/AllIdeals.lean`:
+In `Library/SlackRing/EveryDimension.lean`:
+
+```lean
+theorem theorem_J {d : ℕ} (hd : 4 ≤ d) {n : ℕ} (I : Ideal (MvPolynomial (Fin n) ℚ)) (hI : ∃ y : Fin n → ℝ, ∀ f ∈ I, aeval y f = 0) (N : ℕ) :
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ), N < Fintype.card V ∧ IsPolytope v ∧
+      ∀ T : SimpleGraph (V ⊕ Fac v), SpanForest T (graph v) → ∃ (φ : AP v T ≃ₐ[ℚ] BI I) (Θ : NF v T ≃ₜ {y : Fin n → ℝ | ∀ f ∈ I, aeval y f = 0}),
+        (∀ (c : NF v T) (p : CP v T →ₐ[ℚ] ℝ) (hp : p ∈ MP v T) (q : (MvPolynomial (Fin n) ℚ ⧸ I) →ₐ[ℚ] ℝ), (∀ s, p (mk v T (X s)) = c.1 s) →
+          (∀ j, q (Ideal.Quotient.mk _ (X j)) = (Θ c).1 j) → ∀ r, atPt Set.univ q (Set.mem_univ q) (φ r) = atPt (MP v T) p hp r) ∧
+        (∀ j, PT4.G.Reg (Subtype.val : NF v T → V × Fac v → ℝ) fun c => (Θ c).1 j) ∧
+        ∀ s, PT4.G.Reg (Subtype.val : {y : Fin n → ℝ | ∀ f ∈ I, aeval y f = 0} → Fin n → ℝ) fun y => (Θ.symm y).1 s
+theorem theorem_J_shape {d : ℕ} (hd : 4 ≤ d) {n : ℕ} (I : Ideal (MvPolynomial (Fin n) ℚ)) (hI : ∃ y : Fin n → ℝ, ∀ f ∈ I, aeval y f = 0) (N : ℕ) :
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ), N < Fintype.card V ∧ IsPolytope v ∧
+      ∀ T : SimpleGraph (V ⊕ Fac v), SpanForest T (graph v) → ∃ (φ : AP v T ≃ₐ[ℚ] BI I) (Θ : PT4.G.Cls v ≃ₜ {y : Fin n → ℝ | ∀ f ∈ I, aeval y f = 0}),
+        (∀ (w : PT4.G.Real v) (c : NF v T), IsSlack w.1 c.1 → ∀ (p : CP v T →ₐ[ℚ] ℝ) (hp : p ∈ MP v T) (q : (MvPolynomial (Fin n) ℚ ⧸ I) →ₐ[ℚ] ℝ), (∀ s, p (mk v T (X s)) = c.1 s) →
+          (∀ j, q (Ideal.Quotient.mk _ (X j)) = (Θ (PT4.G.cl w)).1 j) → ∀ r, atPt Set.univ q (Set.mem_univ q) (φ r) = atPt (MP v T) p hp r) ∧
+        PT4.G.Biregular Θ.toEquiv
+```
+
+In `Library/SlackRing/AllIdeals.lean` (the case `d = 4`, from which the proof starts):
 
 ```lean
 theorem question_all {n : ℕ} (I : Ideal (MvPolynomial (Fin n) ℚ)) (hI : ∃ y : Fin n → ℝ, ∀ f ∈ I, aeval y f = 0) (N : ℕ) :
@@ -1210,17 +1228,37 @@ def NF (v : V → Fin d → ℝ) [Finite V] (T : SimpleGraph (V ⊕ Fac v)) : Se
 def SpanForest {W : Type} (T G : SimpleGraph W) : Prop := T ≤ G ∧ T.IsAcyclic ∧ T.Reachable = G.Reachable
 ```
 
+For "regular", and for `theorem_J_shape`, in `Library/Restriction/Defs.lean` (namespace `PT4.G`) and, for `IsSlack`, in `Library/Restrict/Slack.lean`:
+
+```lean
+def Real {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Type := {w : V → Fin d → ℝ // IsPolytope w ∧ IsCombIso v w (Equiv.refl V)}
+def setoid {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Setoid (Real v) where
+  r w w' := IsProjIso w.1 w'.1 (Equiv.refl V)
+  iseqv := ⟨fun w => proj_refl w.1, fun h => proj_symm h, fun h h' => proj_trans h h'⟩
+def Cls {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Type := Quotient (setoid v)
+def cl {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : Real v) : Cls v := Quotient.mk (setoid v) w
+def Reg {X ν : Type} (co : X → ν → ℝ) (f : X → ℝ) : Prop := ∃ p q : MvPolynomial ν ℚ, ∀ x, aeval (co x) q ≠ 0 ∧ f x = aeval (co x) p / aeval (co x) q
+def coord {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : Real v) : V × Fin d → ℝ := fun p => w.1 p.1 p.2
+def Biregular {V ν : Type} {d : ℕ} {v : V → Fin d → ℝ} {S : Set (ν → ℝ)} (Θ : Cls v ≃ S) : Prop :=
+  (∀ n, Reg (coord (v := v)) fun w => (Θ (cl w)).1 n) ∧
+    ∃ W : S → Real v, (∀ y, cl (W y) = Θ.symm y) ∧ ∀ x i, Reg (Subtype.val : S → ν → ℝ) fun y => (W y).1 x i
+def IsSlack {v : V → Fin d → ℝ} (w : V → Fin d → ℝ) (M : V × Fac v → ℝ) : Prop :=
+  ∃ (k : V → ℝ) (a : Fac v → Dual ℝ (Eh d)), (∀ i, 0 < k i) ∧ ∀ i Z, M (i, Z) = k i * a Z (1, w i)
+```
+
 Differences and notes:
 
-- **Only d = 4 is formal.** The paper goes from `d = 4` to each larger `d` by pyramids, at the end of Section A.10. No Lean theorem states this step, so for `d > 4` Theorem J has only the printed proof.
-- `question_all` is for each number `n` of variables, each ideal `I` with a real zero and each `N`. `AP v T` is the ring `A_P`, `BI I` is the ring `B_I`, and `N < Fintype.card V` says that `P` has more than `N` vertices.
-- Lean says more than the print for `d = 4`: the isomorphism exists for each spanning forest `T`, not only for a fixed one. `forest_ex` says that there is a spanning forest.
+- `theorem_J` is the printed theorem, for every `d ≥ 4`. The proof goes from `d = 4` (`question_all`) to each larger `d` by pyramids, as the paper does at the end of Section A.10; the entry "Appendix A.10, larger dimensions" has this step.
+- `theorem_J_shape` is the same with the space of the projective classes of the realizations in the place of the set of the normalized slack matrices. Each of the two theorems gives its own polytope `P`; no theorem says that it is the same one. The print needs only one of the two.
+- `theorem_J` is for each number `n` of variables, each ideal `I` with a real zero and each `N`. `AP v T` is the ring `A_P`, `BI I` is the ring `B_I`, and `N < Fintype.card V` says that `P` has more than `N` vertices.
+- Lean says more than the print: the isomorphism exists for each spanning forest `T`, not only for a fixed one. `forest_ex` says that there is a spanning forest.
 - The set `M(P)` in the theorem is `NF v T`, the set of the normalized slack matrices. `slack_homeo` (entry "Section 3, the normalized matrix") is the homeomorphism from the shape space to it, regular in both directions.
-- The last clause says that the isomorphism `φ` induces the homeomorphism `Θ`: `φ(r)` has at `Θ(c)` the value that `r` has at `c`. "Regular in both directions" is not written. It follows, because the coordinates of `Θ(c)` are the values at `c` of the inverse images of the variables, and those of `c` are the values at `Θ(c)` of the images of the entries. All these are quotients of polynomials with rational coefficients whose denominators have no zero.
+- One clause says that the isomorphism `φ` induces the homeomorphism `Θ`: `φ(r)` has at `Θ(c)` the value that `r` has at `c`. "Regular in both directions" is the last two clauses of `theorem_J`: each coordinate of `Θ` and of its inverse is one quotient of two polynomials with rational coefficients whose denominator has no zero on the set. In `theorem_J_shape` it is `Biregular`. `question_all` does not have these clauses.
 - In `CP` the minors are given by all maps from `d + 2` numbers to the rows and the columns. A map with a repeated value gives the equation `0 = 0`, so the ideal is the printed one.
-- The formal proof takes another route than Section A.10. The polytope is that of a step system of the first paper of the series, not the base host of Appendix A. The equations are followed in local rings at the real points, and an element of `A_P` that is 0 in all of them is 0 (`Library/SlackRing/LocalGlobal.lean`).
+- For `d = 4` the formal proof takes another route than Section A.10. The polytope is that of a step system of the first paper of the series, not the base host of Appendix A. The equations are followed in local rings at the real points, and an element of `A_P` that is 0 in all of them is 0 (`Library/SlackRing/LocalGlobal.lean`).
 - The sentence that another spanning forest gives an isomorphic ring, for every polytope of any dimension, has no Lean statement of its own.
-- Reader: a separate AI reader read `question_all`, `forest_ex` and the definitions without the proofs, before the paper printed Theorem J, and compared them with the question that Theorem J answers (Question 13.4 of version 1): STRONGER for `d = 4`; WEAKER than the statement for each `d ≥ 4`. A second AI reader, who knew this result, compared `question_all` with the printed Theorem J: for `d = 4` the print does not say more than Lean.
+- Reader: a separate AI reader read `question_all`, `forest_ex` and the definitions without the proofs, before the paper printed Theorem J, and compared them with the question that Theorem J answers (Question 13.4 of version 1): STRONGER for `d = 4`. A second AI reader, who knew this result, compared `question_all` with the printed Theorem J: for `d = 4` the print does not say more than Lean.
+- Reader of the theorem for every `d ≥ 4`: a separate AI reader read `theorem_J`, `theorem_J_shape` and the definitions without the proofs and compared them with the printed theorem: each of the two is FAITHFUL, that is, the same statement, and Lean says more (each spanning forest).
 
 ## Theorem K
 
@@ -1285,7 +1323,7 @@ Printed text:
 
 > The next corollary is the analogue of Corollary 1.4 for the joint position. Let $d\ge4$ and $m\ge2$, and let $G_1,\dots,G_m$ be polytopes of dimensions less than $d$. We look at lists $F=(F_1,\dots,F_m)$, where $F_j$ has one vector of $\mathbb R^{d+1}$ for each vertex of $G_j$. Let $w$ be a $d$-polytope with pairwise disjoint marked faces of the types of $G_1,\dots,G_m$. Its marked faces are *in the position* $F$ if one linear bijection of $\mathbb R^{d+1}$ takes all vectors $(a,1)$, for the vertices $a$ of the marked faces, to positive multiples of the corresponding vectors of $F$. For two marked facets $F_i$, $F_j$ with vertex flags $v_0,\dots,v_{d-1}$ and $v'_0,\dots,v'_{d-1}$ the *relative orientation* is the sign of \[ \det\bigl(F_j(v'_0),F_i(v_0),\dots,F_i(v_{d-1})\bigr)\cdot\det\bigl(F_i(v_0),F_j(v'_0),\dots,F_j(v'_{d-1})\bigr). \]
 
-> Let $Z$ be a set of such lists. There is a $d$-polytope $P$ with pairwise disjoint marked faces of the types of $G_1,\dots,G_m$ such that $Z$ is exactly the set of the positions of the marked faces in all realizations of $P$, if and only if
+> Let $d\ge4$ and $m\ge2$, let $G_1,\dots,G_m$ be polytopes of dimensions less than $d$, and let $Z$ be a set of lists $F=(F_1,\dots,F_m)$ as above. There is a $d$-polytope $P$ with pairwise disjoint marked faces of the types of $G_1,\dots,G_m$ such that $Z$ is exactly the set of the positions of the marked faces in all realizations of $P$, if and only if
 >
 > (1) $Z$ is not empty, and with $F$ it contains each list to which one linear bijection takes $F$, up to positive factors;
 >
@@ -1571,6 +1609,7 @@ Differences and notes:
 - A cone over a polytope is given by one vector on each of its edges (`IsConeOver`). The set `Φ` is the cone that these vectors generate, and "simple" means that each vertex is on exactly `D` facets.
 - `star_iff` says that a star in this sense is a star in the sense of the library (`PT4.Dm.Star`), the form that Theorem 4.2 and the steps of Section 4 use. It needs `D ≥ 2`; the paper has `d ≥ 4`.
 - `cone_pol` compares the cones with the notion `Pol` of the library. The paper has no such sentence.
+- Reader: a separate AI reader compared the statements of this entry, without the names and the proofs, with an earlier text of this paper: they cover the printed definition.
 
 ## Theorem 4.2
 
@@ -1684,6 +1723,7 @@ theorem prism (hD : 2 ≤ D) (cl : IsClosed (Basic E0 H0)) (F : Basic E0 H0 → 
 Differences and notes:
 
 - A part of the Lean theorem of Step 4.b.
+- No separate reader compared this entry alone with the print; the theorem was read as a part of Step 4.b.
 
 ## Step 4.d (a corner with many facets)
 
@@ -2827,7 +2867,7 @@ Differences and notes:
 
 Printed text:
 
-> Let $d\ge4$, and let $p_1,\dots,p_r$, $r\ge2$, be points in $\mathbb R^d$ in convex position with real algebraic coordinates. There is a projectively unique $d$-polytope $P$ with vertices $v_1,\dots,v_r$ such that in each realization $w$ of $P$ one projective map takes $p_i$ to $w_{v_i}$ for all $i$. In particular every $d$-polytope with real algebraic coordinates is projectively equivalent to a subpolytope of a projectively unique $d$-polytope.
+> Let $d\ge4$, and let $p_1,\dots,p_r$, $r\ge2$, be points in $\mathbb R^d$ in convex position with real algebraic coordinates. There are a projectively unique $d$-polytope $P$ and different vertices $v_1,\dots,v_r$ of $P$ such that in each realization $w$ of $P$ one projective map takes $p_i$ to $w_{v_i}$ for all $i$. In particular every $d$-polytope with real algebraic coordinates is projectively equivalent to a subpolytope of a projectively unique $d$-polytope.
 
 Status: proved. Lean: `MarkedFacets.Marked.subpolytope`.
 
@@ -3051,7 +3091,7 @@ Printed text:
 
 > Let $S$ be a closed semialgebraic set, $\mathcal W$ an open semialgebraic subset of some $\mathbb R^k$, and $f\colon S\to\mathcal W$ a continuous semialgebraic map that is homotopic to one constant. Then there is a semialgebraic homotopy in $\mathcal W$ from $f$ to one constant.
 
-Status: proved. Lean: `MarkedFacets.sa_homotopy`, `MarkedFacets.sa_homotopy_compact`.
+Status: proved relative to a cited hypothesis; for compact `S` proved without it (`sa_homotopy_compact`). Lean: `MarkedFacets.sa_homotopy`, `MarkedFacets.sa_homotopy_compact`.
 
 Hypothesis: Bochnak, Coste and Roy, Real Algebraic Geometry (1998), Corollary 9.3.7 with Proposition 5.2.3, as the named hypothesis BCR937
 
@@ -3217,6 +3257,7 @@ Differences and notes:
 - The generator of the fundamental group: `fundamentalGroup_rotations`. The base point is the matrix `1`, and `ℤ/2` is written as a multiplicative group. `loop_not` says that the loop is not homotopic to one constant in `GL₃(ℝ)`.
 - The family is not realized: `circle_not_realized`. The half circle: `half_basic`, `half_contraction`, `half_realized`.
 - `turn_forms` and `turn_matrix` hold for all real `u`, `w`. The vector of a point `x` is `(1, x)`; the paper writes `(x, 1)`.
+- Reader: a separate AI reader compared the statements of this entry, without the names and the proofs, with an earlier text of this paper: they cover the example, except that "the projection does not change directions" has no theorem of its own.
 
 ## Example 8.3 (more than one turn)
 
@@ -3385,6 +3426,7 @@ Differences and notes:
 - `two_points_bundle`: the first point runs over a contractible space, and the projection to it is a trivial bundle with the printed fibre. `second_point_null`: for each space `S` and each map to the fibre, the map to the space of the two points with a constant first point is
   homotopic to one constant exactly if its projection to `ℝ³ ∖ {0}` is. `three_points_not_null`: for the directions of this example that is not so.
 - `three_points_not_null` has the directions in the coordinates of `ℝ⁴`. The change to the frame of `F₀` is not in it. That the three are not realized is `three_not_realized`.
+- Reader: a separate AI reader compared the statements of this entry, without the names and the proofs, with an earlier text of this paper: they cover each claim. The sentences of the printed argument on the bundle and on the reduction of condition (a) to a projection are not stated in full; `three_points_not_null` is the conclusion.
 
 ## Example 8.5 (two tetrahedra over the three-sphere)
 
@@ -3449,7 +3491,7 @@ Printed text:
 >
 > **(b)** If $D\sim D'$, then $D'\sim D$.
 >
-> **(c)** If $D\sim K$ and $K\sim D'$, then $D\sim D'$. The union of the two slabs, one after the other, is a slab from $D$ to $D'$. Its facets are the facets of the two slabs except the common facet $K$.
+> **(c)** If $D\sim K$ and $K\sim D'$, then $D\sim D'$. If the two slabs are first moved by suitable projective maps that bring them to a common end $K$, as in the proof, then their union, one after the other, is a slab from $D$ to $D'$. Its facets are the facets of the two slabs except the common facet $K$.
 
 Status: proved. Lean: `MarkedFacets.rules_for_slabs`.
 
@@ -3610,7 +3652,7 @@ Printed text:
 
 > Let $A\colon S\to\mathrm{GL}_3(\mathbb R)$ be explicit and homotopic to one constant. Then there is a model $\theta\colon S'\to S$ such that $(A\circ\theta)B\sim B$ on $S'$.
 
-Status: proved. Lean: `MarkedFacets.null_homotopic_changes_cited`.
+Status: proved relative to a cited hypothesis; the hypothesis is used only if `S` is not compact. Lean: `MarkedFacets.null_homotopic_changes_cited`.
 
 Hypothesis: Bochnak, Coste and Roy, Real Algebraic Geometry (1998), Corollary 9.3.7 with Proposition 5.2.3, as the named hypothesis BCR937
 
@@ -5289,6 +5331,7 @@ Differences and notes:
 - The indices of the sides are `0, …, n - 1` with the subtraction modulo `n`. The levels are sets of numbers from `0` to `r - 1`; the paper counts from `1`.
 - In (L5) the facets are counted with `Set.ncard`, which is `0` for an infinite set. In Proposition A.2 the set of facets is finite, so there it is the true number.
 - The last sentence of (L8) is not a part of the Lean definition. It is proved: `IsLargeLayout.exact` (exactly these `d` vertices) and `IsHostFamily.simplex` (a facet of a host with `d` vertices is a simplex).
+- Reader: a separate AI reader compared the statements of this entry, without the names and the proofs, with an earlier text of this paper: they cover the printed definition. In (L5) the facets are counted with `ncard`, so finitely many facets are needed.
 
 ## Proposition A.2
 
@@ -5336,6 +5379,7 @@ Differences and notes:
 - In (ii) "near" means that all coefficients differ by less than some `δ > 0`. The image of a form `g` under `L` is the form `g'` with `g'(L y) = g(y)`.
 - `HasHostsOfEveryLargeSize.good` is the sentence "Such a star is good" before the proposition. `exists_large` is not in the paper; it shows that for each `d ≥ 4` there is such a star.
 - `LargeLayout.lean` cannot be imported together with `Statements.lean`, because two files of the library use one name. `Separate.lean` imports it.
+- Reader: a separate AI reader compared the statements of this entry, without the names and the proofs, with an earlier text of this paper: they cover (i) and (ii).
 
 ## Proposition A.3
 
@@ -5347,7 +5391,7 @@ Printed text (the definition before the proposition, and the proposition):
 >
 > (ii) If a star $\sigma$ has hosts with every large number of vertices, then so has each star near $\sigma$, and so has the image of $\sigma$ under a rational linear bijection of $E$, also after its forms $p_i$ are multiplied by positive rational numbers.
 
-Status: proved in part. The first claim of (ii) is proved only for stars with the same form `h`. Lean: `MarkedFacets.VertexCounts.proposition_A_3_i`, `MarkedFacets.VertexCounts.proposition_A_3_ii_near`, `MarkedFacets.VertexCounts.proposition_A_3_ii_image`.
+Status: proved, for hosts whose lock (H3) has one more clause (see the notes). Lean: `MarkedFacets.VertexCounts.proposition_A_3_i`, `MarkedFacets.VertexCounts.proposition_A_3_ii_near_full`, `MarkedFacets.VertexCounts.proposition_A_3_ii_near`, `MarkedFacets.VertexCounts.proposition_A_3_ii_image`.
 
 In `VertexCounts.lean`:
 
@@ -5357,6 +5401,13 @@ theorem proposition_A_3_ii_near {m : ℕ} {I : Type} [Fintype I] {h : PT4.Dm.EV 
     ∀ᶠ p' in nhds p, PT4.Dm.Star h p' → PT4.Fdm.FGoodStarLarge h p'
 theorem proposition_A_3_ii_image {m : ℕ} {I : Type} [Fintype I] {h h' : PT4.Dm.EV m} {p p' : I → PT4.Dm.EV m} (G : PT4.Fdm.FGoodStarLarge h p) (S' : PT4.Dm.Star h' p') {M : Matrix (Fin m) (Fin m) ℝ} (hM : M.det ≠ 0)
     (Ma : ∀ i j, M i j ∈ PT4.Fa.RQ) {b : I → ℝ} (b0 : ∀ e, 0 < b e) (ba : ∀ e, b e ∈ PT4.Fa.RQ) (hh : h' ᵥ* M = h) (hp : ∀ e, b e • (p' e ᵥ* M) = p e) : PT4.Fdm.FGoodStarLarge h' p'
+```
+
+In `VertexCountsNearStars.lean`:
+
+```lean
+theorem proposition_A_3_ii_near_full {m : ℕ} {I : Type} [Fintype I] {h : EV m} {p : I → EV m} (G : FGoodStarLarge h p) :
+    ∀ᶠ σ in 𝓝 (h, p), Star σ.1 σ.2 → FGoodStarLarge σ.1 σ.2
 ```
 
 Definitions used, in `VertexCountSteps/Hosts.lean`:
@@ -5382,14 +5433,15 @@ def FamHostLarge (m : ℕ) : Prop := ∀ (I : Type) [Fintype I] (h0 : EV m) (p0 
 
 Differences and notes:
 
-- `FGoodStarLarge h p` says that the star `h`, `p` has hosts with every large number of vertices: the number `ε` comes before the basic set and the family, and `n₁` after them. `FServedCard` has the properties (H1), (H2) and (H3) with exactly `n` vertices, and also a clause on fields.
+- `FGoodStarLarge h p` says that the star `h`, `p` has hosts with every large number of vertices: the number `ε` comes before the basic set and the family, and `n₁` after them. `FServedCard` has the properties (H1), (H2) and (H3) with exactly `n` vertices.
+- **One more clause.** In Lean the lock (H3) also says: if the given vectors have coordinates in a subfield `L` of `ℝ`, then so has the point `y`. The print does not have this clause. It makes (i) stronger. In (ii) it is in the hypothesis and in the conclusion, so (ii) is proved for hosts with this clause.
 - (i) is `proposition_A_3_i`. The space has the dimension `r + 5` with `r = d - 4`. As in the entry of Theorem 4.2, "every neighbourhood of `p^0` contains a non-empty open set" is written as: `p^0` lies in the closure of the interior.
-- (ii), first claim: `proposition_A_3_ii_near` is for the stars `h`, `p'` with `p'` near `p` and the same form `h`. The print also allows a form near `h`. The formal proof of Theorem K uses only the case of the same `h`.
+- (ii), first claim: `proposition_A_3_ii_near_full`. The form `h` and the forms `p_i` vary together, as in the print. `proposition_A_3_ii_near` is the case in which `h` stays the same; the formal proof of Theorem K uses only this case.
 - (ii), second claim: `proposition_A_3_ii_image` is for each invertible matrix with rational entries and rational positive factors at the forms `p_i`.
 - The formula (A.11) for the number of the vertices has no formal statement; it is a step inside the proof of `hostLarge`. `every_residue` is only the arithmetic modulo 6.
 - The proofs are `famHostLarge` in `VertexCountSteps/Hosts.lean` and `largeGood_open` and `largeGood_tr` in `VertexCountSteps/Gluing.lean`.
 - `VertexCounts.lean` cannot be imported together with `Statements.lean`, because two files of the library use one name. `Separate.lean` imports it.
-- The definitions and theorems were not compared word by word with the printed proposition by a separate reader. An AI reader found that the order of the choices is the same.
+- Reader: a separate AI reader read `proposition_A_3_ii_near_full` and its definitions without the proof: FAITHFUL to the first claim of (ii). The scope of this reading is that claim only. The reader did not have the printed definition of "hosts with every large number of vertices", and asked if `n₁` may depend on the family; the printed definition above says that it is chosen after the family, as in Lean. (i) and the second claim of (ii) were not compared word by word with the print by a separate reader. An AI reader found that the order of the choices is the same.
 
 ## Remark after Corollary 1.1
 
@@ -6170,7 +6222,7 @@ Differences and notes:
 
 Printed text:
 
-> In this theorem the frame map is made with semialgebraic forms $\ell_j$, for example with the regular ones of Step 2.d, and with any choice of the corners. By Steps 2.b and 8.d, which are proved later, the last sentence of the theorem then holds for each $S$.
+> In this theorem the frame map is made with continuous semialgebraic forms $\ell_j$, for example with the regular ones of Step 2.d, and with any choice of the corners. By Steps 2.b and 8.d, which are proved later, the last sentence of the theorem then holds for each $S$.
 
 Status: proved, under the named hypothesis `BCR937`. Lean: `MarkedFacets.Remarks.continuous_iff_semialgebraic`, `MarkedFacets.Remarks.every_continuous_homotopy`.
 
@@ -8637,11 +8689,48 @@ Differences and notes:
 
 Printed text:
 
-> For example, let $I=(y^m)$ in $\mathbb Q[y]$, $m\ge1$. The only real zero is $0$, and a polynomial that is not $0$ there is already a unit modulo $y^m$. So for each $d\ge4$ there is a projectively unique $d$-polytope $P$ with $A_P\cong\mathbb Q[y]/(y^m)$: the equations of $P$ have exactly one real solution whose entries are positive outside the prescribed zeros, and it has the multiplicity $m$. This polytope has a realization with rational coordinates, because $\mathcal M(P)$ is one point that corresponds to the rational point $0$.
+> For example, let $I=(y^m)$ in $\mathbb Q[y]$, $m\ge1$. The only real zero is $0$, and a polynomial that is not $0$ there is already a unit modulo $y^m$. So for each $d\ge4$ there is a projectively unique $d$-polytope $P$ with $A_P\cong\mathbb Q[y]/(y^m)$: the equations of $P$ have exactly one real solution whose entries are positive outside the prescribed zeros, and it has the multiplicity $m$. This polytope has a realization with rational coordinates, because $\mathcal M(P)$ is one point that corresponds to the rational point $0$. For $m\ge2$ the element $y$ of $\mathbb Q[y]/(y^m)$ is nilpotent and not $0$. If the slack ideal of $P$ were radical, $A_P$ would have no such element. Indeed, scaling the rows and the columns makes the entries on the spanning forest equal to $1$. So the polynomial ring modulo the slack ideal, with the entries off the prescribed zeros inverted, is a ring of Laurent polynomials in the entries on the forest. The coefficients form the ring of the normalized matrices with the same entries inverted, and $A_P$ is a localization of this ring. Hence the slack ideal is not radical.
 
-Status: proved for d = 4 only. Lean: `PT4.SlackRing.truncated_ring`, `PT4.SlackRing.question_pow`, `PT4.SlackRing.bi_pow`.
+Status: proved in part. The results are proved for every d ≥ 4; the two sentences on the ring of Laurent polynomials, a step of the printed argument, have no formal statement. Lean: `PT4.SlackRing.example_pow`, `PT4.SlackRing.example_not_radical`, `PT4.SlackRing.radical_reduced`, `PT4.SlackRing.truncated_ring`, `PT4.SlackRing.question_pow`, `PT4.SlackRing.bi_pow`.
 
-In `Library/SlackRing/TruncatedRing.lean`:
+In `Library/SlackRing/EveryDimension.lean`:
+
+```lean
+theorem example_pow {d : ℕ} (hd : 4 ≤ d) (m : ℕ) (hm : 1 ≤ m) (N : ℕ) :
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ), N < Fintype.card V ∧ IsPolytope v ∧ ProjectivelyUnique v ∧ (∀ i k, ∃ q : ℚ, v i k = q) ∧
+      ∀ T : SimpleGraph (V ⊕ Fac v), SpanForest T (graph v) → (∃! M, M ∈ NF v T) ∧
+        Nonempty (AP v T ≃ₐ[ℚ] (Polynomial ℚ ⧸ Ideal.span {(Polynomial.X : Polynomial ℚ) ^ m})) ∧ Nonempty (AP v T ≃ₐ[ℚ] BI (Ideal.span {(X 0 : MvPolynomial (Fin 1) ℚ) ^ m}))
+```
+
+In `Library/SlackRing/SlackIdealNotRadical.lean`, with the definition of the slack ideal over a field `K`:
+
+```lean
+abbrev Off : Type := {q : V × Fac v // q.1 ∉ q.2.1}
+open Classical in
+noncomputable def symS (i : V) (Z : Fac v) : MvPolynomial (Off v) K := if h : i ∈ Z.1 then 0 else X ⟨(i, Z), h⟩
+noncomputable def minorIdeal : Ideal (MvPolynomial (Off v) K) :=
+  Ideal.span {f | ∃ (a : Fin (d + 1 + 1) → V) (b : Fin (d + 1 + 1) → Fac v), f = (Matrix.of fun s l => symS K v (a s) (b l)).det}
+noncomputable def slackIdeal : Ideal (MvPolynomial (Off v) K) where
+  carrier := {f | ∃ k : ℕ, (∏ q : Off v, X q) ^ k * f ∈ minorIdeal K v}
+  add_mem' := by
+    rintro f g ⟨k, hk⟩ ⟨l, hl⟩
+    refine ⟨k + l, ?_⟩
+    have := (minorIdeal K v).add_mem ((minorIdeal K v).mul_mem_left ((∏ q : Off v, X q) ^ l) hk) ((minorIdeal K v).mul_mem_left ((∏ q : Off v, X q) ^ k) hl)
+    convert this using 1; ring
+  zero_mem' := ⟨0, by simp⟩
+  smul_mem' := by
+    rintro c f ⟨k, hk⟩
+    refine ⟨k, ?_⟩
+    have := (minorIdeal K v).mul_mem_left c hk
+    rw [smul_eq_mul]; convert this using 1; ring
+theorem radical_reduced (hT : SpanForest T (graph v)) (h : (slackIdeal ℚ v).IsRadical) : IsReduced (AP v T)
+theorem example_not_radical {d : ℕ} (hd : 4 ≤ d) (m : ℕ) (hm : 2 ≤ m) (N : ℕ) :
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ), N < Fintype.card V ∧ IsPolytope v ∧ ProjectivelyUnique v ∧ (∀ i k, ∃ q : ℚ, v i k = q) ∧
+      (∀ T : SimpleGraph (V ⊕ Fac v), SpanForest T (graph v) → Nonempty (AP v T ≃ₐ[ℚ] (Polynomial ℚ ⧸ Ideal.span {(Polynomial.X : Polynomial ℚ) ^ m}))) ∧
+      ∀ (K : Type) [Field K] [CharZero K], ¬ (slackIdeal K v).IsRadical
+```
+
+In `Library/SlackRing/TruncatedRing.lean` (the case `d = 4`):
 
 ```lean
 theorem truncated_ring (m : ℕ) (hm : 1 ≤ m) (N : ℕ) :
@@ -8655,11 +8744,35 @@ theorem bi_pow (m : ℕ) (hm : 1 ≤ m) : Nonempty (BI (Ideal.span {(X 0 : MvPol
 
 Differences and notes:
 
+- `example_pow` has, for each `d ≥ 4` and `m ≥ 1`, the projectively unique `d`-polytope with rational vertices, exactly one normalized slack matrix, `A_P ≅ ℚ[X]/(X^m)` and `A_P ≅ B_I`, for each spanning forest, and with more than `N` vertices.
+- `example_not_radical` has, for each `d ≥ 4` and `m ≥ 2`, such a polytope whose slack ideal is not radical, over each field of characteristic 0; the print has the coefficients `ℚ`. `slackIdeal K v` is the ideal of the minors of size `d + 2` of the matrix with a variable at each place off the incidences, saturated by the product of the variables. `radical_reduced` is the sentence "If the slack ideal of `P` were radical, `A_P` would have no such element", for each list of points.
+- **Not stated:** that the inverted ring is a ring of Laurent polynomials over the ring of the normalized matrices, and that `A_P` is a localization of the latter. The formal proof uses maps between the two rings in their place.
 - `truncated_ring` has the projectively unique 4-polytope with rational vertices and `A_P ≅ ℚ[X]/(X^m)`, for each `m ≥ 1`, each spanning forest, and with more than `N` vertices. `question_pow` is the same with `B_I` for `I = (t^m)`, and `bi_pow` says that this `B_I` is `ℚ[X]/(X^m)`.
-- For `d > 4` there is no formal statement, as for Theorem J.
-- The paper deduces the example from Theorem J. The formal proof is a separate one, and it takes the polytope from the first paper of the series.
+- The paper deduces the example from Theorem J. The formal proof for `d = 4` is a separate one, and it takes the polytope from the first paper of the series. Larger `d` follow by pyramids, as in the paper.
 - The words "multiplicity `m`" are the sentence on the ring, so they have no statement of their own.
-- Reader: a separate AI reader compared these theorems with a description in words, not with the printed example: SAME.
+- Reader: a separate AI reader read `example_pow` and `example_not_radical` without the proofs and compared them with the printed example. `example_pow`: FAITHFUL. `example_not_radical`: FAITHFUL on a smaller scope, that is, for the conclusion that the slack ideal is not radical; the sentences on the structure of the ring are outside this scope. That reader did not see `radical_reduced`, so this theorem has no reader verdict.
+- Reader of `truncated_ring`, `question_pow` and `bi_pow`: a separate AI reader compared these theorems with a description in words, not with the printed example: SAME.
+
+## Appendix A.10, larger dimensions (the ring of a pyramid)
+
+Printed text:
+
+> Let $P$ be a $d$-polytope and let $P'$ be the pyramid over $P$ with the apex $o$. We show that $A_{P'}$ is isomorphic to $A_P$; then $d-4$ pyramids over the $4$-polytope above prove the theorem for each $d\ge4$. The facets of $P'$ are the base $g_0=P$ and the pyramids over the facets of $P$. The apex $o$ is on all facets but $g_0$, and the other vertices are all on $g_0$. So in the graph of the pairs $ag$ with $a\notin g$ the edge $og_0$ is a component, and the rest of this graph is the graph of $P$. Hence a spanning forest for $P'$ consists of this edge and a spanning forest for $P$. The matrix of the unknowns for $P'$ is the matrix for $P$ with one more row and one more column, which are $0$ except for the entry $1$ at their common place. A minor of size $d+3$ of the larger matrix that contains the new row and the new column is, up to the sign, a minor of size $d+2$ of the smaller one, and each minor of size $d+2$ arises in this way. A minor that contains only one of the two is $0$. A minor of size $d+3$ that contains none of them is a combination of minors of size $d+2$ of the smaller matrix. So the two ideals are the same, and so are the sets of normalized matrices. Therefore $A_{P'}=A_P$ and $\mathcal M(P')=\mathcal M(P)$. The number of the vertices grows by $1$.
+
+Status: proved. Lean: `PT4.SlackRing.ap_pyr`.
+
+In `Library/SlackRing/PyramidRing.lean`:
+
+```lean
+theorem ap_pyr {T : SimpleGraph (Option V ⊕ Fac (pyr v))} (hT : SpanForest T (graph (pyr v))) : ∃ φ : AP (pyr v) T ≃ₐ[ℚ] AP v (dF T), PtIso φ
+```
+
+Differences and notes:
+
+- `pyr v` is the pyramid over the list `v` of points, and `dF T` is the restriction of the spanning forest `T` of the pyramid to the base. `PtIso φ` says that the isomorphism `φ` takes the points of the one ring to the points of the other, in both directions; this is `M(P') = M(P)`. `dF_span` in the same file says that `dF T` is a spanning forest of the base.
+- The print has the two ideals of minors equal. The formal proof compares the solutions of the two systems of equations over each `ℚ`-algebra, which gives the same isomorphism.
+- Nothing is assumed on the list `v`, so Lean says more than the print. "The number of the vertices grows by 1" is a step inside the proof of `theorem_J`.
+- No separate reader compared this theorem with the print.
 
 ## Appendix A.10, the fact (L) and the identity (A.14)
 
@@ -8691,5 +8804,5 @@ Differences and notes:
 
 - `RealPointed R X` is the notion of a ring with points, for any commutative ring and any homomorphisms of rings to `ℝ`. The vectors `a_j` are the columns of `E`, and the forms `ψ_i` are the rows of `Φ`. `ker_inj` says that the vectors are independent over `R`, and `ker_eq` that they span the common kernel.
 - `cyc3` has the three equations (A.14) for the pairs (1,2), (2,3) and (3,1), with `e_l` for `δ_l`, and the conclusion that all three elements are 0.
-- The formal proof of Theorem J for `d = 4` does not use these three theorems; it takes the local route. The other steps of Section A.10, (R1) and (R2), have no Lean statement in the printed form.
+- The formal proof of Theorem J does not use these three theorems; for `d = 4` it takes the local route. The other steps of Section A.10, (R1) and (R2), have no Lean statement in the printed form.
 - Reader: a separate AI reader compared these theorems with a description in words, not with the printed text: SAME.

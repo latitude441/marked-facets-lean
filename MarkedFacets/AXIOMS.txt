@@ -25,6 +25,8 @@ MarkedFacets.Marked.EveryDimension.family_four: Classical.choice, Quot.sound, pr
 MarkedFacets.Marked.CompactEveryDimension.compact_every_dimension: Classical.choice, Quot.sound, propext
 MarkedFacets.Marked.CompactEveryDimension.exactly_four: Classical.choice, Quot.sound, propext
 MarkedFacets.Marked.FacesEveryDimension.joint_faces_every_dimension: Classical.choice, Quot.sound, propext
+PT4.SlackRing.theorem_J: Classical.choice, Quot.sound, propext
+PT4.SlackRing.theorem_J_shape: Classical.choice, Quot.sound, propext
 PT4.SlackRing.question_all: Classical.choice, Quot.sound, propext
 PT4.SlackRing.forest_ex: Classical.choice, Quot.sound, propext
 MarkedFacets.Marked.FacesEveryDimension.independent_faces: Classical.choice, Quot.sound, propext
@@ -495,9 +497,13 @@ MarkedFacets.Remarks.drawn_discs_slightly: Classical.choice, Quot.sound, propext
 MarkedFacets.Remarks.rim_cells_are_zeros: Classical.choice, Quot.sound, propext
 MarkedFacets.Remarks.drawn_curve_ends: Classical.choice, Quot.sound, propext
 MarkedFacets.Remarks.SteinitzOpenBall: Classical.choice, Quot.sound, propext
+PT4.SlackRing.example_pow: Classical.choice, Quot.sound, propext
+PT4.SlackRing.example_not_radical: Classical.choice, Quot.sound, propext
+PT4.SlackRing.radical_reduced: Classical.choice, Quot.sound, propext
 PT4.SlackRing.truncated_ring: Classical.choice, Quot.sound, propext
 PT4.SlackRing.question_pow: Classical.choice, Quot.sound, propext
 PT4.SlackRing.bi_pow: Classical.choice, Quot.sound, propext
+PT4.SlackRing.ap_pyr: Classical.choice, Quot.sound, propext
 PT4.SlackRing.ker_eq: Classical.choice, Quot.sound, propext
 PT4.SlackRing.ker_inj: Classical.choice, Quot.sound, propext
 PT4.SlackRing.cyc3: Classical.choice, Quot.sound, propext
@@ -538,6 +544,7 @@ MarkedFacets.LargeLayouts.HasHostsOfEveryLargeSize.good: Classical.choice, Quot.
 MarkedFacets.LargeLayouts.exists_large: Classical.choice, Quot.sound, propext
 MarkedFacets.VertexCounts.every_large_number: Classical.choice, Quot.sound, propext
 MarkedFacets.VertexCounts.proposition_A_3_i: Classical.choice, Quot.sound, propext
+MarkedFacets.VertexCounts.proposition_A_3_ii_near_full: Classical.choice, Quot.sound, propext
 MarkedFacets.VertexCounts.proposition_A_3_ii_near: Classical.choice, Quot.sound, propext
 MarkedFacets.VertexCounts.proposition_A_3_ii_image: Classical.choice, Quot.sound, propext
 MarkedFacetsShort.RealizationSets.corollary_sets: Classical.choice, Quot.sound, propext

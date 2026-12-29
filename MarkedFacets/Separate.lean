@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Library.MarkedFacetSteps.LockSteps
 import MarkedFacets.LargeLayout
 import MarkedFacets.VertexCounts
+import MarkedFacets.VertexCountsNearStars
 
 /-!
 # Hand proof and fidelity statement
@@ -12,7 +13,7 @@ import MarkedFacets.VertexCounts
 === HAND PROOF
 Printed: the numbered theorems, corollaries and steps of the paper Universality for projective realization spaces of polytopes and the joint position of marked facets that have a proof here.
 
-Each theorem of this file is one use of the theorem with the same content in the library, and the statement is a copy of the one there. The hand proofs stand in the library files, at the head of the file or beside the theorem. So this file has no argument of its own. The three theorems are in a file of their own, because their library file cannot be imported together with the others. The file LargeLayout.lean (Definition A.1 and Proposition A.2) has the same limit, and so has the file VertexCounts.lean (Theorem K and Proposition A.3). So they are imported here and not with the others.
+Each theorem of this file is one use of the theorem with the same content in the library, and the statement is a copy of the one there. The hand proofs stand in the library files, at the head of the file or beside the theorem. So this file has no argument of its own. The three theorems are in a file of their own, because their library file cannot be imported together with the others. The file LargeLayout.lean (Definition A.1 and Proposition A.2) has the same limit, and so has the file VertexCounts.lean (Theorem K and Proposition A.3) with VertexCountsNearStars.lean (the first claim of Proposition A.3 (ii)). So they are imported here and not with the others.
 
 === STATEMENTS
 * st_lock : Step A.i. The printed statement (the correspondence file has the differences): For each host system there are a point $y'\in S$ and a linear bijection $\hat\Psi\colon\mathcal P_r\to \mathcal G$ such that $\hat\Psi(a)$ is a positive multiple of $a^*$ for each side $a$, each $a\in\mathcal H(y')$ and each $a=s_i,1-s_i$, and such that $F_{\sigma,J}\circ\hat\Psi$ is a positive multiple of $\mathrm{ev}_{\sigma,J}$, for the cells of $y'$, for all valid $(\sigma,J)$.

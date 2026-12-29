@@ -25,7 +25,7 @@ s = 0 if m = 1, and s = X_i - μ_i for one i if m ≥ 2.
 `ap_pow`: (1) to (4) for one polytope. `truncated_ring`: for each m ≥ 1 and N there is a projectively unique 4-polytope with rational vertices and more than N vertices such that, for each spanning forest T, A_P is isomorphic to ℚ[X]/(X^m) as a ℚ-algebra.
 `question_pow`: the same with B_I, I = (t^m), in the notation of Theorem J.
 FIDELITY. `AP`, `BI`, `MP`, `CP` are the definitions of `Library/SlackRing/Definitions.lean`, with all minors of size d + 2, entry 1 on the forest, no saturation. The isomorphism is one of ℚ-algebras. The statement holds for each spanning forest; the printed text fixes one. `IsPolytope`, `ProjectivelyUnique` are the definitions of `Library/DimSix/Main.lean`.
-Not stated here: other ideals (they are in `Library/SlackRing/AllIdeals.lean`), and polytopes of dimension 5 and more, which the paper gets by pyramids.
+Not stated here: other ideals (they are in `Library/SlackRing/AllIdeals.lean`), and polytopes of dimension 5 and more. The example for every d ≥ 4 is `example_pow` in `Library/SlackRing/EveryDimension.lean`, by pyramids as in the paper.
 -/
 
 open MvPolynomial PT4.LocSch PT4.Ger PT4.LocSco PT4.LocSb PT4.LocShp PT4.GConv
