@@ -15,11 +15,11 @@ The definitions of Theorem H, for every dimension d ≥ 4, are at the end of `Ch
 
 **What is not formal.** The formula for the number of the vertices of a host, (A.11), has no formal statement. In the formal version of Proposition A.3 the lock (H3) has one more clause than the print. In the example after Theorem J the sentences on the ring of Laurent polynomials have no formal statement. The entries say so.
 
-**Version 1 only.** Version 2 of the paper proves Theorems E, F and G from Theorem H, so it does not print Steps 8.e to 8.g, 9.c, 10.a to 10.f and 11.a, the statement (∗) of Section 10 with its proof, the examples after Definition 11.1, and the sentence on rings of functions after Question 13.4. The entries of these texts begin with the words "Version 1 only", and they quote version 1. The comments of the Lean files also quote version 1 at these places. No number of a theorem, step, equation or figure of version 1 has another meaning in version 2. Question 13.4 has a new content: Theorem J answers the old one. Theorem K answers a part of the old Question 13.5.
+**Version 1 only.** Version 2 of the paper proves Theorems E, F and G from Theorem H, so it does not print Steps 8.e to 8.g, 9.c, 10.a to 10.f and 11.a, the statement (∗) of Section 10 with its proof, the examples after Definition 11.1, and the sentence on rings of functions after Question 13.4. The entries of these texts begin with the words "Version 1 only", and they quote version 1. The comments of the Lean files also quote version 1 at these places. Two more comments quote an earlier wording of the text: that of `rules_for_slabs` in `Statements.lean` (Step 9.a (c)) and the first comment of `FrameSpaceType.lean` (Section 1.5). The entries here have the printed words. No number of a theorem, step, equation or figure of version 1 has another meaning in version 2. Question 13.4 has a new content: Theorem J answers the old one. Theorem K answers a part of the old Question 13.5.
 
 Five more files have the definitions and the examples: `Definitions.lean` (Definitions 1.5, 8.1 and 11.1), `Examples.lean` with `RotationLoops.lean` (Examples 8.2 to 8.4), `PrintedStar.lean` (Definition 4.1)
 and `LargeLayout.lean` (Definition A.1 and Proposition A.2). The definitions and proofs of the last two are in `Library/LargeLayout/` (`Stars.lean` and `Hosts.lean`). A second reading compared the statements of these nine entries with the printed text, without the proofs. The notes name each theorem that says less than
-its sentence. The statement (∗) of Section 10 of version 1 is proved by another route than the one printed there; the parts of that proof have their own entries at the end of this file. The questions of the section "Open questions and further directions" are not claims, so they have no entries. Three entries near the end of this file have statements that the paper does not print. The printed text is quoted from version 2 of the paper, except in the entries that say "Version 1 only". Version 2 belongs to the release `marked-facets-v2`. Formulas can have another layout there.
+its sentence. The statement (∗) of Section 10 of version 1 is proved by another route than the one printed there; the parts of that proof have their own entries at the end of this file. The questions of the section "Open questions and further directions" are not claims, so they have no entries. Three entries near the end of this file have statements that the paper does not print. The printed text is quoted from version 2 of the paper, except in the entries that say "Version 1 only". Version 2 belongs to the release `marked-facets-v2.1`. Formulas can have another layout there.
 
 Six files have further sentences of the text: `RemarkUnique.lean` (the remark after Corollary 1.1), `CompactFamilies.lean` (Section 8.1 and the statement (∗) of Section 10 of version 1), `PairsWithFirst.lean` and
 `CompletedSentences.lean` (two facets in Section 8.2, and the remark after Example 8.4), `FullSentences.lean` (sentences in and after Definitions 1.5 and 11.1 and in Examples 8.3 and 8.4) and `ApproximationAllLists.lean`
@@ -2267,7 +2267,7 @@ Differences and notes:
 - The data of the construction (the tables of the polytopes `X_y`, the slope forms, the small number `ε`, the hosts with their properties) are the hypothesis `Gluing`. The theorems `gluing_exists` and `whole` prove that such data exist for the prisms of Step 4.b and each regular family over a closed non-empty `S`, in dimension at least 3. Polytopes are cones in `ℝ^(D+2)`.
 - Reader, against the printed text: `ev3` SAME. `every` STRONGER: there is exactly one y.
 
-## Step 6.a (every carrier has a polytope)
+## Step 6.a (from a carrier to a polytope with shape space $S$)
 
 Printed text:
 
@@ -3438,7 +3438,7 @@ Printed text:
 >
 > Now the second tetrahedron takes every position that a rotation about its vertex $(0,1)$ can give, and it takes each of them for exactly two points $q$ and $-q$. *This family is not realized.*
 >
-> As in Example 8.2 the frame map is $q\mapsto D(q)$. Suppose that it is homotopic to one constant. By the Gram--Schmidt process there is a homotopy to one constant in $SO(3)$. Since $q\mapsto D(q)$ is a covering $S\to SO(3)$, this homotopy lifts to a homotopy of maps $S\to S$ from the identity to a constant. But the identity of the three-sphere is not homotopic to a constant. So by Theorem E the family is not realized. The restriction of the family to each compact basic subset of $S$ that is not all of $S$ is realized, by Theorem F. Indeed such a set lies in the sphere without one point, which is contractible.
+> As in Example 8.2 the frame map is $q\mapsto D(q)$. Suppose that it is homotopic to one constant. By the Gram--Schmidt process there is a homotopy to one constant in $SO(3)$. Since $q\mapsto D(q)$ is a covering $S\to SO(3)$, this homotopy lifts to a homotopy of maps $S\to S$ from the identity to a constant; the end map is constant, because it lifts a constant map and $S$ is connected. But the identity of the three-sphere is not homotopic to a constant. So by Theorem E the family is not realized. The restriction of the family to each compact basic subset of $S$ that is not all of $S$ is realized, by Theorem F. Indeed such a set lies in the sphere without one point, which is contractible.
 
 Status: proved. Lean: `MarkedFacets.Marked.three_sphere_family`, `MarkedFacets.Marked.three_sphere_restricted`, `MarkedFacets.Marked.conjugation_is_rotation`, `MarkedFacets.Marked.conjugation_matrix`, `MarkedFacets.Marked.rotated_family`.
 
@@ -3992,7 +3992,7 @@ Differences and notes:
 - No difference in content.
 - Reader, against the printed text: `deform` SAME.
 
-## Step 12.a (the choices do not matter)
+## Step 12.a (the choices do not matter, in dimension $d$)
 
 Printed text:
 
@@ -5981,7 +5981,7 @@ Differences and notes:
 
 Printed text:
 
-> The first facet serves as a frame of reference. Each other facet gives a direction, that is, a point of $\mathbb R^3$, and three independent vectors at this point. The points are different. So up to homotopy the space is
+> The first facet serves as a frame of reference. Each other facet gives a direction, namely that from the mean of the centres of all the facets to its own centre, and three independent vectors. All directions together form a three-sphere, and no two facets have the same one (Step 8.a). Without the direction of the first facet the sphere is an $\mathbb R^3$. The other facets thus give different points of $\mathbb R^3$, each with three vectors. So up to homotopy the space is
 >
 > $$\mathcal C_{m-1}(\mathbb R^3)\times\mathrm{GL}_3(\mathbb R)^{m-1},$$
 >
@@ -6013,6 +6013,7 @@ Differences and notes:
 - Reader: `frameSpace_homotopy_equiv` STRONGER: the homotopy type in the text, for each index set `J`, with the map given by formulas.
 - `FrameSpace j0` (`Definitions.lean`, shown at Definition 8.1) is the space of the values. The names of the other facets are the `j ≠ j0`. `Conf K` is the space of the lists of different points of `ℝ^3` with the names `K`.
 - `ster` is the stereographic map from the point `e_1`, and `gam` is the `γ` of Step 8.c.
+- The printed sentences on the directions describe the first columns of the frame matrices: `fcol` is this column, and `un` makes it a unit vector. That no two facets have the same direction is Step 8.a.
 
 ## Section 12, the case d = 4 (comparison with Theorems E, F and G)
 
@@ -8420,7 +8421,7 @@ Differences and notes:
 
 Printed text:
 
-> Let $q_0=(0,1,0,1;\frac12,\dots,\frac12)\in\mathbb R^d$, $w_0=\frac12(X+Z-2)$ and $\mathcal F^0=\{w\in\mathcal F_r:w(q_0)=0\}$. For small $\varkappa,\delta>0$ and a large number $K_0$, all rational, let $\Lambda\colon\mathbb R\times\mathbb R^{r+3}\times\mathbb R\to\mathcal F_r$ be the linear bijection with
+> Let $q_0=(0,1,0,1;\frac12,\dots,\frac12)\in\mathbb R^d$, $w_0=\frac12(X+Z-2)$ and $\mathcal P^0=\{w\in\mathcal P_r:w(q_0)=0\}$. For small $\varkappa,\delta>0$ and a large number $K_0$, all rational, let $\Lambda\colon\mathbb R\times\mathbb R^{r+3}\times\mathbb R\to\mathcal P_r$ be the linear bijection with
 >
 > $$\begin{gathered} \Lambda(c,f,0)=c\,w_0+\delta\Bigl(f_1x+\frac{f_2}\varkappa\cdot\frac{X-Z}2+\frac{f_3}\varkappa z+\sum_{j=1}^r\frac{f_{3+j}}\varkappa\bigl(s_j-\tfrac12\bigr)\Bigr),\\ \Lambda(0,0,1)=1-K_0w_0 . \end{gathered}$$
 >
@@ -8514,7 +8515,7 @@ Differences and notes:
 
 Printed text:
 
-> An element of $\mathcal F_r$ that is $0$ at the $d$ pins of $\mathsf b$ is a multiple of $\mathsf b$, because the pins are affinely independent points of the hyperplane $\mathsf b=0$.
+> An element of $\mathcal P_r$ that is $0$ at the $d$ pins of $\mathsf b$ is a multiple of $\mathsf b$, because the pins are affinely independent points of the hyperplane $\mathsf b=0$.
 
 Status: proved. Lean: `MarkedFacets.Marked.pins_determine`.
 

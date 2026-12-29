@@ -3776,7 +3776,7 @@ da8b21986a0bfc6ce4bc55c5ec5e8883fbbb674e  lakefile.toml
 786b7235f99e858fe8ef77a0d9dc716a89a4b708  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
 5da2f2ad658d58652abc84a053c54eb8df84a71a  Library
-19e89eb0820c1742af95e1d7cbdb60fb5590f0ba  MarkedFacets
+56b775dda697e260410f8195cea6b646b1d8e4da  MarkedFacets
 ```
 
 If step 2 agrees, the Lean files, the settings and the check script are the ones that this guide describes, whatever the commit is. Run it before you build. Only the commit hash covers this guide, `README.md` and the licences.

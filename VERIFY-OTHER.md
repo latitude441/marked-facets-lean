@@ -4834,7 +4834,7 @@ theorem MarkedFacets.Remarks.three_points_not_null {s : ℝ} :
 >
 > Now the second tetrahedron takes every position that a rotation about its vertex $(0,1)$ can give, and it takes each of them for exactly two points $q$ and $-q$. *This family is not realized.*
 >
-> As in Example 8.2 the frame map is $q\mapsto D(q)$. Suppose that it is homotopic to one constant. By the Gram--Schmidt process there is a homotopy to one constant in $SO(3)$. Since $q\mapsto D(q)$ is a covering $S\to SO(3)$, this homotopy lifts to a homotopy of maps $S\to S$ from the identity to a constant. But the identity of the three-sphere is not homotopic to a constant. So by Theorem E the family is not realized. The restriction of the family to each compact basic subset of $S$ that is not all of $S$ is realized, by Theorem F. Indeed such a set lies in the sphere without one point, which is contractible.
+> As in Example 8.2 the frame map is $q\mapsto D(q)$. Suppose that it is homotopic to one constant. By the Gram--Schmidt process there is a homotopy to one constant in $SO(3)$. Since $q\mapsto D(q)$ is a covering $S\to SO(3)$, this homotopy lifts to a homotopy of maps $S\to S$ from the identity to a constant; the end map is constant, because it lifts a constant map and $S$ is connected. But the identity of the three-sphere is not homotopic to a constant. So by Theorem E the family is not realized. The restriction of the family to each compact basic subset of $S$ that is not all of $S$ is realized, by Theorem F. Indeed such a set lies in the sphere without one point, which is contractible.
 
 **Status:** proved.
 
@@ -10724,7 +10724,7 @@ theorem MarkedFacets.Marked.root_two_model :
 
 **Informal statement** (printed text):
 
-> The first facet serves as a frame of reference. Each other facet gives a direction, that is, a point of $\mathbb R^3$, and three independent vectors at this point. The points are different. So up to homotopy the space is
+> The first facet serves as a frame of reference. Each other facet gives a direction, namely that from the mean of the centres of all the facets to its own centre, and three independent vectors. All directions together form a three-sphere, and no two facets have the same one (Step 8.a). Without the direction of the first facet the sphere is an $\mathbb R^3$. The other facets thus give different points of $\mathbb R^3$, each with three vectors. So up to homotopy the space is
 >
 > $$\mathcal C_{m-1}(\mathbb R^3)\times\mathrm{GL}_3(\mathbb R)^{m-1},$$
 >
@@ -10758,6 +10758,7 @@ theorem MarkedFacets.Marked.frameSpace_homotopy_equiv {J : Type} (j0 : J) :
 - Reader: `frameSpace_homotopy_equiv` STRONGER: the homotopy type in the text, for each index set `J`, with the map given by formulas.
 - `FrameSpace j0` (`Definitions.lean`, shown at Definition 8.1) is the space of the values. The names of the other facets are the `j ≠ j0`. `Conf K` is the space of the lists of different points of `ℝ^3` with the names `K`.
 - `ster` is the stereographic map from the point `e_1`, and `gam` is the `γ` of Step 8.c.
+- The printed sentences on the directions describe the first columns of the frame matrices: `fcol` is this column, and `un` makes it a unit vector. That no two facets have the same direction is Step 8.a.
 
 ### text of Section 12.6 (the case d = 4: the proofs of Theorems E, F and G)
 
@@ -17384,7 +17385,7 @@ theorem MarkedFacets.Marked.star_coordinates_regular {r : ℕ} {I : Type} [Finty
 
 **Informal statement** (printed text):
 
-> Let $q_0=(0,1,0,1;\frac12,\dots,\frac12)\in\mathbb R^d$, $w_0=\frac12(X+Z-2)$ and $\mathcal F^0=\{w\in\mathcal F_r:w(q_0)=0\}$. For small $\varkappa,\delta>0$ and a large number $K_0$, all rational, let $\Lambda\colon\mathbb R\times\mathbb R^{r+3}\times\mathbb R\to\mathcal F_r$ be the linear bijection with
+> Let $q_0=(0,1,0,1;\frac12,\dots,\frac12)\in\mathbb R^d$, $w_0=\frac12(X+Z-2)$ and $\mathcal P^0=\{w\in\mathcal P_r:w(q_0)=0\}$. For small $\varkappa,\delta>0$ and a large number $K_0$, all rational, let $\Lambda\colon\mathbb R\times\mathbb R^{r+3}\times\mathbb R\to\mathcal P_r$ be the linear bijection with
 >
 > $$\begin{gathered} \Lambda(c,f,0)=c\,w_0+\delta\Bigl(f_1x+\frac{f_2}\varkappa\cdot\frac{X-Z}2+\frac{f_3}\varkappa z+\sum_{j=1}^r\frac{f_{3+j}}\varkappa\bigl(s_j-\tfrac12\bigr)\Bigr),\\ \Lambda(0,0,1)=1-K_0w_0 . \end{gathered}$$
 >
@@ -17592,7 +17593,7 @@ theorem PaperM.st_start {r : ℕ} {I V : Type} [Fintype V] [Finite I] {m : I →
 
 **Informal statement** (printed text):
 
-> An element of $\mathcal F_r$ that is $0$ at the $d$ pins of $\mathsf b$ is a multiple of $\mathsf b$, because the pins are affinely independent points of the hyperplane $\mathsf b=0$.
+> An element of $\mathcal P_r$ that is $0$ at the $d$ pins of $\mathsf b$ is a multiple of $\mathsf b$, because the pins are affinely independent points of the hyperplane $\mathsf b=0$.
 
 **Status:** proved.
 
