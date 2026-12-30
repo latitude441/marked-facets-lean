@@ -122,7 +122,7 @@ def IsSemialgebraic {ν : Type} (S : Set (ν → ℝ)) : Prop :=
 
 **12. Systems of facets and regular families** (Section 1.5, formula (1.3)). Each list has one vector on each edge of the cone over a 3-polytope; the form `l j` is 0 on the facet `j` and positive on the others; in a family the face lists `L j` are fixed and the coordinates are regular.
 
-`MarkedFacets/Challenge.lean`, lines 280, 287, 291, 294
+`MarkedFacets/Challenge.lean`, lines 281, 288, 292, 295
 
 ```lean
 structure IsThreePolytope {A : Type} (L : Set (Set A)) (g : A → Fin 5 → ℝ) : Prop where
@@ -139,7 +139,7 @@ def IsRegularFamily {S : Set (ν → ℝ)} (L : ∀ j, Set (Set (V j))) (F : S �
 
 **13. Model and realized family** (Definition 1.5). The homeomorphism `θ : S' → S` from the model has regular coordinates. Its inverse is only continuous, as in the paper. So a realized family does not keep the fields of the points of `S` in general.
 
-`MarkedFacets/Challenge.lean`, line 300
+`MarkedFacets/Challenge.lean`, line 301
 
 ```lean
 def IsRealized {S : Set (ν → ℝ)} (F : S → ∀ j, V j → Fin 5 → ℝ) : Prop :=
@@ -152,7 +152,7 @@ def IsRealized {S : Set (ν → ℝ)} (F : S → ∀ j, V j → Fin 5 → ℝ) :
 
 **14. Joint frame map** (Definition 8.1). The four vectors `M_j` of each facet are written in the four vectors of the first facet: `M_j = M_{j0} A_j`. The auxiliary definitions `IsCorner`, `IsChoice`, `facetMean`, `centre` and `frame` are in lines 309 to 344 of the same file.
 
-`MarkedFacets/Challenge.lean`, line 348
+`MarkedFacets/Challenge.lean`, line 349
 
 ```lean
 def IsJointFrameMap {S : Type} (C : Set (S → ℝ)) (L : ∀ j, Set (Set (V j))) (F : S → ∀ j, V j → Fin 5 → ℝ) (j0 : J) (A : J → S → Matrix (Fin 4) (Fin 4) ℝ) : Prop :=
@@ -162,7 +162,7 @@ def IsJointFrameMap {S : Type} (C : Set (S → ℝ)) (L : ∀ j, Set (Set (V j))
 
 **15. Homotopic to one constant** (Section 1.5 and Definition 8.1). A homotopy through lists of invertible matrices in the printed space `W_m` joins one constant list, the same for all of `S`, to `A`. The class `C` says whether the homotopy is continuous or also semialgebraic. The time runs from the constant to `A`; the paper has the other direction.
 
-`MarkedFacets/Challenge.lean`, line 356
+`MarkedFacets/Challenge.lean`, line 357
 
 ```lean
 def HomotopicToOneConstant {S : Type} (j0 : J) (C : Set (unitInterval × S → ℝ)) (A : J → S → Matrix (Fin 4) (Fin 4) ℝ) : Prop :=
@@ -207,9 +207,9 @@ def EveryMapIsARestriction (d : ℕ) : Prop :=
 def Theorem_B : Prop := (∀ d, 5 ≤ d → EveryMapIsARestriction d) ∧ ∀ d, d ≤ 4 → ¬ EveryMapIsARestriction d
 ```
 
-**Theorem C.** (i) is `FamiliesOccurTogether`, (ii) is `OnlyFamiliesOccur`.
+**Theorem C.** (i) is `FamiliesOccurTogether`, (ii) is `OnlyFamiliesOccur`. The paper asks in both parts that the dimensions of the `G j` are less than `d`; (ii) does not have this condition here, so it says more than the print.
 
-`MarkedFacets/Challenge.lean`, lines 205, 212, 219
+`MarkedFacets/Challenge.lean`, lines 205, 213, 220
 
 ```lean
 def FamiliesOccurTogether (d : ℕ) : Prop :=
@@ -227,7 +227,7 @@ def Theorem_C : Prop := (∀ d, 4 ≤ d → FamiliesOccurTogether d ∧ OnlyFami
 
 **Theorem D.**
 
-`MarkedFacets/Challenge.lean`, line 260
+`MarkedFacets/Challenge.lean`, line 261
 
 ```lean
 def Theorem_D : Prop :=
@@ -241,9 +241,9 @@ def Theorem_D : Prop :=
             ∀ a, 0 < c a ∧ T (1, X (Θ (classOf w)) a.1) = c a • ((1, w.1 (e a)) : ℝ × (Fin d → ℝ))
 ```
 
-**Theorems E, F and G.** `IsPairFrameMap` is the 3 × 3 frame map of two facets, and `IsBounded` is Definition 11.1. Two sentences are treated apart: the second part of `Theorem_G_a` (contractible `S`) is not printed, and the last sentence of the printed Theorem G (a), "without a model", is `compact_exact` in `MarkedFacets/CompactExact.lean`; there `IsExactlyRealized` is `IsRealized` with `S' = S` and `θ` the identity.
+**Theorems E, F and G.** `IsPairFrameMap` is the 3 × 3 frame map of two facets, and `IsBounded` is Definition 11.1. The second part of `Theorem_G_a` (contractible `S`) is not printed. `IsRealizedWithoutModel` is `IsRealized` with `S' = S` and `θ` the identity; the proof of the words "without a model" is `compact_exact` in `MarkedFacets/CompactExact.lean`.
 
-`MarkedFacets/Challenge.lean`, lines 396, 415, 431, 440
+`MarkedFacets/Challenge.lean`, lines 397, 416, 431, 439, 450
 
 ```lean
 def Theorem_E : Prop :=
@@ -256,10 +256,17 @@ def Theorem_F : Prop :=
     (L : ∀ j, Set (Set (V j))) (F : S → ∀ j, V j → Fin 5 → ℝ), IsRegularFamily L F →
       (∀ M, IsPairFrameMap (SemialgebraicFunctions S) L F M → (IsRealized F ↔ MatrixHomotopicToOneConstant (SemialgebraicHomotopies S) M)) ∧
       (IsCompact S → ∀ M, IsPairFrameMap (ContinuousFunctions S) L F M → (IsRealized F ↔ MatrixHomotopicToOneConstant (ContinuousFunctions (unitInterval × S)) M))
+def IsRealizedWithoutModel {ν J : Type} {V : J → Type} {S : Set (ν → ℝ)} (F : S → ∀ j, V j → Fin 5 → ℝ) : Prop :=
+  ∃ (U : Type) (_ : Fintype U) (P : U → Fin 4 → ℝ) (e : ∀ j, V j → U) (Θ : ShapeSpace P ≃ₜ S),
+    IsPolytope P ∧ (∀ j, Function.Injective (e j)) ∧ (∀ i j, i ≠ j → ∀ v v', e i v ≠ e j v') ∧ (∀ j, IsFacet P (Set.range (e j))) ∧ IsBiregular Θ ∧
+    ∀ w : Realization P, ∃ (T : (ℝ × (Fin 4 → ℝ)) ≃ₗ[ℝ] (Fin 5 → ℝ)) (k : ∀ j, V j → ℝ),
+      ∀ j v, 0 < k j v ∧ T (1, w.1 (e j v)) = k j v • F (Θ (classOf w)) j v
 def Theorem_G_a : Prop :=
   ∀ (ν : Type) [Fintype ν] (S : Set (ν → ℝ)), IsBasic S → S.Nonempty → IsCompact S → ∀ (J : Type) [Fintype J], 2 ≤ Fintype.card J → ∀ (V : J → Type) [∀ j, Fintype (V j)]
     (L : ∀ j, Set (Set (V j))) (F : S → ∀ j, V j → Fin 5 → ℝ), IsRegularFamily L F →
-      (∀ j0 A, IsJointFrameMap (ContinuousFunctions S) L F j0 A → (IsRealized F ↔ HomotopicToOneConstant j0 (ContinuousFunctions (unitInterval × S)) A)) ∧
+      (∀ j0 A, IsJointFrameMap (ContinuousFunctions S) L F j0 A →
+        (IsRealized F ↔ HomotopicToOneConstant j0 (ContinuousFunctions (unitInterval × S)) A) ∧
+        (HomotopicToOneConstant j0 (ContinuousFunctions (unitInterval × S)) A → IsRealizedWithoutModel F)) ∧
       (ContractibleSpace S → IsRealized F)
 def Theorem_G_b : Prop :=
   ∀ (ν : Type) [Fintype ν] (S : Set (ν → ℝ)), IsBasic S → S.Nonempty → ∀ (J : Type) [Fintype J], 2 ≤ Fintype.card J → ∀ (V : J → Type) [∀ j, Fintype (V j)]
@@ -268,9 +275,9 @@ def Theorem_G_b : Prop :=
       ((∃ (c : unitInterval × S → S) (y0 : S), (∀ i, (fun x => (c x).1 i) ∈ SemialgebraicHomotopies S) ∧ (∀ y, c (0, y) = y0) ∧ ∀ y, c (1, y) = y) → IsRealized F)
 ```
 
-**Theorem H.** The definitions of Section 1, numbers 12 to 15, are repeated for each `d` in lines 463 to 543 of the same file, with a vertex flag (`IsVertexFlag`) in place of a corner. For `d = 4` the notions "regular family" and "realized" are proved to be those above (`family_four` and `realized_four` in `MarkedFacets/JointEveryDimension.lean`). The first two clauses are the first two sentences after the hypotheses. The last clause is the sentence on a compact `S`; there `IsExactlyRealized` is "realized without a model", that is, `IsRealized` with `S' = S` and `θ` the identity. `NeZero d` says that `d` is not 0.
+**Theorem H.** The definitions of Section 1, numbers 12 to 15, are repeated for each `d` in lines 473 to 553 of the same file, with a vertex flag (`IsVertexFlag`) in place of a corner. For `d = 4` the notions "regular family" and "realized" are proved to be those above (`family_four` and `realized_four` in `MarkedFacets/JointEveryDimension.lean`). The first two clauses are the first two sentences after the hypotheses. The last clause is the sentence on a compact `S`; there `IsExactlyRealized` is "realized without a model", that is, `IsRealized` with `S' = S` and `θ` the identity. `NeZero d` says that `d` is not 0.
 
-`MarkedFacets/Challenge.lean`, line 554
+`MarkedFacets/Challenge.lean`, line 564
 
 ```lean
 def Theorem_H : Prop :=
@@ -371,11 +378,11 @@ theorem every_large_number {j d : ℕ} (hj : j < d) (hd : 4 ≤ d) {I : Type} [F
     ∃ n₀ : ℕ, ∀ n, n₀ ≤ n → ∃ (V : Type) (_ : Fintype V) (P : V → Fin d → ℝ) (e : I → V) (Θ : ShapeSpace P ≃ₜ S), Fintype.card V = n ∧ IsPolytope P ∧ PrescribesFace F P e Θ
 ```
 
-**Corollaries.** 1.1 to 1.4 are `Corollary_1_1` to `Corollary_1_4` in `Challenge.lean` (lines 195, 224, 235 and 245). Corollary 1.6 is `independent_faces` in `MarkedFacets/IndependentFaces.lean`. Corollary 1.7 is `sets_of_joint_positions`, and its last sentence `orientation_needed`, in `MarkedFacets/JointPositionSets.lean`.
+**Corollaries.** 1.1 to 1.4 are `Corollary_1_1` to `Corollary_1_4` in `Challenge.lean` (lines 195, 225, 236 and 246). Corollary 1.6 is `independent_faces` in `MarkedFacets/IndependentFaces.lean`. Corollary 1.7 is `sets_of_joint_positions`, and its last sentence `orientation_needed`, in `MarkedFacets/JointPositionSets.lean`.
 
 ## 3. The axioms
 
-Output of `#print axioms` in Lean 4.36.0-rc1, run on 28 December 2026. The three axioms are the standard ones of Lean and Mathlib. A proof with a gap would show `sorryAx`.
+Output of `#print axioms` in Lean 4.36.0-rc1, run on 29 December 2026. The three axioms are the standard ones of Lean and Mathlib. A proof with a gap would show `sorryAx`.
 
 ```text
 'MarkedFacets.Solution.theorem_A' depends on axioms: [propext, Classical.choice, Quot.sound]

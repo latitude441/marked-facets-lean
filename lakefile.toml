@@ -20,3 +20,8 @@ globs = ["Library.+"]
 [[lean_lib]]
 name = "MarkedFacets"
 globs = ["MarkedFacets.+"]
+
+# The headline theorems, stated a second time from the printed text, with their proofs and examples.
+[[lean_lib]]
+name = "AuditExtra"
+globs = ["AuditExtra.+"]

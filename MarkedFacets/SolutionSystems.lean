@@ -8,9 +8,9 @@ import MarkedFacets.Statements
 /-!
 # The notions of Theorems E, F and G in `Challenge.lean` and in `Library/`
 
-Hand proof. For the systems of facets `Challenge.lean` and the library have different records with the same fields. This file proves that the notions are equivalent, one by one: in each proof the fields of one record are put into the places of the other one. Then it proves Theorem F, Theorem G (a) and the existence of the frame maps, in the form of `Challenge.lean`, from the theorems of the library. `Solution.lean` takes them from here. They are in a file of their own because the files on the examples and on Theorem H use them, and `Solution.lean` imports those files.
+Hand proof. For the systems of facets `Challenge.lean` and the library have different records with the same fields. This file proves that the notions are equivalent, one by one: in each proof the fields of one record are put into the places of the other one. Then it proves Theorem F, Theorem G (a) up to the words "without a model", and the existence of the frame maps, in the form of `Challenge.lean`, from the theorems of the library. `Solution.lean` takes them from here. They are in a file of their own because the files on the examples and on Theorem H use them, and `Solution.lean` imports those files.
 
-Fidelity. The statements `systems_theorem_F`, `systems_theorem_G_a` and `systems_frame_maps` are the propositions `Theorem_F`, `Theorem_G_a` and `FrameMapsExist` of `Challenge.lean`. The hand proofs in words are in the first comment of `Solution.lean`.
+Fidelity. The statements `systems_theorem_F` and `systems_frame_maps` are the propositions `Theorem_F` and `FrameMapsExist` of `Challenge.lean`. The statement of `systems_theorem_G_a` is `TheoremGaWithModels`: it is `Theorem_G_a` of `Challenge.lean` without the words "without a model". `Solution.lean` adds them from `CompactExact.lean`. The hand proofs in words are in the first comment of `Solution.lean`.
 -/
 
 namespace MarkedFacets.Solution
@@ -93,8 +93,15 @@ theorem systems_theorem_F : Theorem_F := by
   obtain ⟨h1, h2⟩ := theorem_two ne (family_of hF)
   exact ⟨fun M hM => realized_iff.trans (h1 M (pairFrameMap_iff.1 hM)), fun co M hM => realized_iff.trans (h2 co M (pairFrameMap_iff.1 hM))⟩
 
-/-- Theorem G (a). -/
-theorem systems_theorem_G_a : Theorem_G_a := by
+/-- Theorem G (a) of `Challenge.lean` without the words "without a model": "realized" allows a model of `S`. -/
+def TheoremGaWithModels : Prop :=
+  ∀ (ν : Type) [Fintype ν] (S : Set (ν → ℝ)), IsBasic S → S.Nonempty → IsCompact S → ∀ (J : Type) [Fintype J], 2 ≤ Fintype.card J → ∀ (V : J → Type) [∀ j, Fintype (V j)]
+    (L : ∀ j, Set (Set (V j))) (F : S → ∀ j, V j → Fin 5 → ℝ), IsRegularFamily L F →
+      (∀ j0 A, IsJointFrameMap (ContinuousFunctions S) L F j0 A → (IsRealized F ↔ HomotopicToOneConstant j0 (ContinuousFunctions (unitInterval × S)) A)) ∧
+      (ContractibleSpace S → IsRealized F)
+
+/-- Theorem G (a), where "realized" allows a model of `S`. -/
+theorem systems_theorem_G_a : TheoremGaWithModels := by
   rintro ν _ S ⟨E, H, hS⟩ ne co J _ J2 V _ L F hF
   have hS' : S = Basic E H := hS
   subst hS'

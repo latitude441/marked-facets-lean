@@ -12,11 +12,11 @@ E	thm:C	theorem	MarkedFacets.theorem_onlyif MarkedFacets.Marked.StepTwelve.conta
 F	thm:D	theorem	MarkedFacets.theorem_two MarkedFacets.Marked.StepTwelve.contains_F	MarkedFacets.Solution.theorem_F	proved	none	-
 G	thm:E	theorem	MarkedFacets.theorem_compact MarkedFacets.theorem_bounded MarkedFacets.Marked.compact_exact MarkedFacets.Marked.StepTwelve.contains_G_a MarkedFacets.Marked.StepTwelve.contains_G_b	MarkedFacets.Solution.theorem_G_a MarkedFacets.Solution.theorem_G_b	proved	none	-
 H	thm:jointall	theorem	MarkedFacets.Marked.EveryDimension.joint_every_dimension MarkedFacets.Marked.EveryDimension.realized_four MarkedFacets.Marked.EveryDimension.family_four MarkedFacets.Marked.CompactEveryDimension.compact_every_dimension MarkedFacets.Marked.CompactEveryDimension.exactly_four	MarkedFacets.Solution.theorem_H	proved	none	-
-I	thm:jointfaces	theorem	MarkedFacets.Marked.FacesEveryDimension.joint_faces_every_dimension	-	proved	none	-
-J	thm:ring	theorem	PT4.SlackRing.theorem_J PT4.SlackRing.theorem_J_shape PT4.SlackRing.question_all PT4.SlackRing.forest_ex	-	proved	none	-
-K	thm:count	theorem	MarkedFacets.VertexCounts.every_large_number	-	proved	none	-
-1.6	cor:independent	corollary	MarkedFacets.Marked.FacesEveryDimension.independent_faces	-	proved	none	-
-1.7	cor:positions	corollary	MarkedFacets.Marked.JointPositions.sets_of_joint_positions MarkedFacets.Marked.JointPositions.orientation_needed	-	proved	none	-
+I	thm:jointfaces	theorem	MarkedFacets.Marked.FacesEveryDimension.joint_faces_every_dimension	AuditExtra.Solution.theorem_I	proved	none	-
+J	thm:ring	theorem	PT4.SlackRing.theorem_J PT4.SlackRing.theorem_J_shape PT4.SlackRing.question_all PT4.SlackRing.forest_ex	AuditExtra.Solution.theorem_J	proved	none	-
+K	thm:count	theorem	MarkedFacets.VertexCounts.every_large_number	AuditExtra.SolutionK.theorem_K	proved	none	-
+1.6	cor:independent	corollary	MarkedFacets.Marked.FacesEveryDimension.independent_faces	AuditExtra.Solution.theorem_1_6	proved	none	-
+1.7	cor:positions	corollary	MarkedFacets.Marked.JointPositions.sets_of_joint_positions MarkedFacets.Marked.JointPositions.orientation_needed	AuditExtra.Solution.theorem_1_7	proved	none	-
 2.a	st:auto	step	MarkedFacets.fields_and_topology_automatic	-	proved	none	-
 2.b	st:model	step	MarkedFacets.closed_model_and_bounded_coordinates	-	proved	none	-
 2.c	st:small	step	MarkedFacets.small_functions	-	proved	none	-
@@ -43,9 +43,9 @@ K	thm:count	theorem	MarkedFacets.VertexCounts.every_large_number	-	proved	none	-
 6.1	ex:fibres	example	MarkedFacets.Marked.covering_map_example MarkedFacets.Marked.branched_map_example MarkedFacets.Marked.jump_map_example MarkedFacets.Marked.product_map_example MarkedFacets.Marked.restriction_fibres	-	proved	none	-
 6.2	cor:tower	corollary	MarkedFacets.Marked.tower MarkedFacets.Marked.finite_tower	-	proved	none	-
 6.3	cor:levels	corollary	MarkedFacets.Marked.levels	-	proved	none	-
-7.a	st:prep	step	MarkedFacets.prep	-	proved	none, except in the second proof `st_prep_alexander`: Hatcher, Algebraic Topology (2002), Corollary 3.45 in degree 0, as the named hypothesis AlexanderConn	MarkedFacetsShort.PreparedBoundary.Pr.st_prep MarkedFacetsShort.PreparedBoundary.Pr.st_prep_alexander
+7.a	st:prep	step	MarkedFacets.prep	-	proved	none	MarkedFacetsShort.PreparedBoundary.Pr.st_prep
 7.b	st:trunc	step	MarkedFacets.trunc MarkedFacets.prep_trunc MarkedFacets.Remarks.truncation_with_small_functions MarkedFacets.Remarks.small_list	-	proved	none	MarkedFacetsShort.Truncation.Tr.trunc MarkedFacetsShort.Truncation.Tr.prep_trunc
-7.c	st:approx	step	MarkedFacets.realModel MarkedFacets.extRealC MarkedFacets.extRealK MarkedFacets.AllLists.extRealC_all MarkedFacets.AllLists.extRealK_all MarkedFacets.Marked.approximation_on_a_model MarkedFacets.Marked.regular_semialgebraic MarkedFacets.Marked.approximation_compact	-	proved	none, except in the second proof `extRealC_of`: Bochnak, Coste and Roy, Real Algebraic Geometry (1998), 2.6.9, 2.7.3, 8.4.4 and 8.8.4, as the named hypothesis NashArtinMazur	MarkedFacetsShort.RealModels.Mo.realModel MarkedFacetsShort.RealModels.Mo.extRealK MarkedFacetsShort.RealModels.Mo.extRealC MarkedFacetsShort.RealModels.Mo.extRealC_of
+7.c	st:approx	step	MarkedFacets.realModel MarkedFacets.extRealC MarkedFacets.extRealK MarkedFacets.AllLists.extRealC_all MarkedFacets.AllLists.extRealK_all MarkedFacets.Marked.approximation_on_a_model MarkedFacets.Marked.regular_semialgebraic MarkedFacets.Marked.approximation_compact	-	proved	none	MarkedFacetsShort.RealModels.Mo.realModel MarkedFacetsShort.RealModels.Mo.extRealK MarkedFacetsShort.RealModels.Mo.extRealC
 7.d	st:simplices	step	MarkedFacets.Marked.small_simplices MarkedFacets.Marked.smallSimplex_indep MarkedFacets.Marked.simplices_small MarkedFacets.Marked.simplices_of_pos	-	proved	none	-
 7.1	cor:affine	corollary	MarkedFacets.Marked.affine_universality	-	proved	none	-
 7.2	cor:scribed	corollary	MarkedFacets.Marked.no_hypersurface MarkedFacets.Marked.not_scribable_shape MarkedFacets.Marked.no_quadric MarkedFacets.Marked.not_scribable	-	proved	none	-

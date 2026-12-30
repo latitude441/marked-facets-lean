@@ -21,7 +21,7 @@ Paper: the last sentence of Theorem G(a). The printed text is in `CORRESPONDENCE
 Lean: `compact_exact`. `IsRegularFamily` and `IsRealized` are those of Challenge.lean (Definition 1.5, with models). `IsExactlyRealized` is the same with the shape space S itself and a homeomorphism Θ that is regular in both directions.
 The module opens the library namespace PT4.Jp for four helper theorems; they are not statements of the paper. Clean: only the three standard axioms. No cited theorem.
 Fidelity. The reader saw the Lean statements without their comments and without the paper; the words SAME, STRONGER and WEAKER are the result of a comparison of that reading with the text of the paper.
-* `compact_exact` SAME as the last sentence of Theorem G(a). The equivalence before it is `Theorem_G_a` in `Challenge.lean`.
+* `compact_exact` SAME as the last sentence of Theorem G(a). `Solution.lean` joins it to the equivalence before it, in `Theorem_G_a` of `Challenge.lean`; `IsRealizedWithoutModel` there is the same definition as `IsExactlyRealized` here.
 
 === STATEMENTS
 `nF_reg` `ext_move_reg` `extReg` `compact_exact`

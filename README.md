@@ -2,15 +2,24 @@
 
 Lean 4 proofs of the theorems of the paper *Universality for projective realization spaces of polytopes and the joint position of marked facets* by W. J. Cahill. The statements are in `MarkedFacets/`. The proofs use `Library/`, which holds only the 872 files that this paper needs.
 
-**To judge the claims, read one file first:** `MarkedFacets/Challenge.lean` (565 lines). It states Theorems A to H (without the last sentence of Theorem G (a)) and Corollaries 1.1 to 1.4, from Mathlib definitions only. The next section says where the other results are stated.
+**To judge the claims, read one file first:** `MarkedFacets/Challenge.lean` (575 lines). It states Theorems A to H and Corollaries 1.1 to 1.4, from Mathlib definitions only. `AuditExtra/Challenge.lean` adds Theorems I, J and K and Corollaries 1.6 and 1.7. The next section says where the other results are stated.
 
 **Where the files come from.** The files here are an extract of a private working repository. The first release, `marked-facets-v1`, was published on 28 December 2026 (UTC). The history of that repository, and the larger files from which many files of `Library/` were taken, are not public.
 
 **Paper.** W. J. Cahill, *Universality for projective realization spaces of polytopes and the joint position of marked facets*, December 2026, DOI [10.5281/zenodo.25703596](https://doi.org/10.5281/zenodo.25703596). It is the second of three papers on prescribed realizations of polytopes. This release belongs to **version 2** of the paper. The DOI always leads to the newest version that is posted. If the page still shows version 1, version 2 is not posted yet; version 1 does not have Theorems J and K and Corollary 1.7. Until then compare with the printed text that `VERIFY.md` and `MarkedFacets/CORRESPONDENCE.md` quote.
 
-**Release:** `marked-facets-v2.1`. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**Release:** `marked-facets-v2.2`. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
-What is new since `marked-facets-v2` (four new Lean files; the only other changes in Lean files are comments in five files and `import` lines in two of these):
+What is new since `marked-facets-v2.1`:
+
+- **`MarkedFacets/Challenge.lean` has the whole Theorem G (a)**, with its last sentence "without a model" (`IsRealizedWithoutModel`). Theorem C has a note on its scope: part (ii) has no condition on the dimensions of the marked faces, so Lean says more than the print.
+- **The folder `AuditExtra/`.** It states all theorems and corollaries of the introduction in one file, also Theorems I, J and K and Corollaries 1.6 and 1.7, and proves these statements. It has Theorem C with the printed condition, examples for the definitions, and an example that satisfies the hypotheses of each theorem.
+- **The reports of two AI readers** on these statements (`AuditExtra/READERS.md`).
+- **The comparison program now covers all these statements** (`AuditExtra/compare.sh`), also Theorems I, J and K and Corollaries 1.6 and 1.7.
+- **The list of the proof routes** (`MarkedFacets/PROOF-ROUTES.md`): for each numbered statement and each lettered step, whether the formal proof follows the printed one, and where it differs.
+- **Two second proofs are gone** from `MarkedFacets/ShortProofs/`, `st_prep_alexander` of Step 7.a and `extRealC_of` of Step 7.c. They assumed published theorems. The proofs of these steps without a hypothesis are here as before, so both assumptions are gone. At one point each, no formal proof takes the printed route any more (`CORRESPONDENCE.md`, Steps 7.a and 7.c).
+
+What `marked-facets-v2.1` added to `marked-facets-v2`:
 
 - **Theorem J for every `d ≥ 4`.** `marked-facets-v2` had `d = 4` only. The step to larger `d` by pyramids is in `Library/SlackRing/PyramidRing.lean`, and the theorem is `theorem_J` in `Library/SlackRing/EveryDimension.lean`. `theorem_J_shape` is the same for the shape space. "Regular in both directions" is now a part of the statement.
 - **The example after Theorem J, the ideal `(y^m)`, for every `d ≥ 4`** (`example_pow`), and that the slack ideal is not radical for `m ≥ 2` (`example_not_radical`, in `Library/SlackRing/SlackIdealNotRadical.lean`).
@@ -24,12 +33,13 @@ Each numbered theorem, corollary, proposition, definition and example of the pap
 
 - **Theorem J is proved for every `d ≥ 4`.** For `d = 4` the formal proof takes another route than the print and another polytope; from `d` to `d + 1` it goes by pyramids, as the print does (end of Section A.10). So the facts (R1) and (R2) of the printed proof have no formal statement.
 - **The example after Theorem J** is proved for every `d ≥ 4`, with the conclusion that the slack ideal is not radical. Two sentences of its printed argument have no formal statement: that the ring of the slack ideal with its variables inverted is a ring of Laurent polynomials, and that `A_P` is a localization of its ring of coefficients.
-- **Readers of the new statements.** A separate AI reader, who did not see the proofs, compared them with the printed text. The verdict is "faithful" for `theorem_J`, `theorem_J_shape`, `example_pow` and the first claim of Proposition A.3 (ii). For `example_not_radical` it is "faithful" on a smaller scope: the conclusion on the slack ideal, not the sentences on the structure of the ring. `ap_pyr` (the ring of a pyramid) and `radical_reduced` have no reader verdict.
+- **Readers of the theorems of the introduction.** Two AI readers of different families, who did not see the proofs, compared these statements with the print, among altered ones. Both found the same meaning in 17 of 18. On Theorem C one of them did not, because Lean says more in part (ii). `AuditExtra/READERS.md` has the reports.
+- **An earlier reader of the statements that `marked-facets-v2.1` added.** A separate AI reader, who did not see the proofs, compared them with the printed text. The verdict is "faithful" for `theorem_J`, `theorem_J_shape`, `example_pow` and the first claim of Proposition A.3 (ii). For `example_not_radical` it is "faithful" on a smaller scope: the conclusion on the slack ideal, not the sentences on the structure of the ring. `ap_pyr` (the ring of a pyramid) and `radical_reduced` have no reader verdict.
 - Theorem K is proved in full. The formula for the number of the vertices, (A.11), and the sum over the hosts in Section 5 have no formal statement; they are steps inside the formal proof. Proposition A.3 is proved for hosts whose lock (H3) has one more clause than the print: if the given vectors have coordinates in a subfield `L` of `ℝ`, then so has the point `y`. This makes (i) stronger; in (ii) the clause is in the hypothesis and in the conclusion.
-- Theorems I, J and K, Corollaries 1.6 and 1.7, the statement on marked faces that may touch, and the last sentence of Theorem G (a) are not in `Challenge.lean`. Their definitions are in `MarkedFacets/JointFaces.lean`, `JointPositionSets.lean`, `TouchingFaces.lean` and `CompactExact.lean`, for Theorem J in `Library/SlackRing/Definitions.lean`, `Library/Restrict/` and `Library/Restriction/Defs.lean`; Theorem K uses those of `Challenge.lean`. `VERIFY.md` prints them, and `VERIFY-OTHER.md` prints the statement on marked faces that may touch.
-- The formal proofs of Theorems H and I and of Corollaries 1.6 and 1.7 take other routes than the paper in places. Theorems E, F and G each have two formal proofs: a deduction from Theorem H (`StepTwelveContains.lean`), and a separate proof that does not use Theorem H. For a compact set `S`, the deductions of Theorems F and G (a) use Step 8.d in place of the last sentence of Theorem H, which the paper uses.
+- Theorems I, J and K, Corollaries 1.6 and 1.7 and the statement on marked faces that may touch are not in `MarkedFacets/Challenge.lean`. `AuditExtra/Challenge.lean` states the five theorems and corollaries, with their definitions. The definitions that the proofs use are in `MarkedFacets/JointFaces.lean`, `JointPositionSets.lean` and `TouchingFaces.lean`, for Theorem J in `Library/SlackRing/Definitions.lean`, `Library/Restrict/` and `Library/Restriction/Defs.lean`; Theorem K uses those of `Challenge.lean`. `VERIFY.md` prints them, and `VERIFY-OTHER.md` prints the statement on marked faces that may touch.
+- For 27 of the 98 results and lettered steps the formal proof takes another route than the paper, in the whole argument or in at least one step; `MarkedFacets/PROOF-ROUTES.md` lists them. Theorems E, F and G each have two formal proofs: a deduction from Theorem H (`StepTwelveContains.lean`), and a separate proof that does not use Theorem H. For a compact set `S`, the deductions of Theorems F and G (a) use Step 8.d in place of the last sentence of Theorem H, which the paper uses.
 - Version 2 of the paper does not print some steps of version 1: Steps 8.e to 8.g, 9.c, 10.a to 10.f and 11.a, the statement (∗) of Section 10 with its proof, the examples after Definition 11.1, and the sentence on rings of functions in Section 13. Their Lean theorems are still here, because the proof of Theorem H uses many of them. Comments that name or quote these texts mean version 1.
-- Two published theorems are named hypotheses of four entries with the status "proved relative to a cited hypothesis" (`VERIFY.md`, Section 6): Step 8.d, Step 9.f, the sentence after Theorem F, and the text of Section 5 on the connected space `M(P)` for `d = 3`. No numbered theorem or corollary of the paper uses them. Two further second proofs, of Steps 7.a and 7.c, each have a published theorem as a named hypothesis (`AlexanderConn`, `NashArtinMazur`); the first proofs of these steps do not.
+- Two published theorems are named hypotheses of four entries with the status "proved relative to a cited hypothesis" (`VERIFY.md`, Section 6): Step 8.d, Step 9.f, the sentence after Theorem F, and the text of Section 5 on the connected space `M(P)` for `d = 3`. No numbered theorem or corollary of the paper uses them.
 - Some connecting sentences have no Lean statement, for example the remarks after Theorem I and after Corollaries 1.6 and 1.7. `CORRESPONDENCE.md` says so at the entry.
 - Three rows of `CLAIMS.tsv` have statements that the paper does not print. The column `kind` of these rows says "not printed in the paper".
 
@@ -56,22 +66,24 @@ curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y
 
 git clone https://github.com/latitude441/marked-facets-lean
 cd marked-facets-lean
-git checkout marked-facets-v2.1
+git checkout marked-facets-v2.2
 
-# the files are those that this page and VERIFY.md describe: the output must be the six lines below
-for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library MarkedFacets; do echo "$(git rev-parse "marked-facets-v2.1:$f")  $f"; done
+# the files are those that this page and VERIFY.md describe: the output must be the seven lines below
+for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library MarkedFacets AuditExtra; do echo "$(git rev-parse "marked-facets-v2.2:$f")  $f"; done
 
 lake exe cache get                                # compiled Mathlib, for the commit in lake-manifest.json
 LEAN_NUM_THREADS=8 bash check.sh MarkedFacets     # 8 build threads; without the variable Lean uses all processors
+LEAN_NUM_THREADS=8 bash check.sh AuditExtra       # the statements of AuditExtra/, after the first check
 ```
 
 ```text
 4d585ab1977fb6ee4328f34941da1d6e61a34cf6  check.sh
-da8b21986a0bfc6ce4bc55c5ec5e8883fbbb674e  lakefile.toml
+8351d1ca3a3ed4f307d4f2e334be25581767e1ef  lakefile.toml
 786b7235f99e858fe8ef77a0d9dc716a89a4b708  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
 5da2f2ad658d58652abc84a053c54eb8df84a71a  Library
-56b775dda697e260410f8195cea6b646b1d8e4da  MarkedFacets
+a76ecad0c3d3c0a48c1aa6984bb9ae6ecfe66b27  MarkedFacets
+6598abe085a5543fea6b5fab357184803ca751ad  AuditExtra
 ```
 
 `check.sh` stops at the first failure and ends with the line `CHECK PASS: MarkedFacets`. It does three things:
@@ -80,9 +92,9 @@ da8b21986a0bfc6ce4bc55c5ec5e8883fbbb674e  lakefile.toml
 2. It asks Lean for the axioms of each theorem in `CLAIMS.tsv` and `Solution.lean`. Only the three standard axioms `propext`, `Classical.choice` and `Quot.sound` are allowed. A `sorry` or any other axiom is a failure.
 3. It compares the result with the committed file `AXIOMS.txt`.
 
-`check.sh` does not compare the statements of `Solution.lean` with those of `Challenge.lean`. The comparison program in `VERIFY.md`, Section 5, does this. It needs the program `bwrap`, which makes a sandbox. **In most containers (Docker, rented machines) `bwrap` cannot start** and prints "No permissions to create new namespace". Then run the comparison on a real or virtual machine that allows user namespaces, or add the option `--inadvisably-no-sandbox`. The check is the same, but without the sandbox Lean warns that the run is not trustworthy, because a hostile file could change the verdict.
+`check.sh` does not compare the statements of `Solution.lean` with those of `Challenge.lean`. The program `lake comparator` does this; `bash AuditExtra/compare.sh` runs it for both `Challenge.lean` files (`VERIFY.md`, Section 5). It needs the program `bwrap`, which makes a sandbox. **In most containers (Docker, rented machines) `bwrap` cannot start** and prints "No permissions to create new namespace". Then run the comparison on a real or virtual machine that allows user namespaces, or add the option `--inadvisably-no-sandbox`. The check is the same, but without the sandbox Lean warns that the run is not trustworthy, because a hostile file could change the verdict.
 
-The build compiles 1052 Lean files.
+The first check compiles 1052 Lean files, and the second one 8 more. The times in the table are for the first one, measured for `marked-facets-v2.1`.
 
 ## Files
 
@@ -92,9 +104,10 @@ In `MarkedFacets/`:
 |---|---|
 | `CLAIMS.tsv` | the numbered statements of the paper, and claims in the text without a number: printed number, label, Lean name, status, assumptions, and the second Lean proof, if there is one in `ShortProofs/` |
 | `CORRESPONDENCE.md` | for each statement: the printed text, the Lean statement, and the differences |
+| `PROOF-ROUTES.md` | for each numbered statement and each lettered step: whether the formal proof follows the printed one, and where it differs |
 | `SpecificationAudit.md` | for each definition: the Lean text in words, and the comparison with the definition in the paper; for standard notions also with the usual definition from general knowledge (not compared with a textbook) |
 | `Specification.md` | one page for a referee: the basic definitions and the statements of Theorems A to K, copied from the Lean files, with the axioms |
-| `Challenge.lean` | Theorems A to H (without the last sentence of Theorem G (a)) and Corollaries 1.1 to 1.4 as propositions; the file imports Mathlib only and writes out every other definition |
+| `Challenge.lean` | Theorems A to H and Corollaries 1.1 to 1.4 as propositions; the file imports Mathlib only and writes out every other definition |
 | `Solution.lean` | a proof of each proposition of `Challenge.lean` |
 | `Statements.lean` | the numbered statements of the paper under names that follow their labels; `CLAIMS.tsv` names the statements that are in another file |
 | `Separate.lean` | statements that need a file of their own, because their library files cannot be imported together with the others; it also imports `LargeLayout.lean`, `VertexCounts.lean` and `VertexCountsNearStars.lean` |
@@ -103,6 +116,8 @@ In `MarkedFacets/`:
 | `ShortProofs/` | second proofs of some statements, written along the proof that the paper prints; the first comment has the proof in words |
 | `JointPositionSteps/`, `TouchingFaceSteps/`, `VertexCountSteps/` | the proofs of Corollary 1.7, of the statement on marked faces that may touch, and of Theorem K |
 | the other `.lean` files (130) | further statements of the paper with their proofs, among them Theorems H, I and K and Corollaries 1.6 and 1.7; Theorem J is in `Library/SlackRing/`, and `RingsOfPolytopes.lean` imports it; `CORRESPONDENCE.md` names the file of each |
+
+`AuditExtra/` has the statements of the introduction a second time, their proofs, and the reports of the readers. `AuditExtra/READERS.md` lists its files. In `CLAIMS.tsv` the column `challenge` names the theorem that proves the statement of one of the two `Challenge.lean` files.
 
 Most files of `Library/` are extracts of larger files. A comment in each such file says so.
 
@@ -114,7 +129,7 @@ Status words in `CLAIMS.tsv`: `proved` (a Lean theorem without `sorry`), `proved
 
 - Lean: `lean-toolchain`
 - Mathlib and its dependencies: `lake-manifest.json` (exact commits)
-- This repository: the tag `marked-facets-v2.1`. `git rev-parse 'marked-facets-v2.1^{commit}'` prints its commit.
+- This repository: the tag `marked-facets-v2.2`. `git rev-parse 'marked-facets-v2.2^{commit}'` prints its commit.
 
 ## Citation
 

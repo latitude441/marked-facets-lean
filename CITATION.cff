@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use these Lean proofs, please cite the paper and this release."
 type: software
 title: "Lean proofs for \"Universality for projective realization spaces of polytopes and the joint position of marked facets\""
-version: marked-facets-v2.1
+version: marked-facets-v2.2
 license: Apache-2.0
 repository-code: "https://github.com/latitude441/marked-facets-lean"
 authors:

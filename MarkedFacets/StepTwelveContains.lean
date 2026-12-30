@@ -8,7 +8,7 @@ import MarkedFacets.CompletedSentences
 /-!
 # Section 12, the case d = 4: Theorem H contains Theorems E, F and G
 
-The printed words, the hand proof and the fidelity statement of each theorem are in its comment. `TheoremHFour` is the statement of Theorem H for d = 4. The theorems `contains_E`, `contains_F`, `contains_G_a` and `contains_G_b` deduce the statements of `Challenge.lean` from it; the earlier proofs of Theorems E, F and G are not used.
+The printed words, the hand proof and the fidelity statement of each theorem are in its comment. `TheoremHFour` is the statement of Theorem H for d = 4. The theorems `contains_E`, `contains_F`, `contains_G_a` and `contains_G_b` deduce the statements of `Challenge.lean` from it, `contains_G_a` without the words "without a model"; the earlier proofs of Theorems E, F and G are not used.
 No published theorem is a hypothesis. No second reader has read the statements of this file yet.
 -/
 
@@ -228,8 +228,8 @@ theorem contains_F (T : TheoremHFour) : Challenge.Theorem_F := by
 
 /-- **Theorem H contains Theorem G (a).** Printed (Section 12.6, the proof of Theorem G): "(a) 'Only if' is Theorem E. 'If', without a model, is the last sentence of Theorem H."
 Hand proof. Take a semialgebraic choice of forms and vertex flags, with the joint frame map A. By Theorem H and Step 8.d (`semialgebraic_homotopy`), F is realized if and only if A is null by a continuous homotopy, and by `corners_iff_vertex_flags_continuous` this holds if and only if the joint frame map of a given continuous choice of forms and corners is null. If S is contractible, each joint frame map is null (`joint_null_contractible`).
-Fidelity. The hypothesis is the statement of Theorem H for d = 4, and the conclusion is the full statement of Theorem G (a) in `Challenge.lean`, where "realized" allows a model of S. `TheoremHFour` does not have the last sentence of Theorem H, on a compact S. That sentence gives the words "without a model": it is `compact_every_dimension` in CompactExactEveryDimension.lean, and by `exactly_four` its conclusion for d = 4 is the one of `compact_exact` in CompactExact.lean. -/
-theorem contains_G_a (T : TheoremHFour) : Challenge.Theorem_G_a := by
+Fidelity. The hypothesis is the statement of Theorem H for d = 4, and the conclusion is the statement of Theorem G (a) in `Challenge.lean` without the words "without a model" (`TheoremGaWithModels` in `SolutionSystems.lean`): "realized" allows a model of S. `TheoremHFour` does not have the last sentence of Theorem H, on a compact S. That sentence gives the words "without a model": it is `compact_every_dimension` in CompactExactEveryDimension.lean, and by `exactly_four` its conclusion for d = 4 is the one of `compact_exact` in CompactExact.lean. -/
+theorem contains_G_a (T : TheoremHFour) : Solution.TheoremGaWithModels := by
   intro ν _ S hS ne co J _ J2 V _ L F hF
   have hF4 := family_four.2 hF
   obtain ⟨sS, tF⟩ := regular_tame (d := 4) hS hF.1

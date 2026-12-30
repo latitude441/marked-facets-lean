@@ -557,13 +557,11 @@ MarkedFacetsShort.CrossFrame.st_frame_eigen: Classical.choice, Quot.sound, prope
 MarkedFacetsShort.UnionOneLattice.union_one_lattice: Classical.choice, Quot.sound, propext
 MarkedFacetsShort.GluedSum.gluing_two_carriers: Classical.choice, Quot.sound, propext
 MarkedFacetsShort.PreparedBoundary.Pr.st_prep: Classical.choice, Quot.sound, propext
-MarkedFacetsShort.PreparedBoundary.Pr.st_prep_alexander: Classical.choice, Quot.sound, propext
 MarkedFacetsShort.Truncation.Tr.trunc: Classical.choice, Quot.sound, propext
 MarkedFacetsShort.Truncation.Tr.prep_trunc: Classical.choice, Quot.sound, propext
 MarkedFacetsShort.RealModels.Mo.realModel: Classical.choice, Quot.sound, propext
 MarkedFacetsShort.RealModels.Mo.extRealK: Classical.choice, Quot.sound, propext
 MarkedFacetsShort.RealModels.Mo.extRealC: Classical.choice, Quot.sound, propext
-MarkedFacetsShort.RealModels.Mo.extRealC_of: Classical.choice, Quot.sound, propext
 MarkedFacetsShort.CornerChoices.choices_continuous_short: Classical.choice, Quot.sound, propext
 MarkedFacetsShort.CornerChoices.choices_semialgebraic_short: Classical.choice, Quot.sound, propext
 MarkedFacetsShort.FrameNecessity.two_facets_short: Classical.choice, Quot.sound, propext

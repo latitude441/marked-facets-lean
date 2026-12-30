@@ -9,9 +9,11 @@ Marks: "Reader" is a separate AI reader, which compared a Lean statement with th
 Hypotheses: Steps 8.d and 9.f and the sentence after Theorem F use Corollary 9.3.7 of Bochnak, Coste and Roy, with their Proposition 5.2.3, as a named hypothesis (`BCR937`) when `S` is not compact. `CLAIMS.tsv` gives them, and the next entry, the status "proved relative to a cited hypothesis".
 The case `d = 3` of the text of Section 5 (`M(P)` is connected) uses the theorem of Steinitz in the form of Richter-Gebert and Ziegler (1995), Definition 2 and Section 2, as the named hypothesis `SteinitzOpenBall`.
 
-`Statements.lean` and `Separate.lean` have one theorem for each printed statement or part. `Challenge.lean` states Theorems A to H (without the last sentence of Theorem G (a)) and Corollaries 1.1 to 1.4, and
+`Statements.lean` and `Separate.lean` have one theorem for each printed statement or part. `Challenge.lean` states Theorems A to H and Corollaries 1.1 to 1.4, and
 Definitions 1.5, 8.1 and 11.1 from Mathlib definitions only, and `Solution.lean` proves them. `SpecificationAudit.md` compares the definitions of `Challenge.lean` with the paper.
 The definitions of Theorem H, for every dimension d ≥ 4, are at the end of `Challenge.lean`; `JointStatement.lean` compares them with the paper, and `JointEveryDimension.lean` and `CompactExactEveryDimension.lean` have the proof.
+
+The folder `AuditExtra/` states each theorem and corollary of the introduction a second time, written from the printed text, and proves these statements from the theorems of this list. Two AI readers of different families compared the statements with the print; `AuditExtra/READERS.md` has their results. The entries below have the earlier readings.
 
 **What is not formal.** The formula for the number of the vertices of a host, (A.11), has no formal statement. In the formal version of Proposition A.3 the lock (H3) has one more clause than the print. In the example after Theorem J the sentences on the ring of Laurent polynomials have no formal statement. The entries say so.
 
@@ -19,7 +21,7 @@ The definitions of Theorem H, for every dimension d ≥ 4, are at the end of `Ch
 
 Five more files have the definitions and the examples: `Definitions.lean` (Definitions 1.5, 8.1 and 11.1), `Examples.lean` with `RotationLoops.lean` (Examples 8.2 to 8.4), `PrintedStar.lean` (Definition 4.1)
 and `LargeLayout.lean` (Definition A.1 and Proposition A.2). The definitions and proofs of the last two are in `Library/LargeLayout/` (`Stars.lean` and `Hosts.lean`). A second reading compared the statements of these nine entries with the printed text, without the proofs. The notes name each theorem that says less than
-its sentence. The statement (∗) of Section 10 of version 1 is proved by another route than the one printed there; the parts of that proof have their own entries at the end of this file. The questions of the section "Open questions and further directions" are not claims, so they have no entries. Three entries near the end of this file have statements that the paper does not print. The printed text is quoted from version 2 of the paper, except in the entries that say "Version 1 only". Version 2 belongs to the release `marked-facets-v2.1`. Formulas can have another layout there.
+its sentence. The statement (∗) of Section 10 of version 1 is proved by another route than the one printed there; the parts of that proof have their own entries at the end of this file. The questions of the section "Open questions and further directions" are not claims, so they have no entries. Three entries near the end of this file have statements that the paper does not print. The printed text is quoted from version 2 of the paper, except in the entries that say "Version 1 only". Version 2 belongs to the releases `marked-facets-v2.1` and `marked-facets-v2.2`. Formulas can have another layout there.
 
 Six files have further sentences of the text: `RemarkUnique.lean` (the remark after Corollary 1.1), `CompactFamilies.lean` (Section 8.1 and the statement (∗) of Section 10 of version 1), `PairsWithFirst.lean` and
 `CompletedSentences.lean` (two facets in Section 8.2, and the remark after Example 8.4), `FullSentences.lean` (sentences in and after Definitions 1.5 and 11.1 and in Examples 8.3 and 8.4) and `ApproximationAllLists.lean`
@@ -363,6 +365,7 @@ def FaceAs {I V : Type} {r d : ℕ} (G : I → Fin r → ℝ) (w : V → Fin d �
 Differences and notes:
 
 - (ii) holds in Lean for each `d` and without the bound on the dimensions of the faces.
+- Scope of (ii): the paper asks in both parts that the dimensions of the $G_j$ are less than $d$. `OnlyFamiliesOccur` does not have this condition, so the Lean statement of (ii) says more than the print. `AuditExtra/TheoremCPrinted.lean` deduces the printed form (`AuditExtra.TheoremC.theorem_C_printed`).
 - Reader, against the printed text: `theorem_B`, `Solution.theorem_C` SAME.
 
 ## Corollary 1.2
@@ -826,10 +829,18 @@ Status: proved. Lean: `MarkedFacets.theorem_compact`, `MarkedFacets.theorem_boun
 In `Challenge.lean`:
 
 ```lean
+def IsRealizedWithoutModel {ν J : Type} {V : J → Type} {S : Set (ν → ℝ)} (F : S → ∀ j, V j → Fin 5 → ℝ) : Prop :=
+  ∃ (U : Type) (_ : Fintype U) (P : U → Fin 4 → ℝ) (e : ∀ j, V j → U) (Θ : ShapeSpace P ≃ₜ S),
+    IsPolytope P ∧ (∀ j, Function.Injective (e j)) ∧ (∀ i j, i ≠ j → ∀ v v', e i v ≠ e j v') ∧ (∀ j, IsFacet P (Set.range (e j))) ∧ IsBiregular Θ ∧
+    ∀ w : Realization P, ∃ (T : (ℝ × (Fin 4 → ℝ)) ≃ₗ[ℝ] (Fin 5 → ℝ)) (k : ∀ j, V j → ℝ),
+      ∀ j v, 0 < k j v ∧ T (1, w.1 (e j v)) = k j v • F (Θ (classOf w)) j v
+
 def Theorem_G_a : Prop :=
   ∀ (ν : Type) [Fintype ν] (S : Set (ν → ℝ)), IsBasic S → S.Nonempty → IsCompact S → ∀ (J : Type) [Fintype J], 2 ≤ Fintype.card J → ∀ (V : J → Type) [∀ j, Fintype (V j)]
     (L : ∀ j, Set (Set (V j))) (F : S → ∀ j, V j → Fin 5 → ℝ), IsRegularFamily L F →
-      (∀ j0 A, IsJointFrameMap (ContinuousFunctions S) L F j0 A → (IsRealized F ↔ HomotopicToOneConstant j0 (ContinuousFunctions (unitInterval × S)) A)) ∧
+      (∀ j0 A, IsJointFrameMap (ContinuousFunctions S) L F j0 A →
+        (IsRealized F ↔ HomotopicToOneConstant j0 (ContinuousFunctions (unitInterval × S)) A) ∧
+        (HomotopicToOneConstant j0 (ContinuousFunctions (unitInterval × S)) A → IsRealizedWithoutModel F)) ∧
       (ContractibleSpace S → IsRealized F)
 
 def Theorem_G_b : Prop :=
@@ -969,12 +980,12 @@ theorem theorem_bounded (ne : (Basic E H).Nonempty) (J2 : 2 ≤ Fintype.card J) 
 
 Differences and notes:
 
-- Two formal proofs. `contains_G_a` and `contains_G_b` deduce the theorem from Theorem H (Section 12.6), `contains_G_a` (for a compact `S`) by Step 8.d in place of the last sentence of Theorem H. "Without a model" is `compact_every_dimension` with `exactly_four`. `theorem_compact`, `theorem_bounded` and `compact_exact` are separate proofs, and they do not use Theorem H. `contains_G_a` and `contains_G_b` are in the entry "Section 12, the case d = 4".
-- Reader: `compact_exact` SAME as the last sentence of (a): over a compact set each realized family is realized with the shape space `S` itself, by a homeomorphism that is regular in both directions. The equivalence before it is `Theorem_G_a`.
+- Two formal proofs. `contains_G_a` and `contains_G_b` deduce the theorem from Theorem H (Section 12.6), `contains_G_a` (for a compact `S`) by Step 8.d in place of the last sentence of Theorem H. "Without a model" is `compact_every_dimension` with `exactly_four`. `theorem_compact`, `theorem_bounded` and `compact_exact` are separate proofs, and they do not use Theorem H; `Solution.theorem_G_a` joins `theorem_compact` and `compact_exact`. `contains_G_a` and `contains_G_b` are in the entry "Section 12, the case d = 4".
+- Reader: `compact_exact` SAME as the last sentence of (a): over a compact set each realized family is realized with the shape space `S` itself, by a homeomorphism that is regular in both directions. `Theorem_G_a` has this sentence too, since release `marked-facets-v2.2`: `IsRealizedWithoutModel` there is the same definition as `IsExactlyRealized`.
 - The last line of `Theorem_G_a`, and the last part of `theorem_compact`, on a contractible `S`, are not printed in the paper. There the Lean statement says more.
 - One Lean theorem for each of the two parts.
 - The facets are indexed by any finite set with at least two elements.
-- Reader, against the printed text: `theorem_compact`, `Solution.theorem_G_a` WEAKER: the first sentence of (a) only; missing is that no model is needed. `compact_exact` has the rest. `theorem_bounded`, `Solution.theorem_G_b` SAME: part (b).
+- Reader, against the printed text: `theorem_compact` WEAKER: the first sentence of (a) only; missing is that no model is needed. `compact_exact` has the rest. The same reader said this of `Solution.theorem_G_a`, whose statement then did not have "without a model". The statement above has it. The readers of `AuditExtra/READERS.md` read part (a) in full, in the form of `AuditExtra/Challenge.lean`, and found it the same; Lean proves that form from this one. `theorem_bounded`, `Solution.theorem_G_b` SAME: part (b).
 
 ## Theorem H
 
@@ -1095,7 +1106,7 @@ Printed text:
 >
 > Let $d\ge4$ and $m\ge2$, let $S$ be a non-empty basic set, and let $F$ be a regular family of systems of $m$ faces of $d$-polytopes on $S$, of the dimensions $a_1,\dots,a_m$. Then $F$ is realized if and only if there are a model $\theta\colon S'\to S$ and a contractible regular family $F'$ of systems on $S'$, with the same names, faces and dimensions, such that for each $y'\in S'$ one linear bijection of $\mathbb R^{d+1}$ takes the vectors of $F'_{y'}$ to positive multiples of the corresponding vectors of $F_{\theta(y')}$.
 
-Status: proved. Lean: `MarkedFacets.Marked.FacesEveryDimension.joint_faces_every_dimension`.
+Status: proved. Lean: `MarkedFacets.Marked.FacesEveryDimension.joint_faces_every_dimension`; in `AuditExtra/Challenge.lean`: `Theorem_I`.
 
 In `JointFaces.lean`:
 
@@ -1162,7 +1173,7 @@ Printed text (the definitions before the theorem, and the theorem):
 >
 > Let $d\ge4$, let $I$ be an ideal of $\mathbb Q[y_1,\dots,y_n]$ whose set $S$ of real zeros is not empty, and let $N$ be a natural number. There are a $d$-polytope $P$ with more than $N$ vertices and an isomorphism of $\mathbb Q$-algebras $A_P\cong B_I$ that induces a homeomorphism $\mathcal M(P)\to S$, regular in both directions.
 
-Status: proved. Lean: `PT4.SlackRing.theorem_J`, `PT4.SlackRing.theorem_J_shape`, `PT4.SlackRing.question_all`, `PT4.SlackRing.forest_ex`.
+Status: proved. Lean: `PT4.SlackRing.theorem_J`, `PT4.SlackRing.theorem_J_shape`, `PT4.SlackRing.question_all`, `PT4.SlackRing.forest_ex`; in `AuditExtra/Challenge.lean`: `Theorem_J`.
 
 In `Library/SlackRing/EveryDimension.lean`:
 
@@ -1266,7 +1277,7 @@ Printed text:
 
 > Let $j<d$ and $d\ge4$, let $G$ be a $j$-polytope, let $S$ be a non-empty basic set, and let $F_y$, $y\in S$, be realizations of $G$ whose coordinates are regular on $S$. There is a number $n_0$, which depends only on $d$, $G$, $S$ and the family $F_y$, with the following property. For every integer $n\ge n_0$ there are a $d$-polytope $P$ with exactly $n$ vertices, a list $e$ of vertices of $P$ and a homeomorphism $\Theta\colon\mathcal M(P)\to S$, regular in both directions, with the two properties at the end of Theorem A(i), on the marked face and on subfields.
 
-Status: proved. Lean: `MarkedFacets.VertexCounts.every_large_number`.
+Status: proved. Lean: `MarkedFacets.VertexCounts.every_large_number`; in `AuditExtra/Challenge.lean`: `Theorem_K`.
 
 In `VertexCounts.lean`:
 
@@ -1299,7 +1310,7 @@ Printed text:
 
 > Let $d\ge4$ and $m\ge2$, let $S$ be a non-empty basic set, and let $F$ be a regular family of systems of $m$ faces of $d$-polytopes on $S$. If for each $y\in S$ the linear spans of $F_{1,y},\dots,F_{m,y}$ are independent, then $F$ is realized.
 
-Status: proved. Lean: `MarkedFacets.Marked.FacesEveryDimension.independent_faces`.
+Status: proved. Lean: `MarkedFacets.Marked.FacesEveryDimension.independent_faces`; in `AuditExtra/Challenge.lean`: `Theorem_1_6`.
 
 In `IndependentFaces.lean`:
 
@@ -1335,7 +1346,7 @@ Printed text:
 >
 > For $d=4$ and two tetrahedra condition (4) cannot be left out.
 
-Status: proved. Lean: `MarkedFacets.Marked.JointPositions.sets_of_joint_positions`, `MarkedFacets.Marked.JointPositions.orientation_needed`.
+Status: proved. Lean: `MarkedFacets.Marked.JointPositions.sets_of_joint_positions`, `MarkedFacets.Marked.JointPositions.orientation_needed`; in `AuditExtra/Challenge.lean`: `Theorem_1_7`.
 
 In `JointPositionSets.lean`:
 
@@ -2468,8 +2479,8 @@ Differences and notes:
 
 - `S` need not be closed.
 - The printed statement does not name the new vertices. The proof in `Library/` takes other points than the printed proof.
-- Reader, against the printed text: `prep` SAME. The second proof `PreparedBoundary.Pr.st_prep` has the same statement and the same result. `PreparedBoundary.Pr.st_prep_alexander` WEAKER: it assumes a published connectivity theorem as a hypothesis. `prep` has the rest.
-- Second proof: `MarkedFacetsShort.PreparedBoundary.Pr.st_prep` in `ShortProofs/PreparedBoundary.lean`, with the same statement. It follows the printed proof, except that the connected graph in (ii) comes from a lemma on graphs in `Library/` and not from Alexander duality. `MarkedFacetsShort.PreparedBoundary.Pr.st_prep_alexander` follows the print in this point also; it has the cited theorem (Hatcher, Corollary 3.45, in degree 0) as the named hypothesis `AlexanderConn`.
+- Reader, against the printed text: `prep` SAME. The second proof `PreparedBoundary.Pr.st_prep` has the same statement and the same result.
+- Second proof: `MarkedFacetsShort.PreparedBoundary.Pr.st_prep` in `ShortProofs/PreparedBoundary.lean`, with the same statement. It follows the printed proof, except that the connected graph in (ii) comes from a lemma on graphs in `Library/` and not from Alexander duality. So no formal proof takes the printed route at this point. (Releases up to `marked-facets-v2.1` also had one with Alexander duality as a named hypothesis.)
 
 ## Step 7.b (truncation away from the marked facets)
 
@@ -2706,8 +2717,8 @@ Differences and notes:
 - Reader, part (c): `approximation_on_a_model` STRONGER: `ε` is any positive continuous semialgebraic function on `S`. A small function is a case by `regular_semialgebraic` (STRONGER: each regular function on a basic set is continuous and semialgebraic). `approximation_compact` SAME as the last sentence.
 - In part (c) `f` is semialgebraic coordinate by coordinate. `SemialgebraicFunctions` (`Challenge.lean`) are the continuous functions with a semialgebraic graph, with real algebraic coefficients. `IsModel` is the word of Definition 1.5, and the length is the Euclidean one. The paper cites theorems of real algebraic geometry for (c); the Lean proof has none as a hypothesis.
 - (a) is `realModel`, for any number of facets. (b) is `extRealC` for closed `S` and semialgebraic families, and `extRealK` for compact `S` and continuous families, for at least two facets.
-- Reader, against the printed text: `realModel` SAME: part (a). `extRealC` WEAKER: part (b) for closed S, only for at least two marked facets. `AllLists.extRealC_all` has the rest. `extRealK` WEAKER: part (b) for compact S, only for at least two marked facets. `AllLists.extRealK_all` has the rest. The second proofs `RealModels.Mo.realModel`, `RealModels.Mo.extRealK`, `RealModels.Mo.extRealC` have the same statements and the same results. `RealModels.Mo.extRealC_of` WEAKER: part (b) for closed S, only for at least two marked facets, and it assumes the theorem of Artin and Mazur on Nash maps. `AllLists.extRealC_all` has the rest.
-- Second proof: `MarkedFacetsShort.RealModels.Mo.realModel`, `MarkedFacetsShort.RealModels.Mo.extRealK`, `MarkedFacetsShort.RealModels.Mo.extRealC` in `ShortProofs/RealModels.lean`, with the same statements, for parts (a) and (b). They follow the printed proof, except that the approximation comes from `Library/`, where it is proved without Nash functions. `MarkedFacetsShort.RealModels.Mo.extRealC_of` follows the print in this point also; it has the cited theorems (2.6.9, 8.8.4, 8.4.4 and 2.7.3 of Bochnak, Coste and Roy) as the named hypothesis `NashArtinMazur`.
+- Reader, against the printed text: `realModel` SAME: part (a). `extRealC` WEAKER: part (b) for closed S, only for at least two marked facets. `AllLists.extRealC_all` has the rest. `extRealK` WEAKER: part (b) for compact S, only for at least two marked facets. `AllLists.extRealK_all` has the rest. The second proofs `RealModels.Mo.realModel`, `RealModels.Mo.extRealK`, `RealModels.Mo.extRealC` have the same statements and the same results.
+- Second proof: `MarkedFacetsShort.RealModels.Mo.realModel`, `MarkedFacetsShort.RealModels.Mo.extRealK`, `MarkedFacetsShort.RealModels.Mo.extRealC` in `ShortProofs/RealModels.lean`, with the same statements, for parts (a) and (b). They follow the printed proof, except that the approximation comes from `Library/`, where it is proved without Nash functions. So no formal proof takes the printed route, by Nash functions, at this point. (Releases up to `marked-facets-v2.1` also had one with the theorems on Nash functions as a named hypothesis.)
 - `extRealC_all` and `extRealK_all` are part (b) for every number of facets, also for one facet and for none. The hypothesis gives the facet forms in the same class of functions and vectors that are exactly those of the family.
   A printed family always has them (Step 2.d and a positive rescaling); this remark has no Lean statement.
 
@@ -6073,10 +6084,20 @@ theorem theorem_H_four : TheoremHFour
 variable {ν J : Type} [Fintype ν] [Fintype J] {V : J → Type} [∀ j, Fintype (V j)] {S : Set (ν → ℝ)} {L : ∀ j, Set (Set (V j))} {j0 : J}
 theorem contains_E (T : TheoremHFour) : Challenge.Theorem_E
 theorem contains_F (T : TheoremHFour) : Challenge.Theorem_F
-theorem contains_G_a (T : TheoremHFour) : Challenge.Theorem_G_a
+theorem contains_G_a (T : TheoremHFour) : Solution.TheoremGaWithModels
 theorem contains_G_b (T : TheoremHFour) : Challenge.Theorem_G_b
 theorem contraction_realized (T : TheoremHFour) (hS : IsBasic S) (J2 : 2 ≤ Fintype.card J) {F : S → ∀ j, V j → Fin 5 → ℝ} (hF : Challenge.IsRegularFamily L F)
     {c : I × S → S} {y0 : S} (hc : ∀ i, (fun x => (c x).1 i) ∈ SemialgebraicHomotopies S) (c0 : ∀ y, c (0, y) = y0) (c1 : ∀ y, c (1, y) = y) : Challenge.IsRealized F
+```
+
+In `SolutionSystems.lean`:
+
+```lean
+def TheoremGaWithModels : Prop :=
+  ∀ (ν : Type) [Fintype ν] (S : Set (ν → ℝ)), IsBasic S → S.Nonempty → IsCompact S → ∀ (J : Type) [Fintype J], 2 ≤ Fintype.card J → ∀ (V : J → Type) [∀ j, Fintype (V j)]
+    (L : ∀ j, Set (Set (V j))) (F : S → ∀ j, V j → Fin 5 → ℝ), IsRegularFamily L F →
+      (∀ j0 A, IsJointFrameMap (ContinuousFunctions S) L F j0 A → (IsRealized F ↔ HomotopicToOneConstant j0 (ContinuousFunctions (unitInterval × S)) A)) ∧
+      (ContractibleSpace S → IsRealized F)
 ```
 
 Differences and notes:
@@ -6086,8 +6107,8 @@ Differences and notes:
 - For a compact `S` the proofs of `contains_F` and `contains_G_a` use Step 8.d and Theorem H without its last sentence; the print uses the last sentence of Theorem H.
 - Reader, `StepTwelveContains.lean`: `corner_flag`, `contains_E` and `contraction_realized` SAME. `contains_F`, `contains_G_a` and `contains_G_b` SAME for the theorem each one names; together the last two cover Theorem G, without the words "without a model". `semialgebraic_homotopy` SAME for compact S; the closed case is Step 8.d, which has its own entry.
 - Reader: the five theorems of `StepTwelveFour.lean` are WEAKER, each alone and together: they compare the maps of corners and of vertex flags, for one facet list and for two facets. The words that they leave out are in `StepTwelveContains.lean`.
-- The sentence on corners: `corner_flag` (with the flag) and `corner_is_vertex_flag`. The proofs of the three theorems: `contains_E`, `contains_F`, `contains_G_a` and `contains_G_b` deduce the four statements of `Challenge.lean` from the statement of Theorem H for `d = 4` (`TheoremHFour`; `theorem_H_four` says that it is `joint_every_dimension` with `d = 4`). Step 8.d for lists of matrices: `semialgebraic_homotopy`. The part of the proof of (b) on a contraction: `contraction_realized`.
-- `Theorem_G_a` of `Challenge.lean` has the word "realized" with a model of `S`; "without a model" is the last sentence of Theorem H, `compact_every_dimension` in the entry of that theorem, and `exactly_four` says that for `d = 4` it has the meaning of Theorem G(a). `TheoremHFour` does not have this sentence.
+- The sentence on corners: `corner_flag` (with the flag) and `corner_is_vertex_flag`. The proofs of the three theorems: `contains_E`, `contains_F`, `contains_G_a` and `contains_G_b` deduce the four statements of `Challenge.lean`, that of Theorem G (a) without the words "without a model", from the statement of Theorem H for `d = 4` (`TheoremHFour`; `theorem_H_four` says that it is `joint_every_dimension` with `d = 4`). Step 8.d for lists of matrices: `semialgebraic_homotopy`. The part of the proof of (b) on a contraction: `contraction_realized`.
+- `contains_G_a` proves `TheoremGaWithModels` (`SolutionSystems.lean`): Theorem G (a) without the words "without a model", so "realized" allows a model of `S`; "without a model" is the last sentence of Theorem H, `compact_every_dimension` in the entry of that theorem, and `exactly_four` says that for `d = 4` it has the meaning of Theorem G(a). `TheoremHFour` does not have this sentence.
 - `corner_flag`: A is the 2-face `Z`. `L` is the list of the vertex sets of the faces of F_j, so "a < ab < A < F_j" are the four members of `L` with three proper inclusions, and the last three clauses say that a, b, c', d' is a vertex flag for this flag.
 - `semialgebraic_homotopy`: S is a compact semialgebraic set, and A is any list of semialgebraic maps. The constant can be another one, as in Step 8.d. For S that is not compact, Step 8.d uses a published theorem; this case is not here, and Theorems E, F and G do not need it.
 - `contraction_realized`: d = 4, with the statement of Theorem H for d = 4 as the hypothesis. `c` is a continuous map [0,1] × S → S with semialgebraic graph, c(0, y) = y₀ and c(1, y) = y. No condition says that F is bounded. "Realized" is the word of Theorem H (a model of S is allowed).

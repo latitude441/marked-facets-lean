@@ -2220,8 +2220,6 @@ theorem MarkedFacets.Marked.levels {d : ℕ} (hd : 4 ≤ d) (A : ℕ → Type) (
 
 **Status:** proved.
 
-**Assumption of a second proof** (from `CLAIMS.tsv`): none, except in the second proof `st_prep_alexander`: Hatcher, Algebraic Topology (2002), Corollary 3.45 in degree 0, as the named hypothesis AlexanderConn
-
 **Lean theorem** `MarkedFacets.prep` (file `MarkedFacets/Statements.lean`):
 
 ```lean
@@ -2270,31 +2268,12 @@ theorem MarkedFacetsShort.PreparedBoundary.Pr.st_prep (D : ℕ) (hD : 3 ≤ D) (
 'MarkedFacetsShort.PreparedBoundary.Pr.st_prep' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-**Second proof** `MarkedFacetsShort.PreparedBoundary.Pr.st_prep_alexander` (file `MarkedFacets/ShortProofs/PreparedBoundary.lean`):
-
-```lean
-theorem MarkedFacetsShort.PreparedBoundary.Pr.st_prep_alexander (AX : MarkedFacetsShort.PreparedBoundary.Pr.AlexanderConn)
-  (D : ℕ) (hD : 3 ≤ D) (s : Type) (E H : Finset (MvPolynomial s ℚ)) (ne : (PT4.Ari.Basic E H).Nonempty) (A : Type)
-  [Fintype A] (w : ↑(PT4.Ari.Basic E H) → A → Fin (D + 1) → ℝ)
-  (wr : ∀ (a : A) (k : Fin (D + 1)), PT4.Fp.Reg E H fun (y : ↑(PT4.Ari.Basic E H)) ↦ w y a k)
-  (hw : ∀ (y : ↑(PT4.Ari.Basic E H)), PU6.IsPolytope (w y))
-  (wc : ∀ (y y' : ↑(PT4.Ari.Basic E H)), PU6.IsCombIso (w y) (w y') (Equiv.refl A)) (Mk : Set (Set A))
-  (mk : ∀ (y : ↑(PT4.Ari.Basic E H)), ∀ F ∈ Mk, PT4Fin.IsFacet (w y) F)
-  (dis : ∀ F ∈ Mk, ∀ F' ∈ Mk, ∀ a ∈ F, a ∈ F' → F = F') :
-  ∃ (U : Type) (W : Type) (x : Fintype U) (x_1 : Fintype W) (x_2 : ↑(PT4.Ari.Basic E H) → U → PT4.Dm.EV (D + 2)) (l :
-    ↑(PT4.Ari.Basic E H) → W → PT4.Dm.EV (D + 2)) (Z : W → U → Prop) (i : A → U), PL.M6.Prep.Prepared w Mk x_2 l Z i
-```
-
-```text
-'MarkedFacetsShort.PreparedBoundary.Pr.st_prep_alexander' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - `S` need not be closed.
 - The printed statement does not name the new vertices. The proof in `Library/` takes other points than the printed proof.
-- Reader, against the printed text: `prep` SAME. The second proof `PreparedBoundary.Pr.st_prep` has the same statement and the same result. `PreparedBoundary.Pr.st_prep_alexander` WEAKER: it assumes a published connectivity theorem as a hypothesis. `prep` has the rest.
-- Second proof: `MarkedFacetsShort.PreparedBoundary.Pr.st_prep` in `ShortProofs/PreparedBoundary.lean`, with the same statement. It follows the printed proof, except that the connected graph in (ii) comes from a lemma on graphs in `Library/` and not from Alexander duality. `MarkedFacetsShort.PreparedBoundary.Pr.st_prep_alexander` follows the print in this point also; it has the cited theorem (Hatcher, Corollary 3.45, in degree 0) as the named hypothesis `AlexanderConn`.
+- Reader, against the printed text: `prep` SAME. The second proof `PreparedBoundary.Pr.st_prep` has the same statement and the same result.
+- Second proof: `MarkedFacetsShort.PreparedBoundary.Pr.st_prep` in `ShortProofs/PreparedBoundary.lean`, with the same statement. It follows the printed proof, except that the connected graph in (ii) comes from a lemma on graphs in `Library/` and not from Alexander duality. So no formal proof takes the printed route at this point. (Releases up to `marked-facets-v2.1` also had one with Alexander duality as a named hypothesis.)
 
 ### 7.b, step
 
@@ -2553,8 +2532,6 @@ theorem MarkedFacetsShort.Truncation.Tr.prep_trunc {s : Type} {E H : Finset (MvP
 
 **Status:** proved.
 
-**Assumption of a second proof** (from `CLAIMS.tsv`): none, except in the second proof `extRealC_of`: Bochnak, Coste and Roy, Real Algebraic Geometry (1998), 2.6.9, 2.7.3, 8.4.4 and 8.8.4, as the named hypothesis NashArtinMazur
-
 **Lean theorem** `MarkedFacets.realModel` (file `MarkedFacets/Statements.lean`):
 
 ```lean
@@ -2750,23 +2727,13 @@ theorem MarkedFacetsShort.RealModels.Mo.extRealC : PT4.Jp.ExtRealC
 'MarkedFacetsShort.RealModels.Mo.extRealC' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-**Second proof** `MarkedFacetsShort.RealModels.Mo.extRealC_of` (file `MarkedFacets/ShortProofs/RealModels.lean`):
-
-```lean
-theorem MarkedFacetsShort.RealModels.Mo.extRealC_of (N : MarkedFacetsShort.RealModels.Mo.NashArtinMazur) : PT4.Jp.ExtRealC
-```
-
-```text
-'MarkedFacetsShort.RealModels.Mo.extRealC_of' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - Reader, part (c): `approximation_on_a_model` STRONGER: `ε` is any positive continuous semialgebraic function on `S`. A small function is a case by `regular_semialgebraic` (STRONGER: each regular function on a basic set is continuous and semialgebraic). `approximation_compact` SAME as the last sentence.
 - In part (c) `f` is semialgebraic coordinate by coordinate. `SemialgebraicFunctions` (`Challenge.lean`) are the continuous functions with a semialgebraic graph, with real algebraic coefficients. `IsModel` is the word of Definition 1.5, and the length is the Euclidean one. The paper cites theorems of real algebraic geometry for (c); the Lean proof has none as a hypothesis.
 - (a) is `realModel`, for any number of facets. (b) is `extRealC` for closed `S` and semialgebraic families, and `extRealK` for compact `S` and continuous families, for at least two facets.
-- Reader, against the printed text: `realModel` SAME: part (a). `extRealC` WEAKER: part (b) for closed S, only for at least two marked facets. `AllLists.extRealC_all` has the rest. `extRealK` WEAKER: part (b) for compact S, only for at least two marked facets. `AllLists.extRealK_all` has the rest. The second proofs `RealModels.Mo.realModel`, `RealModels.Mo.extRealK`, `RealModels.Mo.extRealC` have the same statements and the same results. `RealModels.Mo.extRealC_of` WEAKER: part (b) for closed S, only for at least two marked facets, and it assumes the theorem of Artin and Mazur on Nash maps. `AllLists.extRealC_all` has the rest.
-- Second proof: `MarkedFacetsShort.RealModels.Mo.realModel`, `MarkedFacetsShort.RealModels.Mo.extRealK`, `MarkedFacetsShort.RealModels.Mo.extRealC` in `ShortProofs/RealModels.lean`, with the same statements, for parts (a) and (b). They follow the printed proof, except that the approximation comes from `Library/`, where it is proved without Nash functions. `MarkedFacetsShort.RealModels.Mo.extRealC_of` follows the print in this point also; it has the cited theorems (2.6.9, 8.8.4, 8.4.4 and 2.7.3 of Bochnak, Coste and Roy) as the named hypothesis `NashArtinMazur`.
+- Reader, against the printed text: `realModel` SAME: part (a). `extRealC` WEAKER: part (b) for closed S, only for at least two marked facets. `AllLists.extRealC_all` has the rest. `extRealK` WEAKER: part (b) for compact S, only for at least two marked facets. `AllLists.extRealK_all` has the rest. The second proofs `RealModels.Mo.realModel`, `RealModels.Mo.extRealK`, `RealModels.Mo.extRealC` have the same statements and the same results.
+- Second proof: `MarkedFacetsShort.RealModels.Mo.realModel`, `MarkedFacetsShort.RealModels.Mo.extRealK`, `MarkedFacetsShort.RealModels.Mo.extRealC` in `ShortProofs/RealModels.lean`, with the same statements, for parts (a) and (b). They follow the printed proof, except that the approximation comes from `Library/`, where it is proved without Nash functions. So no formal proof takes the printed route, by Nash functions, at this point. (Releases up to `marked-facets-v2.1` also had one with the theorems on Nash functions as a named hypothesis.)
 - `extRealC_all` and `extRealK_all` are part (b) for every number of facets, also for one facet and for none. The hypothesis gives the facet forms in the same class of functions and vectors that are exactly those of the family.
   A printed family always has them (Step 2.d and a positive rescaling); this remark has no Lean statement.
 
@@ -10862,7 +10829,7 @@ theorem MarkedFacets.Marked.StepTwelve.contains_F (T : MarkedFacets.Marked.StepT
 
 ```lean
 theorem MarkedFacets.Marked.StepTwelve.contains_G_a (T : MarkedFacets.Marked.StepTwelve.TheoremHFour) :
-  MarkedFacets.Challenge.Theorem_G_a
+  MarkedFacets.Solution.TheoremGaWithModels
 ```
 
 ```text
@@ -11108,7 +11075,7 @@ theorem MarkedFacets.Marked.CompactEveryDimension.exactly_four {ν J : Type} {V 
 - Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions in front of the statement: none. Lean lists none.
 
-**Definitions of the project:** [`MarkedFacets.Marked.EveryDimension.IsFacetList`](VERIFY.md#def-markedfacets-marked-everydimension-isfacetlist), [`MarkedFacets.Challenge.IsCorner`](VERIFY.md#def-markedfacets-challenge-iscorner), [`MarkedFacets.Challenge.IsTwoFace`](VERIFY.md#def-markedfacets-challenge-istwoface), [`MarkedFacets.Challenge.IsSemialgebraic`](VERIFY.md#def-markedfacets-challenge-issemialgebraic), [`MarkedFacets.Challenge.SemialgebraicFunctions`](VERIFY.md#def-markedfacets-challenge-semialgebraicfunctions), [`MarkedFacets.Marked.EveryDimension.HomotopicToOneConstant`](VERIFY.md#def-markedfacets-marked-everydimension-homotopictooneconstant), [`MarkedFacets.Challenge.ContinuousFunctions`](VERIFY.md#def-markedfacets-challenge-continuousfunctions), [`MarkedFacets.Challenge.SemialgebraicHomotopies`](VERIFY.md#def-markedfacets-challenge-semialgebraichomotopies), [`MarkedFacets.Marked.StepTwelve.TheoremHFour`](#def-markedfacets-marked-steptwelve-theoremhfour), [`MarkedFacets.Challenge.IsBasic`](VERIFY.md#def-markedfacets-challenge-isbasic), [`MarkedFacets.Challenge.IsRegularFamily`](VERIFY.md#def-markedfacets-challenge-isregularfamily), [`MarkedFacets.Challenge.IsRealized`](VERIFY.md#def-markedfacets-challenge-isrealized), [`MarkedFacets.Marked.EveryDimension.IsVertexFlag`](VERIFY.md#def-markedfacets-marked-everydimension-isvertexflag), [`MarkedFacets.Challenge.IsSystem`](VERIFY.md#def-markedfacets-challenge-issystem), [`MarkedFacets.Challenge.IsJointFrameMap`](VERIFY.md#def-markedfacets-challenge-isjointframemap), [`MarkedFacets.Marked.EveryDimension.IsChoice`](VERIFY.md#def-markedfacets-marked-everydimension-ischoice), [`MarkedFacets.Marked.EveryDimension.IsFrameMap`](VERIFY.md#def-markedfacets-marked-everydimension-isframemap), [`MarkedFacets.Challenge.HomotopicToOneConstant`](VERIFY.md#def-markedfacets-challenge-homotopictooneconstant), [`MarkedFacets.Challenge.IsPairFrameMap`](VERIFY.md#def-markedfacets-challenge-ispairframemap), [`MarkedFacets.Challenge.MatrixHomotopicToOneConstant`](VERIFY.md#def-markedfacets-challenge-matrixhomotopictooneconstant), [`MarkedFacets.Marked.EveryDimension.IsRegularFamily`](VERIFY.md#def-markedfacets-marked-everydimension-isregularfamily), [`MarkedFacets.Marked.EveryDimension.IsRealized`](VERIFY.md#def-markedfacets-marked-everydimension-isrealized), [`MarkedFacets.Marked.CompactEveryDimension.IsExactlyRealized`](VERIFY.md#def-markedfacets-marked-compacteverydimension-isexactlyrealized), [`MarkedFacets.Marked.IsExactlyRealized`](VERIFY.md#def-markedfacets-marked-isexactlyrealized).
+**Definitions of the project:** [`MarkedFacets.Marked.EveryDimension.IsFacetList`](VERIFY.md#def-markedfacets-marked-everydimension-isfacetlist), [`MarkedFacets.Challenge.IsCorner`](VERIFY.md#def-markedfacets-challenge-iscorner), [`MarkedFacets.Challenge.IsTwoFace`](VERIFY.md#def-markedfacets-challenge-istwoface), [`MarkedFacets.Challenge.IsSemialgebraic`](VERIFY.md#def-markedfacets-challenge-issemialgebraic), [`MarkedFacets.Challenge.SemialgebraicFunctions`](VERIFY.md#def-markedfacets-challenge-semialgebraicfunctions), [`MarkedFacets.Marked.EveryDimension.HomotopicToOneConstant`](VERIFY.md#def-markedfacets-marked-everydimension-homotopictooneconstant), [`MarkedFacets.Challenge.ContinuousFunctions`](VERIFY.md#def-markedfacets-challenge-continuousfunctions), [`MarkedFacets.Challenge.SemialgebraicHomotopies`](VERIFY.md#def-markedfacets-challenge-semialgebraichomotopies), [`MarkedFacets.Marked.StepTwelve.TheoremHFour`](#def-markedfacets-marked-steptwelve-theoremhfour), [`MarkedFacets.Solution.TheoremGaWithModels`](#def-markedfacets-solution-theoremgawithmodels), [`MarkedFacets.Challenge.IsBasic`](VERIFY.md#def-markedfacets-challenge-isbasic), [`MarkedFacets.Challenge.IsRegularFamily`](VERIFY.md#def-markedfacets-challenge-isregularfamily), [`MarkedFacets.Challenge.IsRealized`](VERIFY.md#def-markedfacets-challenge-isrealized), [`MarkedFacets.Marked.EveryDimension.IsVertexFlag`](VERIFY.md#def-markedfacets-marked-everydimension-isvertexflag), [`MarkedFacets.Challenge.IsSystem`](VERIFY.md#def-markedfacets-challenge-issystem), [`MarkedFacets.Challenge.IsJointFrameMap`](VERIFY.md#def-markedfacets-challenge-isjointframemap), [`MarkedFacets.Marked.EveryDimension.IsChoice`](VERIFY.md#def-markedfacets-marked-everydimension-ischoice), [`MarkedFacets.Marked.EveryDimension.IsFrameMap`](VERIFY.md#def-markedfacets-marked-everydimension-isframemap), [`MarkedFacets.Challenge.HomotopicToOneConstant`](VERIFY.md#def-markedfacets-challenge-homotopictooneconstant), [`MarkedFacets.Challenge.IsPairFrameMap`](VERIFY.md#def-markedfacets-challenge-ispairframemap), [`MarkedFacets.Challenge.MatrixHomotopicToOneConstant`](VERIFY.md#def-markedfacets-challenge-matrixhomotopictooneconstant), [`MarkedFacets.Marked.EveryDimension.IsRegularFamily`](VERIFY.md#def-markedfacets-marked-everydimension-isregularfamily), [`MarkedFacets.Marked.EveryDimension.IsRealized`](VERIFY.md#def-markedfacets-marked-everydimension-isrealized), [`MarkedFacets.Marked.CompactEveryDimension.IsExactlyRealized`](VERIFY.md#def-markedfacets-marked-compacteverydimension-isexactlyrealized), [`MarkedFacets.Marked.IsExactlyRealized`](VERIFY.md#def-markedfacets-marked-isexactlyrealized).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -11117,8 +11084,8 @@ theorem MarkedFacets.Marked.CompactEveryDimension.exactly_four {ν J : Type} {V 
 - For a compact `S` the proofs of `contains_F` and `contains_G_a` use Step 8.d and Theorem H without its last sentence; the print uses the last sentence of Theorem H.
 - Reader, `StepTwelveContains.lean`: `corner_flag`, `contains_E` and `contraction_realized` SAME. `contains_F`, `contains_G_a` and `contains_G_b` SAME for the theorem each one names; together the last two cover Theorem G, without the words "without a model". `semialgebraic_homotopy` SAME for compact S; the closed case is Step 8.d, which has its own entry.
 - Reader: the five theorems of `StepTwelveFour.lean` are WEAKER, each alone and together: they compare the maps of corners and of vertex flags, for one facet list and for two facets. The words that they leave out are in `StepTwelveContains.lean`.
-- The sentence on corners: `corner_flag` (with the flag) and `corner_is_vertex_flag`. The proofs of the three theorems: `contains_E`, `contains_F`, `contains_G_a` and `contains_G_b` deduce the four statements of `Challenge.lean` from the statement of Theorem H for `d = 4` (`TheoremHFour`; `theorem_H_four` says that it is `joint_every_dimension` with `d = 4`). Step 8.d for lists of matrices: `semialgebraic_homotopy`. The part of the proof of (b) on a contraction: `contraction_realized`.
-- `Theorem_G_a` of `Challenge.lean` has the word "realized" with a model of `S`; "without a model" is the last sentence of Theorem H, `compact_every_dimension` in the entry of that theorem, and `exactly_four` says that for `d = 4` it has the meaning of Theorem G(a). `TheoremHFour` does not have this sentence.
+- The sentence on corners: `corner_flag` (with the flag) and `corner_is_vertex_flag`. The proofs of the three theorems: `contains_E`, `contains_F`, `contains_G_a` and `contains_G_b` deduce the four statements of `Challenge.lean`, that of Theorem G (a) without the words "without a model", from the statement of Theorem H for `d = 4` (`TheoremHFour`; `theorem_H_four` says that it is `joint_every_dimension` with `d = 4`). Step 8.d for lists of matrices: `semialgebraic_homotopy`. The part of the proof of (b) on a contraction: `contraction_realized`.
+- `contains_G_a` proves `TheoremGaWithModels` (`SolutionSystems.lean`): Theorem G (a) without the words "without a model", so "realized" allows a model of `S`; "without a model" is the last sentence of Theorem H, `compact_every_dimension` in the entry of that theorem, and `exactly_four` says that for `d = 4` it has the meaning of Theorem G(a). `TheoremHFour` does not have this sentence.
 - `corner_flag`: A is the 2-face `Z`. `L` is the list of the vertex sets of the faces of F_j, so "a < ab < A < F_j" are the four members of `L` with three proper inclusions, and the last three clauses say that a, b, c', d' is a vertex flag for this flag.
 - `semialgebraic_homotopy`: S is a compact semialgebraic set, and A is any list of semialgebraic maps. The constant can be another one, as in Step 8.d. For S that is not compact, Step 8.d uses a published theorem; this case is not here, and Theorems E, F and G do not need it.
 - `contraction_realized`: d = 4, with the statement of Theorem H for d = 4 as the hypothesis. `c` is a continuous map [0,1] × S → S with semialgebraic graph, c(0, y) = y₀ and c(1, y) = y. No condition says that F is bounded. "Realized" is the word of Theorem H (a model of S is allowed).
@@ -31844,51 +31811,6 @@ fun {d : ℕ} (i j : ℕ) (P : Set (ℝ × (Fin d → ℝ))) ↦
 
 Uses: [`MarkedFacets.Marked.IsScribed`](#def-markedfacets-marked-isscribed), [`MarkedFacets.Marked.SameType`](#def-markedfacets-marked-sametype).
 
-### File `MarkedFacets/ShortProofs/PreparedBoundary.lean`
-
-<a id="def-markedfacetsshort-preparedboundary-pr-alexanderconn"></a>
-**`MarkedFacetsShort.PreparedBoundary.Pr.AlexanderConn`** (line 689). A CITED THEOREM, NOT PROVED HERE.
-
-```lean
-def MarkedFacetsShort.PreparedBoundary.Pr.AlexanderConn : Prop :=
-∀ (m : ℕ),
-  2 ≤ m →
-    ∀ (J : Type) [Finite J] (K : J → Set (EuclideanSpace ℝ (Fin (m + 1)))),
-      (∀ (j : J), K j ⊆ Metric.sphere 0 1) →
-        (∀ (j : J),
-            ∃ (C : Set (EuclideanSpace ℝ (Fin (m + 1)))),
-              Convex ℝ C ∧ IsCompact C ∧ C.Nonempty ∧ Nonempty (↑(K j) ≃ₜ ↑C)) →
-          (∀ (j j' : J), j ≠ j' → Disjoint (K j) (K j')) → IsPreconnected (Metric.sphere 0 1 \ ⋃ (j : J), K j)
-```
-
-### File `MarkedFacets/ShortProofs/RealModels.lean`
-
-<a id="def-markedfacetsshort-realmodels-mo-nashartinmazur"></a>
-**`MarkedFacetsShort.RealModels.Mo.NashArtinMazur`** (line 240). CITED INPUT (a hypothesis here, not proved): Bochnak, Coste, Roy, Real algebraic geometry, 2.6.9 (continuous semialgebraic extension from a closed set), 8.8.4 (Nash approximation within a positive continuous semialgebraic function), 8.4.4 (Artin-Mazur) and 2.7.3 (finiteness), with the Tarski transfer to real algebraic coefficients.
-
-```lean
-def MarkedFacetsShort.RealModels.Mo.NashArtinMazur : Prop :=
-∀ (s : Type) [Fintype s] (E H : Finset (MvPolynomial s ℚ)),
-  IsClosed (PT4.Ari.Basic E H) →
-    ∀ (I : Type) [Fintype I] (f : I → ↑(PT4.Ari.Basic E H) → ℝ) (δ : ↑(PT4.Ari.Basic E H) → ℝ),
-      (∀ (i : I), f i ∈ PT4.Jc.CD (PT4.Ari.Basic E H)) →
-        δ ∈ PT4.Jc.CD (PT4.Ari.Basic E H) →
-          (∀ (y : ↑(PT4.Ari.Basic E H)), 0 < δ y) →
-            ∃ (m : Type) (K : Type) (c : Type) (x : Fintype m) (x : Fintype K) (x : Fintype c) (jj : c → Type) (x :
-              (k : c) → Fintype (jj k)) (α : K → ℝ) (Q : Finset (MvPolynomial (s ⊕ m ⊕ K) ℚ)) (p :
-              (k : c) → jj k → MvPolynomial (s ⊕ m ⊕ K) ℚ) (z : (s → ℝ) → m → ℝ) (o : I → MvPolynomial (s ⊕ m ⊕ K) ℚ),
-              (∀ (k : K), IsAlgebraic ℚ (α k)) ∧
-                Continuous z ∧
-                  (∀ (x : s → ℝ) (w : m → ℝ),
-                      ((∀ q ∈ Q, PT4.Ari.ev (Sum.elim x (Sum.elim w α)) q = 0) ∧
-                          ∀ (k : c), ∃ (j : jj k), 0 < PT4.Ari.ev (Sum.elim x (Sum.elim w α)) (p k j)) ↔
-                        w = z x) ∧
-                    ∀ (i : I) (y : ↑(PT4.Ari.Basic E H)),
-                      |PT4.Ari.ev (Sum.elim (↑y) (Sum.elim (z ↑y) α)) (o i) - f i y| ≤ δ y
-```
-
-Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Ari.ev`](#def-pt4-ari-ev), [`PT4.Jc.CD`](#def-pt4-jc-cd).
-
 ### File `MarkedFacets/ShortSentences.lean`
 
 <a id="def-markedfacets-marked-roottwo"></a>
@@ -32238,6 +32160,32 @@ fun {d : ℕ} {ι : Type} (p a : ι → Fin d → ℝ) (m : ι → Fin d) (δ : 
 ```
 
 Uses: [`MarkedFacets.Marked.smallSimplex`](#def-markedfacets-marked-smallsimplex).
+
+### File `MarkedFacets/SolutionSystems.lean`
+
+<a id="def-markedfacets-solution-theoremgawithmodels"></a>
+**`MarkedFacets.Solution.TheoremGaWithModels`** (line 96). Theorem G (a) of `Challenge.lean` without the words "without a model": "realized" allows a model of `S`.
+
+```lean
+def MarkedFacets.Solution.TheoremGaWithModels : Prop :=
+∀ (ν : Type) [Fintype ν] (S : Set (ν → ℝ)),
+  MarkedFacets.Challenge.IsBasic S →
+    S.Nonempty →
+      IsCompact S →
+        ∀ (J : Type) [inst : Fintype J],
+          2 ≤ Fintype.card J →
+            ∀ (V : J → Type) [inst_1 : (j : J) → Fintype (V j)] (L : (j : J) → Set (Set (V j)))
+              (F : ↑S → (j : J) → V j → Fin 5 → ℝ),
+              MarkedFacets.Challenge.IsRegularFamily L F →
+                (∀ (j0 : J) (A : J → ↑S → Matrix (Fin 4) (Fin 4) ℝ),
+                    MarkedFacets.Challenge.IsJointFrameMap (MarkedFacets.Challenge.ContinuousFunctions ↑S) L F j0 A →
+                      (MarkedFacets.Challenge.IsRealized F ↔
+                        MarkedFacets.Challenge.HomotopicToOneConstant j0
+                          (MarkedFacets.Challenge.ContinuousFunctions (↑unitInterval × ↑S)) A)) ∧
+                  (ContractibleSpace ↑S → MarkedFacets.Challenge.IsRealized F)
+```
+
+Uses: [`MarkedFacets.Challenge.HomotopicToOneConstant`](VERIFY.md#def-markedfacets-challenge-homotopictooneconstant), [`MarkedFacets.Challenge.IsRegularFamily`](VERIFY.md#def-markedfacets-challenge-isregularfamily), [`MarkedFacets.Challenge.IsBasic`](VERIFY.md#def-markedfacets-challenge-isbasic), [`MarkedFacets.Challenge.IsRealized`](VERIFY.md#def-markedfacets-challenge-isrealized), [`MarkedFacets.Challenge.ContinuousFunctions`](VERIFY.md#def-markedfacets-challenge-continuousfunctions), [`MarkedFacets.Challenge.IsJointFrameMap`](VERIFY.md#def-markedfacets-challenge-isjointframemap).
 
 ### File `MarkedFacets/SphericalPolytopes.lean`
 

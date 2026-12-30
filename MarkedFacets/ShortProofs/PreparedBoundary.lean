@@ -36,17 +36,15 @@ is a union of disjoint compact contractible sets in a sphere of dimension D ≥ 
 on common faces, and straight segments deform the boundary without |𝒜| onto the subcomplex of the unmarked vertices. So this subcomplex is connected,
 and so is its graph.
 
+This paragraph is the argument of the paper. The proof here takes the connectedness from a graph lemma of the library, as the statement below says, and
+does not use Alexander duality.
+
 === STATEMENTS
 * Pr.st_prep : for D ≥ 3, any non-empty basic set S, a regular family of polytopes in R^(D+1) with one lattice and a set of pairwise disjoint marked
   facets, there are a regular family X_y with one table that has the vertices of the given family and finitely many more, in which the marked facets
   and their faces stay, and which satisfies (i) and (ii) (the structure `Prepared` of the library). This is the statement of the paper. Differences: S
   need not be closed. The connectedness in (ii) comes here from a lemma of the library, a graph argument for marked faces such that each facet meets
   one of them at most, and not from Alexander duality. No hypothesis is added.
-* Pr.st_prep_alexander : the same statement with the proof of the text in this point also. It has one named hypothesis, `AlexanderConn`: the
-  complement in the sphere S^m, m ≥ 2, of finitely many disjoint subsets that are homeomorphic to non-empty compact convex sets is connected. This is
-  Hatcher, Algebraic Topology, Corollary 3.45, in degree 0. The hypothesis is not proved here, and `Pr.st_prep` does not use it. In place of the
-  deformation retraction of the text this proof uses two closed sets: if the unmarked vertices fell into two parts without an edge between them, the
-  joins would split the boundary without |𝒜| into two disjoint non-empty relatively closed sets.
 -/
 
 open Module Matrix PT4.Ari
@@ -684,170 +682,7 @@ theorem Pre.con_lib (hD : 3 ≤ D) (V : Pre w Mk x l Z i) (y : Basic E H) {u u' 
 
 end conn
 
-/-! ## 5. Alexander duality as a cited hypothesis -/
-
-/-- A CITED THEOREM, NOT PROVED HERE. Alexander duality, Hatcher, Algebraic Topology, Corollary 3.45, in degree 0: if K is a compact, locally contractible, non-empty, proper subspace of the sphere S^m, the reduced group H_0(S^m ∖ K) is isomorphic to the reduced group H^(m-1)(K). For a finite union K of disjoint subspaces that are homeomorphic to
-non-empty compact convex sets this is 0 when m ≥ 2, so S^m ∖ K is connected. (It is empty or all of S^m in the trivial cases, and then the statement holds too.) -/
-def AlexanderConn : Prop := ∀ (m : ℕ), 2 ≤ m → ∀ (J : Type) [Finite J] (K : J → Set (EuclideanSpace ℝ (Fin (m + 1)))), (∀ j, K j ⊆ Metric.sphere 0 1) →
-  (∀ j, ∃ C : Set (EuclideanSpace ℝ (Fin (m + 1))), Convex ℝ C ∧ IsCompact C ∧ C.Nonempty ∧ Nonempty (K j ≃ₜ C)) → (∀ j j', j ≠ j' → Disjoint (K j) (K j')) → IsPreconnected (Metric.sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1 \ ⋃ j, K j)
-
-theorem ve_dot {D : ℕ} (v : EV (D + 2)) (p : Fin (D + 1) → ℝ) : v ⬝ᵥ ve p = v 0 + ∑ k, v (Fin.succ k) * p k := by
-  unfold ve; rw [dotProduct, Fin.sum_univ_succ]; simp
-
-theorem ve_line {D : ℕ} (v : EV (D + 2)) (p q : Fin (D + 1) → ℝ) (t : ℝ) : v ⬝ᵥ ve (p + t • (q - p)) = v ⬝ᵥ ve p + t * (v ⬝ᵥ ve q - v ⬝ᵥ ve p) := by
-  simp only [ve_dot, Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
-  have : ∑ k, v (Fin.succ k) * (p k + t * (q k - p k)) = ∑ k, v (Fin.succ k) * p k + t * (∑ k, v (Fin.succ k) * q k - ∑ k, v (Fin.succ k) * p k) := by
-    rw [← Finset.sum_sub_distrib, Finset.mul_sum, ← Finset.sum_add_distrib]
-    exact Finset.sum_congr rfl fun k _ => by ring
-  rw [this]; ring
-
-section top
-
-variable {s : Type} {E H : Finset (MvPolynomial s ℚ)} {D : ℕ} {A : Type} {w : Basic E H → A → Fin (D + 1) → ℝ} {Mk : Set (Set A)} {U W : Type} [Fintype U] [Fintype W] {x : Basic E H → U → EV (D + 2)} {l : Basic E H → W → EV (D + 2)} {Z : W → U → Prop} {i : A → U}
-
-/-- ∂X without the disjoint marked facets is connected, by Alexander duality -/
-theorem Pre.top_conn (AX : AlexanderConn) (hD : 2 ≤ D) (V : Pre w Mk x l Z i) [Finite A] [Nonempty U] (y : Basic E H) :
-    IsPreconnected (Bd (l y) \ {p | ∃ F ∈ Mk, ∃ f, (∀ u, Z f u ↔ u ∈ i '' F) ∧ p ∈ Ft (l y) f}) := by
-  classical
-  have P := V.pol y
-  have tb := V.tab y
-  let c := EuclideanSpace.equiv (Fin (D + 1)) ℝ
-  let S : Set (EuclideanSpace ℝ (Fin (D + 1))) := {p | ∀ g, 0 ≤ l y g ⬝ᵥ ve (c p)}
-  have co : ∀ g, Continuous fun p : EuclideanSpace ℝ (Fin (D + 1)) => l y g ⬝ᵥ ve (c p) := fun g => (ve_cont _).comp c.continuous
-  have Sc : IsClosed S := by
-    have : S = ⋂ g, {p | 0 ≤ l y g ⬝ᵥ ve (c p)} := by ext p; simp [S]
-    rw [this]; exact isClosed_iInter fun g => isClosed_le continuous_const (co g)
-  have cv : ∀ (v : EV (D + 2)) (p q : EuclideanSpace ℝ (Fin (D + 1))) (a b : ℝ), a + b = 1 → v ⬝ᵥ ve (c (a • p + b • q)) = a * (v ⬝ᵥ ve (c p)) + b * (v ⬝ᵥ ve (c q)) := fun v p q a b hab => by
-    have e : c (a • p + b • q) = c p + b • (c q - c p) := by
-      rw [map_add, map_smul, map_smul, eq_sub_of_add_eq hab, sub_smul, one_smul, smul_sub]; abel
-    rw [e, ve_line, eq_sub_of_add_eq hab]; ring
-  have Sv : Convex ℝ S := fun p hp q hq a b ha hb hab g => by
-    rw [cv _ _ _ _ _ hab]; exact add_nonneg (mul_nonneg ha (hp g)) (mul_nonneg hb (hq g))
-  -- the vertices as points; X is in their hull
-  let pt : U → EuclideanSpace ℝ (Fin (D + 1)) := fun v => c.symm fun k => x y v k.succ
-  have hull : S ⊆ convexHull ℝ (Set.range pt) := fun p hp => by
-    obtain ⟨a, a0, ha⟩ := P.comp _ hp
-    have h1 : ∑ v, a v = 1 := by
-      have := congrFun ha 0
-      rw [Finset.sum_apply] at this
-      simp only [Pi.smul_apply, V.crd, smul_eq_mul, mul_one] at this
-      exact this.symm
-    have h2 : p = ∑ v, a v • pt v := c.injective (funext fun k => by
-      have := congrFun ha k.succ
-      rw [Finset.sum_apply] at this
-      rw [map_sum, Finset.sum_apply]
-      simp only [map_smul, pt, ContinuousLinearEquiv.apply_symm_apply, Pi.smul_apply] at this ⊢
-      exact this)
-    rw [h2]
-    exact (convex_convexHull ℝ _).sum_mem (fun v _ => a0 v) h1 fun v _ => subset_convexHull ℝ _ ⟨v, rfl⟩
-  have Sb : Bornology.IsBounded S := ((isBounded_convexHull.2 (Set.finite_range pt).isBounded)).subset hull
-  have Sk : IsCompact S := Metric.isCompact_of_isClosed_isBounded Sc Sb
-  -- an inner point
-  obtain ⟨q, hq⟩ : ∃ q : EuclideanSpace ℝ (Fin (D + 1)), ∀ g, 0 < l y g ⬝ᵥ ve (c q) := by
-    obtain ⟨p, hp⟩ := PT4.Dd.inner_vec P
-    obtain ⟨a, a0, ha⟩ := P.comp p fun g => (hp g).le
-    have p0 : p 0 = ∑ v, a v := by
-      rw [ha, Finset.sum_apply]; exact Finset.sum_congr rfl fun v _ => by rw [Pi.smul_apply, V.crd, smul_eq_mul, mul_one]
-    have pp : 0 < p 0 := by
-      refine lt_of_le_of_ne (p0 ▸ Finset.sum_nonneg fun v _ => a0 v) fun k => ?_
-      rw [p0] at k
-      have z := (Finset.sum_eq_zero_iff_of_nonneg fun v _ => a0 v).1 k.symm
-      have : p = 0 := by rw [ha]; exact Finset.sum_eq_zero fun v hv => by rw [z v hv, zero_smul]
-      obtain ⟨g, -⟩ := on_one P (by omega) (Classical.arbitrary U)
-      have hg := hp g
-      rw [this, dotProduct_zero] at hg
-      exact lt_irrefl _ hg
-    refine ⟨c.symm fun k => (p 0)⁻¹ * p k.succ, fun g => ?_⟩
-    have e : ve (c (c.symm fun k => (p 0)⁻¹ * p k.succ)) = (p 0)⁻¹ • p := funext fun k => by
-      rw [ContinuousLinearEquiv.apply_symm_apply]
-      refine Fin.cases ?_ (fun k => ?_) k
-      · show (1 : ℝ) = (p 0)⁻¹ * p 0; rw [inv_mul_cancel₀ pp.ne']
-      · rfl
-    rw [e, dotProduct_smul, smul_eq_mul]; exact mul_pos (inv_pos.2 pp) (hp g)
-  have op : IsOpen {p : EuclideanSpace ℝ (Fin (D + 1)) | ∀ g, 0 < l y g ⬝ᵥ ve (c p)} := by
-    rw [Set.ofPred_forall]; exact isOpen_iInter_of_finite fun g => isOpen_lt continuous_const (co g)
-  have inn : interior S = {p | ∀ g, 0 < l y g ⬝ᵥ ve (c p)} := by
-    refine Set.Subset.antisymm (fun p hp g => ?_) (interior_maximal (fun p hp g => (hp g).le) op)
-    refine lt_of_le_of_ne (interior_subset hp g) fun k => ?_
-    -- a point of the interior on a facet: go on beyond it, away from q
-    have t : Filter.Tendsto (fun t : ℝ => (1 + t) • p + (-t) • q) (nhds 0) (nhds p) := by
-      have : Continuous fun t : ℝ => (1 + t) • p + (-t) • q := by fun_prop
-      simpa using this.tendsto 0
-    obtain ⟨ε, e0, he⟩ := Metric.eventually_nhds_iff.1 (t.eventually (mem_interior_iff_mem_nhds.1 hp))
-    have h := he (y := ε / 2) (by rw [Real.dist_eq, sub_zero, abs_of_pos (by linarith)]; linarith) g
-    rw [cv _ _ _ _ _ (by ring), ← k] at h
-    have := hq g
-    nlinarith
-  have fr : ∀ p, p ∈ frontier S ↔ c p ∈ Bd (l y) := fun p => by
-    rw [frontier, Sc.closure_eq, inn]
-    constructor
-    · rintro ⟨h1, h2⟩
-      have h2 : ¬ ∀ g, 0 < l y g ⬝ᵥ ve (c p) := h2
-      push Not at h2
-      obtain ⟨g, hg⟩ := h2
-      exact ⟨h1, g, le_antisymm hg (h1 g)⟩
-    · rintro ⟨h1, g, hg⟩; exact ⟨h1, fun h => (h g).ne' hg⟩
-  obtain ⟨φ, -, -, h3⟩ := exists_homeomorph_image_interior_closure_frontier_eq_unitBall Sv ⟨q, inn ▸ hq⟩ Sb
-  have : Finite Mk := Subtype.finite
-  choose f hf using V.fac
-  let K0 : Mk → Set (EuclideanSpace ℝ (Fin (D + 1))) := fun F => {p | c p ∈ Ft (l y) (f F.1 F.2)}
-  have K0S : ∀ F, K0 F ⊆ S := fun F p hp => hp.1
-  have K0f : ∀ F, K0 F ⊆ frontier S := fun F p hp => (fr p).2 ⟨hp.1, _, hp.2⟩
-  have K0c : ∀ F, IsClosed (K0 F) := fun F => (Ft_closed _ _).preimage c.continuous
-  have R := AX D hD Mk (fun F => φ '' K0 F) (fun F => by rw [← h3]; exact Set.image_mono (K0f F)) (fun F => ?_) (fun F F' n => ?_)
-  · -- back to ∂X
-    have e : Bd (l y) \ {p | ∃ F ∈ Mk, ∃ f, (∀ u, Z f u ↔ u ∈ i '' F) ∧ p ∈ Ft (l y) f} = (fun z => c (φ.symm z)) '' (Metric.sphere 0 1 \ ⋃ F, φ '' K0 F) := by
-      ext p; constructor
-      · rintro ⟨h1, h2⟩
-        refine ⟨φ (c.symm p), ⟨?_, fun k => h2 ?_⟩, by simp⟩
-        · rw [← h3]; exact ⟨_, (fr _).2 (by simpa using h1), rfl⟩
-        · obtain ⟨F, p', hp', q⟩ := Set.mem_iUnion.1 k
-          have : p' = c.symm p := φ.injective q
-          subst this
-          exact ⟨F.1, F.2, f F.1 F.2, hf F.1 F.2, by simpa [K0] using hp'⟩
-      · rintro ⟨z, ⟨h1, h2⟩, rfl⟩
-        rw [← h3] at h1
-        obtain ⟨p, hp, rfl⟩ := h1
-        simp only [Homeomorph.symm_apply_apply]
-        refine ⟨(fr p).1 hp, ?_⟩
-        rintro ⟨F, hF, g, hg, k⟩
-        refine h2 (Set.mem_iUnion.2 ⟨⟨F, hF⟩, p, ?_, rfl⟩)
-        obtain ⟨r, hr⟩ := P.kf g (l y (f F hF)) fun v hv => (tb _ _).2 ((hf F hF v).2 ((hg v).1 ((tb _ _).1 hv)))
-        exact ⟨k.1, by rw [hr, smul_dotProduct, k.2, smul_zero]⟩
-    rw [e]
-    exact R.image _ (c.continuous.comp φ.symm.continuous).continuousOn
-  · -- each marked facet is a compact convex set
-    refine ⟨K0 F, fun p hp q hq a b ha hb hab => ⟨Sv (K0S F hp) (K0S F hq) ha hb hab, ?_⟩, Sk.of_isClosed_subset (K0c F) (K0S F), ?_, ⟨(φ.image (K0 F)).symm⟩⟩
-    · rw [cv _ _ _ _ _ hab, hp.2, hq.2]; ring
-    · obtain ⟨v, hv⟩ := on_one (PT4.Jl.Pol.sw P) (by omega) (f F.1 F.2)
-      have e : ve (c (pt v)) = x y v := funext fun k => by
-        simp only [pt, ContinuousLinearEquiv.apply_symm_apply]
-        refine Fin.cases ?_ (fun k => ?_) k
-        · exact (V.crd y v).symm
-        · rfl
-      exact ⟨pt v, fun g => by rw [e]; exact P.nn g v, by rw [e, dotProduct_comm]; exact hv⟩
-  · -- the marked facets are disjoint
-    rw [Set.disjoint_image_iff φ.injective, Set.disjoint_left]
-    intro p h1 h2
-    obtain ⟨a, a0, ha⟩ := P.comp _ h1.1
-    have on : ∀ g, l y g ⬝ᵥ ve (c p) = 0 → ∀ v, a v ≠ 0 → Z g v := fun g h v hv => by
-      rw [ha, dotProduct_sum] at h
-      have := (Finset.sum_eq_zero_iff_of_nonneg fun v _ => by rw [dotProduct_smul, smul_eq_mul]; exact mul_nonneg (a0 v) (P.nn g v)).1 h v (Finset.mem_univ v)
-      rw [dotProduct_smul, smul_eq_mul] at this
-      exact (tb _ _).1 ((mul_eq_zero.1 this).resolve_left hv)
-    obtain ⟨v, hv⟩ : ∃ v, a v ≠ 0 := by
-      by_contra q; push Not at q
-      have : ve (c p) = 0 := by rw [ha]; exact Finset.sum_eq_zero fun v _ => by rw [q v, zero_smul]
-      exact one_ne_zero (congrFun this 0)
-    obtain ⟨b, hb, q1⟩ := (hf F.1 F.2 v).1 (on _ h1.2 v hv)
-    obtain ⟨b', hb', q2⟩ := (hf F'.1 F'.2 v).1 (on _ h2.2 v hv)
-    have : b' = b := V.inj (q2.trans q1.symm)
-    subst this
-    exact n (Subtype.ext (V.dis _ F.2 _ F'.2 _ hb hb'))
-
-end top
-
-/-! ## 6. The step -/
+/-! ## 5. The step -/
 
 /-- main statement; the hand proof and the fidelity statement are at the head of the file -/
 theorem st_prep (D : ℕ) (hD : 3 ≤ D) (s : Type) (E H : Finset (MvPolynomial s ℚ)) (ne : (Basic E H).Nonempty) (A : Type) [Fintype A] (w : Basic E H → A → Fin (D + 1) → ℝ)
@@ -856,15 +691,5 @@ theorem st_prep (D : ℕ) (hD : 3 ≤ D) (s : Type) (E H : Finset (MvPolynomial 
     ∃ (U W : Type) (_ : Fintype U) (_ : Fintype W) (x : Basic E H → U → EV (D + 2)) (l : Basic E H → W → EV (D + 2)) (Z : W → U → Prop) (i : A → U), Prepared w Mk x l Z i := by
   obtain ⟨U, W, i1, i2, x, l, Z, i, V⟩ := ends D hD s E H ne A w wr hw wc Mk mk dis
   exact ⟨U, W, i1, i2, x, l, Z, i, V.done fun u u' h h' => V.con_lib hD ⟨_, ne.some_mem⟩ h h'⟩
-
-/-- main statement; the hand proof and the fidelity statement are at the head of the file -/
-theorem st_prep_alexander (AX : AlexanderConn) (D : ℕ) (hD : 3 ≤ D) (s : Type) (E H : Finset (MvPolynomial s ℚ)) (ne : (Basic E H).Nonempty) (A : Type) [Fintype A] (w : Basic E H → A → Fin (D + 1) → ℝ)
-    (wr : ∀ a k, Reg E H fun y => w y a k) (hw : ∀ y, PU6.IsPolytope (w y)) (wc : ∀ y y', PU6.IsCombIso (w y) (w y') (Equiv.refl A))
-    (Mk : Set (Set A)) (mk : ∀ y, ∀ F ∈ Mk, PT4Fin.IsFacet (w y) F) (dis : ∀ F ∈ Mk, ∀ F' ∈ Mk, ∀ a ∈ F, a ∈ F' → F = F') :
-    ∃ (U W : Type) (_ : Fintype U) (_ : Fintype W) (x : Basic E H → U → EV (D + 2)) (l : Basic E H → W → EV (D + 2)) (Z : W → U → Prop) (i : A → U), Prepared w Mk x l Z i := by
-  obtain ⟨U, W, i1, i2, x, l, Z, i, V⟩ := ends D hD s E H ne A w wr hw wc Mk mk dis
-  obtain ⟨u0, -⟩ := V.two
-  have : Nonempty U := ⟨u0⟩
-  exact ⟨U, W, i1, i2, x, l, Z, i, V.done fun u u' h h' => V.con_top ⟨_, ne.some_mem⟩ (V.top_conn AX (by omega) _) h h'⟩
 
 end MarkedFacetsShort.PreparedBoundary.Pr

@@ -36,7 +36,7 @@ does not check proofs; Lean does that. The test examples are stated here; where 
 | 27 | vertex flag | `IsVertexFlag` | the paper, Section 1.5 | SAME |
 | 28 | joint frame map in every dimension | `scale`, `facetMean`, `centre`, `frame`, `IsChoice`, `IsFrameMap` | the paper, Section 12.1 | SAME WITH A CONVENTION (any facet can be the first one) |
 | 29 | the space `W_m`, homotopic to one constant | `InW`, `HomotopicToOneConstant` (`EveryDimension`) | the paper, Section 12.1 | SAME WITH A CONVENTION (direction of time) |
-| 30 | realized without a model | `IsExactlyRealized` (`CompactEveryDimension`) | the paper, Theorem H, last sentence | SAME |
+| 30 | realized without a model | `IsRealizedWithoutModel`, `IsExactlyRealized` (`CompactEveryDimension`) | the paper, last sentences of Theorems G (a) and H | SAME |
 | 31 | normalized slack matrices | `Fac`, `graph`, `SpanForest`, `NF` (`Library/Restrict/`) | the paper, Section 3 | SAME |
 | 32 | elements without a zero are inverted | `NoZero`, `At`, `atPt` (`Library/SlackRing/Definitions.lean`) | the paper, text before Theorem J | SAME |
 | 33 | the ring `A_P` | `slackEqs`, `CP`, `MP`, `AP` (same file) | the paper, text before Theorem J | SAME WITH A CONVENTION (minors for all maps of numbers) |
@@ -115,7 +115,7 @@ rational; it is semialgebraic.
 - **Theorem A** is one equivalence. For natural numbers `j`, `d` the statements (i) and (ii) both hold for every `j`-polytope if and only if `j < d` and `d ≥ 4`. The printed parts (i), (ii) and (iii) follow.
 - **Theorem B** lets `G` have any dimension `r` in the conclusion and asks that the marked face is a facet. The shape forces `r = d - 1`. So the statement is not weaker than the printed one. The second part, for
   `d ≤ 4`, is the negation of the same sentence.
-- **Theorem C (ii)** allows marked faces with common vertices, as the paper does. It does not ask that the `G_j` have dimension less than `d`. So the Lean form covers more cases than the printed one.
+- **Theorem C (ii)** allows marked faces with common vertices, as the paper does. It does not ask that the `G_j` have dimension less than `d`. So the Lean form covers more cases than the printed one. `AuditExtra/TheoremCPrinted.lean` has the printed form.
 - **Corollary 1.1** has the dimension `d - 1` as a subtraction of natural numbers. For `d ≥ 4` it is the usual number.
 - **Corollary 1.4** writes a list of realizations as one point with the coordinates `(j, i, a)`.
 - **Theorem D** has the set `𝓕` of facets as a set of sets of names. The empty set is allowed. The map `e` is defined on the names that are in some member of `𝓕`.
@@ -217,7 +217,7 @@ These definitions are at the end of `Challenge.lean`, in the namespaces `MarkedF
 
 **The joint frame map.** `frame` is the list `c_j - p, v_1 - v_0, ..., v_(d-1) - v_0`, with all vectors scaled to `σ = 1`. `IsFrameMap F l v j0 A` says `M_j = M_(j0) A_j` at each point. `InW j0 B` is the space `W_m`: invertible matrices, `B_(j0) = 1`, and first columns that are not positive multiples of each other. `HomotopicToOneConstant` is a homotopy in `W_m` from one constant list, with entries in a class of functions.
 
-**Without a model.** `IsExactlyRealized d F` is Definition 1.5 with `S' = S` and `θ = id`. For `d = 4` it is the notion of the last sentence of Theorem G (a): `exactly_four` in `CompactExactEveryDimension.lean`.
+**Without a model.** `IsExactlyRealized d F` is Definition 1.5 with `S' = S` and `θ = id`. For `d = 4` it is the notion of the last sentence of Theorem G (a), `IsRealizedWithoutModel`: the two texts differ only in the number `d`, and `exactly_four` in `CompactExactEveryDimension.lean` says the same of the definition in `CompactExact.lean`.
 
 **The number `d`.** `NeZero d` says `d ≠ 0`. Theorem H has `d ≥ 4`, so this is no further condition; it gives the index 0 in `Fin d`.
 

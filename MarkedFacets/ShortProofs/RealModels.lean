@@ -36,6 +36,9 @@ there is exactly one such t, and it is continuous. If no p_j is positive, the le
 approximating functions are regular on one model of S. On this model approximate the unmarked coordinates, take the slice and use the theorem on one
 lattice; then (a) goes back to S.
 
+The last paragraph is the argument of the paper. The proof here takes the approximation on one model from the library, where it is proved without Nash
+functions and without the theorem of Artin and Mazur.
+
 === STATEMENTS
 * Mo.realModel : part (a), `RealModel`: for each number of systems, if the pull-back of a regular family to a model is realized on a model of the
   model, the family is realized. No difference.
@@ -44,10 +47,8 @@ lattice; then (a) goes back to S.
 * Mo.extRealC : part (b) for a closed non-empty basic set S and a continuous semialgebraic family with at least two marked facets. No hypothesis.
   Difference in the proof: the approximation on one model comes here from the library, where it is proved without Nash functions; all other parts are
   those of the text.
-* Mo.extRealC_of : the same statement, with the approximation proved as in the text. It has one named hypothesis, `NashArtinMazur`: the joint result
-  of the theorems 2.6.9 (extension), 8.8.4 (Nash approximation), 8.4.4 (Artin and Mazur) and 2.7.3 (finiteness) of Bochnak, Coste and Roy, Real
-  Algebraic Geometry, with real algebraic coefficients. The hypothesis is not proved here, and `Mo.extRealC` does not use it.
-* lift_iff, lift_cont : the number t of a clause max_j p_j > 0 exists exactly if the clause holds, it is unique, and it is continuous.
+* lift_iff, lift_cont : the number t of a clause max_j p_j > 0 exists exactly if the clause holds, it is unique, and it is continuous. This is a step of
+  the printed proof; the theorems above do not use it.
 -/
 
 open Module Matrix Filter Topology PT4.Ari
@@ -236,15 +237,7 @@ theorem lf_poly {p : ι → ℝ} {t : ℝ} (h : Dm' p t) : (open Classical in t 
 
 end lift
 
-/-! ## 4. The cited theorems, and the model -/
-/-- CITED INPUT (a hypothesis here, not proved): Bochnak, Coste, Roy, Real algebraic geometry, 2.6.9 (continuous semialgebraic extension from a closed set), 8.8.4 (Nash approximation within a positive continuous semialgebraic function), 8.4.4 (Artin-Mazur) and 2.7.3 (finiteness), with the Tarski transfer to real algebraic coefficients.
-For a closed basic set S in R^s, finitely many continuous semialgebraic functions f_i on S and a positive one δ there are: finitely many real algebraic numbers α_k, equations q = 0 and clauses max_j p_(c, j) > 0 in the variables (x, w) with coefficients in Q[α], such that for each x in R^s exactly one w = z(x) satisfies them, z is continuous (the solution set projects homeomorphically onto R^s), and polynomials o_i with coefficients in Q[α] with |o_i(x, z(x)) - f_i(x)| ≤ δ(x) on S. -/
-def NashArtinMazur : Prop := ∀ (s : Type) [Fintype s] (E H : Finset (MvPolynomial s ℚ)), IsClosed (Basic E H) → ∀ (I : Type) [Fintype I] (f : I → Basic E H → ℝ) (δ : Basic E H → ℝ), (∀ i, f i ∈ CD (Basic E H)) → δ ∈ CD (Basic E H) → (∀ y, 0 < δ y) →
-  ∃ (m K c : Type) (_ : Fintype m) (_ : Fintype K) (_ : Fintype c) (jj : c → Type) (_ : ∀ k, Fintype (jj k)) (α : K → ℝ) (Q : Finset (MvPolynomial (s ⊕ (m ⊕ K)) ℚ)) (p : ∀ k, jj k → MvPolynomial (s ⊕ (m ⊕ K)) ℚ) (z : (s → ℝ) → m → ℝ) (o : I → MvPolynomial (s ⊕ (m ⊕ K)) ℚ),
-    (∀ k, IsAlgebraic ℚ (α k)) ∧ Continuous z ∧
-    (∀ x w, ((∀ q ∈ Q, ev (Sum.elim x (Sum.elim w α)) q = 0) ∧ ∀ k, ∃ j, 0 < ev (Sum.elim x (Sum.elim w α)) (p k j)) ↔ w = z x) ∧
-    ∀ i (y : Basic E H), |ev (Sum.elim y.1 (Sum.elim (z y.1) α)) (o i) - f i y| ≤ δ y
-
+/-! ## 4. The model -/
 /-- finitely many further coordinates: the graph of a continuous g, cut out by equations and strict inequalities, is a model -/
 theorem ext_many {s r : Type} (E H : Finset (MvPolynomial s ℚ)) {g : Basic E H → r → ℝ} (cg : Continuous g) (A B : Set (MvPolynomial (s ⊕ r) ℚ)) (fA : A.Finite) (fB : B.Finite)
     (h : ∀ (y : Basic E H) (z : r → ℝ), ((∀ f ∈ A, ev (Sum.elim y.1 z) f = 0) ∧ ∀ f ∈ B, 0 < ev (Sum.elim y.1 z) f) ↔ z = g y) :
@@ -272,89 +265,6 @@ theorem ext_many {s r : Type} (E H : Finset (MvPolynomial s ℚ)) {g : Basic E H
         | inl i => exact (continuous_apply i).comp continuous_subtype_val) _ }
   exact ⟨_, _, θ, fun i => Reg.coord (Sum.inl i), fun w => (back w).symm⟩
 
-/-- **THE APPROXIMATION ON ONE MODEL, from the cited theorems**: each clause is lifted by its number t, the algebraic coefficients are adjoined as coordinates, and all is restricted to S -/
-theorem apxN_of (N : NashArtinMazur) : ApxN := by
-  classical
-  intro s _ E H cl I _ f δ hf hδ δ0
-  obtain ⟨m, K, c, _, _, _, jj, _, α, Q, p, z, o, ha, cz, hz, ho⟩ := N s E H cl I f δ hf hδ δ0
-  -- the values of the clauses
-  let pt : Basic E H → s ⊕ (m ⊕ K) → ℝ := fun y => Sum.elim y.1 (Sum.elim (z y.1) α)
-  have cpt : Continuous pt := continuous_pi fun o => by
-    rcases o with i | i | i
-    · exact (continuous_apply i).comp continuous_subtype_val
-    · exact (continuous_apply i).comp (cz.comp continuous_subtype_val)
-    · exact continuous_const
-  have pos : ∀ y k, ∃ j, 0 < ev (pt y) (p k j) := fun y k => ((hz y.1 _).2 rfl).2 k
-  choose t ht using fun y k => lf_ex (pos y k)
-  have ct : ∀ k, Continuous fun y => t y k := fun k => lift_cont (fun j => (ev_cont (p k j)).comp cpt) fun y => ht y k
-  choose P r1 r2 hP using fun k => PT4.Jm.isolate (ha k)
-  let r := (m ⊕ K) ⊕ c
-  let g : Basic E H → r → ℝ := fun y => Sum.elim (Sum.elim (z y.1) α) (t y)
-  have cg : Continuous g := continuous_pi fun o => by
-    rcases o with (i | i) | k
-    · exact (continuous_apply i).comp (cz.comp continuous_subtype_val)
-    · exact continuous_const
-    · exact ct k
-  -- the polynomials
-  let j0 : s ⊕ (m ⊕ K) → s ⊕ r := Sum.map id Sum.inl
-  let Rn : MvPolynomial (s ⊕ (m ⊕ K)) ℚ → MvPolynomial (s ⊕ r) ℚ := MvPolynomial.rename j0
-  have rn : ∀ (x : s → ℝ) (w : r → ℝ) q, ev (Sum.elim x w) (Rn q) = ev (Sum.elim x fun i => w (.inl i)) q := fun x w q => by
-    show MvPolynomial.aeval _ (MvPolynomial.rename j0 q) = _
-    rw [MvPolynomial.aeval_rename]
-    have : (Sum.elim x w) ∘ j0 = Sum.elim x fun i => w (.inl i) := by funext o; rcases o with i | i <;> rfl
-    rw [this]; rfl
-  let T : c → MvPolynomial (s ⊕ r) ℚ := fun k => MvPolynomial.X (.inr (.inr k))
-  let U : K → MvPolynomial (s ⊕ r) ℚ := fun k => MvPolynomial.X (.inr (.inl (.inr k)))
-  let Cl : c → MvPolynomial (s ⊕ r) ℚ := fun k => T k * ∑ j, Rn (p k j) * ∏ i ∈ Finset.univ.erase j, (1 - T k * Rn (p k i)) - ∏ i, (1 - T k * Rn (p k i))
-  have eT : ∀ (x : s → ℝ) (w : r → ℝ) k, ev (Sum.elim x w) (T k) = w (.inr k) := fun x w k => by simp [ev, T]
-  have eU : ∀ (x : s → ℝ) (w : r → ℝ) k, ev (Sum.elim x w) (U k) = w (.inl (.inr k)) := fun x w k => by simp [ev, U]
-  have e1 : ∀ (x : s → ℝ) (w : r → ℝ) k j, ev (Sum.elim x w) (1 - T k * Rn (p k j)) = 1 - w (.inr k) * ev (Sum.elim x fun i => w (.inl i)) (p k j) := fun x w k j => by
-    rw [← eT x w k, ← rn x w]; simp only [ev, map_sub, map_mul, map_one]
-  have eC : ∀ (x : s → ℝ) (w : r → ℝ) k, ev (Sum.elim x w) (Cl k) = w (.inr k) * ∑ j, ev (Sum.elim x fun i => w (.inl i)) (p k j) * ∏ i ∈ Finset.univ.erase j, (1 - w (.inr k) * ev (Sum.elim x fun i => w (.inl i)) (p k i)) - ∏ i, (1 - w (.inr k) * ev (Sum.elim x fun i => w (.inl i)) (p k i)) := fun x w k => by
-    simp only [← rn, ← eT x w k]
-    simp only [ev, Cl, map_sub, map_mul, map_sum, map_prod, map_one]
-  have eP : ∀ (x : s → ℝ) (w : r → ℝ) k, ev (Sum.elim x w) (Polynomial.aeval (U k) (P k)) = Polynomial.aeval (w (.inl (.inr k))) (P k) := fun x w k => by
-    rw [← eU x w k]; simp only [ev]; rw [← Polynomial.aeval_algHom_apply]
-  obtain ⟨E', H', θ, mθ, hθ⟩ := ext_many E H cg ((Rn '' ↑Q) ∪ Set.range Cl ∪ Set.range fun k => Polynomial.aeval (U k) (P k)) (Set.range T ∪ (Set.range fun kj : (k : c) × jj k => 1 - T kj.1 * Rn (p kj.1 kj.2)) ∪ (Set.range fun k => U k - MvPolynomial.C (r1 k)) ∪ Set.range fun k => MvPolynomial.C (r2 k) - U k)
-    (((Q.finite_toSet.image _).union (Set.finite_range _)).union (Set.finite_range _)) ((((Set.finite_range _).union (Set.finite_range _)).union (Set.finite_range _)).union (Set.finite_range _)) (fun y w => by
-      have c1 : ∀ k, ev (Sum.elim y.1 w) (U k - MvPolynomial.C (r1 k)) = w (.inl (.inr k)) - r1 k := fun k => by rw [← eU y.1 w k]; simp [ev]
-      have c2 : ∀ k, ev (Sum.elim y.1 w) (MvPolynomial.C (r2 k) - U k) = r2 k - w (.inl (.inr k)) := fun k => by rw [← eU y.1 w k]; simp [ev]
-      constructor
-      · rintro ⟨hA, hB⟩
-        have a1 : ∀ k, w (.inl (.inr k)) = α k := fun k => (hP k _).1 ⟨by rw [← eP y.1 w k]; exact hA _ (.inr ⟨k, rfl⟩), by have := hB _ (.inl (.inr ⟨k, rfl⟩)); rw [c1] at this; linarith, by have := hB _ (.inr ⟨k, rfl⟩); rw [c2] at this; linarith⟩
-        have a2 : (fun i => w (.inl i)) = Sum.elim (fun i => w (.inl (.inl i))) α := by funext o; rcases o with i | k; exacts [rfl, a1 k]
-        have a3 : ∀ k, Dm' (fun j => ev (Sum.elim y.1 fun i => w (.inl i)) (p k j)) (w (.inr k)) := fun k => ⟨by have := hB _ (.inl (.inl (.inl ⟨k, rfl⟩))); rwa [eT] at this, fun j => by have := hB _ (.inl (.inl (.inr ⟨⟨k, j⟩, rfl⟩))); rwa [e1] at this⟩
-        have a4 : ∀ k, Lf (fun j => ev (Sum.elim y.1 fun i => w (.inl i)) (p k j)) (w (.inr k)) = 0 := fun k => (lf_poly (a3 k)).1 (by have := hA _ (.inl (.inr ⟨k, rfl⟩)); rw [eC] at this; convert this)
-        have a5 : (fun i => w (.inl (.inl i))) = z y.1 := (hz y.1 _).1 ⟨fun q hq => by have := hA _ (.inl (.inl ⟨q, hq, rfl⟩)); rwa [rn, a2] at this, fun k => by have := lf_none (a3 k) (a4 k); rwa [a2] at this⟩
-        rw [a2, a5] at a3 a4
-        funext o
-        rcases o with (i | k) | k
-        · exact congrFun a5 i
-        · exact a1 k
-        · exact lf_uniq (a3 k) (ht y k).1 (a4 k) (ht y k).2
-      · rintro rfl
-        have b0 : (fun i => g y (.inl i)) = Sum.elim (z y.1) α := rfl
-        have bA := (hz y.1 _).2 rfl
-        have bk := fun k => (hP k (α k)).2 rfl
-        refine ⟨?_, ?_⟩
-        · rintro _ ((⟨q, hq, rfl⟩ | ⟨k, rfl⟩) | ⟨k, rfl⟩)
-          · rw [rn]; exact bA.1 q hq
-          · rw [eC]; have := (lf_poly (ht y k).1).2 (ht y k).2; convert this <;> rfl
-          · show ev _ (Polynomial.aeval (U k) (P k)) = 0
-            rw [eP]; exact (bk k).1
-        · rintro _ (((⟨k, rfl⟩ | ⟨⟨k, j⟩, rfl⟩) | ⟨k, rfl⟩) | ⟨k, rfl⟩)
-          · rw [eT]; exact (ht y k).1.1
-          · show 0 < ev _ (1 - T k * Rn (p k j))
-            rw [e1]; exact (ht y k).1.2 j
-          · show 0 < ev _ (U k - MvPolynomial.C (r1 k))
-            rw [c1]; exact sub_pos.2 (bk k).2.1
-          · show 0 < ev _ (MvPolynomial.C (r2 k) - U k)
-            rw [c2]; exact sub_pos.2 (bk k).2.2)
-  refine ⟨s ⊕ r, inferInstance, E', H', θ, mθ, fun i y => ev y.1 (Rn (o i)), fun i => Reg.poly _, fun i y => ?_⟩
-  show |ev y.1 (Rn (o i)) - _| ≤ _
-  rw [hθ y, rn]
-  exact ho i (θ y)
-
 /-- the last part of the proof for a closed base: a family with regular unmarked coordinates on one model, close to the given one, is realized there by the theorem on one lattice, and (a) brings it down to S -/
 theorem ext_down (A : ApxN) : ExtRealC := by
   intro s _ E H ne cl J _ J2 V _ L g l gr K X
@@ -363,9 +273,6 @@ theorem ext_down (A : ApxN) : ExtRealC := by
   obtain ⟨s', _, E', H', θ, hθ, p, p1, p2⟩ := A s E H cl I h δ h1 h2 h3
   obtain ⟨l', X'⟩ := h4 _ θ _ (expl_cls E' H') (fun j v a => .reg (PT4.Jm.pullM hθ (gr j v a))) p (fun i => .reg (p1 i)) p2
   exact realModel s s' E H E' H' θ hθ J V L g (extReal s' E' H' ⟨_, (θ.symm ⟨_, ne.some_mem⟩).2⟩ J J2 V L _ l' (fun y => K _) X')
-
-/-- **Step 7.c (b), S closed, as the paper proves it**: the approximation on one model comes from the published theorems on Nash functions, which are one named hypothesis -/
-theorem extRealC_of (N : NashArtinMazur) : ExtRealC := ext_down (apxN_of N)
 
 /-- **Step 7.c (b), S closed, without a hypothesis**: the same proof, with the approximation on one model from the library, where it is proved without Nash functions -/
 theorem extRealC : ExtRealC := ext_down PT4.Cx.apxN

@@ -1,0 +1,19 @@
+printed	label	kind	lean	challenge	status	assumptions	second_proof
+A	thm:A	theorem	AuditExtra.Solution.theorem_A	AuditExtra.Solution.theorem_A	proved	none	-
+B	thm:maps	theorem	AuditExtra.Solution.theorem_B	AuditExtra.Solution.theorem_B	proved	none	-
+1.1	cor:forced	corollary	AuditExtra.Solution.theorem_1_1	AuditExtra.Solution.theorem_1_1	proved	none	-
+C	thm:B	theorem	AuditExtra.Solution.theorem_C AuditExtra.TheoremC.theorem_C_printed	AuditExtra.Solution.theorem_C	proved	none	-
+1.2	cor:maps	corollary	AuditExtra.Solution.theorem_1_2	AuditExtra.Solution.theorem_1_2	proved	none	-
+1.3	cor:kshapes	corollary	AuditExtra.Solution.theorem_1_3	AuditExtra.Solution.theorem_1_3	proved	none	-
+1.4	cor:sets	corollary	AuditExtra.Solution.theorem_1_4	AuditExtra.Solution.theorem_1_4	proved	none	-
+D	thm:onelattice	theorem	AuditExtra.Solution.theorem_D	AuditExtra.Solution.theorem_D	proved	none	-
+E	thm:C	theorem	AuditExtra.Solution.theorem_E	AuditExtra.Solution.theorem_E	proved	none	-
+F	thm:D	theorem	AuditExtra.Solution.theorem_F	AuditExtra.Solution.theorem_F	proved	none	-
+G (a)	thm:E	theorem	AuditExtra.Solution.theorem_G_a	AuditExtra.Solution.theorem_G_a	proved	none	-
+G (b)	thm:E	theorem	AuditExtra.Solution.theorem_G_b	AuditExtra.Solution.theorem_G_b	proved	none	-
+H	thm:jointall	theorem	AuditExtra.Solution.theorem_H	AuditExtra.Solution.theorem_H	proved	none	-
+I	thm:jointfaces	theorem	AuditExtra.Solution.theorem_I	AuditExtra.Solution.theorem_I	proved	none	-
+J	thm:ring	theorem	AuditExtra.Solution.theorem_J	AuditExtra.Solution.theorem_J	proved	none	-
+K	thm:count	theorem	AuditExtra.SolutionK.theorem_K	AuditExtra.SolutionK.theorem_K	proved	none	-
+1.6	cor:independent	corollary	AuditExtra.Solution.theorem_1_6	AuditExtra.Solution.theorem_1_6	proved	none	-
+1.7	cor:positions	corollary	AuditExtra.Solution.theorem_1_7	AuditExtra.Solution.theorem_1_7	proved	none	-
