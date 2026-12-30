@@ -1,6 +1,6 @@
 # Which formal proofs follow the printed proof
 
-Paper: *Universality for projective realization spaces of polytopes and the joint position of marked facets*. The numbers are the printed ones. The list was made from the files of the release `marked-facets-v2.1`. `marked-facets-v2.2` has two second proofs less, for Steps 7.a and 7.c; no verdict here rests on them.
+Paper: *Universality for projective realization spaces of polytopes and the joint position of marked facets*. The numbers are the printed ones. The list was made from the files of the release `marked-facets-v2.1`. `marked-facets-v2.2` has two second proofs less, for Steps 7.a and 7.c; no verdict here rests on them. `marked-facets-v2.3` has new proofs for Theorem J, Proposition A.3 and Step 8.d; their rows were written again.
 
 Each formal proof was read beside the printed proof of the same result. The list says whether the formal proof is the printed one, and if not, where it differs. A difference is not a gap: Lean checks each formal proof, and the formal statements are those that `CORRESPONDENCE.md` compares with the print.
 
@@ -14,15 +14,15 @@ If a result has two formal proofs, the verdict is for the one that is nearer to 
 
 ## How the list was made
 
-An AI system read the printed proofs and compared them with the hand proofs in the comments of the Lean files, and at single places with the Lean code. A second AI reader compared 39 of the results with the Lean code, without this list; three verdicts were changed after that. No person has checked the list. The list is about the route of a proof only. It says nothing about the statements.
+An AI system read the printed proofs and compared them with the hand proofs in the comments of the Lean files, and at single places with the Lean code. A second AI reader compared 39 of the results with the Lean code, without this list; three verdicts were changed after that. The rows of Theorem J, Proposition A.3 and Steps 8.d and 9.f are newer, and no second reader has checked them in this form. No person has checked the list. The list is about the route of a proof only. It says nothing about the statements.
 
 ## Counts
 
 | | Results | follows | partly | other route |
 |---|---|---|---|---|
-| Theorems, corollaries, propositions and examples | 33 | 17 | 14 | 2 |
+| Theorems, corollaries, propositions and examples | 33 | 17 | 15 | 1 |
 | Lettered steps | 65 | 54 | 9 | 2 |
-| Together | 98 | 71 | 23 | 4 |
+| Together | 98 | 71 | 24 | 3 |
 
 The 5 definitions (1.5, 11.1, 4.1, 8.1, A.1) have no proof and no row. Steps that only version 1 of the paper prints have no row.
 
@@ -43,7 +43,7 @@ Results that do not follow the print in all parts: A, B, C, F, G, H, I, J, 1.1, 
 | Theorem G | partly | `MarkedFacets.theorem_compact`, `MarkedFacets.theorem_bounded` and 3 more | - | `contains_G_a` and `contains_G_b` are the printed deductions from Theorem H, but for a compact `S` part (a) uses Step 8.d and not the last sentence of Theorem H. `theorem_compact` and `theorem_bounded` are separate proofs. (`MarkedFacets/StepTwelveContains.lean`) |
 | Theorem H | partly | `MarkedFacets.Marked.EveryDimension.joint_every_dimension`, `MarkedFacets.Marked.EveryDimension.realized_four` and 3 more | - | "Only if" is the printed walk, with all points moving at the same time. "If" has the printed plan, with Steps 12.h and 12.i proved in another way (below), and the vertices are made regular at the end and not at the start (Step 12.c). The sentence on compact `S` follows the print. |
 | Theorem I | partly | `MarkedFacets.Marked.FacesEveryDimension.joint_faces_every_dimension` | - | "Only if" follows the print. "If": the new vectors stay semialgebraic, the cones are built, and the vertices are made regular at the end; the print makes the vectors regular first and uses Theorem H. |
-| Theorem J | other route | `PT4.SlackRing.theorem_J`, `PT4.SlackRing.theorem_J_shape` and 2 more | - | For `d = 4`: another polytope, built from a system of arithmetic steps, and a computation in the local rings at the real points. The facts (R1) and (R2) of the printed proof have no formal statement. The step to larger `d` by pyramids follows the print. The example with the ideal `(y^m)` has a proof of its own. (`Library/SlackRing/EveryDimension.lean`) |
+| Theorem J | partly (small) | `PT4.SlackRing.theorem_J`, `PT4.SlackRing.theorem_J_shape` and 3 more | `PT4.SlackRing.question_all` | The proof is that of Section A.10, with the facts (R1) and (R2) for all rings with points. One difference: the facts on the real polytope (that it is a polytope, its facets, and all its realizations) are the theorems of the first paper of the series for such polytopes (`PT4.Cls.poly_c`, `PT4.Eng.engine_Qc`), and the print uses Steps A.c and A.i. The step to larger `d` by pyramids follows the print. The second proof, for `d = 4`, computes in the local rings at the real points. (`Library/PrintedRing/TheoremJ.lean`, `Library/SlackRing/EveryDimension.lean`) |
 | Theorem K | follows | `MarkedFacets.VertexCounts.every_large_number` | - | It uses Proposition A.3 (below). |
 
 ### Corollaries, Theorem 4.2, examples and propositions
@@ -71,7 +71,7 @@ Results that do not follow the print in all parts: A, B, C, F, G, H, I, J, 1.1, 
 | Example 8.5 | follows | `MarkedFacets.Marked.three_sphere_family`, `MarkedFacets.Marked.three_sphere_restricted` and 3 more | - | - |
 | Example 12.1 | partly (small) | `MarkedFacets.Marked.FacesEveryDimension.model_needed`, `MarkedFacets.Marked.FacesEveryDimension.not_without_model` and 1 more | - | Last step: descent on the degree of the denominator; the print takes a limit at 0. |
 | Proposition A.2 | partly | `MarkedFacets.LargeLayouts.proposition_A_2_i`, `MarkedFacets.LargeLayouts.proposition_A_2_ii` and 3 more | - | The base host is the printed one, with free sizes. The window has the steep caps of the formal proof of Theorem 4.2, and the bounds are stated in another form first. |
-| Proposition A.3 | partly | `MarkedFacets.VertexCounts.proposition_A_3_i`, `MarkedFacets.VertexCounts.proposition_A_3_ii_near_full` and 2 more | - | (i) has the printed count, with the steep caps and the window of the formal proof of Theorem 4.2. (ii) follows the print. The lock (H3) has one more clause than in print. |
+| Proposition A.3 | partly | `MarkedFacets.VertexCounts.PrintedLock.printed_i`, `MarkedFacets.VertexCounts.PrintedLock.printed_ii_near` and 5 more | - | (i) has the printed count, with the steep caps and the window of the formal proof of Theorem 4.2. (ii) follows the print. The lock (H3) is the printed one. The four theorems `proposition_A_3` are the same with one more clause in the lock, and (i) is deduced from the first of them. (`MarkedFacets/VertexCountsPrintedLock.lean`) |
 
 ### Lettered steps
 
@@ -104,12 +104,12 @@ Results that do not follow the print in all parts: A, B, C, F, G, H, I, J, 1.1, 
 | Step 8.a | follows | `MarkedFacets.directions` | - | - |
 | Step 8.b | follows | `MarkedFacets.choices_continuous`, `MarkedFacets.choices_semialgebraic` | `MarkedFacetsShort.CornerChoices.choices_continuous_short`, `MarkedFacetsShort.CornerChoices.choices_semialgebraic_short` | The second proof is the printed one. The main proof has another order of the moves. |
 | Step 8.c | follows | `MarkedFacets.split` | - | - |
-| Step 8.d | follows | `MarkedFacets.sa_homotopy`, `MarkedFacets.sa_homotopy_compact` | - | It has a published theorem as a named hypothesis, as in print; the case of a compact set is proved with no hypothesis. |
+| Step 8.d | follows | `MarkedFacets.sa_homotopy`, `MarkedFacets.sa_homotopy_compact` and 1 more | - | At one place the print cites a published theorem, that `S` can be retracted to a compact set. Lean proves what is needed of it (`PL.M5.closed_deformation`), by an induction on the dimension; the points of the compact set need not stay fixed. |
 | Step 9.a | follows | `MarkedFacets.rules_for_slabs` | `MarkedFacetsShort.SlabRules.rules_for_slabs_short` | The second proof is the printed one. |
 | Step 9.b | follows | `MarkedFacets.cuts` | - | - |
 | Step 9.d | follows | `MarkedFacets.single_matrices` | `MarkedFacetsShort.SlabMatrices.single_matrices_short` | The second proof is the printed one. The main proof is a chain of cuts through tetrahedra. |
 | Step 9.e | partly | `MarkedFacets.finitely_many_small_steps` | - | The idea is the printed one, an increasing bounded function of time that is cut into equal parts. The function is another one: the largest sum of jumps; the print uses the total variation and the monotonicity theorem. |
-| Step 9.f | follows | `MarkedFacets.null_homotopic_changes_cited` | `MarkedFacetsShort.NullHomotopicSlabs.null_homotopic_changes_short` | The second proof is the printed one, relative to the same named hypothesis as Step 8.d; a diagonal matrix has entries 1 and -1. |
+| Step 9.f | follows | `MarkedFacets.null_homotopic_changes_cited` | `MarkedFacetsShort.NullHomotopicSlabs.null_homotopic_changes_short` | The second proof is the printed one; a diagonal matrix has entries 1 and -1. |
 | Step 12.a | follows | `MarkedFacets.Marked.StepTwelve.choices_do_not_matter`, `MarkedFacets.Marked.StepTwelve.forms_and_vertex_flags_do_not_matter` and 5 more | - | - |
 | Step 12.b | partly (small) | `MarkedFacets.Marked.StepTwelve.walk`, `MarkedFacets.Marked.StepTwelve.walk_wide` | - | All points move at the same time, with different heights; the print moves one point after the other. |
 | Step 12.c | other route | `MarkedFacets.Marked.StepTwelve.tame_family_is_enough` | - | It is deduced from Step 12.b and Theorem H. The print moves the vertices to regular functions and uses this step for Theorem H. The proof of Theorem H does not use the Lean theorem of this step, so there is no circle. |
@@ -145,18 +145,15 @@ Results that do not follow the print in all parts: A, B, C, F, G, H, I, J, 1.1, 
 
 `CLAIMS.tsv` has all Lean names of a row that ends with "more".
 
-## Statements that rest on cited theorems
+## The statement that rests on a cited theorem
 
-4 rows of `CLAIMS.tsv` have a published theorem as a named hypothesis. Lean does not prove these theorems. No numbered theorem or corollary of the paper uses them.
+One row of `CLAIMS.tsv` has a published theorem as a named hypothesis. Lean does not prove this theorem. No numbered theorem or corollary and no lettered step of the paper uses it.
 
 | Place | Lean | Cited theorem |
 |---|---|---|
-| 8.d, step | `MarkedFacets.sa_homotopy` and 1 more | Bochnak, Coste and Roy, Real Algebraic Geometry (1998), Corollary 9.3.7 with Proposition 5.2.3, as the named hypothesis BCR937 |
-| 9.f, step | `MarkedFacets.null_homotopic_changes_cited` | Bochnak, Coste and Roy, Real Algebraic Geometry (1998), Corollary 9.3.7 with Proposition 5.2.3, as the named hypothesis BCR937 |
-| sentence after Theorem F (continuous homotopies for each S) | `MarkedFacets.Remarks.continuous_iff_semialgebraic` and 1 more | Bochnak, Coste and Roy, Real Algebraic Geometry (1998), Corollary 9.3.7 with Proposition 5.2.3, as the named hypothesis BCR937 |
 | text of Section 5 (M(P) is connected for d ≤ 3) | `MarkedFacets.Remarks.shapes_connected` and 9 more | for d = 3: the realization space of a 3-polytope with a fixed affine basis is an open ball; Richter-Gebert and Ziegler, Realization spaces of 4-polytopes are universal, Bull. Amer. Math. Soc. 32 (1995), Definition 2 and Section 2, first consequence of Steinitz's Theorem; Steinitz and Rademacher (1934); as the named hypothesis SteinitzOpenBall. For d ≤ 2: none |
 
 ## Two more notes
 
-- The example with the ideal `(y^m)` after Theorem J has a formal proof of its own, and the print gets it from the theorem. Two sentences on the structure of the ring in this example have no formal statement.
+- The example with the ideal `(y^m)` after Theorem J has two formal proofs. `PT4.PrintedJ.example_printed` gets it from the theorem, as the print does, with the ring of Laurent polynomials (`PT4.SlackRing.laurent`). `PT4.SlackRing.example_pow` and `example_not_radical` have a proof of their own.
 - The formula for the number of the vertices, (A.11), has no formal statement of its own. The count is a step inside the formal proof of Proposition A.3.

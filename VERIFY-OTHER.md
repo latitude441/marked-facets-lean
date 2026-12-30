@@ -3554,15 +3554,13 @@ theorem MarkedFacets.split {S J : Type} [TopologicalSpace S] [Fintype J] (j0 : J
 
 > Let $S$ be a closed semialgebraic set, $\mathcal W$ an open semialgebraic subset of some $\mathbb R^k$, and $f\colon S\to\mathcal W$ a continuous semialgebraic map that is homotopic to one constant. Then there is a semialgebraic homotopy in $\mathcal W$ from $f$ to one constant.
 
-**Status:** proved relative to a cited hypothesis.
-
-**Assumption of this entry** (from `CLAIMS.tsv`): Bochnak, Coste and Roy, Real Algebraic Geometry (1998), Corollary 9.3.7 with Proposition 5.2.3, as the named hypothesis BCR937
+**Status:** proved.
 
 **Lean theorem** `MarkedFacets.sa_homotopy` (file `MarkedFacets/Statements.lean`):
 
 ```lean
-theorem MarkedFacets.sa_homotopy (B : PL.M5.BCR937) {n k : ℕ} {S : Set (Fin n → ℝ)} (cS : IsClosed S) (hS : PT4.Jc.SAlg S)
-  {W : Set (Fin k → ℝ)} (oW : IsOpen W) :
+theorem MarkedFacets.sa_homotopy {n k : ℕ} {S : Set (Fin n → ℝ)} (cS : IsClosed S) (hS : PT4.Jc.SAlg S) {W : Set (Fin k → ℝ)}
+  (oW : IsOpen W) :
   PT4.Jc.SAlg W →
     ∀ {f : ↑S → Fin k → ℝ} (hf : ∀ (i : Fin k), (fun (y : ↑S) ↦ f y i) ∈ PT4.Jf.CsF S) (fW : ∀ (y : ↑S), f y ∈ W)
       (h :
@@ -3578,7 +3576,7 @@ theorem MarkedFacets.sa_homotopy (B : PL.M5.BCR937) {n k : ℕ} {S : Set (Fin n 
 'MarkedFacets.sa_homotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- **Published theorem, assumed and not proved here:** `B : PL.M5.BCR937`. Source: J. Bochnak, M. Coste and M.-F. Roy, Real Algebraic Geometry (Springer, 1998), Corollary 9.3.7 with Proposition 5.2.3.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions of the statement itself:
   - `IsClosed S` (named `cS`)
   - `PT4.Jc.SAlg S` (named `hS`)
@@ -3607,7 +3605,7 @@ theorem MarkedFacets.sa_homotopy_compact {n k : ℕ} {S : Set (Fin n → ℝ)} (
 'MarkedFacets.sa_homotopy_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- Cited theorems taken as hypotheses: no condition of this theorem carries the name of a published theorem. If the assumption of this entry concerns this theorem, it is one of the conditions below.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions of the statement itself:
   - `IsCompact S` (named `cS`)
   - `PT4.Jc.SAlg S` (named `hS`)
@@ -3616,14 +3614,42 @@ theorem MarkedFacets.sa_homotopy_compact {n k : ℕ} {S : Set (Fin n → ℝ)} (
   - `∀ (y : ↑S), f y ∈ W` (named `fW`)
   - `∃ (H : ↑unitInterval × ↑S → Fin k → ℝ) (c : Fin k → ℝ), Continuous H ∧ (∀ (z : ↑unitInterval × ↑S), H z ∈ W) ∧ (∀ (y : ↑S), H (0, y) = f y) ∧ ∀ (y : ↑S), H (1, y) = c` (named `h`)
 
-**Definitions of the project:** [`PL.M5.BCR937`](#def-pl-m5-bcr937), [`PT4.Jc.SAlg`](#def-pt4-jc-salg), [`PT4.Jf.CsF`](#def-pt4-jf-csf), [`PT4.Jf.CsG`](#def-pt4-jf-csg).
+**Lean theorem** `PL.M5.closed_deformation` (file `Library/MarkedFacetSteps/BoundedDeformation.lean`):
+
+```lean
+theorem PL.M5.closed_deformation {n : ℕ} {S : Set (Fin n → ℝ)} (cS : IsClosed S) (hS : PT4.Jc.SAlg S) :
+  ∃ (S0 : Set (Fin n → ℝ)) (R : ↑unitInterval × ↑S → Fin n → ℝ), PT4.Jc.SAlg S0 ∧ PL.M5.Defo S S0 R
+```
+
+```text
+'PL.M5.closed_deformation' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `IsClosed S` (named `cS`)
+  - `PT4.Jc.SAlg S` (named `hS`)
+
+**Definitions of the project:** [`PT4.Jc.SAlg`](#def-pt4-jc-salg), [`PT4.Jf.CsF`](#def-pt4-jf-csf), [`PT4.Jf.CsG`](#def-pt4-jf-csg), [`PL.M5.Defo`](#def-pl-m5-defo).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- One hypothesis: `BCR937`, that is Corollary 9.3.7 with Proposition 5.2.3 (p. 99) of Bochnak, Coste and Roy, *Real Algebraic Geometry* (Springer 1998). The hypothesis asks for less than the two together give: the points of the smaller set need not stay fixed. The coefficients
-  in the hypothesis are real algebraic numbers. The corollary holds over the field of these numbers, and the proposition carries it to the real numbers.
-- For compact `S` the second theorem has no such hypothesis.
-- Reader, against the printed text: `sa_homotopy` SAME: under the named hypothesis BCR937. `sa_homotopy_compact` WEAKER: only for compact S, but with no hypothesis. `sa_homotopy` has the rest.
+- No hypothesis beyond the statement. The printed proof cites Corollary 9.3.7 with Proposition 5.2.3 (p. 99) of Bochnak, Coste and Roy, *Real Algebraic Geometry* (Springer 1998), for a retraction of `S` to a compact set. `closed_deformation` in `Library/MarkedFacetSteps/BoundedDeformation.lean` proves what the step needs, by another argument (an induction on the dimension, without a triangulation):
+
+```lean
+theorem closed_deformation {n : ℕ} {S : Set (Fin n → ℝ)} (cS : IsClosed S) (hS : SAlg S) : ∃ S0 R, SAlg S0 ∧ Defo S S0 R
+structure Defo {n : ℕ} (S S0 : Set (Fin n → ℝ)) (R : I × S → Fin n → ℝ) : Prop where
+  sub : S0 ⊆ S
+  cpt : IsCompact S0
+  sa : ∀ i, (fun z => R z i) ∈ CsG S
+  mem : ∀ z, R z ∈ S
+  zero : ∀ y : S, R (0, y) = y
+  one : ∀ y : S, R (1, y) ∈ S0
+```
+
+- `closed_deformation` says less than the cited corollary at one point: the points of `S0` need not stay fixed. The step does not need it.
+- For compact `S` the second theorem has a shorter proof.
+- Reader, against the printed text: `sa_homotopy` SAME; `sa_homotopy_compact` WEAKER: only for compact S. `sa_homotopy` has the rest. The reader saw the statement of release `marked-facets-v2.1`, which had the cited corollary as a hypothesis; the statement now is the same without it, and a later reader found it SAME. The same later reader compared `closed_deformation` with the description in words that this entry gives, not with a printed text: SAME (`AuditExtra/READERS.md`, "Reading for `marked-facets-v2.3`").
 
 ### 8.e, step (version 1 only)
 
@@ -5225,9 +5251,7 @@ theorem MarkedFacets.finitely_many_small_steps {k : Type} [Finite k] {S : Set (k
 
 > Let $A\colon S\to\mathrm{GL}_3(\mathbb R)$ be explicit and homotopic to one constant. Then there is a model $\theta\colon S'\to S$ such that $(A\circ\theta)B\sim B$ on $S'$.
 
-**Status:** proved relative to a cited hypothesis.
-
-**Assumption of this entry** (from `CLAIMS.tsv`): Bochnak, Coste and Roy, Real Algebraic Geometry (1998), Corollary 9.3.7 with Proposition 5.2.3, as the named hypothesis BCR937
+**Status:** proved.
 
 **Lean theorem** `MarkedFacets.null_homotopic_changes_cited` (file `MarkedFacets/Statements.lean`):
 
@@ -5237,27 +5261,19 @@ theorem MarkedFacets.null_homotopic_changes_cited {s : Type} [Fintype s] {E H : 
   (hA : ∀ (i j : Fin 3), PT4.Jc.Expl E H fun (y : ↑(PT4.Ari.Basic E H)) ↦ A y i j)
   (A0 : ∀ (y : ↑(PT4.Ari.Basic E H)), Matrix.det (A y) ≠ 0)
   (N : PT4.Jf.NullG {g : ↑unitInterval × ↑(PT4.Ari.Basic E H) → ℝ | Continuous g} A) :
-  (PL.M5.BCR937 →
-      ∃ (s' : Type) (x : Fintype s') (E' : Finset (MvPolynomial s' ℚ)) (H' : Finset (MvPolynomial s' ℚ)) (θ :
-        ↑(PT4.Ari.Basic E' H') ≃ₜ ↑(PT4.Ari.Basic E H)),
-        PT4.Jc.IsModel E H E' H' θ ∧
-          PaperM.Rel {f : ↑(PT4.Ari.Basic E' H') → ℝ | PT4.Jc.Expl E' H' f}
-            (fun (y : ↑(PT4.Ari.Basic E' H')) (v : Fin 3 → Bool) ↦ Matrix.mulVec (A (θ y)) (PaperM.cube v))
-            fun (x : ↑(PT4.Ari.Basic E' H')) ↦ PaperM.cube) ∧
-    (IsCompact (PT4.Ari.Basic E H) →
-      ∃ (s' : Type) (x : Fintype s') (E' : Finset (MvPolynomial s' ℚ)) (H' : Finset (MvPolynomial s' ℚ)) (θ :
-        ↑(PT4.Ari.Basic E' H') ≃ₜ ↑(PT4.Ari.Basic E H)),
-        PT4.Jc.IsModel E H E' H' θ ∧
-          PaperM.Rel {f : ↑(PT4.Ari.Basic E' H') → ℝ | PT4.Jc.Expl E' H' f}
-            (fun (y : ↑(PT4.Ari.Basic E' H')) (v : Fin 3 → Bool) ↦ Matrix.mulVec (A (θ y)) (PaperM.cube v))
-            fun (x : ↑(PT4.Ari.Basic E' H')) ↦ PaperM.cube)
+  ∃ (s' : Type) (x : Fintype s') (E' : Finset (MvPolynomial s' ℚ)) (H' : Finset (MvPolynomial s' ℚ)) (θ :
+    ↑(PT4.Ari.Basic E' H') ≃ₜ ↑(PT4.Ari.Basic E H)),
+    PT4.Jc.IsModel E H E' H' θ ∧
+      PaperM.Rel {f : ↑(PT4.Ari.Basic E' H') → ℝ | PT4.Jc.Expl E' H' f}
+        (fun (y : ↑(PT4.Ari.Basic E' H')) (v : Fin 3 → Bool) ↦ Matrix.mulVec (A (θ y)) (PaperM.cube v))
+        fun (x : ↑(PT4.Ari.Basic E' H')) ↦ PaperM.cube
 ```
 
 ```text
 'MarkedFacets.null_homotopic_changes_cited' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- **Published theorem, assumed inside the statement and not proved here:** `PL.M5.BCR937`. Source: J. Bochnak, M. Coste and M.-F. Roy, Real Algebraic Geometry (Springer, 1998), Corollary 9.3.7 with Proposition 5.2.3.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions of the statement itself:
   - `IsClosed (PT4.Ari.Basic E H)` (named `cl`)
   - `(PT4.Ari.Basic E H).Nonempty` (named `ne`)
@@ -5265,7 +5281,7 @@ theorem MarkedFacets.null_homotopic_changes_cited {s : Type} [Fintype s] {E H : 
   - `∀ (y : ↑(PT4.Ari.Basic E H)), Matrix.det (A y) ≠ 0` (named `A0`)
   - `PT4.Jf.NullG {g : ↑unitInterval × ↑(PT4.Ari.Basic E H) → ℝ | Continuous g} A` (named `N`)
 
-**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Jf.M3`](#def-pt4-jf-m3), [`PT4.Jc.Expl`](#def-pt4-jc-expl), [`PT4.Jf.NullG`](#def-pt4-jf-nullg), [`PL.M5.BCR937`](#def-pl-m5-bcr937), [`PT4.Jc.IsModel`](#def-pt4-jc-ismodel), [`PaperM.Rel`](#def-paperm-rel), [`PaperM.cube`](#def-paperm-cube).
+**Definitions of the project:** [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Jf.M3`](#def-pt4-jf-m3), [`PT4.Jc.Expl`](#def-pt4-jc-expl), [`PT4.Jf.NullG`](#def-pt4-jf-nullg), [`PT4.Jc.IsModel`](#def-pt4-jc-ismodel), [`PaperM.Rel`](#def-paperm-rel), [`PaperM.cube`](#def-paperm-cube).
 
 **Second proof** `MarkedFacetsShort.NullHomotopicSlabs.null_homotopic_changes_short` (file `MarkedFacets/ShortProofs/NullHomotopicSlabs.lean`):
 
@@ -5276,20 +5292,12 @@ theorem MarkedFacetsShort.NullHomotopicSlabs.null_homotopic_changes_short {s : T
   (hA : ∀ (i j : Fin 3), PT4.Jc.Expl E H fun (y : ↑(PT4.Ari.Basic E H)) ↦ A y i j)
   (A0 : ∀ (y : ↑(PT4.Ari.Basic E H)), Matrix.det (A y) ≠ 0)
   (N : PT4.Jf.NullG {g : ↑unitInterval × ↑(PT4.Ari.Basic E H) → ℝ | Continuous g} A) :
-  (PL.M5.BCR937 →
-      ∃ (s' : Type) (x : Fintype s') (E' : Finset (MvPolynomial s' ℚ)) (H' : Finset (MvPolynomial s' ℚ)) (θ :
-        ↑(PT4.Ari.Basic E' H') ≃ₜ ↑(PT4.Ari.Basic E H)),
-        PT4.Jc.IsModel E H E' H' θ ∧
-          PaperM.Rel {f : ↑(PT4.Ari.Basic E' H') → ℝ | PT4.Jc.Expl E' H' f}
-            (fun (y : ↑(PT4.Ari.Basic E' H')) (v : Fin 3 → Bool) ↦ Matrix.mulVec (A (θ y)) (PaperM.cube v))
-            fun (x : ↑(PT4.Ari.Basic E' H')) ↦ PaperM.cube) ∧
-    (IsCompact (PT4.Ari.Basic E H) →
-      ∃ (s' : Type) (x : Fintype s') (E' : Finset (MvPolynomial s' ℚ)) (H' : Finset (MvPolynomial s' ℚ)) (θ :
-        ↑(PT4.Ari.Basic E' H') ≃ₜ ↑(PT4.Ari.Basic E H)),
-        PT4.Jc.IsModel E H E' H' θ ∧
-          PaperM.Rel {f : ↑(PT4.Ari.Basic E' H') → ℝ | PT4.Jc.Expl E' H' f}
-            (fun (y : ↑(PT4.Ari.Basic E' H')) (v : Fin 3 → Bool) ↦ Matrix.mulVec (A (θ y)) (PaperM.cube v))
-            fun (x : ↑(PT4.Ari.Basic E' H')) ↦ PaperM.cube)
+  ∃ (s' : Type) (x : Fintype s') (E' : Finset (MvPolynomial s' ℚ)) (H' : Finset (MvPolynomial s' ℚ)) (θ :
+    ↑(PT4.Ari.Basic E' H') ≃ₜ ↑(PT4.Ari.Basic E H)),
+    PT4.Jc.IsModel E H E' H' θ ∧
+      PaperM.Rel {f : ↑(PT4.Ari.Basic E' H') → ℝ | PT4.Jc.Expl E' H' f}
+        (fun (y : ↑(PT4.Ari.Basic E' H')) (v : Fin 3 → Bool) ↦ Matrix.mulVec (A (θ y)) (PaperM.cube v))
+        fun (x : ↑(PT4.Ari.Basic E' H')) ↦ PaperM.cube
 ```
 
 ```text
@@ -5300,11 +5308,9 @@ theorem MarkedFacetsShort.NullHomotopicSlabs.null_homotopic_changes_short {s : T
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- One hypothesis: `BCR937`, that is Corollary 9.3.7 with Proposition 5.2.3 (p. 99) of Bochnak, Coste and Roy, *Real Algebraic Geometry* (Springer 1998). The hypothesis asks for less than the two together give: the points of the smaller set need not stay fixed. The coefficients
-  in the hypothesis are real algebraic numbers. The corollary holds over the field of these numbers, and the proposition carries it to the real numbers.
-- The hypothesis is used only for a set `S` that is not compact: the second part of the Lean theorem, for compact `S`, does not have it.
-- Reader, against the printed text: `null_homotopic_changes_cited` SAME: under the named hypothesis BCR937 if S is not compact. The second proof `NullHomotopicSlabs.null_homotopic_changes_short` has the same statement and the same result.
-- Second proof: `MarkedFacetsShort.NullHomotopicSlabs.null_homotopic_changes_short` in `ShortProofs/NullHomotopicSlabs.lean`, with the same statement. It follows the printed proof, except that `Q` is a diagonal matrix with the entries 1 and -1 and the sign of the determinant of `A`. It has the same hypothesis `BCR937`.
+- No hypothesis beyond the statement, and `S` need not be compact. The name of the theorem is from the first releases, where it had a cited hypothesis for a set `S` that is not compact.
+- Reader, against the printed text: `null_homotopic_changes_cited` SAME. The reader saw the statement of release `marked-facets-v2.1`, which had a cited hypothesis for a set `S` that is not compact; the statement now is the same without it, and a later reader found it SAME (`AuditExtra/READERS.md`, "Reading for `marked-facets-v2.3`"). The second proof `NullHomotopicSlabs.null_homotopic_changes_short` has the same statement and the same result.
+- Second proof: `MarkedFacetsShort.NullHomotopicSlabs.null_homotopic_changes_short` in `ShortProofs/NullHomotopicSlabs.lean`, with the same statement. It follows the printed proof, except that `Q` is a diagonal matrix with the entries 1 and -1 and the sign of the determinant of `A`.
 
 ### 10.a, step (version 1 only)
 
@@ -9196,6 +9202,71 @@ Printed text (the definition before the proposition, and the proposition):
 
 **Status:** proved.
 
+**Lean theorem** `MarkedFacets.VertexCounts.PrintedLock.printed_i` (file `MarkedFacets/VertexCountsPrintedLock.lean`):
+
+```lean
+theorem MarkedFacets.VertexCounts.PrintedLock.printed_i (r : ℕ) (I : Type) [Fintype I] (h0 : PT4.Dm.EV (r + 5))
+  (p0 : I → PT4.Dm.EV (r + 5)) (c : (I → PT4.Dm.EV (r + 5)) → I → ℝ)
+  (hc : ∀ᶠ (p : I → PT4.Dm.EV (r + 5)) in nhds p0, ContinuousAt c p)
+  (hs : PT4.Dm.Star h0 fun (e : I) ↦ p0 e + c p0 e • h0) :
+  p0 ∈
+    closure
+      (interior
+        {p : I → PT4.Dm.EV (r + 5) |
+          MarkedFacets.VertexCounts.PrintedLock.EveryLargeStar h0 fun (e : I) ↦ p e + c p e • h0})
+```
+
+```text
+'MarkedFacets.VertexCounts.PrintedLock.printed_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `∀ᶠ (p : I → PT4.Dm.EV (r + 5)) in nhds p0, ContinuousAt c p` (named `hc`)
+  - `PT4.Dm.Star h0 fun (e : I) ↦ p0 e + c p0 e • h0` (named `hs`)
+
+**Lean theorem** `MarkedFacets.VertexCounts.PrintedLock.printed_ii_near` (file `MarkedFacets/VertexCountsPrintedLock.lean`):
+
+```lean
+theorem MarkedFacets.VertexCounts.PrintedLock.printed_ii_near {m : ℕ} {I : Type} [Fintype I] {h : PT4.Dm.EV m}
+  {p : I → PT4.Dm.EV m} (G : MarkedFacets.VertexCounts.PrintedLock.EveryLargeStar h p) :
+  ∀ᶠ (σ : PT4.Dm.EV m × (I → PT4.Dm.EV m)) in nhds (h, p),
+    PT4.Dm.Star σ.1 σ.2 → MarkedFacets.VertexCounts.PrintedLock.EveryLargeStar σ.1 σ.2
+```
+
+```text
+'MarkedFacets.VertexCounts.PrintedLock.printed_ii_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `MarkedFacets.VertexCounts.PrintedLock.EveryLargeStar h p` (named `G`)
+
+**Lean theorem** `MarkedFacets.VertexCounts.PrintedLock.printed_ii_image` (file `MarkedFacets/VertexCountsPrintedLock.lean`):
+
+```lean
+theorem MarkedFacets.VertexCounts.PrintedLock.printed_ii_image {m : ℕ} {I : Type} [Fintype I] {h h' : PT4.Dm.EV m}
+  {p p' : I → PT4.Dm.EV m} (G : MarkedFacets.VertexCounts.PrintedLock.EveryLargeStar h p) (S' : PT4.Dm.Star h' p')
+  {M : Matrix (Fin m) (Fin m) ℝ} (hM : M.det ≠ 0) (Ma : ∀ (i j : Fin m), M i j ∈ PT4.Fa.RQ) {b : I → ℝ}
+  (b0 : ∀ (e : I), 0 < b e) (ba : ∀ (e : I), b e ∈ PT4.Fa.RQ) (hh : Matrix.vecMul h' M = h)
+  (hp : ∀ (e : I), b e • Matrix.vecMul (p' e) M = p e) : MarkedFacets.VertexCounts.PrintedLock.EveryLargeStar h' p'
+```
+
+```text
+'MarkedFacets.VertexCounts.PrintedLock.printed_ii_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `MarkedFacets.VertexCounts.PrintedLock.EveryLargeStar h p` (named `G`)
+  - `PT4.Dm.Star h' p'` (named `S'`)
+  - `M.det ≠ 0` (named `hM`)
+  - `∀ (i j : Fin m), M i j ∈ PT4.Fa.RQ` (named `Ma`)
+  - `∀ (e : I), 0 < b e` (named `b0`)
+  - `∀ (e : I), b e ∈ PT4.Fa.RQ` (named `ba`)
+  - `Matrix.vecMul h' M = h` (named `hh`)
+  - `∀ (e : I), b e • Matrix.vecMul (p' e) M = p e` (named `hp`)
+
 **Lean theorem** `MarkedFacets.VertexCounts.proposition_A_3_i` (file `MarkedFacets/VertexCounts.lean`):
 
 ```lean
@@ -9266,19 +9337,20 @@ theorem MarkedFacets.VertexCounts.proposition_A_3_ii_image {m : ℕ} {I : Type} 
   - `Matrix.vecMul h' M = h` (named `hh`)
   - `∀ (e : I), b e • Matrix.vecMul (p' e) M = p e` (named `hp`)
 
-**Definitions of the project:** [`PT4.Fdm.FamHostLarge`](#def-pt4-fdm-famhostlarge), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Fdm.FGoodStarLarge`](#def-pt4-fdm-fgoodstarlarge), [`PT4.Dm.Star`](#def-pt4-dm-star), [`PT4.Fa.RQ`](#def-pt4-fa-rq).
+**Definitions of the project:** [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dm.Star`](#def-pt4-dm-star), [`MarkedFacets.VertexCounts.PrintedLock.EveryLargeStar`](#def-markedfacets-vertexcounts-printedlock-everylargestar), [`PT4.Fa.RQ`](#def-pt4-fa-rq), [`PT4.Fdm.FamHostLarge`](#def-pt4-fdm-famhostlarge), [`PT4.Fdm.FGoodStarLarge`](#def-pt4-fdm-fgoodstarlarge).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - `FGoodStarLarge h p` says that the star `h`, `p` has hosts with every large number of vertices: the number `ε` comes before the basic set and the family, and `n₁` after them. `FServedCard` has the properties (H1), (H2) and (H3) with exactly `n` vertices.
-- **One more clause.** In Lean the lock (H3) also says: if the given vectors have coordinates in a subfield `L` of `ℝ`, then so has the point `y`. The print does not have this clause. It makes (i) stronger. In (ii) it is in the hypothesis and in the conclusion, so (ii) is proved for hosts with this clause.
+- **The lock (H3).** `HostsCard` has (H3) as printed. `FServedCard` has one more clause: if the given vectors have coordinates in a subfield `L` of `ℝ`, then so has the point `y`. The proof of Theorem K uses hosts with this clause. `HostsCard` is `FServedCard` without it, and `EveryLargeStar` is `FGoodStarLarge` with `HostsCard`.
+- The three theorems of `PrintedLock` are the whole of Proposition A.3. Reader, against the printed text: `printed_i`, `printed_ii_near`, `printed_ii_image` SAME (`AuditExtra/READERS.md`, "Reading for `marked-facets-v2.3`").
 - (i) is `proposition_A_3_i`. The space has the dimension `r + 5` with `r = d - 4`. As in the entry of Theorem 4.2, "every neighbourhood of `p^0` contains a non-empty open set" is written as: `p^0` lies in the closure of the interior.
 - (ii), first claim: `proposition_A_3_ii_near_full`. The form `h` and the forms `p_i` vary together, as in the print. `proposition_A_3_ii_near` is the case in which `h` stays the same; the formal proof of Theorem K uses only this case.
 - (ii), second claim: `proposition_A_3_ii_image` is for each invertible matrix with rational entries and rational positive factors at the forms `p_i`.
 - The formula (A.11) for the number of the vertices has no formal statement; it is a step inside the proof of `hostLarge`. `every_residue` is only the arithmetic modulo 6.
 - The proofs are `famHostLarge` in `VertexCountSteps/Hosts.lean` and `largeGood_open` and `largeGood_tr` in `VertexCountSteps/Gluing.lean`.
 - `VertexCounts.lean` cannot be imported together with `Statements.lean`, because two files of the library use one name. `Separate.lean` imports it.
-- Reader: a separate AI reader read `proposition_A_3_ii_near_full` and its definitions without the proof: FAITHFUL to the first claim of (ii). The scope of this reading is that claim only. The reader did not have the printed definition of "hosts with every large number of vertices", and asked if `n₁` may depend on the family; the printed definition above says that it is chosen after the family, as in Lean. (i) and the second claim of (ii) were not compared word by word with the print by a separate reader. An AI reader found that the order of the choices is the same.
+- Reader: a separate AI reader read `proposition_A_3_ii_near_full` and its definitions without the proof: FAITHFUL to the first claim of (ii). The scope of this reading is that claim only. The reader did not have the printed definition of "hosts with every large number of vertices", and asked if `n₁` may depend on the family; the printed definition above says that it is chosen after the family, as in Lean. For the versions with the clause on subfields, (i) and the second claim of (ii) were not compared word by word with the print by a separate reader. An AI reader found that the order of the choices is the same.
 
 ### remark after Corollary 1.1
 
@@ -11087,7 +11159,7 @@ theorem MarkedFacets.Marked.CompactEveryDimension.exactly_four {ν J : Type} {V 
 - The sentence on corners: `corner_flag` (with the flag) and `corner_is_vertex_flag`. The proofs of the three theorems: `contains_E`, `contains_F`, `contains_G_a` and `contains_G_b` deduce the four statements of `Challenge.lean`, that of Theorem G (a) without the words "without a model", from the statement of Theorem H for `d = 4` (`TheoremHFour`; `theorem_H_four` says that it is `joint_every_dimension` with `d = 4`). Step 8.d for lists of matrices: `semialgebraic_homotopy`. The part of the proof of (b) on a contraction: `contraction_realized`.
 - `contains_G_a` proves `TheoremGaWithModels` (`SolutionSystems.lean`): Theorem G (a) without the words "without a model", so "realized" allows a model of `S`; "without a model" is the last sentence of Theorem H, `compact_every_dimension` in the entry of that theorem, and `exactly_four` says that for `d = 4` it has the meaning of Theorem G(a). `TheoremHFour` does not have this sentence.
 - `corner_flag`: A is the 2-face `Z`. `L` is the list of the vertex sets of the faces of F_j, so "a < ab < A < F_j" are the four members of `L` with three proper inclusions, and the last three clauses say that a, b, c', d' is a vertex flag for this flag.
-- `semialgebraic_homotopy`: S is a compact semialgebraic set, and A is any list of semialgebraic maps. The constant can be another one, as in Step 8.d. For S that is not compact, Step 8.d uses a published theorem; this case is not here, and Theorems E, F and G do not need it.
+- `semialgebraic_homotopy`: S is a compact semialgebraic set, and A is any list of semialgebraic maps. The constant can be another one, as in Step 8.d. For S that is not compact, Step 8.d is `MarkedFacets.sa_homotopy`; this case is not here, and Theorems E, F and G do not need it.
 - `contraction_realized`: d = 4, with the statement of Theorem H for d = 4 as the hypothesis. `c` is a continuous map [0,1] × S → S with semialgebraic graph, c(0, y) = y₀ and c(1, y) = y. No condition says that F is bounded. "Realized" is the word of Theorem H (a model of S is allowed).
 - `corners_iff_vertex_flags`: `S` is any semialgebraic set and `F` any tame family of systems of facets of 4-polytopes, realized or not, regular or not. `A` is a joint frame map for any tame forms and corners in the words of Theorems E and G (`IsJointFrameMap`), `A'` for any other tame forms and any vertex flags in the words of Theorem H. The two forms of "homotopic to one constant" are those of the two statement files.
 - `pairs_iff_vertex_flags`: `M` is the frame map of the pair in the words of Theorem F, for any tame forms and corners; `A'` is the joint frame map in the words of Theorem H, for any other tame forms and any vertex flags, with the first facet `0`. `S` is any semialgebraic set and `F` any tame family of systems of two facets, realized or not.
@@ -11575,14 +11647,12 @@ theorem MarkedFacets.Marked.EveryDimension.which_lists_every_dimension {J : Type
 
 > In this theorem the frame map is made with continuous semialgebraic forms $\ell_j$, for example with the regular ones of Step 2.d, and with any choice of the corners. By Steps 2.b and 8.d, which are proved later, the last sentence of the theorem then holds for each $S$.
 
-**Status:** proved relative to a cited hypothesis.
-
-**Assumption of this entry** (from `CLAIMS.tsv`): Bochnak, Coste and Roy, Real Algebraic Geometry (1998), Corollary 9.3.7 with Proposition 5.2.3, as the named hypothesis BCR937
+**Status:** proved.
 
 **Lean theorem** `MarkedFacets.Remarks.continuous_iff_semialgebraic` (file `MarkedFacets/EveryContinuousHomotopy.lean`):
 
 ```lean
-theorem MarkedFacets.Remarks.continuous_iff_semialgebraic (B : PL.M5.BCR937) (ν : Type) [Fintype ν] (S : Set (ν → ℝ))
+theorem MarkedFacets.Remarks.continuous_iff_semialgebraic (ν : Type) [Fintype ν] (S : Set (ν → ℝ))
   (hS : MarkedFacets.Challenge.IsBasic S) (ne : S.Nonempty) (V : Fin 2 → Type) [(j : Fin 2) → Fintype (V j)]
   (L : (j : Fin 2) → Set (Set (V j))) (F : ↑S → (j : Fin 2) → V j → Fin 5 → ℝ)
   (hF : MarkedFacets.Challenge.IsRegularFamily L F) (M : ↑S → Matrix (Fin 3) (Fin 3) ℝ)
@@ -11596,7 +11666,7 @@ theorem MarkedFacets.Remarks.continuous_iff_semialgebraic (B : PL.M5.BCR937) (ν
 'MarkedFacets.Remarks.continuous_iff_semialgebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- **Published theorem, assumed and not proved here:** `B : PL.M5.BCR937`. Source: J. Bochnak, M. Coste and M.-F. Roy, Real Algebraic Geometry (Springer, 1998), Corollary 9.3.7 with Proposition 5.2.3.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions of the statement itself:
   - `MarkedFacets.Challenge.IsBasic S` (named `hS`)
   - `S.Nonempty` (named `ne`)
@@ -11606,7 +11676,7 @@ theorem MarkedFacets.Remarks.continuous_iff_semialgebraic (B : PL.M5.BCR937) (ν
 **Lean theorem** `MarkedFacets.Remarks.every_continuous_homotopy` (file `MarkedFacets/EveryContinuousHomotopy.lean`):
 
 ```lean
-theorem MarkedFacets.Remarks.every_continuous_homotopy (B : PL.M5.BCR937) (ν : Type) [Fintype ν] (S : Set (ν → ℝ))
+theorem MarkedFacets.Remarks.every_continuous_homotopy (ν : Type) [Fintype ν] (S : Set (ν → ℝ))
   (hS : MarkedFacets.Challenge.IsBasic S) (ne : S.Nonempty) (V : Fin 2 → Type) [(j : Fin 2) → Fintype (V j)]
   (L : (j : Fin 2) → Set (Set (V j))) (F : ↑S → (j : Fin 2) → V j → Fin 5 → ℝ)
   (hF : MarkedFacets.Challenge.IsRegularFamily L F) (M : ↑S → Matrix (Fin 3) (Fin 3) ℝ)
@@ -11620,19 +11690,20 @@ theorem MarkedFacets.Remarks.every_continuous_homotopy (B : PL.M5.BCR937) (ν : 
 'MarkedFacets.Remarks.every_continuous_homotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- **Published theorem, assumed and not proved here:** `B : PL.M5.BCR937`. Source: J. Bochnak, M. Coste and M.-F. Roy, Real Algebraic Geometry (Springer, 1998), Corollary 9.3.7 with Proposition 5.2.3.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions of the statement itself:
   - `MarkedFacets.Challenge.IsBasic S` (named `hS`)
   - `S.Nonempty` (named `ne`)
   - `MarkedFacets.Challenge.IsRegularFamily L F` (named `hF`)
   - `MarkedFacets.Challenge.IsPairFrameMap (MarkedFacets.Challenge.SemialgebraicFunctions S) L F M` (named `hM`)
 
-**Definitions of the project:** [`PL.M5.BCR937`](#def-pl-m5-bcr937), [`MarkedFacets.Challenge.IsBasic`](VERIFY.md#def-markedfacets-challenge-isbasic), [`MarkedFacets.Challenge.IsRegularFamily`](VERIFY.md#def-markedfacets-challenge-isregularfamily), [`MarkedFacets.Challenge.IsPairFrameMap`](VERIFY.md#def-markedfacets-challenge-ispairframemap), [`MarkedFacets.Challenge.SemialgebraicFunctions`](VERIFY.md#def-markedfacets-challenge-semialgebraicfunctions), [`MarkedFacets.Challenge.MatrixHomotopicToOneConstant`](VERIFY.md#def-markedfacets-challenge-matrixhomotopictooneconstant), [`MarkedFacets.Challenge.ContinuousFunctions`](VERIFY.md#def-markedfacets-challenge-continuousfunctions), [`MarkedFacets.Challenge.SemialgebraicHomotopies`](VERIFY.md#def-markedfacets-challenge-semialgebraichomotopies), [`MarkedFacets.Challenge.IsRealized`](VERIFY.md#def-markedfacets-challenge-isrealized).
+**Definitions of the project:** [`MarkedFacets.Challenge.IsBasic`](VERIFY.md#def-markedfacets-challenge-isbasic), [`MarkedFacets.Challenge.IsRegularFamily`](VERIFY.md#def-markedfacets-challenge-isregularfamily), [`MarkedFacets.Challenge.IsPairFrameMap`](VERIFY.md#def-markedfacets-challenge-ispairframemap), [`MarkedFacets.Challenge.SemialgebraicFunctions`](VERIFY.md#def-markedfacets-challenge-semialgebraicfunctions), [`MarkedFacets.Challenge.MatrixHomotopicToOneConstant`](VERIFY.md#def-markedfacets-challenge-matrixhomotopictooneconstant), [`MarkedFacets.Challenge.ContinuousFunctions`](VERIFY.md#def-markedfacets-challenge-continuousfunctions), [`MarkedFacets.Challenge.SemialgebraicHomotopies`](VERIFY.md#def-markedfacets-challenge-semialgebraichomotopies), [`MarkedFacets.Challenge.IsRealized`](VERIFY.md#def-markedfacets-challenge-isrealized).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - The last sentence of Theorem F is: "If $S$ is compact, it is enough that the frame map is homotopic to one constant." `every_continuous_homotopy` is Theorem F with continuous homotopies, for each non-empty basic set and semialgebraic forms.
-- Both theorems assume `BCR937`, the hypothesis of Steps 8.d and 9.f.
+- No hypothesis beyond the statement. In release `marked-facets-v2.1` both theorems had the hypothesis of Step 8.d.
+- Reader, against the printed text: `every_continuous_homotopy`, `continuous_iff_semialgebraic` SAME (`AuditExtra/READERS.md`, "Reading for `marked-facets-v2.3`").
 
 ### text of Section 1.8 (completion conditions and first-order formulas)
 
@@ -18057,7 +18128,7 @@ def MarkedFacets.Remarks.SteinitzOpenBall : Prop :=
 
 > For example, let $I=(y^m)$ in $\mathbb Q[y]$, $m\ge1$. The only real zero is $0$, and a polynomial that is not $0$ there is already a unit modulo $y^m$. So for each $d\ge4$ there is a projectively unique $d$-polytope $P$ with $A_P\cong\mathbb Q[y]/(y^m)$: the equations of $P$ have exactly one real solution whose entries are positive outside the prescribed zeros, and it has the multiplicity $m$. This polytope has a realization with rational coordinates, because $\mathcal M(P)$ is one point that corresponds to the rational point $0$. For $m\ge2$ the element $y$ of $\mathbb Q[y]/(y^m)$ is nilpotent and not $0$. If the slack ideal of $P$ were radical, $A_P$ would have no such element. Indeed, scaling the rows and the columns makes the entries on the spanning forest equal to $1$. So the polynomial ring modulo the slack ideal, with the entries off the prescribed zeros inverted, is a ring of Laurent polynomials in the entries on the forest. The coefficients form the ring of the normalized matrices with the same entries inverted, and $A_P$ is a localization of this ring. Hence the slack ideal is not radical.
 
-**Status:** proved in part.
+**Status:** proved.
 
 **Lean theorem** `PT4.SlackRing.example_pow` (file `Library/SlackRing/EveryDimension.lean`):
 
@@ -18185,17 +18256,105 @@ theorem PT4.SlackRing.bi_pow (m : ℕ) (hm : 1 ≤ m) :
 - Conditions of the statement itself:
   - `1 ≤ m` (named `hm`)
 
-**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.SpanForest`](VERIFY.md#def-pt4-gconv-spanforest), [`PT4.GConv.graph`](VERIFY.md#def-pt4-gconv-graph), [`PT4.GConv.NF`](VERIFY.md#def-pt4-gconv-nf), [`PT4.SlackRing.AP`](VERIFY.md#def-pt4-slackring-ap), [`PT4.SlackRing.CP`](VERIFY.md#def-pt4-slackring-cp), [`PT4.SlackRing.slackEqs`](VERIFY.md#def-pt4-slackring-slackeqs), [`PT4.SlackRing.NoZero`](VERIFY.md#def-pt4-slackring-nozero), [`PT4.SlackRing.MP`](VERIFY.md#def-pt4-slackring-mp), [`PT4.SlackRing.BI`](VERIFY.md#def-pt4-slackring-bi), [`PT4.SlackRing.Off`](#def-pt4-slackring-off), [`PT4.SlackRing.slackIdeal`](#def-pt4-slackring-slackideal).
+**Lean theorem** `PT4.PrintedJ.example_printed` (file `Library/PrintedRing/Example.lean`):
+
+```lean
+theorem PT4.PrintedJ.example_printed {d : ℕ} (hd : 4 ≤ d) (m : ℕ) (hm : 1 ≤ m) (N : ℕ) :
+  ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ),
+    N < Fintype.card V ∧
+      PU6.IsPolytope v ∧
+        PU6.ProjectivelyUnique v ∧
+          (∃ (w : PT4.G.Real v), ∀ (i : V) (k : Fin d), ∃ (q : ℚ), ↑w i k = ↑q) ∧
+            (∀ (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)),
+                PT4.GConv.SpanForest T (PT4.GConv.graph v) →
+                  (∃! M : V × PT4.GConv.Fac v → ℝ, M ∈ PT4.GConv.NF v T) ∧
+                    Nonempty (PT4.SlackRing.AP v T ≃ₐ[ℚ] Polynomial ℚ ⧸ Ideal.span {Polynomial.X ^ m}) ∧
+                      Nonempty (PT4.SlackRing.AP v T ≃ₐ[ℚ] PT4.SlackRing.BI (Ideal.span {MvPolynomial.X 0 ^ m}))) ∧
+              (2 ≤ m → ∀ (K : Type) [inst : Field K] [CharZero K], ¬(PT4.SlackRing.slackIdeal K v).IsRadical)
+```
+
+```text
+'PT4.PrintedJ.example_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `4 ≤ d` (named `hd`)
+  - `1 ≤ m` (named `hm`)
+
+**Lean theorem** `PT4.SlackRing.laurent` (file `Library/PrintedRing/Laurent.lean`):
+
+```lean
+theorem PT4.SlackRing.laurent {V : Type} [Finite V] {d : ℕ} {v : V → Fin d → ℝ} {T : SimpleGraph (V ⊕ PT4.GConv.Fac v)}
+  (hT : PT4.GConv.SpanForest T (PT4.GConv.graph v)) :
+  ∃ (Φ : PT4.SlackRing.SInv v ≃ₐ[ℚ] PT4.SlackRing.Laurent v T),
+    (∀ (e : PT4.SlackRing.Edge v T), Φ (PT4.SlackRing.sx v ↑e) = PT4.SlackRing.lx v T e) ∧
+      ∃ (n : PT4.SlackRing.Off v → PT4.SlackRing.Edge v T →₀ ℤ),
+        ∀ (q : PT4.SlackRing.Off v), Φ (PT4.SlackRing.sx v q) = AddMonoidAlgebra.single (n q) (PT4.SlackRing.nx v T q)
+```
+
+```text
+'PT4.SlackRing.laurent' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Finite V` (instance)
+  - `PT4.GConv.SpanForest T (PT4.GConv.graph v)` (named `hT`)
+
+**Lean theorem** `PT4.SlackRing.ap_of_coefficients` (file `Library/PrintedRing/Laurent.lean`):
+
+```lean
+theorem PT4.SlackRing.ap_of_coefficients {V : Type} [Finite V] {d : ℕ} {v : V → Fin d → ℝ}
+  {T : SimpleGraph (V ⊕ PT4.GConv.Fac v)} :
+  ∃ (f : PT4.SlackRing.CInv v T →+* PT4.SlackRing.AP v T),
+    (∀ (a : PT4.SlackRing.CP v T),
+        f ((algebraMap (PT4.SlackRing.CP v T) (PT4.SlackRing.CInv v T)) a) =
+          (algebraMap (PT4.SlackRing.CP v T) (PT4.SlackRing.AP v T)) a) ∧
+      IsLocalization
+        (Submonoid.map (algebraMap (PT4.SlackRing.CP v T) (PT4.SlackRing.CInv v T))
+          (PT4.SlackRing.NoZero (PT4.SlackRing.MP v T)))
+        (PT4.SlackRing.AP v T)
+```
+
+```text
+'PT4.SlackRing.ap_of_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Finite V` (instance)
+
+**Lean theorem** `PT4.SlackRing.radical_reduced_laurent` (file `Library/PrintedRing/Laurent.lean`):
+
+```lean
+theorem PT4.SlackRing.radical_reduced_laurent {V : Type} [Finite V] {d : ℕ} {v : V → Fin d → ℝ}
+  {T : SimpleGraph (V ⊕ PT4.GConv.Fac v)} (hT : PT4.GConv.SpanForest T (PT4.GConv.graph v))
+  (h : (PT4.SlackRing.slackIdeal ℚ v).IsRadical) : IsReduced (PT4.SlackRing.AP v T)
+```
+
+```text
+'PT4.SlackRing.radical_reduced_laurent' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `Finite V` (instance)
+  - `PT4.GConv.SpanForest T (PT4.GConv.graph v)` (named `hT`)
+  - `(PT4.SlackRing.slackIdeal ℚ v).IsRadical` (named `h`)
+
+**Definitions of the project:** [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.SpanForest`](VERIFY.md#def-pt4-gconv-spanforest), [`PT4.GConv.graph`](VERIFY.md#def-pt4-gconv-graph), [`PT4.GConv.NF`](VERIFY.md#def-pt4-gconv-nf), [`PT4.SlackRing.AP`](VERIFY.md#def-pt4-slackring-ap), [`PT4.SlackRing.CP`](VERIFY.md#def-pt4-slackring-cp), [`PT4.SlackRing.slackEqs`](VERIFY.md#def-pt4-slackring-slackeqs), [`PT4.SlackRing.NoZero`](VERIFY.md#def-pt4-slackring-nozero), [`PT4.SlackRing.MP`](VERIFY.md#def-pt4-slackring-mp), [`PT4.SlackRing.BI`](VERIFY.md#def-pt4-slackring-bi), [`PT4.SlackRing.Off`](#def-pt4-slackring-off), [`PT4.SlackRing.slackIdeal`](#def-pt4-slackring-slackideal), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.SlackRing.SInv`](#def-pt4-slackring-sinv), [`PT4.SlackRing.Laurent`](#def-pt4-slackring-laurent), [`PT4.SlackRing.instFintypeOff`](#def-pt4-slackring-instfintypeoff), [`PT4.SlackRing.CInv`](#def-pt4-slackring-cinv), [`PT4.SlackRing.Edge`](#def-pt4-slackring-edge), [`PT4.SlackRing.mk`](VERIFY.md#def-pt4-slackring-mk), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.SlackRing.sx`](#def-pt4-slackring-sx), [`PT4.SlackRing.lx`](#def-pt4-slackring-lx), [`PT4.SlackRing.nx`](#def-pt4-slackring-nx).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - `example_pow` has, for each `d ≥ 4` and `m ≥ 1`, the projectively unique `d`-polytope with rational vertices, exactly one normalized slack matrix, `A_P ≅ ℚ[X]/(X^m)` and `A_P ≅ B_I`, for each spanning forest, and with more than `N` vertices.
 - `example_not_radical` has, for each `d ≥ 4` and `m ≥ 2`, such a polytope whose slack ideal is not radical, over each field of characteristic 0; the print has the coefficients `ℚ`. `slackIdeal K v` is the ideal of the minors of size `d + 2` of the matrix with a variable at each place off the incidences, saturated by the product of the variables. `radical_reduced` is the sentence "If the slack ideal of `P` were radical, `A_P` would have no such element", for each list of points.
-- **Not stated:** that the inverted ring is a ring of Laurent polynomials over the ring of the normalized matrices, and that `A_P` is a localization of the latter. The formal proof uses maps between the two rings in their place.
+- `laurent` is the sentence that the inverted ring is the ring of the Laurent polynomials in the entries on the forest; `CInv v T` is the ring of the coefficients. `ap_of_coefficients` says that `A_P` is a localization of `CInv v T`. `radical_reduced_laurent` is the conclusion from the two; `radical_reduced` is the same statement with another proof.
 - `truncated_ring` has the projectively unique 4-polytope with rational vertices and `A_P ≅ ℚ[X]/(X^m)`, for each `m ≥ 1`, each spanning forest, and with more than `N` vertices. `question_pow` is the same with `B_I` for `I = (t^m)`, and `bi_pow` says that this `B_I` is `ℚ[X]/(X^m)`.
-- The paper deduces the example from Theorem J. The formal proof for `d = 4` is a separate one, and it takes the polytope from the first paper of the series. Larger `d` follow by pyramids, as in the paper.
+- The paper deduces the example from Theorem J, and so does `example_printed`: the polytope is that of `theorem_J_shape` for `I = (y^m)`; it has a realization with rational coordinates. `example_pow` and `example_not_radical` have a separate proof with another polytope, whose own vertices are rational; larger `d` follow by pyramids.
 - The words "multiplicity `m`" are the sentence on the ring, so they have no statement of their own.
 - Reader: a separate AI reader read `example_pow` and `example_not_radical` without the proofs and compared them with the printed example. `example_pow`: FAITHFUL. `example_not_radical`: FAITHFUL on a smaller scope, that is, for the conclusion that the slack ideal is not radical; the sentences on the structure of the ring are outside this scope. That reader did not see `radical_reduced`, so this theorem has no reader verdict.
+- Reader, against the printed text: `example_printed`, `laurent`, `ap_of_coefficients`, `radical_reduced_laurent` SAME, each for its sentences (`AuditExtra/READERS.md`, "Reading for `marked-facets-v2.3`").
 - Reader of `truncated_ring`, `question_pow` and `bi_pow`: a separate AI reader compared these theorems with a description in words, not with the printed example: SAME.
 
 ### text of Appendix A.10 (larger dimensions: the ring of a pyramid)
@@ -18314,8 +18473,195 @@ theorem PT4.SlackRing.cyc3.{u_1} {R : Type u_1} [CommRing R] {X : Set (R →+* �
 
 - `RealPointed R X` is the notion of a ring with points, for any commutative ring and any homomorphisms of rings to `ℝ`. The vectors `a_j` are the columns of `E`, and the forms `ψ_i` are the rows of `Φ`. `ker_inj` says that the vectors are independent over `R`, and `ker_eq` that they span the common kernel.
 - `cyc3` has the three equations (A.14) for the pairs (1,2), (2,3) and (3,1), with `e_l` for `δ_l`, and the conclusion that all three elements are 0.
-- The formal proof of Theorem J does not use these three theorems; for `d = 4` it takes the local route. The other steps of Section A.10, (R1) and (R2), have no Lean statement in the printed form.
+- The formal proof of Theorem J uses `ker_eq` (`Library/PrintedRing/Reverse.lean`) and `cyc3` (`Library/PrintedRing/Planes.lean`), as the print does. The next entry has the other steps of Section A.10.
 - Reader: a separate AI reader compared these theorems with a description in words, not with the printed text: SAME.
+
+### text of Appendix A.10 (the facts (R1) and (R2), the isomorphism, the polytope)
+
+**Informal statement** (printed text):
+
+> (R1) The formulas of Section A.2 give a bijection $y\mapsto x(y)$ from the set of all $y\in R^n$ with $g_i(y)=0$ for all $i$ to the set of the solutions over $(R,\Omega)$.
+>
+> (R2) There is a bijection $x\mapsto m(x)$ from the set of the solutions over $(R,\Omega)$ to the set of the matrices over $(R,\Omega)$. It is given by formulas that are compatible with maps of rings with points.
+
+**Status:** proved.
+
+**Lean theorem** `PT4.PrintedJ.r1` (file `Library/PrintedRing/Parametrization.lean`):
+
+```lean
+theorem PT4.PrintedJ.r1 {s : Type} [Fintype s] {ρ : Type} [Fintype ρ] (g : ρ → MvPolynomial s ℚ) :
+  ∃ (S : PT4.Ari.Sys) (Y : PT4.Gf.In S → MvPolynomial (Option s) ℚ) (e : Option s → PT4.Gf.In S) (F :
+    PT4.PrintedJ.NatBij (PT4.PrintedJ.Zers g) (PT4.PrintedJ.Sols (PT4.Gf.big S))),
+    (PT4.Gf.big S).Ok ∧
+      (∀ (v : PT4.Gf.In S → ℝ), (PT4.Gf.big S).Sl v → (PT4.Gf.big S).Nr v) ∧
+        (∀ (o : Option s), Y (e o) = MvPolynomial.X o) ∧
+          ∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℚ A] (Ω : Set (A →+* ℝ))
+            (H : PT4.SlackRing.RealPointed A Ω) (y : { y : s → A // PT4.PrintedJ.Zers g A Ω y }) (j : PT4.Gf.In S),
+            ↑((F.toFun A Ω H) y) j = (MvPolynomial.aeval (PT4.PrintedJ.tuR (PT4.PrintedJ.tinv ↑y) ↑y)) (Y j)
+```
+
+```text
+'PT4.PrintedJ.r1' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean definition** `PT4.PrintedJ.r2` (file `Library/PrintedRing/Matrices.lean`):
+
+```lean
+def PT4.PrintedJ.r2 : {I K J : Type} →
+  [inst : Fintype I] →
+    [inst_1 : Fintype K] →
+      [inst_2 : Fintype J] →
+        [DecidableEq I] →
+          [DecidableEq K] →
+            {E : PT4.Gf.ES I K J} →
+              (h : E.Ok) →
+                (hn : ∀ (v : I → ℝ), E.Sl v → E.Nr v) →
+                  (N : ℕ) →
+                    {v0 : I → ℝ} →
+                      (h0 : E.Sl v0) →
+                        {T : SimpleGraph (PT4.PrintedJ.Vz E N ⊕ PT4.GConv.Fac (PT4.PrintedJ.PS N h hn h0))} →
+                          PT4.GConv.SpanForest T (PT4.GConv.graph (PT4.PrintedJ.PS N h hn h0)) →
+                            PT4.PrintedJ.NatBij (PT4.PrintedJ.Sols E)
+                              (PT4.PrintedJ.Mats (PT4.PrintedJ.PS N h hn h0) T) :=
+fun {I K J : Type} [Fintype I] [Fintype K] [Fintype J] [DecidableEq I] [DecidableEq K] {E : PT4.Gf.ES I K J} (h : E.Ok)
+    (hn : ∀ (v : I → ℝ), E.Sl v → E.Nr v) (N : ℕ) {v0 : I → ℝ} (h0 : E.Sl v0)
+    {T : SimpleGraph (PT4.PrintedJ.Vz E N ⊕ PT4.GConv.Fac (PT4.PrintedJ.PS N h hn h0))}
+    (hT : PT4.GConv.SpanForest T (PT4.GConv.graph (PT4.PrintedJ.PS N h hn h0))) ↦
+  {
+    toFun :=
+      fun (A : Type) (x : CommRing A) (x_1 : Algebra ℚ A) (Ω : Set (A →+* ℝ)) (H : PT4.SlackRing.RealPointed A Ω) ↦
+      Equiv.ofBijective
+        (fun (z : { z : I → A // PT4.PrintedJ.Sols E A Ω z }) ↦
+          ⟨PT4.PrintedJ.mR h hn N h0 hT H (PT4.PrintedJ.r2._proof_1 A x x_1 Ω z),
+            PT4.PrintedJ.r2._proof_2 h hn N h0 hT A x x_1 Ω H z⟩)
+        (PT4.PrintedJ.r2._proof_3 h hn N h0 hT A x x_1 Ω H),
+    nat := PT4.PrintedJ.r2._proof_4 h hn N h0 hT }
+```
+
+```text
+'PT4.PrintedJ.r2' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+**Lean theorem** `PT4.PrintedJ.r2_rel` (file `Library/PrintedRing/Matrices.lean`):
+
+```lean
+theorem PT4.PrintedJ.r2_rel {I K J : Type} [Fintype I] [Fintype K] [Fintype J] [DecidableEq I] [DecidableEq K]
+  {E : PT4.Gf.ES I K J} (h : E.Ok) (hn : ∀ (v : I → ℝ), E.Sl v → E.Nr v) (N : ℕ) {v0 : I → ℝ} (h0 : E.Sl v0)
+  {T : SimpleGraph (PT4.PrintedJ.Vz E N ⊕ PT4.GConv.Fac (PT4.PrintedJ.PS N h hn h0))}
+  (hT : PT4.GConv.SpanForest T (PT4.GConv.graph (PT4.PrintedJ.PS N h hn h0))) (A : Type) [CommRing A] [Algebra ℚ A]
+  (Ω : Set (A →+* ℝ)) (H : PT4.SlackRing.RealPointed A Ω) (z : { z : I → A // PT4.PrintedJ.Sols E A Ω z }) :
+  PT4.PrintedJ.Rel (PT4.PrintedJ.xR E N ↑z) ↑(((PT4.PrintedJ.r2 h hn N h0 hT).toFun A Ω H) z)
+```
+
+```text
+'PT4.PrintedJ.r2_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `E.Ok` (named `h`)
+  - `∀ (v : I → ℝ), E.Sl v → E.Nr v` (named `hn`)
+  - `E.Sl v0` (named `h0`)
+  - `PT4.GConv.SpanForest T (PT4.GConv.graph (PT4.PrintedJ.PS N h hn h0))` (named `hT`)
+  - `PT4.SlackRing.RealPointed A Ω` (named `H`)
+
+**Lean theorem** `PT4.PrintedJ.NatBij.iso` (file `Library/PrintedRing/RingMaps.lean`):
+
+```lean
+theorem PT4.PrintedJ.NatBij.iso {σ : Type} {W : Set (MvPolynomial σ ℚ)} {S : Set (PT4.SlackRing.CW W →ₐ[ℚ] ℝ)} {σ' : Type}
+  {W' : Set (MvPolynomial σ' ℚ)} {S' : Set (PT4.SlackRing.CW W' →ₐ[ℚ] ℝ)} (hS : S.Nonempty) (hS' : S'.Nonempty)
+  (F : PT4.PrintedJ.NatBij (PT4.PrintedJ.Pnt S) (PT4.PrintedJ.Pnt S')) :
+  ∃ (φ : PT4.SlackRing.At S' ≃ₐ[ℚ] PT4.SlackRing.At S),
+    PT4.SlackRing.PtIso φ ∧
+      ∀ (H : PT4.SlackRing.RealPointed (PT4.SlackRing.At S) (PT4.PrintedJ.PtS S))
+        (h : PT4.PrintedJ.Pnt S (PT4.SlackRing.At S) (PT4.PrintedJ.PtS S) (PT4.PrintedJ.gen S)) (j : σ'),
+        φ (PT4.PrintedJ.gen S' j) = ↑((F.toFun (PT4.SlackRing.At S) (PT4.PrintedJ.PtS S) H) ⟨PT4.PrintedJ.gen S, h⟩) j
+```
+
+```text
+'PT4.PrintedJ.NatBij.iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `S.Nonempty` (named `hS`)
+  - `S'.Nonempty` (named `hS'`)
+
+**Lean theorem** `PT4.PrintedJ.printed_ring` (file `Library/PrintedRing/TheoremJ.lean`):
+
+```lean
+theorem PT4.PrintedJ.printed_ring {s ρ : Type} [Fintype s] [Fintype ρ] (g : ρ → MvPolynomial s ℚ) {ys : s → ℝ}
+  (hys : ∀ (k : ρ), (MvPolynomial.aeval ys) (g k) = 0) (N : ℕ) :
+  ∃ (V : Type) (x : Fintype V) (v : V → Fin 4 → ℝ),
+    N < Fintype.card V ∧
+      PU6.IsPolytope v ∧
+        ∀ (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)),
+          PT4.GConv.SpanForest T (PT4.GConv.graph v) →
+            ∃ (φ : PT4.SlackRing.AP v T ≃ₐ[ℚ] PT4.SlackRing.BI (Ideal.span (Set.range g))), PT4.SlackRing.PtIso φ
+```
+
+```text
+'PT4.PrintedJ.printed_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `∀ (k : ρ), (MvPolynomial.aeval ys) (g k) = 0` (named `hys`)
+
+**Lean theorem** `PT4.PrintedJ.numbers` (file `Library/PrintedRing/Host.lean`):
+
+```lean
+theorem PT4.PrintedJ.numbers {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : PT4.Gf.ES I K R) (N : ℕ) :
+  ∃ (c : ℕ) (k0 : ℕ) (M0 : ℕ) (b0 : ℕ) (H : ℕ),
+    H = 9 ∧
+      c = Fintype.card (PT4.Gf.Qc' I K R ⊕ R) ∧
+        c = 3 * Fintype.card I + 7 * Fintype.card (K ⊕ R) ∧
+          k0 = 12 * (Fintype.card I + 2 * Fintype.card (K ⊕ R) + 2 * H) + 3 ∧
+            (PT4.PrintedJ.lay E N).N1 = 2 * (k0 + H) + 10 + N ∧
+              M0 = 20 * c + 20 ∧ b0 = M0 + H ∧ (PT4.PrintedJ.lay E N).M1 = b0 + H + 2
+```
+
+```text
+'PT4.PrintedJ.numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `PT4.PrintedJ.base_host` (file `Library/PrintedRing/BaseHost.lean`):
+
+```lean
+theorem PT4.PrintedJ.base_host {I K R Y : Type} [Fintype I] [Fintype K] [Fintype R] (E : PT4.Gf.ES I K R) (x : Y → I → ℝ)
+  (vm : Empty → I) (mw : Empty → ℤ) (N : ℕ) :
+  (PT4.PrintedJ.lay E N).N1 = PaperM.Np I K R 9 N ∧
+    (PT4.PrintedJ.lay E N).M1 = PaperM.Mp I K R Empty 9 ∧
+      (∀ (y : Y) (c : ℝ),
+          c ∈ PT4.PrintedJ.Xv E N (x y) ↔
+            ∃ (a : PaperM.Nw (PaperM.Dw Empty E 9 N) Empty), PaperM.colP E x vm mw 9 N y a = c) ∧
+        ∀ (y : Y) (κ : PT4.Gf.Qc' I K R ⊕ R), PT4.PrintedJ.Cv E N (x y) κ = PaperM.capP E x vm mw 9 N y (Sum.inl κ)
+```
+
+```text
+'PT4.PrintedJ.base_host' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Definitions of the project:** [`PT4.Ari.Sys`](#def-pt4-ari-sys), [`PT4.Gf.In`](#def-pt4-gf-in), [`PT4.PrintedJ.NatBij`](#def-pt4-printedj-natbij), [`PT4.PrintedJ.Zers`](#def-pt4-printedj-zers), [`PT4.PrintedJ.Sols`](#def-pt4-printedj-sols), [`PT4.Gf.Kn`](#def-pt4-gf-kn), [`PT4.Gf.big`](#def-pt4-gf-big), [`PT4.Gf.ES.Ok`](#def-pt4-gf-es-ok), [`PT4.Gf.ES.Sl`](#def-pt4-gf-es-sl), [`PT4.Gf.ES.Nr`](#def-pt4-gf-es-nr), [`PT4.SlackRing.RealPointed`](#def-pt4-slackring-realpointed), [`PT4.PrintedJ.tuR`](#def-pt4-printedj-tur), [`PT4.PrintedJ.tinv`](#def-pt4-printedj-tinv), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.PrintedJ.Vz`](#def-pt4-printedj-vz), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.Cls.VV`](#def-pt4-cls-vv), [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.PrintedJ.lay`](#def-pt4-printedj-lay), [`PT4.Gf.Dat.M1`](#def-pt4-gf-dat-m1), [`PT4.PrintedJ.PS`](#def-pt4-printedj-ps), [`PT4.GConv.SpanForest`](VERIFY.md#def-pt4-gconv-spanforest), [`PT4.GConv.graph`](VERIFY.md#def-pt4-gconv-graph), [`PT4.PrintedJ.Mats`](#def-pt4-printedj-mats), [`PT4.PrintedJ.Rel`](#def-pt4-printedj-rel), [`PT4.PrintedJ.xR`](#def-pt4-printedj-xr), [`PT4.PrintedJ.r2`](#def-pt4-printedj-r2), [`PT4.SlackRing.CW`](#def-pt4-slackring-cw), [`PT4.PrintedJ.Pnt`](#def-pt4-printedj-pnt), [`PT4.SlackRing.At`](VERIFY.md#def-pt4-slackring-at), [`PT4.SlackRing.NoZero`](VERIFY.md#def-pt4-slackring-nozero), [`PT4.SlackRing.PtIso`](#def-pt4-slackring-ptiso), [`PT4.PrintedJ.PtS`](#def-pt4-printedj-pts), [`PT4.PrintedJ.gen`](#def-pt4-printedj-gen), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope), [`PT4.SlackRing.AP`](VERIFY.md#def-pt4-slackring-ap), [`PT4.SlackRing.BI`](VERIFY.md#def-pt4-slackring-bi), [`PT4.SlackRing.CP`](VERIFY.md#def-pt4-slackring-cp), [`PT4.SlackRing.slackEqs`](VERIFY.md#def-pt4-slackring-slackeqs), [`PT4.SlackRing.MP`](VERIFY.md#def-pt4-slackring-mp), [`PT4.Gf.Th`](#def-pt4-gf-th), [`PT4.Gf.instFintypeTh`](#def-pt4-gf-instfintypeth), [`PaperM.Np`](#def-paperm-np), [`PaperM.Mp`](#def-paperm-mp), [`PT4.PrintedJ.Xv`](#def-pt4-printedj-xv), [`PaperM.Nw`](#def-paperm-nw), [`PaperM.Dw`](#def-paperm-dw), [`PaperM.colP`](#def-paperm-colp), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.PrintedJ.Cv`](#def-pt4-printedj-cv), [`PaperM.capP`](#def-paperm-capp).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- `RealPointed A Ω` is a ring with points. A map of rings with points is a homomorphism `g` of rings with `p ∘ g` in `Ω` for each `p` in `Ω'`. `NatBij` is a bijection for each ring with points, with the compatibility as the field `nat`.
+- In `r1` the equation (square) is written as `2(14 + χ) = 3((2 + ς)² + (-2 + ϱ)²)`; with the sum `ς + ϱ = 2/3` of the system this is the printed equation. Each coordinate of `x(y)` is one polynomial over `ℚ` in `t` and `1/2 + t y_i`, with `t = 1/(2 + Σ y_i²)`.
+- In `r2` the matrix `m(x)` is the only normalized matrix that arises from the values of the forms of the facets at the vectors of the polytope over the ring by units of the rows and columns (`r2_rel`, `norm_uniq`). The steps of the printed proof are in the files `Values`, `Facets`, `Normalized` (the read-off), `Planes` (the planes, with the identity (A.14)), `IntegerPoints`, `Arithmetic` and `Reverse` (the comparison).
+- The polytope is the base host of Section A.3 for the system, with the index set `∅` and an empty window; `base_host` says that its columns, caps and numbers are those of the formal base host of Step A.i. The formal proof takes `H = 9` for the half width of the window. Section A.3 allows every positive integer `H`, and the window plays no part in the proof of Section A.10.
+- One difference to the printed proof: the facts on the real polytope (that it is a polytope, its facets, and all its realizations) are the theorems of the first paper of the series for such polytopes (`PT4.Cls.poly_c`, `PT4.Eng.engine_Qc`). The print uses Steps A.c and A.i there, which have their own entries (`MarkedFacets.st_polar`, `MarkedFacets.st_lock`).
+- In `r1` one of the six sums for the constants differs from the print: `c_5 + c_4 = c_1 + 1` in place of `c_5 + c_5 = c_2 + 1`. With the other five sums each of the two says `12 c_1 = 1`, so the six constants are the printed ones.
+- Reader, against the printed text: `r1`, `r2`, `NatBij.iso`, `printed_ring`, `numbers` SAME (`AuditExtra/READERS.md`, "Reading for `marked-facets-v2.3`"). For `r2` and `numbers` the reader knew that the half width of the empty window is one fixed positive integer. `r2_rel` and `base_host` compare two formal notions, so they have no reader verdict.
 
 ## The further definitions
 
@@ -18416,6 +18762,16 @@ def PT4.Cls.vl : (ℤ → ℝ) → ℤ → ℝ :=
 fun (fr : ℤ → ℝ) (y : ℤ) ↦ ↑(y / 2) + ↑(y % 2) * fr (y / 2)
 ```
 
+<a id="def-pt4-cls-xs"></a>
+**`PT4.Cls.XS`** (line 72). The further columns.
+
+```lean
+def PT4.Cls.XS : Finset ℕ → (ℤ → ℝ) → Finset ℝ :=
+fun (S : Finset ℕ) (fr : ℤ → ℝ) ↦ Finset.image (fun (p : ℕ) ↦ PT4.Cls.vl fr (2 * ↑p + 1)) S
+```
+
+Uses: [`PT4.Cls.vl`](#def-pt4-cls-vl).
+
 ### File `Library/Classes/Lattice.lean`
 
 <a id="def-pt4-cls-gvec"></a>
@@ -18460,6 +18816,18 @@ fun {ι : Type} (N1 M1 c : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell)
 ```
 
 Uses: [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PT4.Arith.cap0`](#def-pt4-arith-cap0), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-cls-qc"></a>
+**`PT4.Cls.Qc`** (line 43). The polytope of a system, on the common vertex set.
+
+```lean
+def PT4.Cls.Qc : {ι : Type} →
+  (N1 M1 c : ℕ) → (X : Finset ℝ) → (ι → PT4.Arith.Ell) → X.card = c → PT4.Cls.VV ι N1 M1 c → Fin 4 → ℝ :=
+fun {ι : Type} (N1 M1 c : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) (h : X.card = c) ↦
+  Eq.ndrec (motive := fun (c : ℕ) ↦ PT4.Cls.VV ι N1 M1 c → Fin 4 → ℝ) (PT4.Arith.pol N1 M1 X C) h
+```
+
+Uses: [`PT4.Cls.VV`](#def-pt4-cls-vv), [`PT4.Arith.pol`](#def-pt4-arith-pol), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-cls-gv"></a>
 **`PT4.Cls.gv`** (line 47). The vectors in R^5.
@@ -20769,6 +21137,46 @@ fun {W I : Type} [AddCommGroup W] [_root_.Module ℝ W] (D : ℕ) (h : Module.Du
 
 Uses: [`MarkedFacets.LargeLayouts.IsConeOver`](#def-markedfacets-largelayouts-isconeover).
 
+### File `Library/LocalStructure/Engine.lean`
+
+<a id="def-pt4-locsch-sidea"></a>
+**`PT4.LocSch.sideA`** (line 45). The side vector over A.
+
+```lean
+def PT4.LocSch.sideA : {A : Type} → [CommRing A] → ℕ → (ℕ → A) → ℕ → Fin 3 → A :=
+fun {A : Type} [CommRing A] (n : ℕ) (f : ℕ → A) (t : ℕ) ↦
+  if t + 1 < n then ![f t * f (t + 1), -(f t + f (t + 1)), 1] else ![-(f t * f 0), f t + f 0, -1]
+```
+
+<a id="def-pt4-locsch-gveca"></a>
+**`PT4.LocSch.gvecA`** (line 49). The vectors over A: columns f, rows g, caps E.
+
+```lean
+def PT4.LocSch.gvecA : {A : Type} →
+  [CommRing A] → {κ : Type} → (n m : ℕ) → (ℕ → A) → (ℕ → A) → (κ → Fin 5 → A) → ZMod n ⊕ ZMod m ⊕ κ → Fin 5 → A :=
+fun {A : Type} [CommRing A] {κ : Type} (n m : ℕ) (f g : ℕ → A) (E : κ → Fin 5 → A) (x : ZMod n ⊕ ZMod m ⊕ κ) ↦
+  match (motive := ZMod n ⊕ ZMod m ⊕ κ → Fin 5 → A) x with
+  | Sum.inl t => ![PT4.LocSch.sideA n f t.val 0, PT4.LocSch.sideA n f t.val 1, PT4.LocSch.sideA n f t.val 2, 0, 0]
+  | Sum.inr (Sum.inl r) =>
+    ![PT4.LocSch.sideA m g r.val 0, 0, 0, PT4.LocSch.sideA m g r.val 1, PT4.LocSch.sideA m g r.val 2]
+  | Sum.inr (Sum.inr c) => E c
+```
+
+Uses: [`PT4.LocSch.sideA`](#def-pt4-locsch-sidea).
+
+### File `Library/LocalStructure/Helpers.lean`
+
+<a id="def-pt4-nil-lw"></a>
+**`PT4.Nil.Lw`** (line 620). Values in (0,1) that satisfy the sums.
+
+```lean
+def PT4.Nil.Lw : {I K R : Type} → PT4.Gf.ES I K R → Set (I → ℝ) :=
+fun {I K R : Type} (E : PT4.Gf.ES I K R) ↦
+  {v : I → ℝ | (∀ (i : I), 0 < v i ∧ v i < 1) ∧ ∀ (k : K), v (E.a k) + v (E.b k) = v (E.c k) + ↑(E.g k)}
+```
+
+Uses: [`PT4.Gf.ES`](#def-pt4-gf-es).
+
 ### File `Library/MarkedFaces/NumberFields.lean`
 
 <a id="def-pt4-cor-fieldsprescribed"></a>
@@ -21474,6 +21882,30 @@ fun {n : ℕ} (L : List (Fin n × Fin n × Fin n × ℕ)) (Q : List (Fin n × Fi
     (∀ (i : Fin n), 0 < x i ∧ x i < 1) ∧
       (∀ r ∈ L, x r.1 + x r.2.1 = x r.2.2.1 + ↑r.2.2.2) ∧ ∀ r ∈ Q, 2 * (x r.2 + 3) = (x r.1 + 2) ^ 2}
 ```
+
+### File `Library/MarkedFacetSteps/BoundedDeformation.lean`
+
+<a id="def-pl-m5-defo"></a>
+**`PL.M5.Defo`** (line 408). S0 is a compact part of S, and R is a continuous semialgebraic deformation of S into S0 inside S (it is not asked that the points of S0 stay fixed).
+
+```lean
+structure PL.M5.Defo {n : ℕ} (S S0 : Set (Fin n → ℝ)) (R : ↑unitInterval × ↑S → Fin n → ℝ) : Prop
+number of parameters: 4
+fields:
+  PL.M5.Defo.sub : S0 ⊆ S
+  PL.M5.Defo.cpt : IsCompact S0
+  PL.M5.Defo.sa : ∀ (i : Fin n), (fun (z : ↑unitInterval × ↑S) ↦ R z i) ∈ PT4.Jf.CsG S
+  PL.M5.Defo.mem : ∀ (z : ↑unitInterval × ↑S), R z ∈ S
+  PL.M5.Defo.zero : ∀ (y : ↑S), R (0, y) = ↑y
+  PL.M5.Defo.one : ∀ (y : ↑S), R (1, y) ∈ S0
+constructor:
+  PL.M5.Defo.mk {n : ℕ} {S S0 : Set (Fin n → ℝ)} {R : ↑unitInterval × ↑S → Fin n → ℝ} (sub : S0 ⊆ S)
+    (cpt : IsCompact S0) (sa : ∀ (i : Fin n), (fun (z : ↑unitInterval × ↑S) ↦ R z i) ∈ PT4.Jf.CsG S)
+    (mem : ∀ (z : ↑unitInterval × ↑S), R z ∈ S) (zero : ∀ (y : ↑S), R (0, y) = ↑y) (one : ∀ (y : ↑S), R (1, y) ∈ S0) :
+    PL.M5.Defo S S0 R
+```
+
+Uses: [`PT4.Jf.CsG`](#def-pt4-jf-csg).
 
 ### File `Library/MarkedFacetSteps/CapLattice.lean`
 
@@ -24196,42 +24628,6 @@ constructor:
 
 Uses: [`PLM3.ei`](#def-plm3-ei), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PT4.Dm.Prm.Ch`](#def-pt4-dm-prm-ch), [`PT4.Dm.Prm.em`](#def-pt4-dm-prm-em), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PLM3.alp`](#def-plm3-alp), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.Dm.Pol`](#def-pt4-dm-pol), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh), [`PLM3.Flags`](#def-plm3-flags), [`PLM3.Faces`](#def-plm3-faces), [`PLM3.Facets`](#def-plm3-facets), [`PLM3.Edge`](#def-plm3-edge), [`PLM3.pf`](#def-plm3-pf).
 
-### File `Library/MarkedFacetSteps/SaHomotopy.lean`
-
-<a id="def-pl-m5-defo"></a>
-**`PL.M5.Defo`** (line 42). S0 is a compact part of S, and R is a continuous semialgebraic deformation of S into S0 inside S (it is not asked that the points of S0 stay fixed).
-
-```lean
-structure PL.M5.Defo {n : ℕ} (S S0 : Set (Fin n → ℝ)) (R : ↑unitInterval × ↑S → Fin n → ℝ) : Prop
-number of parameters: 4
-fields:
-  PL.M5.Defo.sub : S0 ⊆ S
-  PL.M5.Defo.cpt : IsCompact S0
-  PL.M5.Defo.sa : ∀ (i : Fin n), (fun (z : ↑unitInterval × ↑S) ↦ R z i) ∈ PT4.Jf.CsG S
-  PL.M5.Defo.mem : ∀ (z : ↑unitInterval × ↑S), R z ∈ S
-  PL.M5.Defo.zero : ∀ (y : ↑S), R (0, y) = ↑y
-  PL.M5.Defo.one : ∀ (y : ↑S), R (1, y) ∈ S0
-constructor:
-  PL.M5.Defo.mk {n : ℕ} {S S0 : Set (Fin n → ℝ)} {R : ↑unitInterval × ↑S → Fin n → ℝ} (sub : S0 ⊆ S)
-    (cpt : IsCompact S0) (sa : ∀ (i : Fin n), (fun (z : ↑unitInterval × ↑S) ↦ R z i) ∈ PT4.Jf.CsG S)
-    (mem : ∀ (z : ↑unitInterval × ↑S), R z ∈ S) (zero : ∀ (y : ↑S), R (0, y) = ↑y) (one : ∀ (y : ↑S), R (1, y) ∈ S0) :
-    PL.M5.Defo S S0 R
-```
-
-Uses: [`PT4.Jf.CsG`](#def-pt4-jf-csg).
-
-<a id="def-pl-m5-bcr937"></a>
-**`PL.M5.BCR937`** (line 51). THE CITED THEOREM (Bochnak, Coste, Roy, Real Algebraic Geometry, Corollary 9.3.7 with Proposition 5.2.3), in the form that the paper uses: for a closed semialgebraic set S there are a compact semialgebraic set S0 in S and a semialgebraic retraction by deformation of S to S0.
-
-```lean
-def PL.M5.BCR937 : Prop :=
-∀ (n : ℕ) (S : Set (Fin n → ℝ)),
-  IsClosed S →
-    PT4.Jc.SAlg S → ∃ (S0 : Set (Fin n → ℝ)) (R : ↑unitInterval × ↑S → Fin n → ℝ), PT4.Jc.SAlg S0 ∧ PL.M5.Defo S S0 R
-```
-
-Uses: [`PT4.Jc.SAlg`](#def-pt4-jc-salg), [`PL.M5.Defo`](#def-pl-m5-defo).
-
 ### File `Library/MarkedFacetSteps/SecantMaps.lean`
 
 <a id="def-pl-m6-secant-cone"></a>
@@ -26266,6 +26662,14 @@ fun (w : PT4.Arith.Ell) ↦ ![w.la * w.c ^ 2 + w.mu * w.d ^ 2 - w.rho, -2 * w.la
 
 Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
+<a id="def-pt4-arith-nn"></a>
+**`PT4.Arith.nn`** (line 75). Number of columns.
+
+```lean
+@[reducible] def PT4.Arith.nn : ℕ → Finset ℝ → ℕ :=
+fun (N1 : ℕ) (X : Finset ℝ) ↦ N1 + X.card + 100 + 1
+```
+
 <a id="def-pt4-arith-mm"></a>
 **`PT4.Arith.mm`** (line 78). The number of the rows of the system.
 
@@ -26418,6 +26822,79 @@ fun (N1 M1 : ℕ) (X : Finset ℝ) (x : PT4.Arith.Ix0) ↦
 
 Uses: [`PT4.Arith.PR`](#def-pt4-arith-pr), [`PT4.Arith.eD`](#def-pt4-arith-ed), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Arith.PC`](#def-pt4-arith-pc), [`PT4.Arith.eC`](#def-pt4-arith-ec), [`PT4.Arith.eX`](#def-pt4-arith-ex), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0), [`PT4.Arith.eX'`](#def-pt4-arith-ex-prime), [`PT4.Arith.eD'`](#def-pt4-arith-ed-prime).
 
+<a id="def-pt4-arith-kap"></a>
+**`PT4.Arith.Kap`** (line 148). Names of all caps C0 + C1.
+
+```lean
+@[reducible] def PT4.Arith.Kap : Type → ℕ → ℕ → Finset ℝ → Type :=
+fun (ι : Type) (N1 M1 : ℕ) (X : Finset ℝ) ↦ ι ⊕ { c : PT4.Arith.Ix0 // PT4.Arith.Ix0.Ok N1 M1 X.card c }
+```
+
+Uses: [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0).
+
+<a id="def-pt4-arith-cap"></a>
+**`PT4.Arith.cap`** (line 151). All caps C1 + C0.
+
+```lean
+def PT4.Arith.cap : {ι : Type} →
+  (N1 M1 : ℕ) → (X : Finset ℝ) → (ι → PT4.Arith.Ell) → PT4.Arith.Kap ι N1 M1 X → PT4.Arith.Ell :=
+fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) (x : PT4.Arith.Kap ι N1 M1 X) ↦
+  match x with
+  | Sum.inl i => C i
+  | Sum.inr c => PT4.Arith.cap0 N1 M1 X ↑c
+```
+
+Uses: [`PT4.Arith.Kap`](#def-pt4-arith-kap), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PT4.Arith.cap0`](#def-pt4-arith-cap0), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-arith-val"></a>
+**`PT4.Arith.val`** (line 156). Value of the cap c at the cell (t,r).
+
+```lean
+def PT4.Arith.val : {ι : Type} →
+  (N1 M1 : ℕ) →
+    (X : Finset ℝ) →
+      (ι → PT4.Arith.Ell) → PT4.Arith.Kap ι N1 M1 X → ZMod (PT4.Arith.nn N1 X) → ZMod (PT4.Arith.mm M1) → ℝ :=
+fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) (c : PT4.Arith.Kap ι N1 M1 X)
+    (t : ZMod (PT4.Arith.nn N1 X)) (r : ZMod (PT4.Arith.mm M1)) ↦
+  (PT4.Arith.cap N1 M1 X C c).F (PT4.Arith.col N1 X t.val) ↑r.val
+```
+
+Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.Kap`](#def-pt4-arith-kap), [`PT4.Arith.cap`](#def-pt4-arith-cap), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.nn`](#def-pt4-arith-nn), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-arith-ok"></a>
+**`PT4.Arith.ok`** (line 159). The cell (t,r) is valid: in no hole.
+
+```lean
+def PT4.Arith.ok : {ι : Type} →
+  (N1 M1 : ℕ) → (X : Finset ℝ) → (ι → PT4.Arith.Ell) → ZMod (PT4.Arith.nn N1 X) → ZMod (PT4.Arith.mm M1) → Prop :=
+fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) (t : ZMod (PT4.Arith.nn N1 X))
+    (r : ZMod (PT4.Arith.mm M1)) ↦
+  ∀ (c : PT4.Arith.Kap ι N1 M1 X), 0 ≤ PT4.Arith.val N1 M1 X C c t r
+```
+
+Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.Kap`](#def-pt4-arith-kap), [`PT4.Arith.val`](#def-pt4-arith-val), [`PT4.Arith.nn`](#def-pt4-arith-nn), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-arith-tt"></a>
+**`PT4.Arith.TT`** (line 165). The form of the cell (t,r) on R^5.
+
+```lean
+def PT4.Arith.TT : (N1 M1 : ℕ) → (X : Finset ℝ) → ZMod (PT4.Arith.nn N1 X) → ZMod (PT4.Arith.mm M1) → (Fin 5 → ℝ) → ℝ :=
+fun (N1 M1 : ℕ) (X : Finset ℝ) (t : ZMod (PT4.Arith.nn N1 X)) (r : ZMod (PT4.Arith.mm M1)) (e : Fin 5 → ℝ) ↦
+  PT4.Red.T (PT4.Arith.pt (PT4.Arith.col N1 X t.val)) (PT4.Arith.pt ↑r.val) e
+```
+
+Uses: [`PT4.Red.T`](#def-pt4-red-t), [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.pt`](#def-pt4-arith-pt), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Arith.nn`](#def-pt4-arith-nn).
+
+<a id="def-pt4-arith-vtx"></a>
+**`PT4.Arith.Vtx`** (line 168). Names of the vertices: the sides of A, the sides of B, the caps.
+
+```lean
+@[reducible] def PT4.Arith.Vtx : Type → ℕ → ℕ → Finset ℝ → Type :=
+fun (ι : Type) (N1 M1 : ℕ) (X : Finset ℝ) ↦ ZMod (PT4.Arith.nn N1 X) ⊕ ZMod (PT4.Arith.mm M1) ⊕ PT4.Arith.Kap ι N1 M1 X
+```
+
+Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.Kap`](#def-pt4-arith-kap), [`PT4.Arith.nn`](#def-pt4-arith-nn).
+
 <a id="def-pt4-arith-side"></a>
 **`PT4.Arith.side`** (line 171). The side between the numbers f t and f (t+1) (cyclic, n numbers): coefficients of 1, x, x^2.
 
@@ -26426,6 +26903,51 @@ def PT4.Arith.side : ℕ → (ℕ → ℝ) → ℕ → Fin 3 → ℝ :=
 fun (n : ℕ) (f : ℕ → ℝ) (t : ℕ) ↦
   if t + 1 < n then ![f t * f (t + 1), -(f t + f (t + 1)), 1] else ![-(f t * f 0), f t + f 0, -1]
 ```
+
+<a id="def-pt4-arith-vec"></a>
+**`PT4.Arith.vec`** (line 175). The vertices as vectors of R^5.
+
+```lean
+def PT4.Arith.vec : {ι : Type} →
+  (N1 M1 : ℕ) → (X : Finset ℝ) → (ι → PT4.Arith.Ell) → PT4.Arith.Vtx ι N1 M1 X → Fin 5 → ℝ :=
+fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) (x : PT4.Arith.Vtx ι N1 M1 X) ↦
+  match (motive := PT4.Arith.Vtx ι N1 M1 X → Fin 5 → ℝ) x with
+  | Sum.inl t =>
+    ![PT4.Arith.side (PT4.Arith.nn N1 X) (PT4.Arith.col N1 X) t.val 0,
+      PT4.Arith.side (PT4.Arith.nn N1 X) (PT4.Arith.col N1 X) t.val 1,
+      PT4.Arith.side (PT4.Arith.nn N1 X) (PT4.Arith.col N1 X) t.val 2, 0, 0]
+  | Sum.inr (Sum.inl r) =>
+    ![PT4.Arith.side (PT4.Arith.mm M1) (fun (k : ℕ) ↦ ↑k) r.val 0, 0, 0,
+      PT4.Arith.side (PT4.Arith.mm M1) (fun (k : ℕ) ↦ ↑k) r.val 1,
+      PT4.Arith.side (PT4.Arith.mm M1) (fun (k : ℕ) ↦ ↑k) r.val 2]
+  | Sum.inr (Sum.inr c) => (PT4.Arith.cap N1 M1 X C c).vec
+```
+
+Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.side`](#def-pt4-arith-side), [`PT4.Arith.Kap`](#def-pt4-arith-kap), [`PT4.Arith.Ell.vec`](#def-pt4-arith-ell-vec), [`PT4.Arith.cap`](#def-pt4-arith-cap), [`PT4.Arith.Vtx`](#def-pt4-arith-vtx), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Arith.nn`](#def-pt4-arith-nn), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-arith-hgt"></a>
+**`PT4.Arith.hgt`** (line 181). The sum of the forms of all valid cells.
+
+```lean
+def PT4.Arith.hgt : {ι : Type} → ℕ → ℕ → Finset ℝ → (ι → PT4.Arith.Ell) → (Fin 5 → ℝ) → ℝ :=
+fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) (e : Fin 5 → ℝ) ↦
+  ∑ t : ZMod (PT4.Arith.nn N1 X),
+    ∑ r : ZMod (PT4.Arith.mm M1), if PT4.Arith.ok N1 M1 X C t r then PT4.Arith.TT N1 M1 X t r e else 0
+```
+
+Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.TT`](#def-pt4-arith-tt), [`PT4.Arith.ok`](#def-pt4-arith-ok), [`PT4.Arith.nn`](#def-pt4-arith-nn), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-arith-pol"></a>
+**`PT4.Arith.pol`** (line 185). THE POLYTOPE: its vertices in R^4.
+
+```lean
+def PT4.Arith.pol : {ι : Type} →
+  (N1 M1 : ℕ) → (X : Finset ℝ) → (ι → PT4.Arith.Ell) → PT4.Arith.Vtx ι N1 M1 X → Fin 4 → ℝ :=
+fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) (i : PT4.Arith.Vtx ι N1 M1 X) (j : Fin 4) ↦
+  PT4.Arith.vec N1 M1 X C i j.succ / PT4.Arith.hgt N1 M1 X C (PT4.Arith.vec N1 M1 X C i)
+```
+
+Uses: [`PT4.Arith.hgt`](#def-pt4-arith-hgt), [`PT4.Arith.Vtx`](#def-pt4-arith-vtx), [`PT4.Arith.vec`](#def-pt4-arith-vec), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 ### File `Library/NumberFields/Exist.lean`
 
@@ -26551,6 +27073,568 @@ def PT4.Mp.ResRegular : Prop :=
 ```
 
 Uses: [`PT4.Mp.RegMap`](#def-pt4-mp-regmap), [`PT4.Mp.IsRes`](#def-pt4-mp-isres), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](VERIFY.md#def-pt4-g-biregular), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+
+### File `Library/PrintedRing/Facets.lean`
+
+<a id="def-pt4-printedj-vz"></a>
+**`PT4.PrintedJ.Vz`** (line 239). The names of the vertices of the polytope.
+
+```lean
+@[reducible] def PT4.PrintedJ.Vz : {I K J : Type} →
+  [Fintype I] → [Fintype K] → [Fintype J] → PT4.Gf.ES I K J → ℕ → Type :=
+fun {I K J : Type} [Fintype I] [Fintype K] [Fintype J] (E : PT4.Gf.ES I K J) (N : ℕ) ↦
+  PT4.Cls.VV (PT4.Gf.Qc' I K J ⊕ J) (PT4.PrintedJ.lay E N).N1 (PT4.PrintedJ.lay E N).M1 (PT4.PrintedJ.lay E N).S.card
+```
+
+Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.PrintedJ.lay`](#def-pt4-printedj-lay), [`PT4.Cls.VV`](#def-pt4-cls-vv), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.Dat.M1`](#def-pt4-gf-dat-m1).
+
+<a id="def-pt4-printedj-xr"></a>
+**`PT4.PrintedJ.xR`** (line 243). THE VECTORS OF THE POLYTOPE AT A SOLUTION z OVER THE RING.
+
+```lean
+def PT4.PrintedJ.xR : {I K J : Type} →
+  [inst : Fintype I] →
+    [inst_1 : Fintype K] →
+      [inst_2 : Fintype J] →
+        (E : PT4.Gf.ES I K J) →
+          {A : Type} → [inst_3 : CommRing A] → [Algebra ℚ A] → (N : ℕ) → (I → A) → PT4.PrintedJ.Vz E N → Fin 5 → A :=
+fun {I K J : Type} [Fintype I] [Fintype K] [Fintype J] (E : PT4.Gf.ES I K J) {A : Type} [CommRing A] [Algebra ℚ A]
+    (N : ℕ) (z : I → A) ↦
+  PT4.LocSch.gvecA (PT4.PrintedJ.nc E N) (PT4.Arith.mm (PT4.PrintedJ.lay E N).M1) (PT4.PrintedJ.cR E N z)
+    (fun (k : ℕ) ↦ ↑k) (PT4.PrintedJ.eR E N z)
+```
+
+Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.PrintedJ.cR`](#def-pt4-printedj-cr), [`PT4.PrintedJ.eR`](#def-pt4-printedj-er), [`PT4.PrintedJ.lay`](#def-pt4-printedj-lay), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.PrintedJ.Vz`](#def-pt4-printedj-vz), [`PT4.Gf.Dat.M1`](#def-pt4-gf-dat-m1), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0), [`PT4.LocSch.gvecA`](#def-pt4-locsch-gveca), [`PT4.PrintedJ.nc`](#def-pt4-printedj-nc).
+
+### File `Library/PrintedRing/Host.lean`
+
+<a id="def-pt4-printedj-lay"></a>
+**`PT4.PrintedJ.lay`** (line 32). THE LAYOUT of the base host with the index set ∅ and H = 9.
+
+```lean
+def PT4.PrintedJ.lay : {I K R : Type} →
+  [Fintype I] → [Fintype K] → [Fintype R] → PT4.Gf.ES I K R → ℕ → PT4.Gf.Dat (PT4.Gf.Qc' I K R) R :=
+fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : PT4.Gf.ES I K R) (N : ℕ) ↦
+  { N1 := 2 * (12 * (Fintype.card I + 2 * Fintype.card (K ⊕ R) + 18) + 3 + 9) + 10 + N,
+    B := Fintype.card (PT4.Gf.Qc' I K R ⊕ R) + 1, S := Finset.image PT4.Gf.pl Finset.univ, o1 := PT4.Gf.o1 E,
+    o2 := PT4.Gf.o2 E, o3 := PT4.Gf.o3 E, o4 := PT4.Gf.o4, e := fun (r : R) ↦ ↑(PT4.Gf.bk I (Sum.inr r)) + 5,
+    row := fun (κ : PT4.Gf.Qc' I K R ⊕ R) ↦ PT4.Gf.ix κ }
+```
+
+Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.Gf.o4`](#def-pt4-gf-o4), [`PT4.Gf.pl`](#def-pt4-gf-pl), [`PT4.Gf.o1`](#def-pt4-gf-o1), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.instFintypeTh`](#def-pt4-gf-instfintypeth), [`PT4.Gf.o2`](#def-pt4-gf-o2), [`PT4.Gf.o3`](#def-pt4-gf-o3), [`PT4.Gf.Jc`](#def-pt4-gf-jc), [`PT4.Gf.ix`](#def-pt4-gf-ix), [`PT4.Gf.bk`](#def-pt4-gf-bk), [`PT4.Gf.Th`](#def-pt4-gf-th).
+
+<a id="def-pt4-printedj-xv"></a>
+**`PT4.PrintedJ.Xv`** (line 249). The columns and the caps of a point.
+
+```lean
+@[reducible] def PT4.PrintedJ.Xv : {I K R : Type} →
+  [Fintype I] → [Fintype K] → [Fintype R] → PT4.Gf.ES I K R → ℕ → (I → ℝ) → Finset ℝ :=
+fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : PT4.Gf.ES I K R) (N : ℕ) (v : I → ℝ) ↦
+  PT4.Cls.XS (PT4.PrintedJ.lay E N).S (PT4.Gf.fv E v)
+```
+
+Uses: [`PT4.Gf.fv`](#def-pt4-gf-fv), [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.Cls.XS`](#def-pt4-cls-xs), [`PT4.PrintedJ.lay`](#def-pt4-printedj-lay), [`PT4.Gf.ES`](#def-pt4-gf-es).
+
+<a id="def-pt4-printedj-cv"></a>
+**`PT4.PrintedJ.Cv`** (line 252). The caps of the arithmetic of a point.
+
+```lean
+@[reducible] def PT4.PrintedJ.Cv : {I K R : Type} →
+  [Fintype I] → [Fintype K] → [Fintype R] → PT4.Gf.ES I K R → ℕ → (I → ℝ) → PT4.Gf.Qc' I K R ⊕ R → PT4.Arith.Ell :=
+fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : PT4.Gf.ES I K R) (N : ℕ) (v : I → ℝ) ↦
+  (PT4.PrintedJ.lay E N).C (PT4.Gf.fv E v)
+```
+
+Uses: [`PT4.Gf.fv`](#def-pt4-gf-fv), [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.PrintedJ.lay`](#def-pt4-printedj-lay), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.Dat.C`](#def-pt4-gf-dat-c), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
+
+<a id="def-pt4-printedj-kp"></a>
+**`PT4.PrintedJ.Kp`** (line 379). The index type of the caps.
+
+```lean
+@[reducible] def PT4.PrintedJ.Kp : {I K R : Type} →
+  [Fintype I] → [Fintype K] → [Fintype R] → PT4.Gf.ES I K R → ℕ → Type :=
+fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : PT4.Gf.ES I K R) (N : ℕ) ↦
+  (PT4.Gf.Qc' I K R ⊕ R) ⊕
+    { d : PT4.Arith.Ix0 //
+      PT4.Arith.Ix0.Ok (PT4.PrintedJ.lay E N).N1 (PT4.PrintedJ.lay E N).M1 (PT4.PrintedJ.lay E N).S.card d }
+```
+
+Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.PrintedJ.lay`](#def-pt4-printedj-lay), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.Dat.M1`](#def-pt4-gf-dat-m1), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0).
+
+<a id="def-pt4-printedj-nc"></a>
+**`PT4.PrintedJ.nc`** (line 382). The number of the columns.
+
+```lean
+@[reducible] def PT4.PrintedJ.nc : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → PT4.Gf.ES I K R → ℕ → ℕ :=
+fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : PT4.Gf.ES I K R) (N : ℕ) ↦
+  (PT4.PrintedJ.lay E N).N1 + (PT4.PrintedJ.lay E N).S.card + 100 + 1
+```
+
+Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.PrintedJ.lay`](#def-pt4-printedj-lay), [`PT4.Gf.ES`](#def-pt4-gf-es).
+
+<a id="def-pt4-printedj-ps"></a>
+**`PT4.PrintedJ.PS`** (line 387). The polytope of a solution in the layout.
+
+```lean
+@[reducible] def PT4.PrintedJ.PS : {I K R : Type} →
+  [inst : Fintype I] →
+    [inst_1 : Fintype K] →
+      [inst_2 : Fintype R] →
+        {E : PT4.Gf.ES I K R} →
+          (N : ℕ) →
+            E.Ok →
+              (∀ (v : I → ℝ), E.Sl v → E.Nr v) →
+                {v0 : I → ℝ} →
+                  E.Sl v0 →
+                    PT4.Cls.VV (PT4.Gf.Qc' I K R ⊕ R) (PT4.PrintedJ.lay E N).N1 (PT4.PrintedJ.lay E N).M1
+                        (PT4.PrintedJ.lay E N).S.card →
+                      Fin 4 → ℝ :=
+fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] {E : PT4.Gf.ES I K R} (N : ℕ) (h : E.Ok)
+    (hn : ∀ (v : I → ℝ), E.Sl v → E.Nr v) {v0 : I → ℝ} (h0 : E.Sl v0) ↦
+  PT4.Cls.Qc (PT4.PrintedJ.lay E N).N1 (PT4.PrintedJ.lay E N).M1 (PT4.PrintedJ.lay E N).S.card (PT4.PrintedJ.Xv E N v0)
+    (PT4.PrintedJ.Cv E N v0) (PT4.PrintedJ.PS._proof_1 N h hn h0)
+```
+
+Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Cls.Qc`](#def-pt4-cls-qc), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.PrintedJ.lay`](#def-pt4-printedj-lay), [`PT4.Cls.VV`](#def-pt4-cls-vv), [`PT4.PrintedJ.Xv`](#def-pt4-printedj-xv), [`PT4.PrintedJ.Cv`](#def-pt4-printedj-cv), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.ES.Ok`](#def-pt4-gf-es-ok), [`PT4.Gf.ES.Nr`](#def-pt4-gf-es-nr), [`PT4.Gf.Dat.M1`](#def-pt4-gf-dat-m1), [`PT4.Gf.ES.Sl`](#def-pt4-gf-es-sl).
+
+### File `Library/PrintedRing/Laurent.lean`
+
+<a id="def-pt4-slackring-edge"></a>
+**`PT4.SlackRing.Edge`** (line 51). The edges of the forest, as places off the incidences.
+
+```lean
+@[reducible] def PT4.SlackRing.Edge : {V : Type} →
+  {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ PT4.GConv.Fac v) → Type :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)) ↦
+  { q : PT4.SlackRing.Off v // T.Adj (Sum.inl (↑q).1) (Sum.inr (↑q).2) }
+```
+
+Uses: [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.SlackRing.Off`](#def-pt4-slackring-off).
+
+<a id="def-pt4-slackring-sinv"></a>
+**`PT4.SlackRing.SInv`** (line 54). The polynomial ring modulo the slack ideal, with the entries off the prescribed zeros inverted.
+
+```lean
+@[reducible] def PT4.SlackRing.SInv : {V : Type} → [Finite V] → {d : ℕ} → (V → Fin d → ℝ) → Type :=
+fun {V : Type} [Finite V] {d : ℕ} (v : V → Fin d → ℝ) ↦
+  Localization.Away ((Ideal.Quotient.mk (PT4.SlackRing.slackIdeal ℚ v)) (∏ q : PT4.SlackRing.Off v, MvPolynomial.X q))
+```
+
+Uses: [`PT4.SlackRing.instFintypeOff`](#def-pt4-slackring-instfintypeoff), [`PT4.SlackRing.slackIdeal`](#def-pt4-slackring-slackideal), [`PT4.SlackRing.Off`](#def-pt4-slackring-off).
+
+<a id="def-pt4-slackring-sx"></a>
+**`PT4.SlackRing.sx`** (line 57). The entry at a place off the incidences in this ring.
+
+```lean
+def PT4.SlackRing.sx : {V : Type} →
+  [inst : Finite V] → {d : ℕ} → (v : V → Fin d → ℝ) → PT4.SlackRing.Off v → PT4.SlackRing.SInv v :=
+fun {V : Type} [Finite V] {d : ℕ} (v : V → Fin d → ℝ) (q : PT4.SlackRing.Off v) ↦
+  (algebraMap (MvPolynomial (PT4.SlackRing.Off v) ℚ ⧸ PT4.SlackRing.slackIdeal ℚ v) (PT4.SlackRing.SInv v))
+    ((Ideal.Quotient.mk (PT4.SlackRing.slackIdeal ℚ v)) (MvPolynomial.X q))
+```
+
+Uses: [`PT4.SlackRing.instFintypeOff`](#def-pt4-slackring-instfintypeoff), [`PT4.SlackRing.SInv`](#def-pt4-slackring-sinv), [`PT4.SlackRing.slackIdeal`](#def-pt4-slackring-slackideal), [`PT4.SlackRing.Off`](#def-pt4-slackring-off).
+
+<a id="def-pt4-slackring-cinv"></a>
+**`PT4.SlackRing.CInv`** (line 60). The ring of the normalized matrices, with the entries off the prescribed zeros inverted.
+
+```lean
+@[reducible] def PT4.SlackRing.CInv : {V : Type} →
+  [Finite V] → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ PT4.GConv.Fac v) → Type :=
+fun {V : Type} [Finite V] {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)) ↦
+  Localization.Away (∏ q : PT4.SlackRing.Off v, (PT4.SlackRing.mk v T) (MvPolynomial.X ↑q))
+```
+
+Uses: [`PT4.SlackRing.instFintypeOff`](#def-pt4-slackring-instfintypeoff), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.SlackRing.slackEqs`](VERIFY.md#def-pt4-slackring-slackeqs), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.SlackRing.CP`](VERIFY.md#def-pt4-slackring-cp), [`PT4.SlackRing.Off`](#def-pt4-slackring-off), [`PT4.SlackRing.mk`](VERIFY.md#def-pt4-slackring-mk).
+
+<a id="def-pt4-slackring-nx"></a>
+**`PT4.SlackRing.nx`** (line 63). The normalized entry in this ring.
+
+```lean
+def PT4.SlackRing.nx : {V : Type} →
+  [inst : Finite V] →
+    {d : ℕ} →
+      (v : V → Fin d → ℝ) → (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)) → PT4.SlackRing.Off v → PT4.SlackRing.CInv v T :=
+fun {V : Type} [Finite V] {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ PT4.GConv.Fac v))
+    (q : PT4.SlackRing.Off v) ↦
+  (algebraMap (PT4.SlackRing.CP v T) (PT4.SlackRing.CInv v T)) ((PT4.SlackRing.mk v T) (MvPolynomial.X ↑q))
+```
+
+Uses: [`PT4.SlackRing.instFintypeOff`](#def-pt4-slackring-instfintypeoff), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.SlackRing.slackEqs`](VERIFY.md#def-pt4-slackring-slackeqs), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.SlackRing.CP`](VERIFY.md#def-pt4-slackring-cp), [`PT4.SlackRing.CInv`](#def-pt4-slackring-cinv), [`PT4.SlackRing.Off`](#def-pt4-slackring-off), [`PT4.SlackRing.mk`](VERIFY.md#def-pt4-slackring-mk).
+
+<a id="def-pt4-slackring-laurent"></a>
+**`PT4.SlackRing.Laurent`** (line 66). The Laurent polynomials in one variable for each edge of the forest over the ring of the normalized matrices.
+
+```lean
+@[reducible] def PT4.SlackRing.Laurent : {V : Type} →
+  [Finite V] → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ PT4.GConv.Fac v) → Type :=
+fun {V : Type} [Finite V] {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)) ↦
+  AddMonoidAlgebra (PT4.SlackRing.CInv v T) (PT4.SlackRing.Edge v T →₀ ℤ)
+```
+
+Uses: [`PT4.SlackRing.instFintypeOff`](#def-pt4-slackring-instfintypeoff), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.SlackRing.Edge`](#def-pt4-slackring-edge), [`PT4.SlackRing.slackEqs`](VERIFY.md#def-pt4-slackring-slackeqs), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.SlackRing.CP`](VERIFY.md#def-pt4-slackring-cp), [`PT4.SlackRing.CInv`](#def-pt4-slackring-cinv), [`PT4.SlackRing.Off`](#def-pt4-slackring-off), [`PT4.SlackRing.mk`](VERIFY.md#def-pt4-slackring-mk).
+
+<a id="def-pt4-slackring-lx"></a>
+**`PT4.SlackRing.lx`** (line 69). The variable of the edge e.
+
+```lean
+def PT4.SlackRing.lx : {V : Type} →
+  [inst : Finite V] →
+    {d : ℕ} →
+      (v : V → Fin d → ℝ) →
+        (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)) → PT4.SlackRing.Edge v T → PT4.SlackRing.Laurent v T :=
+fun {V : Type} [Finite V] {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ PT4.GConv.Fac v))
+    (e : PT4.SlackRing.Edge v T) ↦
+  AddMonoidAlgebra.single (fun₀ | e => 1) 1
+```
+
+Uses: [`PT4.SlackRing.instFintypeOff`](#def-pt4-slackring-instfintypeoff), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.SlackRing.Edge`](#def-pt4-slackring-edge), [`PT4.SlackRing.slackEqs`](VERIFY.md#def-pt4-slackring-slackeqs), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.SlackRing.CP`](VERIFY.md#def-pt4-slackring-cp), [`PT4.SlackRing.CInv`](#def-pt4-slackring-cinv), [`PT4.SlackRing.Off`](#def-pt4-slackring-off), [`PT4.SlackRing.Laurent`](#def-pt4-slackring-laurent), [`PT4.SlackRing.mk`](VERIFY.md#def-pt4-slackring-mk).
+
+### File `Library/PrintedRing/Matrices.lean`
+
+<a id="def-pt4-printedj-sols"></a>
+**`PT4.PrintedJ.Sols`** (line 39). The solutions of the system E over all rings with points.
+
+```lean
+def PT4.PrintedJ.Sols : {I K J : Type} → PT4.Gf.ES I K J → PT4.PrintedJ.Fam I :=
+fun {I K J : Type} (E : PT4.Gf.ES I K J) (x : Type) (x_1 : CommRing x) (x_2 : Algebra ℚ x) (Ω : Set (x →+* ℝ))
+    (z : I → x) ↦
+  PT4.PrintedJ.SolR Ω E z
+```
+
+Uses: [`PT4.PrintedJ.Fam`](#def-pt4-printedj-fam), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.PrintedJ.SolR`](#def-pt4-printedj-solr).
+
+<a id="def-pt4-printedj-mats"></a>
+**`PT4.PrintedJ.Mats`** (line 42). The normalized matrices of v over all rings with points.
+
+```lean
+def PT4.PrintedJ.Mats : {V : Type} →
+  {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ PT4.GConv.Fac v) → PT4.PrintedJ.Fam (V × PT4.GConv.Fac v) :=
+fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)) (x : Type) (x_1 : CommRing x)
+    (x_2 : Algebra ℚ x) (Ω : Set (x →+* ℝ)) (M : V × PT4.GConv.Fac v → x) ↦
+  PT4.PrintedJ.NR Ω v T M
+```
+
+Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.PrintedJ.NR`](#def-pt4-printedj-nr), [`PT4.PrintedJ.Fam`](#def-pt4-printedj-fam).
+
+<a id="def-pt4-printedj-mr"></a>
+**`PT4.PrintedJ.mR`** (line 106). THE MATRIX m(x) OF A SOLUTION x.
+
+```lean
+def PT4.PrintedJ.mR : {I K J : Type} →
+  [inst : Fintype I] →
+    [inst_1 : Fintype K] →
+      [inst_2 : Fintype J] →
+        [DecidableEq I] →
+          [DecidableEq K] →
+            {E : PT4.Gf.ES I K J} →
+              {A : Type} →
+                [inst_5 : CommRing A] →
+                  [Algebra ℚ A] →
+                    {Ω : Set (A →+* ℝ)} →
+                      (h : E.Ok) →
+                        (hn : ∀ (v : I → ℝ), E.Sl v → E.Nr v) →
+                          (N : ℕ) →
+                            {v0 : I → ℝ} →
+                              (h0 : E.Sl v0) →
+                                {T : SimpleGraph (PT4.PrintedJ.Vz E N ⊕ PT4.GConv.Fac (PT4.PrintedJ.PS N h hn h0))} →
+                                  PT4.GConv.SpanForest T (PT4.GConv.graph (PT4.PrintedJ.PS N h hn h0)) →
+                                    PT4.SlackRing.RealPointed A Ω →
+                                      {z : I → A} →
+                                        PT4.PrintedJ.SolR Ω E z →
+                                          PT4.PrintedJ.Vz E N × PT4.GConv.Fac (PT4.PrintedJ.PS N h hn h0) → A :=
+fun {I K J : Type} [Fintype I] [Fintype K] [Fintype J] [DecidableEq I] [DecidableEq K] {E : PT4.Gf.ES I K J} {A : Type}
+    [CommRing A] [Algebra ℚ A] {Ω : Set (A →+* ℝ)} (h : E.Ok) (hn : ∀ (v : I → ℝ), E.Sl v → E.Nr v) (N : ℕ) {v0 : I → ℝ}
+    (h0 : E.Sl v0) {T : SimpleGraph (PT4.PrintedJ.Vz E N ⊕ PT4.GConv.Fac (PT4.PrintedJ.PS N h hn h0))}
+    (hT : PT4.GConv.SpanForest T (PT4.GConv.graph (PT4.PrintedJ.PS N h hn h0))) (H : PT4.SlackRing.RealPointed A Ω)
+    {z : I → A} (S : PT4.PrintedJ.SolR Ω E z) ↦
+  Classical.choose (PT4.PrintedJ.mR_ex h hn N h0 hT H S)
+```
+
+Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.GConv.graph`](VERIFY.md#def-pt4-gconv-graph), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.PrintedJ.lay`](#def-pt4-printedj-lay), [`PT4.PrintedJ.xR`](#def-pt4-printedj-xr), [`PT4.PrintedJ.NR`](#def-pt4-printedj-nr), [`PT4.Cls.VV`](#def-pt4-cls-vv), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.SlackRing.RealPointed`](#def-pt4-slackring-realpointed), [`PT4.Gf.ES.Ok`](#def-pt4-gf-es-ok), [`PT4.PrintedJ.SolR`](#def-pt4-printedj-solr), [`PT4.GConv.SpanForest`](VERIFY.md#def-pt4-gconv-spanforest), [`PT4.Gf.ES.Nr`](#def-pt4-gf-es-nr), [`PT4.PrintedJ.Vz`](#def-pt4-printedj-vz), [`PT4.Gf.Dat.M1`](#def-pt4-gf-dat-m1), [`PT4.PrintedJ.Rel`](#def-pt4-printedj-rel), [`PT4.PrintedJ.PS`](#def-pt4-printedj-ps), [`PT4.Gf.ES.Sl`](#def-pt4-gf-es-sl).
+
+<a id="def-pt4-printedj-r2"></a>
+**`PT4.PrintedJ.r2`** (line 145). **(R2)** THE BIJECTION x ↦ m(x), for all rings with points, compatible with their maps.
+
+```lean
+def PT4.PrintedJ.r2 : {I K J : Type} →
+  [inst : Fintype I] →
+    [inst_1 : Fintype K] →
+      [inst_2 : Fintype J] →
+        [DecidableEq I] →
+          [DecidableEq K] →
+            {E : PT4.Gf.ES I K J} →
+              (h : E.Ok) →
+                (hn : ∀ (v : I → ℝ), E.Sl v → E.Nr v) →
+                  (N : ℕ) →
+                    {v0 : I → ℝ} →
+                      (h0 : E.Sl v0) →
+                        {T : SimpleGraph (PT4.PrintedJ.Vz E N ⊕ PT4.GConv.Fac (PT4.PrintedJ.PS N h hn h0))} →
+                          PT4.GConv.SpanForest T (PT4.GConv.graph (PT4.PrintedJ.PS N h hn h0)) →
+                            PT4.PrintedJ.NatBij (PT4.PrintedJ.Sols E)
+                              (PT4.PrintedJ.Mats (PT4.PrintedJ.PS N h hn h0) T) :=
+fun {I K J : Type} [Fintype I] [Fintype K] [Fintype J] [DecidableEq I] [DecidableEq K] {E : PT4.Gf.ES I K J} (h : E.Ok)
+    (hn : ∀ (v : I → ℝ), E.Sl v → E.Nr v) (N : ℕ) {v0 : I → ℝ} (h0 : E.Sl v0)
+    {T : SimpleGraph (PT4.PrintedJ.Vz E N ⊕ PT4.GConv.Fac (PT4.PrintedJ.PS N h hn h0))}
+    (hT : PT4.GConv.SpanForest T (PT4.GConv.graph (PT4.PrintedJ.PS N h hn h0))) ↦
+  {
+    toFun :=
+      fun (A : Type) (x : CommRing A) (x_1 : Algebra ℚ A) (Ω : Set (A →+* ℝ)) (H : PT4.SlackRing.RealPointed A Ω) ↦
+      Equiv.ofBijective
+        (fun (z : { z : I → A // PT4.PrintedJ.Sols E A Ω z }) ↦
+          ⟨PT4.PrintedJ.mR h hn N h0 hT H (PT4.PrintedJ.r2._proof_1 A x x_1 Ω z),
+            PT4.PrintedJ.r2._proof_2 h hn N h0 hT A x x_1 Ω H z⟩)
+        (PT4.PrintedJ.r2._proof_3 h hn N h0 hT A x x_1 Ω H),
+    nat := PT4.PrintedJ.r2._proof_4 h hn N h0 hT }
+```
+
+Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.PrintedJ.NatBij`](#def-pt4-printedj-natbij), [`PT4.GConv.graph`](VERIFY.md#def-pt4-gconv-graph), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.PrintedJ.lay`](#def-pt4-printedj-lay), [`PT4.Cls.VV`](#def-pt4-cls-vv), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.SlackRing.RealPointed`](#def-pt4-slackring-realpointed), [`PT4.Gf.ES.Ok`](#def-pt4-gf-es-ok), [`PT4.GConv.SpanForest`](VERIFY.md#def-pt4-gconv-spanforest), [`PT4.Gf.ES.Nr`](#def-pt4-gf-es-nr), [`PT4.PrintedJ.Vz`](#def-pt4-printedj-vz), [`PT4.Gf.Dat.M1`](#def-pt4-gf-dat-m1), [`PT4.PrintedJ.Sols`](#def-pt4-printedj-sols), [`PT4.PrintedJ.PS`](#def-pt4-printedj-ps), [`PT4.Gf.ES.Sl`](#def-pt4-gf-es-sl), [`PT4.PrintedJ.Mats`](#def-pt4-printedj-mats), [`PT4.PrintedJ.mR`](#def-pt4-printedj-mr).
+
+### File `Library/PrintedRing/Normalized.lean`
+
+<a id="def-pt4-printedj-nr"></a>
+**`PT4.PrintedJ.NR`** (line 40). A NORMALIZED MATRIX OVER A RING WITH POINTS.
+
+```lean
+structure PT4.PrintedJ.NR {A : Type} [CommRing A] {V : Type} {d : ℕ} (Ω : Set (A →+* ℝ)) (v : V → Fin d → ℝ)
+  (T : SimpleGraph (V ⊕ PT4.GConv.Fac v)) (M : V × PT4.GConv.Fac v → A) : Prop
+number of parameters: 8
+fields:
+  PT4.PrintedJ.NR.zero : ∀ (i : V) (Z : PT4.GConv.Fac v), i ∈ ↑Z → M (i, Z) = 0
+  PT4.PrintedJ.NR.one : ∀ (i : V) (Z : PT4.GConv.Fac v), T.Adj (Sum.inl i) (Sum.inr Z) → M (i, Z) = 1
+  PT4.PrintedJ.NR.minor : ∀ (a : Fin (d + 1 + 1) → V) (b : Fin (d + 1 + 1) → PT4.GConv.Fac v),
+      (Matrix.of fun (s l : Fin (d + 1 + 1)) ↦ M (a s, b l)).det = 0
+  PT4.PrintedJ.NR.pos : ∀ p ∈ Ω, ∀ (i : V) (Z : PT4.GConv.Fac v), i ∉ ↑Z → 0 < p (M (i, Z))
+constructor:
+  PT4.PrintedJ.NR.mk {A : Type} [CommRing A] {V : Type} {d : ℕ} {Ω : Set (A →+* ℝ)} {v : V → Fin d → ℝ}
+    {T : SimpleGraph (V ⊕ PT4.GConv.Fac v)} {M : V × PT4.GConv.Fac v → A}
+    (zero : ∀ (i : V) (Z : PT4.GConv.Fac v), i ∈ ↑Z → M (i, Z) = 0)
+    (one : ∀ (i : V) (Z : PT4.GConv.Fac v), T.Adj (Sum.inl i) (Sum.inr Z) → M (i, Z) = 1)
+    (minor :
+      ∀ (a : Fin (d + 1 + 1) → V) (b : Fin (d + 1 + 1) → PT4.GConv.Fac v),
+        (Matrix.of fun (s l : Fin (d + 1 + 1)) ↦ M (a s, b l)).det = 0)
+    (pos : ∀ p ∈ Ω, ∀ (i : V) (Z : PT4.GConv.Fac v), i ∉ ↑Z → 0 < p (M (i, Z))) : PT4.PrintedJ.NR Ω v T M
+```
+
+Uses: [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac).
+
+<a id="def-pt4-printedj-rel"></a>
+**`PT4.PrintedJ.Rel`** (line 60). M is a table of linear forms at the vectors x, scaled by units.
+
+```lean
+def PT4.PrintedJ.Rel : {A : Type} →
+  [CommRing A] →
+    {V : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → {n : ℕ} → (V → Fin n → A) → (V × PT4.GConv.Fac v → A) → Prop :=
+fun {A : Type} [CommRing A] {V : Type} {d : ℕ} {v : V → Fin d → ℝ} {n : ℕ} (x : V → Fin n → A)
+    (M : V × PT4.GConv.Fac v → A) ↦
+  ∃ (u : V → A) (w : PT4.GConv.Fac v → Fin n → A),
+    (∀ (i : V), IsUnit (u i)) ∧ ∀ (i : V) (Z : PT4.GConv.Fac v), M (i, Z) = u i * w Z ⬝ᵥ x i
+```
+
+Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac).
+
+### File `Library/PrintedRing/Parametrization.lean`
+
+<a id="def-pt4-printedj-tur"></a>
+**`PT4.PrintedJ.tuR`** (line 162). The values t and u_i = 1/2 + t y_i.
+
+```lean
+def PT4.PrintedJ.tuR : {s A : Type} → [inst : CommRing A] → [Algebra ℚ A] → A → (s → A) → Option s → A :=
+fun {s A : Type} [CommRing A] [Algebra ℚ A] (t : A) (y : s → A) (o : Option s) ↦
+  o.elim t fun (i : s) ↦ (algebraMap ℚ A) (1 / 2) + t * y i
+```
+
+<a id="def-pt4-printedj-tinv"></a>
+**`PT4.PrintedJ.tinv`** (line 188). The inverse of 2 + |y|².
+
+```lean
+def PT4.PrintedJ.tinv : {s : Type} → [Fintype s] → {A : Type} → [CommRing A] → (s → A) → A :=
+fun {s : Type} [Fintype s] {A : Type} [CommRing A] (y : s → A) ↦ Ring.inverse (2 + ∑ i : s, y i ^ 2)
+```
+
+<a id="def-pt4-printedj-zers"></a>
+**`PT4.PrintedJ.Zers`** (line 231). The common zeros of the polynomials g_k over all rings with points.
+
+```lean
+def PT4.PrintedJ.Zers : {s ρ : Type} → (ρ → MvPolynomial s ℚ) → PT4.PrintedJ.Fam s :=
+fun {s ρ : Type} (g : ρ → MvPolynomial s ℚ) (x : Type) (x_1 : CommRing x) (x_2 : Algebra ℚ x) (x_3 : Set (x →+* ℝ))
+    (y : s → x) ↦
+  ∀ (k : ρ), (MvPolynomial.aeval y) (g k) = 0
+```
+
+Uses: [`PT4.PrintedJ.Fam`](#def-pt4-printedj-fam).
+
+### File `Library/PrintedRing/RingMaps.lean`
+
+<a id="def-pt4-printedj-fam"></a>
+**`PT4.PrintedJ.Fam`** (line 28). A family of sets of lists with the names σ, one for each ring A with a set Ω of real points.
+
+```lean
+@[reducible] def PT4.PrintedJ.Fam : Type → Type 1 :=
+fun (σ : Type) ↦ (A : Type) → [inst : CommRing A] → [Algebra ℚ A] → Set (A →+* ℝ) → (σ → A) → Prop
+```
+
+<a id="def-pt4-printedj-natbij"></a>
+**`PT4.PrintedJ.NatBij`** (line 31). A BIJECTION OF TWO FAMILIES FOR ALL RINGS WITH POINTS, COMPATIBLE WITH THE MAPS OF RINGS WITH POINTS.
+
+```lean
+structure PT4.PrintedJ.NatBij {σ σ' : Type} (P : PT4.PrintedJ.Fam σ) (P' : PT4.PrintedJ.Fam σ') : Type 1
+number of parameters: 4
+fields:
+  PT4.PrintedJ.NatBij.toFun : (A : Type) →
+      [inst : CommRing A] →
+        [inst_1 : Algebra ℚ A] →
+          (Ω : Set (A →+* ℝ)) → PT4.SlackRing.RealPointed A Ω → { z : σ → A // P A Ω z } ≃ { w : σ' → A // P' A Ω w }
+  PT4.PrintedJ.NatBij.nat : ∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℚ A] (Ω : Set (A →+* ℝ))
+      (H : PT4.SlackRing.RealPointed A Ω) (B : Type) [inst_2 : CommRing B] [inst_3 : Algebra ℚ B] (Ω' : Set (B →+* ℝ))
+      (H' : PT4.SlackRing.RealPointed B Ω') (g : A →+* B),
+      (∀ p ∈ Ω', p.comp g ∈ Ω) →
+        ∀ (z : { z : σ → A // P A Ω z }) (hz : P B Ω' fun (i : σ) ↦ g (↑z i)),
+          ↑((self.toFun B Ω' H') ⟨fun (i : σ) ↦ g (↑z i), hz⟩) = fun (j : σ') ↦ g (↑((self.toFun A Ω H) z) j)
+constructor:
+  PT4.PrintedJ.NatBij.mk {σ σ' : Type} {P : PT4.PrintedJ.Fam σ} {P' : PT4.PrintedJ.Fam σ'}
+    (toFun :
+      (A : Type) →
+        [inst : CommRing A] →
+          [inst_1 : Algebra ℚ A] →
+            (Ω : Set (A →+* ℝ)) → PT4.SlackRing.RealPointed A Ω → { z : σ → A // P A Ω z } ≃ { w : σ' → A // P' A Ω w })
+    (nat :
+      ∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℚ A] (Ω : Set (A →+* ℝ)) (H : PT4.SlackRing.RealPointed A Ω)
+        (B : Type) [inst_2 : CommRing B] [inst_3 : Algebra ℚ B] (Ω' : Set (B →+* ℝ))
+        (H' : PT4.SlackRing.RealPointed B Ω') (g : A →+* B),
+        (∀ p ∈ Ω', p.comp g ∈ Ω) →
+          ∀ (z : { z : σ → A // P A Ω z }) (hz : P B Ω' fun (i : σ) ↦ g (↑z i)),
+            ↑((toFun B Ω' H') ⟨fun (i : σ) ↦ g (↑z i), hz⟩) = fun (j : σ') ↦ g (↑((toFun A Ω H) z) j)) :
+    PT4.PrintedJ.NatBij P P'
+```
+
+Uses: [`PT4.PrintedJ.Fam`](#def-pt4-printedj-fam), [`PT4.SlackRing.RealPointed`](#def-pt4-slackring-realpointed).
+
+<a id="def-pt4-printedj-pnt"></a>
+**`PT4.PrintedJ.Pnt`** (line 64). THE LISTS OVER (A, Ω) of the equations W and the set S of real points.
+
+```lean
+structure PT4.PrintedJ.Pnt {σ : Type} {W : Set (MvPolynomial σ ℚ)} (S : Set (PT4.SlackRing.CW W →ₐ[ℚ] ℝ)) (A : Type)
+  [CommRing A] [Algebra ℚ A] (Ω : Set (A →+* ℝ)) (z : σ → A) : Prop
+number of parameters: 8
+fields:
+  PT4.PrintedJ.Pnt.zero : ∀ f ∈ W, (MvPolynomial.aeval z) f = 0
+  PT4.PrintedJ.Pnt.pts : ∀ p ∈ Ω, ∃ x ∈ S, ∀ (i : σ), x ((PT4.SlackRing.mkW W) (MvPolynomial.X i)) = p (z i)
+constructor:
+  PT4.PrintedJ.Pnt.mk {σ : Type} {W : Set (MvPolynomial σ ℚ)} {S : Set (PT4.SlackRing.CW W →ₐ[ℚ] ℝ)} {A : Type}
+    [CommRing A] [Algebra ℚ A] {Ω : Set (A →+* ℝ)} {z : σ → A} (zero : ∀ f ∈ W, (MvPolynomial.aeval z) f = 0)
+    (pts : ∀ p ∈ Ω, ∃ x ∈ S, ∀ (i : σ), x ((PT4.SlackRing.mkW W) (MvPolynomial.X i)) = p (z i)) :
+    PT4.PrintedJ.Pnt S A Ω z
+```
+
+Uses: [`PT4.SlackRing.mkW`](#def-pt4-slackring-mkw), [`PT4.SlackRing.CW`](#def-pt4-slackring-cw).
+
+<a id="def-pt4-printedj-pts"></a>
+**`PT4.PrintedJ.PtS`** (line 69). The points of the localized ring.
+
+```lean
+def PT4.PrintedJ.PtS : {σ : Type} →
+  {W : Set (MvPolynomial σ ℚ)} → (S : Set (PT4.SlackRing.CW W →ₐ[ℚ] ℝ)) → Set (PT4.SlackRing.At S →+* ℝ) :=
+fun {σ : Type} {W : Set (MvPolynomial σ ℚ)} (S : Set (PT4.SlackRing.CW W →ₐ[ℚ] ℝ)) ↦
+  {q : PT4.SlackRing.At S →+* ℝ | ∃ (p : PT4.SlackRing.CW W →ₐ[ℚ] ℝ) (hp : p ∈ S), q = PT4.SlackRing.atPt S p hp}
+```
+
+Uses: [`PT4.SlackRing.atPt`](VERIFY.md#def-pt4-slackring-atpt), [`PT4.SlackRing.At`](VERIFY.md#def-pt4-slackring-at), [`PT4.SlackRing.CW`](#def-pt4-slackring-cw), [`PT4.SlackRing.NoZero`](VERIFY.md#def-pt4-slackring-nozero).
+
+<a id="def-pt4-printedj-gen"></a>
+**`PT4.PrintedJ.gen`** (line 72). The image of the variable i in the localized ring.
+
+```lean
+def PT4.PrintedJ.gen : {σ : Type} →
+  {W : Set (MvPolynomial σ ℚ)} → (S : Set (PT4.SlackRing.CW W →ₐ[ℚ] ℝ)) → σ → PT4.SlackRing.At S :=
+fun {σ : Type} {W : Set (MvPolynomial σ ℚ)} (S : Set (PT4.SlackRing.CW W →ₐ[ℚ] ℝ)) (i : σ) ↦
+  (algebraMap (PT4.SlackRing.CW W) (PT4.SlackRing.At S)) ((PT4.SlackRing.mkW W) (MvPolynomial.X i))
+```
+
+Uses: [`PT4.SlackRing.mkW`](#def-pt4-slackring-mkw), [`PT4.SlackRing.At`](VERIFY.md#def-pt4-slackring-at), [`PT4.SlackRing.CW`](#def-pt4-slackring-cw), [`PT4.SlackRing.NoZero`](VERIFY.md#def-pt4-slackring-nozero).
+
+### File `Library/PrintedRing/Values.lean`
+
+<a id="def-pt4-printedj-solr"></a>
+**`PT4.PrintedJ.SolR`** (line 103). A SOLUTION OF THE STEP SYSTEM OVER (A, Ω).
+
+```lean
+structure PT4.PrintedJ.SolR {I K J A : Type} [CommRing A] (Ω : Set (A →+* ℝ)) (E : PT4.Gf.ES I K J) (z : I → A) : Prop
+number of parameters: 8
+fields:
+  PT4.PrintedJ.SolR.ln : ∀ (k : K), z (E.a k) + z (E.b k) = z (E.c k) + ↑(E.g k)
+  PT4.PrintedJ.SolR.sq : ∀ (r : J), 2 * (14 + z (E.w r)) = 3 * ((2 + z (E.u r)) ^ 2 + (-2 + z (E.m r)) ^ 2)
+  PT4.PrintedJ.SolR.bd : ∀ p ∈ Ω, ∀ (i : I), 0 < p (z i) ∧ p (z i) < 1
+constructor:
+  PT4.PrintedJ.SolR.mk {I K J A : Type} [CommRing A] {Ω : Set (A →+* ℝ)} {E : PT4.Gf.ES I K J} {z : I → A}
+    (ln : ∀ (k : K), z (E.a k) + z (E.b k) = z (E.c k) + ↑(E.g k))
+    (sq : ∀ (r : J), 2 * (14 + z (E.w r)) = 3 * ((2 + z (E.u r)) ^ 2 + (-2 + z (E.m r)) ^ 2))
+    (bd : ∀ p ∈ Ω, ∀ (i : I), 0 < p (z i) ∧ p (z i) < 1) : PT4.PrintedJ.SolR Ω E z
+```
+
+Uses: [`PT4.Gf.ES`](#def-pt4-gf-es).
+
+<a id="def-pt4-printedj-evr"></a>
+**`PT4.PrintedJ.EvR`** (line 128). A is the value at z of the rational function f.
+
+```lean
+def PT4.PrintedJ.EvR : {I K J A : Type} →
+  [inst : CommRing A] → [Algebra ℚ A] → (E : PT4.Gf.ES I K J) → (I → A) → (↑(PT4.Nil.Lw E) → ℝ) → A → Prop :=
+fun {I K J A : Type} [CommRing A] [Algebra ℚ A] (E : PT4.Gf.ES I K J) (z : I → A) (f : ↑(PT4.Nil.Lw E) → ℝ) (a : A) ↦
+  ∃ (n : MvPolynomial I ℚ) (d : MvPolynomial I ℚ),
+    (∀ (y : ↑(PT4.Nil.Lw E)), (MvPolynomial.aeval ↑y) d ≠ 0) ∧
+      (∀ (y : ↑(PT4.Nil.Lw E)), f y * (MvPolynomial.aeval ↑y) d = (MvPolynomial.aeval ↑y) n) ∧
+        a * (MvPolynomial.aeval z) d = (MvPolynomial.aeval z) n
+```
+
+Uses: [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Nil.Lw`](#def-pt4-nil-lw).
+
+<a id="def-pt4-printedj-cr"></a>
+**`PT4.PrintedJ.cR`** (line 214). The values of the columns at z.
+
+```lean
+def PT4.PrintedJ.cR : {I K J : Type} →
+  [Fintype I] →
+    [Fintype K] →
+      [Fintype J] → {A : Type} → [inst : CommRing A] → [Algebra ℚ A] → PT4.Gf.ES I K J → ℕ → (I → A) → ℕ → A :=
+fun {I K J : Type} [Fintype I] [Fintype K] [Fintype J] {A : Type} [CommRing A] [Algebra ℚ A] (E : PT4.Gf.ES I K J)
+    (N : ℕ) (z : I → A) (t : ℕ) ↦
+  if h :
+      ∃ (a : A),
+        PT4.PrintedJ.EvR E z
+          (fun (y : ↑(PT4.Nil.Lw E)) ↦ PT4.Arith.col (PT4.PrintedJ.lay E N).N1 (PT4.PrintedJ.Xv E N ↑y) t) a then
+    h.choose
+  else 0
+```
+
+Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.PrintedJ.lay`](#def-pt4-printedj-lay), [`PT4.PrintedJ.Xv`](#def-pt4-printedj-xv), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Nil.Lw`](#def-pt4-nil-lw), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.PrintedJ.EvR`](#def-pt4-printedj-evr).
+
+<a id="def-pt4-printedj-er"></a>
+**`PT4.PrintedJ.eR`** (line 218). The values of the coefficients of the caps at z.
+
+```lean
+def PT4.PrintedJ.eR : {I K J : Type} →
+  [inst : Fintype I] →
+    [inst_1 : Fintype K] →
+      [inst_2 : Fintype J] →
+        {A : Type} →
+          [inst_3 : CommRing A] →
+            [Algebra ℚ A] → (E : PT4.Gf.ES I K J) → (N : ℕ) → (I → A) → PT4.PrintedJ.Kp E N → Fin 5 → A :=
+fun {I K J : Type} [Fintype I] [Fintype K] [Fintype J] {A : Type} [CommRing A] [Algebra ℚ A] (E : PT4.Gf.ES I K J)
+    (N : ℕ) (z : I → A) (κ : PT4.PrintedJ.Kp E N) (j : Fin 5) ↦
+  if h :
+      ∃ (a : A),
+        PT4.PrintedJ.EvR E z
+          (fun (y : ↑(PT4.Nil.Lw E)) ↦
+            (PT4.Cls.EE (PT4.PrintedJ.lay E N).N1 (PT4.PrintedJ.lay E N).M1 (PT4.PrintedJ.lay E N).S.card
+                  (PT4.PrintedJ.Xv E N ↑y) (PT4.PrintedJ.Cv E N ↑y) κ).vec
+              j)
+          a then
+    h.choose
+  else 0
+```
+
+Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.PrintedJ.Kp`](#def-pt4-printedj-kp), [`PT4.PrintedJ.lay`](#def-pt4-printedj-lay), [`PT4.PrintedJ.Xv`](#def-pt4-printedj-xv), [`PT4.PrintedJ.Cv`](#def-pt4-printedj-cv), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Arith.Ell.vec`](#def-pt4-arith-ell-vec), [`PT4.Gf.Dat.M1`](#def-pt4-gf-dat-m1), [`PT4.Cls.EE`](#def-pt4-cls-ee), [`PT4.Nil.Lw`](#def-pt4-nil-lw), [`PT4.PrintedJ.EvR`](#def-pt4-printedj-evr).
 
 ### File `Library/Restrict/Core.lean`
 
@@ -26845,6 +27929,26 @@ constructor:
   PT4.SlackRing.RealPointed.mk.{u_1} {R : Type u_1} [CommRing R] {X : Set (R →+* ℝ)} (ne : X.Nonempty)
     (unit : ∀ (r : R), (∀ p ∈ X, p r ≠ 0) → IsUnit r) : PT4.SlackRing.RealPointed R X
 ```
+
+### File `Library/SlackRing/LocalGlobal.lean`
+
+<a id="def-pt4-slackring-cw"></a>
+**`PT4.SlackRing.CW`** (line 34). The polynomials over ℚ modulo W.
+
+```lean
+@[reducible] def PT4.SlackRing.CW : {σ : Type} → Set (MvPolynomial σ ℚ) → Type :=
+fun {σ : Type} (W : Set (MvPolynomial σ ℚ)) ↦ MvPolynomial σ ℚ ⧸ Ideal.span W
+```
+
+<a id="def-pt4-slackring-mkw"></a>
+**`PT4.SlackRing.mkW`** (line 37). The class of a polynomial.
+
+```lean
+def PT4.SlackRing.mkW : {σ : Type} → (W : Set (MvPolynomial σ ℚ)) → MvPolynomial σ ℚ →ₐ[ℚ] PT4.SlackRing.CW W :=
+fun {σ : Type} (W : Set (MvPolynomial σ ℚ)) ↦ Ideal.Quotient.mkₐ ℚ (Ideal.span W)
+```
+
+Uses: [`PT4.SlackRing.CW`](#def-pt4-slackring-cw).
 
 ### File `Library/SlackRing/Points.lean`
 
@@ -27761,6 +28865,16 @@ Uses: [`PT4.Gf.kq`](#def-pt4-gf-kq), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 ```lean
 def PT4.Gf.Dat.T : {Q R : Type} → PT4.Gf.Dat Q R → Q ⊕ R → ℤ :=
 fun {Q R : Type} (D : PT4.Gf.Dat Q R) (κ : Q ⊕ R) ↦ 10 + 20 * ↑(D.row κ)
+```
+
+Uses: [`PT4.Gf.Dat`](#def-pt4-gf-dat).
+
+<a id="def-pt4-gf-dat-m1"></a>
+**`PT4.Gf.Dat.M1`** (line 212). The number of rows.
+
+```lean
+def PT4.Gf.Dat.M1 : {Q R : Type} → PT4.Gf.Dat Q R → ℕ :=
+fun {Q R : Type} (D : PT4.Gf.Dat Q R) ↦ 20 * D.B + 20
 ```
 
 Uses: [`PT4.Gf.Dat`](#def-pt4-gf-dat).
@@ -33600,6 +34714,80 @@ fun (m : ℕ) ↦
 ```
 
 Uses: [`PT4.Dm.Star`](#def-pt4-dm-star), [`PT4.Fdm.FGoodStarLarge`](#def-pt4-fdm-fgoodstarlarge), [`PT4.Dm.EV`](#def-pt4-dm-ev).
+
+### File `MarkedFacets/VertexCountsPrintedLock.lean`
+
+<a id="def-markedfacets-vertexcounts-printedlock-hostscard"></a>
+**`MarkedFacets.VertexCounts.PrintedLock.HostsCard`** (line 33). **Hosts with exactly `n` vertices**, with (H1), (H2) and (H3) as printed: a family of cones over the basic set, each with exactly `n` vertices, with one table `Z` of vertices and facets and regular vertex vectors, up to positive factors.
+
+```lean
+def MarkedFacets.VertexCounts.PrintedLock.HostsCard : {m : ℕ} →
+  {s : Type} →
+    (E H : Finset (MvPolynomial s ℚ)) →
+      ℕ →
+        {I : Type} →
+          [Fintype I] → (↑(PT4.Ari.Basic E H) → PT4.Dm.EV m) → (↑(PT4.Ari.Basic E H) → I → PT4.Dm.EV m) → Prop :=
+fun {m : ℕ} {s : Type} (E H : Finset (MvPolynomial s ℚ)) (n : ℕ) {I : Type} [Fintype I]
+    (h : ↑(PT4.Ari.Basic E H) → PT4.Dm.EV m) (p : ↑(PT4.Ari.Basic E H) → I → PT4.Dm.EV m) ↦
+  ∃ (U : Type) (S : Type) (x : Fintype U) (x_1 : Fintype S) (x_2 : ↑(PT4.Ari.Basic E H) → U → PT4.Dm.EV m) (f :
+    ↑(PT4.Ari.Basic E H) → S → PT4.Dm.EV m) (Z : Option I ⊕ S → U → Prop),
+    Fintype.card U = n ∧
+      (∀ (y : ↑(PT4.Ari.Basic E H)), PT4.Dm.Pol (x_2 y) (PT4.Dm.fct (h y) (p y) (f y))) ∧
+        (∀ (y : ↑(PT4.Ari.Basic E H)) (g : Option I ⊕ S) (u : U),
+            PT4.Dm.fct (h y) (p y) (f y) g ⬝ᵥ x_2 y u = 0 ↔ Z g u) ∧
+          (∀ (y : ↑(PT4.Ari.Basic E H)) (z : Fin m → ℝ),
+              h y ⬝ᵥ z = 0 → (∀ (e : I), 0 ≤ p y e ⬝ᵥ z) → ∀ (σ : S), 0 ≤ f y σ ⬝ᵥ z) ∧
+            (∀ (u u' : U),
+                Z (Sum.inl none) u → (∀ (e : I), Z (Sum.inl (some e)) u → Z (Sum.inl (some e)) u') → u' = u) ∧
+              (∀ (u : U),
+                  ∃ (κ : ↑(PT4.Ari.Basic E H) → ℝ),
+                    (∀ (y : ↑(PT4.Ari.Basic E H)), 0 < κ y) ∧
+                      ∀ (a : Fin m), PT4.Fp.Reg E H fun (y : ↑(PT4.Ari.Basic E H)) ↦ κ y * x_2 y u a) ∧
+                ∀ (w : U → PT4.Dm.EV m) (t : S → PT4.Dm.EV m),
+                  (∀ (σ : S) (u : U), 0 ≤ t σ ⬝ᵥ w u ∧ (t σ ⬝ᵥ w u = 0 ↔ Z (Sum.inr σ) u)) →
+                    ∃ (y : ↑(PT4.Ari.Basic E H)) (Ψ : PT4.Dm.EV m ≃ₗ[ℝ] PT4.Dm.EV m) (c : U → ℝ),
+                      ∀ (u : U), 0 < c u ∧ Ψ (x_2 y u) = c u • w u
+```
+
+Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dm.Pol`](#def-pt4-dm-pol), [`PT4.Dm.fct`](#def-pt4-dm-fct).
+
+<a id="def-markedfacets-vertexcounts-printedlock-hostslarge"></a>
+**`MarkedFacets.VertexCounts.PrintedLock.HostsLarge`** (line 44). The family has such hosts for every number `n` from some number on.
+
+```lean
+def MarkedFacets.VertexCounts.PrintedLock.HostsLarge : {m : ℕ} →
+  {s : Type} →
+    (E H : Finset (MvPolynomial s ℚ)) →
+      {I : Type} →
+        [Fintype I] → (↑(PT4.Ari.Basic E H) → PT4.Dm.EV m) → (↑(PT4.Ari.Basic E H) → I → PT4.Dm.EV m) → Prop :=
+fun {m : ℕ} {s : Type} (E H : Finset (MvPolynomial s ℚ)) {I : Type} [Fintype I] (h : ↑(PT4.Ari.Basic E H) → PT4.Dm.EV m)
+    (p : ↑(PT4.Ari.Basic E H) → I → PT4.Dm.EV m) ↦
+  ∃ (n1 : ℕ), ∀ (n : ℕ), n1 ≤ n → MarkedFacets.VertexCounts.PrintedLock.HostsCard E H n h p
+```
+
+Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`MarkedFacets.VertexCounts.PrintedLock.HostsCard`](#def-markedfacets-vertexcounts-printedlock-hostscard), [`PT4.Dm.EV`](#def-pt4-dm-ev).
+
+<a id="def-markedfacets-vertexcounts-printedlock-everylargestar"></a>
+**`MarkedFacets.VertexCounts.PrintedLock.EveryLargeStar`** (line 48). **A star that has hosts with every large number of vertices**: there is one `ε > 0` such that each regular family of stars over a non-empty basic set, with coefficients nearer than `ε`, has hosts with exactly `n` vertices for every `n` from some number on; this number may depend on the family.
+
+```lean
+def MarkedFacets.VertexCounts.PrintedLock.EveryLargeStar : {m : ℕ} →
+  {I : Type} → [Fintype I] → PT4.Dm.EV m → (I → PT4.Dm.EV m) → Prop :=
+fun {m : ℕ} {I : Type} [Fintype I] (h0 : PT4.Dm.EV m) (p0 : I → PT4.Dm.EV m) ↦
+  PT4.Dm.Star h0 p0 ∧
+    ∃ (ε : ℝ),
+      0 < ε ∧
+        ∀ (s : Type) [Fintype s] (E H : Finset (MvPolynomial s ℚ)),
+          (PT4.Ari.Basic E H).Nonempty →
+            ∀ (h : ↑(PT4.Ari.Basic E H) → PT4.Dm.EV m) (p : ↑(PT4.Ari.Basic E H) → I → PT4.Dm.EV m),
+              (∀ (a : Fin m), PT4.Fp.Reg E H fun (y : ↑(PT4.Ari.Basic E H)) ↦ h y a) →
+                (∀ (e : I) (a : Fin m), PT4.Fp.Reg E H fun (y : ↑(PT4.Ari.Basic E H)) ↦ p y e a) →
+                  (∀ (y : ↑(PT4.Ari.Basic E H)) (a : Fin m), |h y a - h0 a| < ε) →
+                    (∀ (y : ↑(PT4.Ari.Basic E H)) (e : I) (a : Fin m), |p y e a - p0 e a| < ε) →
+                      MarkedFacets.VertexCounts.PrintedLock.HostsLarge E H h p
+```
+
+Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dm.Star`](#def-pt4-dm-star), [`MarkedFacets.VertexCounts.PrintedLock.HostsLarge`](#def-markedfacets-vertexcounts-printedlock-hostslarge), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 ### File `MarkedFacets/WindowConditions.lean`
 

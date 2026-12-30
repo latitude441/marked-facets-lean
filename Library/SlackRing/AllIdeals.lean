@@ -11,7 +11,7 @@ import Library.SlackRing.IdealSystem
 
 === SOURCE
 Theorem J of the paper, for d = 4: for each ideal I of ℚ[y_1, .., y_n] whose set S of real zeros is not empty "there are a d-polytope P with more than N vertices and an isomorphism of ℚ-algebras A_P ≅ B_I that induces a homeomorphism M(P) → S, regular in both directions". It answers Question 13.4 of version 1 of the paper.
-The printed proof is Section A.10. The proof here takes another route: the polytope is that of a step system of the paper on projectively unique polytopes, not the base host of Appendix A, and the equations are followed in local rings at the real points (`Library/SlackRing/LocalGlobal.lean`).
+The printed proof is Section A.10; its formal version is `theorem_J_four` in `Library/PrintedRing/TheoremJ.lean`, and `theorem_J` for every d ≥ 4 uses it. The proof here is a second one, by another route: the polytope is that of a step system of the paper on projectively unique polytopes, with other sizes than the base host of Appendix A, and the equations are followed in local rings at the real points (`Library/SlackRing/LocalGlobal.lean`).
 
 === HAND PROOF
 Let I be the ideal of g_1, .., g_r in ℚ[y_1, .., y_n], with a real zero.
@@ -25,7 +25,7 @@ Let I be the ideal of g_1, .., g_r in ℚ[y_1, .., y_n], with a real zero.
 FIDELITY. `question_all`: for each n, each ideal I of ℚ[y_1, .., y_n] with a real zero, and each N there is a 4-polytope P with more than N vertices such that A_P ≅ B_I over ℚ for each spanning forest T. A_P = `AP v T`: ℚ[m(a,g)] modulo the zeros at the incidences, the ones on T and all minors of size 6,
 with all elements inverted that have no zero on the positive real points M(P). B_I = `BI I`: ℚ[y]/I with all elements inverted that have no zero on the real zeros of I. If I has no real zero then B_I = 0, and A_P is never 0; so the hypothesis is needed. The isomorphism φ comes with a homeomorphism Θ : M(P) → S, S the real zeros of I, with φ(r)(Θ(c)) = r(c) for all r in A_P and c in M(P). M(P) is `NF v T` with the topology of ℝ^(V × facets).
 So Θ is regular in both directions: the coordinates of Θ(c) are the values at c of the elements φ⁻¹(y_j), quotients of polynomials over ℚ with denominators without a zero on M(P), and conversely. The vertices of P are real; the statement does not say that they are rational. `forest_ex`: spanning forests exist.
-This file has d = 4 only. Theorem J for every d ≥ 4 is `theorem_J` in `Library/SlackRing/EveryDimension.lean`; it goes from d = 4 to each larger d by pyramids, as the paper does at the end of Section A.10.
+This file has d = 4 only. Theorem J for every d ≥ 4 is `theorem_J` in `Library/SlackRing/EveryDimension.lean`; it starts from `printed_ring` in `Library/PrintedRing/TheoremJ.lean` and goes from d = 4 to each larger d by pyramids, as the paper does at the end of Section A.10.
 -/
 
 open Module MvPolynomial PT4.Red PT4.Arith PT4.Cls PT4.Gf PT4.Topo PT4.Nil PT4.LocSch PT4.LocSb PT4.LocShp PT4.GConv

@@ -6,6 +6,7 @@ import Library.MarkedFacetSteps.LockSteps
 import MarkedFacets.LargeLayout
 import MarkedFacets.VertexCounts
 import MarkedFacets.VertexCountsNearStars
+import MarkedFacets.VertexCountsPrintedLock
 
 /-!
 # Hand proof and fidelity statement

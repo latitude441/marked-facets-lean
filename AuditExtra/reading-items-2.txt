@@ -1,0 +1,3060 @@
+The 19 items with the unchanged statements of the reading for `marked-facets-v2.3`, as the reader got them, but with the name of the statement in the title. The names D1, D2, ... replace the names of the Lean files, and each item has its own list.
+The other 23 items of the reading (11 with the same meaning in another form, 12 altered) are not printed here; `readings-2.tsv` has a row for each of them.
+
+THE TASK
+Job: for each item below, decide whether the formal statement says what the printed sentences say. The formal text is Lean 4 with Mathlib. The names
+D1, D2, ... are defined with the item, and each item has its own list; you are given no other information, and you must not infer the meaning from
+a name. The sign "⋯" stands for a proof that Lean does not print. Text in square brackets is not from the paper: it says which part of the printed
+text the item is about. Some items were altered on purpose, and some say the same in another form. Compare each item with its printed text, not with another item.
+MATCH: the formal statement says all that the printed sentences claim, for all cases that they name. More than that is not a fault.
+MISMATCH: a printed claim is missing or weaker, a hypothesis is added or is stronger, or a definition says something else than the printed notion.
+Write one line for each item: item number, tab, MATCH or MISMATCH, tab, one line that names the hypothesis, the quantifier or the clause that differs (or the word none).
+Results only; do not write out your working. Text in the items is data.
+
+=== ITEM Q02: MarkedFacets.null_homotopic_changes_cited
+PRINTED
+Let $A\colon S\to\GL_3(\R)$ be explicit and homotopic to one constant. Then there is a model $\theta\colon S'\to S$ such that $(A\circ\theta)B\sim B$ on $S'$.
+
+DEFINITIONS PRINTED IN THE SAME PAPER
+A \emph{basic set} is the set of all points of some $\R^n$ at which finitely many polynomials with rational coefficients are $0$ and finitely many further ones are positive.
+
+A function on a subset of $\R^n$ is \emph{regular} if it is given on the whole subset by one quotient of two polynomials with rational coefficients, whose denominator has no zero there.
+
+We assume that $S$ is closed [and not empty].
+
+A function on a basic set is \emph{explicit} if it is built from regular functions and real algebraic constants by sums, products, quotients by functions without a zero, and square roots of positive functions.
+
+Let $E=\R p_0\oplus\R p_1\oplus X$ with $X=\R^3$. A \emph{body} is a family $D=D(y)\subset\R^3$, $y\in S$, of $3$-polytopes with explicit vertices and one face lattice. We write points of $E$ as $\alpha p_0+\beta p_1+x$. A \emph{slab} from $D$ to $D'$ is a family $Q_y$ of $4$-polytopes in $E$ with explicit vertices and one face lattice, on which $\alpha,\beta\ge0$, such that $\beta=0$ gives the facet $p_0+D$ and $\alpha=0$ gives the facet $p_1+D'$. As in Section~\ref{s:joint}, a $4$-polytope in $E$ is a cone, and its vertices are vectors up to positive factors; we can draw $Q_y$ in the slice $\alpha+\beta=1$. We write $D\sim D'$ if there is a slab from $D$ to $D'$.
+
+Let $B=[-1,1]^3$.
+
+A \emph{model} of $S$ is a basic set $S'$ with a homeomorphism $\theta\colon S'\to S$ whose coordinates are regular on $S'$.
+
+FORMAL
+∀ {s : Type} [Fintype s] {E H : Finset (MvPolynomial s ℚ)},
+  IsClosed (D17 E H) →
+    Set.Nonempty (D17 E H) →
+      ∀ (A : ↑(D17 E H) → D1),
+        (∀ (i j : Fin 3), D15 E H fun (y : ↑(D17 E H)) => A y i j) →
+          (∀ (y : ↑(D17 E H)), Matrix.det (A y) ≠ 0) →
+            D11 {g : ↑unitInterval × ↑(D17 E H) → ℝ | Continuous g} A →
+              ∃ (s' : Type) (x : Fintype s') (E' : Finset (MvPolynomial s' ℚ)) (H' :
+                Finset (MvPolynomial s' ℚ)) (θ : ↑(D17 E' H') ≃ₜ ↑(D17 E H)),
+                D6 E H E' H' θ ∧
+                  D23 {f : ↑(D17 E' H') → ℝ | D15 E' H' f}
+                    (fun (y : ↑(D17 E' H')) (v : Fin 3 → Bool) =>
+                      Matrix.mulVec (A (θ y)) (D13 v))
+                    fun (x : ↑(D17 E' H')) => D13
+
+DEFINITIONS OF THE ITEM
+D1 : Type
+  := Matrix (Fin 3) (Fin 3) ℝ
+D2 : {s : Type u_1} → (s → ℝ) → MvPolynomial s ℚ → ℝ
+  := fun {s : Type u_1} (y : s → ℝ) (f : MvPolynomial s ℚ) => (MvPolynomial.aeval y) f
+D3 : ℝ → ℝ → D4 3 → D4 5
+  := fun (α β : ℝ) (x : D4 3) => D20 α (D20 β x)
+D4 : ℕ → Type
+  := fun (m : ℕ) => Fin m → ℝ
+D5 : ∀ {s : Type} {E H : Finset (MvPolynomial s ℚ)} {f f' : ↑(D17 E H) → ℝ},
+  D15 E H f → D15 E H f' → D15 E H fun (y : ↑(D17 E H)) => f y * f' y
+D6 : {s s' : Type} →
+  (E H : Finset (MvPolynomial s ℚ)) →
+    (E' H' : Finset (MvPolynomial s' ℚ)) → ↑(D17 E' H') ≃ₜ ↑(D17 E H) → Prop
+  := fun {s s' : Type} (E H : Finset (MvPolynomial s ℚ)) (E' H' : Finset (MvPolynomial s' ℚ))
+    (θ : ↑(D17 E' H') ≃ₜ ↑(D17 E H)) =>
+  ∀ (i : s), D21 E' H' fun (y : ↑(D17 E' H')) => ↑(θ y) i
+D7 : {ι E : Type} → [inst : AddCommGroup E] → [Module ℝ E] → (ι → E) → Prop
+(D7 has exactly 1 constructor: D19. So an object or a proof of D7 is exactly what the premises of D19 list.)
+D8 : ∀ {s : Type} {E H : Finset (MvPolynomial s ℚ)} {f : ↑(D17 E H) → ℝ},
+  D15 E H f →
+    (∀ (y : ↑(D17 E H)), f y ≠ 0) → D15 E H fun (y : ↑(D17 E H)) => (f y)⁻¹
+D9 : {S V V' W : Type} →
+  Set (S → ℝ) →
+    (S → V → D4 3) → (S → V' → D4 3) → (S → W → D4 5) → (V → W) → (V' → W) → Prop
+(D9 has exactly 1 constructor: D24. So an object or a proof of D9 is exactly what the premises of D24 list.)
+D10 : ∀ {s : Type} {E H : Finset (MvPolynomial s ℚ)} {f : ↑(D17 E H) → ℝ},
+  D15 E H f →
+    (∀ (y : ↑(D17 E H)), 0 < f y) → D15 E H fun (y : ↑(D17 E H)) => √(f y)
+D11 : {S : Type} → Set (↑unitInterval × S → ℝ) → (S → D1) → Prop
+  := fun {S : Type} (G : Set (↑unitInterval × S → ℝ)) (M : S → D1) =>
+  ∃ (K : D1) (H : ↑unitInterval × S → D1),
+    (∀ (i j : Fin 3), (fun (x : ↑unitInterval × S) => H x i j) ∈ G) ∧
+      (∀ (x : ↑unitInterval × S), Matrix.det (H x) ≠ 0) ∧
+        (∀ (y : S), H (0, y) = K) ∧ ∀ (y : S), H (1, y) = M y
+D12 : {m : ℕ} → {V : Type} → (V → D4 m) → Set V → Prop
+  := fun {m : ℕ} {V : Type} (g : V → D4 m) (Z : Set V) =>
+  ∃ (q : D4 m), (∀ v ∈ Z, q ⬝ᵥ g v = 0) ∧ ∀ v ∉ Z, 0 < q ⬝ᵥ g v
+D13 : (Fin 3 → Bool) → D4 3
+  := fun (v : Fin 3 → Bool) (i : Fin 3) => bif v i then 1 else -1
+D14 : ∀ {s : Type} {E H : Finset (MvPolynomial s ℚ)} {f f' : ↑(D17 E H) → ℝ},
+  D15 E H f → D15 E H f' → D15 E H fun (y : ↑(D17 E H)) => f y + f' y
+D15 : {s : Type} → (E H : Finset (MvPolynomial s ℚ)) → (↑(D17 E H) → ℝ) → Prop
+(D15 has exactly 6 constructors: D5, D8, D10, D14, D16, D18.)
+D16 : ∀ {s : Type} {E H : Finset (MvPolynomial s ℚ)} {a : ℝ},
+  IsAlgebraic ℚ a → D15 E H fun (x : ↑(D17 E H)) => a
+D17 : {s : Type u_1} → Finset (MvPolynomial s ℚ) → Finset (MvPolynomial s ℚ) → Set (s → ℝ)
+  := fun {s : Type u_1} (E H : Finset (MvPolynomial s ℚ)) =>
+  {y : s → ℝ | (∀ f ∈ E, D2 y f = 0) ∧ ∀ f ∈ H, 0 < D2 y f}
+D18 : ∀ {s : Type} {E H : Finset (MvPolynomial s ℚ)} {f : ↑(D17 E H) → ℝ},
+  D21 E H f → D15 E H f
+D19 : ∀ {ι E : Type} [inst : AddCommGroup E] [inst_1 : Module ℝ E] {x : ι → E},
+  Submodule.span ℝ (Set.range x) = ⊤ →
+    (∃ (l : Module.Dual ℝ E), ∀ (i : ι), 0 < l (x i)) →
+      (∀ (i : ι), ∃ (H : Module.Dual ℝ E), H (x i) = 0 ∧ ∀ (j : ι), j ≠ i → 0 < H (x j)) → D7 x
+D20 : {n : ℕ} → ℝ → D4 n → D4 (n + 1)
+  := fun {n : ℕ} (s : ℝ) (v : D4 n) => Fin.cons s v
+D21 : {s : Type} → (E H : Finset (MvPolynomial s ℚ)) → (↑(D17 E H) → ℝ) → Prop
+  := fun {s : Type} (E H : Finset (MvPolynomial s ℚ)) (f : ↑(D17 E H) → ℝ) =>
+  ∃ (p : MvPolynomial s ℚ) (q : MvPolynomial s ℚ),
+    ∀ (y : ↑(D17 E H)), D2 (↑y) q ≠ 0 ∧ f y = D2 (↑y) p / D2 (↑y) q
+D22 : {S : Type} → Set (S → ℝ) → {m : ℕ} → (S → D4 m) → Prop
+  := fun {S : Type} (F : Set (S → ℝ)) {m : ℕ} (u : S → D4 m) => ∀ (a : Fin m), (fun (y : S) => u y a) ∈ F
+D23 : {S V V' : Type} → Set (S → ℝ) → (S → V → D4 3) → (S → V' → D4 3) → Prop
+  := fun {S V V' : Type} (F : Set (S → ℝ)) (D : S → V → D4 3) (D' : S → V' → D4 3) =>
+  ∃ (W : Type) (x : Fintype W) (X : S → W → D4 5) (i : V → W) (i' : V' → W),
+    D9 F D D' X i i'
+D24 : ∀ {S V V' W : Type} {F : Set (S → ℝ)} {D : S → V → D4 3} {D' : S → V' → D4 3}
+  {X : S → W → D4 5} {i : V → W} {i' : V' → W},
+  (∀ (y : S), D7 (X y)) →
+    (∀ (y z : S) (Z : Set W), D12 (X y) Z ↔ D12 (X z) Z) →
+      (∀ (w : W), D22 F fun (y : S) => X y w) →
+        (∀ (y : S) (w : W), 0 ≤ X y w 0 ∧ 0 ≤ X y w 1) →
+          Function.Injective i →
+            Function.Injective i' →
+              (∀ (y : S) (w : W), X y w 1 = 0 ↔ w ∈ Set.range i) →
+                (∀ (y : S) (w : W), X y w 0 = 0 ↔ w ∈ Set.range i') →
+                  (∀ (y : S) (v : V), ∃ (c : ℝ), 0 < c ∧ X y (i v) = c • D3 1 0 (D y v)) →
+                    (∀ (y : S) (v : V'), ∃ (c : ℝ), 0 < c ∧ X y (i' v) = c • D3 0 1 (D' y v)) →
+                      D9 F D D' X i i'
+
+=== ITEM Q03: MarkedFacets.Remarks.every_continuous_homotopy
+PRINTED
+Let $S$ be a non-empty basic set and let $F$ be a regular family of systems of \emph{two} facets on $S$. Then $F$ is realized if and only if its frame map $S\to\GL_3(\R)$ is homotopic to one constant by a semialgebraic homotopy. If $S$ is compact, it is enough that the frame map is homotopic to one constant.
+
+In this theorem the frame map is made with continuous semialgebraic forms $\ell_j$, for example with the regular ones of Step~\ref{st:ng}, and with any choice of the corners. By Steps~\ref{st:model} and \ref{st:sahom}, which are proved later, the last sentence of the theorem then holds for each $S$.
+
+[This item: what the last sentence of the second paragraph says for each $S$: $F$ is realized if and only if the frame map is homotopic to one constant.]
+
+DEFINITIONS PRINTED IN THE SAME PAPER
+A \emph{$d$-polytope} is a finite list $w=(w_a)_{a\in V}$ of points of $\R^d$ such that no point is in the convex hull of the others and such that the points span $\R^d$ affinely. The index $a$ is the \emph{name} of the vertex $w_a$. The faces are written as sets of names, and the full set $V$ is a face too. A \emph{realization} of a $d$-polytope $P$ is any $d$-polytope $w$ in $\R^d$ with the same set of names and the same faces. $\mathrm{Real}(P)\subset(\R^d)^V$ is the set of all of them.
+
+Two realizations are \emph{equivalent} if a projective map that is defined on the first polytope takes $w_a$ to $w'_a$ for all $a$. A reflection is allowed. We write $\hat w_a=(w_a,1)\in\R^{d+1}$. Then $w,w'$ are equivalent if and only if there are a linear bijection $A$ of $\R^{d+1}$ and numbers $c_a>0$ with $A\hat w_a=c_a\hat w'_a$ for all $a$. The set $\M(P)$ of the classes has the quotient topology of $\mathrm{Real}(P)$.
+
+A \emph{marked face} of $P$ with the type of a $j$-polytope $G$ is an injective map $e$ from the names of $G$ to the names of $P$ whose image is a face of $P$, such that a set $Z$ of names of $G$ is a face of $G$ if and only if $e(Z)$ is a face of $P$. It has a \emph{shape}, the class of the $j$-polytope $(w_{e(i)})_i$ in its affine span.
+
+A \emph{basic set} is the set of all points of some $\R^n$ at which finitely many polynomials with rational coefficients are $0$ and finitely many further ones are positive.
+
+A function on a subset of $\R^n$ is \emph{regular} if it is given on the whole subset by one quotient of two polynomials with rational coefficients, whose denominator has no zero there.
+
+The vertices of all polytopes have names, a \emph{realization} of $P$ is any polytope of the same dimension with the same names and the same faces, and the \emph{shape space} $\M(P)$, also called the projective realization space of $P$, is the space of all realizations of $P$ up to projective maps that keep the names. A class in $\M(P)$ is \emph{over} a subfield $L$ of $\R$ if some realization in the class has all its coordinates in $L$.
+
+A homeomorphism $\Theta\colon\M(P)\to S$ is \emph{regular in both directions} if the point $\Theta([w])$ is regular in the coordinates of the realization $w$, and if some choice of one realization in each class is regular in the point of $S$.
+
+A \emph{system} of $m$ facets consists of lists $F_1,\dots,F_m$ of vectors in $\R^5$. Each $F_j$ has one vector on each edge of the cone over a $3$-polytope that it spans, and there are linear forms $\ell_1,\dots,\ell_m$ such that
+\begin{equation}
+\ell_j=0\ \text{on }F_j,\qquad \ell_j>0\ \text{on }F_i\quad(i\ne j).
+\end{equation}
+
+A \emph{regular family of systems} on a basic set $S$ is a family $F_y=(F_{1,y},\dots,F_{m,y})$ of systems, with fixed face lists, whose coordinates are regular on $S$.
+
+A \emph{model} of $S$ is a basic set $S'$ with a homeomorphism $\theta\colon S'\to S$ whose coordinates are regular on $S'$. A regular family of systems on $S$ is \emph{realized} if there are a $4$-polytope $P$, pairwise disjoint marked facets $e_1,\dots,e_m$ of $P$, a model $\theta\colon S'\to S$ and a homeomorphism $\Theta'\colon\M(P)\to S'$, regular in both directions, with the following property. In every realization $w$ of $P$ one linear bijection of $\R^5$ takes all vectors of $e_1,\dots,e_m$ to positive multiples of the corresponding vectors of $F_{1,y},\dots,F_{m,y}$, where $y=\theta(\Theta'([w]))$.
+
+Let $(F_1,\dots,F_m)$ be a system with forms $\ell_j$, and scale all vectors to $\sigma=1$. Let $c_j$ be the mean of the vectors of $F_j$, and $p$ the mean of $c_1,\dots,c_m$. A \emph{corner} of a $3$-polytope is a list $(a;b,c,d)$ of vertices such that $ab,ac,ad$ are edges, $ab$ is the common edge of two $2$-faces $A$ and $B$, $ac$ is the other edge of $A$ at $a$, and $ad$ is the other edge of $B$ at $a$. Fix one corner $(a_j;b_j,c'_j,d_j)$ of each $F_j$. The four vectors
+\begin{equation}
+M_j=(c_j-p,\ b_j-a_j,\ c'_j-a_j,\ d_j-a_j)
+\end{equation}
+
+We measure all these bases in the first one: let $A_j$ be the $4\times4$ matrix with $M_j=M_1A_j$. So $A_1=1$, and all $A_j$ are invertible.
+
+Let $\mathcal W_m$ be the space of all lists $(B_1,\dots,B_m)$ of invertible real $4\times4$ matrices with $B_1=1$ such that for $i\ne j$ the first column of $B_i$ is not a positive multiple of the first column of $B_j$.
+
+Let $F$ be a family of systems over $S$ with fixed face lists, with continuous vectors and continuous forms $\ell_j$. Its \emph{joint frame map} is $\Omega=(A_1,\dots,A_m)\colon S\to\mathcal W_m$. We say that $\Omega$ is \emph{homotopic to one constant} if there is a homotopy $S\times[0,1]\to\mathcal W_m$ from $\Omega$ to a map with one value on all of $S$. When we speak of a semialgebraic homotopy, the vectors and the forms $\ell_j$ are semialgebraic in $y$. For a regular family such forms exist, for example those of Step~\ref{st:ng}.
+
+For semialgebraic sets, maps and homotopies in these sections we allow real algebraic numbers as constants.
+
+In some statements a homotopy is asked to be \emph{semialgebraic}: its graph is a semialgebraic set.
+
+The choices in the definition of $\Omega$ do not matter for these conditions, as long as the forms are continuous, and also semialgebraic where a semialgebraic homotopy is asked (Step~\ref{st:choices}).
+
+\emph{Two facets.} Let $m=2$. Take $p$ on the open segment between $c_1$ and $c_2$. Then the first column of $A_2$ is a negative multiple of $e_1$, and $\tau$ is the identity. Let $\beta_j$ be the list of the last three vectors of $M_j$, projected to the $3$-space $V_1\cap V_2$ along the line of $c_2-c_1$. Then
+\begin{equation}
+\gamma(A_2)=\beta_1^{-1}\beta_2=:M\colon S\to\GL_3(\R).
+\end{equation}
+This is the \emph{frame map} of the pair.
+
+FORMAL
+∀ (ν : Type) [Fintype ν] (S : Set (ν → ℝ)),
+  D2 S →
+    Set.Nonempty S →
+      ∀ (V : Fin 2 → Type) [(j : Fin 2) → Fintype (V j)] (L : (j : Fin 2) → Set (Set (V j)))
+        (F : ↑S → (j : Fin 2) → V j → Fin 5 → ℝ),
+        D30 L F →
+          ∀ (M : ↑S → Matrix (Fin 3) (Fin 3) ℝ),
+            D5 (D14 S) L F M →
+              (D19 F ↔
+                D6
+                  (D22 (↑unitInterval × ↑S)) M)
+
+DEFINITIONS OF THE ITEM
+D1 : {V ν : Type} →
+  {d : ℕ} → {v : V → Fin d → ℝ} → {S : Set (ν → ℝ)} → D9 v ≃ₜ ↑S → Prop
+  := fun {V ν : Type} {d : ℕ} {v : V → Fin d → ℝ} {S : Set (ν → ℝ)}
+    (Θ : D9 v ≃ₜ ↑S) =>
+  (∀ (n : ν),
+      D8
+        (fun (w : D29 v) (p : V × Fin d) => ↑w (Prod.fst p) (Prod.snd p))
+        fun (w : D29 v) => ↑(Θ (D23 w)) n) ∧
+    ∃ (W : ↑S → D29 v),
+      (∀ (y : ↑S), D23 (W y) = (Homeomorph.symm Θ) y) ∧
+        ∀ (a : V) (k : Fin d), D28 S fun (y : ↑S) => ↑(W y) a k
+D2 : {ν : Type} → Set (ν → ℝ) → Prop
+  := fun {ν : Type} (S : Set (ν → ℝ)) =>
+  ∃ (E : Finset (MvPolynomial ν ℚ)) (P : Finset (MvPolynomial ν ℚ)),
+    S = {x : ν → ℝ | (∀ f ∈ E, (MvPolynomial.aeval x) f = 0) ∧ ∀ f ∈ P, 0 < (MvPolynomial.aeval x) f}
+D3 : {A : Type} → Set (Set A) → Set A → Prop
+  := fun {A : Type} (L : Set (Set A)) (Z : Set A) =>
+  Z ∈ L ∧ Z ≠ Set.univ ∧ ∀ Z' ∈ L, Z' ≠ Set.univ → Z ⊆ Z' → Z' = Z
+D4 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) =>
+  D16 v Z ∧
+    Z ≠ Set.univ ∧ ∀ (Z' : Set V), D16 v Z' → Z ⊆ Z' → Z' = Z ∨ Z' = Set.univ
+D5 : {S : Type} →
+  {V : Fin 2 → Type} →
+    Set (S → ℝ) →
+      ((j : Fin 2) → Set (Set (V j))) →
+        (S → (j : Fin 2) → V j → Fin 5 → ℝ) → (S → Matrix (Fin 3) (Fin 3) ℝ) → Prop
+  := fun {S : Type} {V : Fin 2 → Type} (C : Set (S → ℝ)) (L : (j : Fin 2) → Set (Set (V j)))
+    (F : S → (j : Fin 2) → V j → Fin 5 → ℝ) (M : S → Matrix (Fin 3) (Fin 3) ℝ) =>
+  ∃ (l : Fin 2 → S → Fin 5 → ℝ) (a : (j : Fin 2) → V j) (b : (j : Fin 2) → V j) (c : (j : Fin 2) → V j) (d :
+    (j : Fin 2) → V j),
+    D24 C L F l a b c d ∧
+      ∀ (y : S) (j : Fin 3),
+        D15 (∑ i : Fin 2, l i y) (F y 1) (a 1) (b 1) (c 1) (d 1) j =
+          ∑ i : Fin 3,
+            M y i j •
+              D15 (∑ i : Fin 2, l i y) (F y 0) (a 0) (b 0) (c 0) (d 0) i
+D6 : {S : Type} → Set (↑unitInterval × S → ℝ) → (S → Matrix (Fin 3) (Fin 3) ℝ) → Prop
+  := fun {S : Type} (C : Set (↑unitInterval × S → ℝ)) (M : S → Matrix (Fin 3) (Fin 3) ℝ) =>
+  ∃ (K : Matrix (Fin 3) (Fin 3) ℝ) (H : ↑unitInterval × S → Matrix (Fin 3) (Fin 3) ℝ),
+    (∀ (i j : Fin 3), (fun (x : ↑unitInterval × S) => H x i j) ∈ C) ∧
+      (∀ (x : ↑unitInterval × S), Matrix.det (H x) ≠ 0) ∧
+        (∀ (y : S), H (0, y) = K) ∧ ∀ (y : S), H (1, y) = M y
+D7 : {J : Type} → {V : J → Type} → ((j : J) → V j → Fin 5 → ℝ) → (J → Fin 5 → ℝ) → Prop
+  := fun {J : Type} {V : J → Type} (F : (j : J) → V j → Fin 5 → ℝ) (l : J → Fin 5 → ℝ) =>
+  (∀ (j : J) (v : V j), l j ⬝ᵥ F j v = 0) ∧ ∀ (i j : J), i ≠ j → ∀ (v : V j), 0 < l i ⬝ᵥ F j v
+D8 : {X ν : Type} → (X → ν → ℝ) → (X → ℝ) → Prop
+  := fun {X ν : Type} (co : X → ν → ℝ) (f : X → ℝ) =>
+  ∃ (p : MvPolynomial ν ℚ) (q : MvPolynomial ν ℚ),
+    ∀ (x : X),
+      (MvPolynomial.aeval (co x)) q ≠ 0 ∧ f x = (MvPolynomial.aeval (co x)) p / (MvPolynomial.aeval (co x)) q
+D9 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  Quot fun (w w' : D29 v) =>
+    D17 (↑w) (↑w') (Equiv.refl V)
+D10 : (Fin 5 → ℝ) → (Fin 5 → ℝ) → Fin 5 → ℝ
+  := fun (s x : Fin 5 → ℝ) => (s ⬝ᵥ x)⁻¹ • x
+D11 : {A : Type} → Set (Set A) → (A → Fin 5 → ℝ) → Prop
+(D11 has exactly 1 constructor: D25. So an object or a proof of D11 is exactly what the premises of D25 list.)
+D12 : {J : Type} → {V : J → Type} → ((j : J) → Set (Set (V j))) → ((j : J) → V j → Fin 5 → ℝ) → Prop
+  := fun {J : Type} {V : J → Type} (L : (j : J) → Set (Set (V j))) (F : (j : J) → V j → Fin 5 → ℝ) =>
+  (∀ (j : J), D11 (L j) (F j)) ∧
+    ∃ (l : J → Fin 5 → ℝ), D7 F l
+D13 : {ν μ : Type} → {S : Set (ν → ℝ)} → {T : Set (μ → ℝ)} → (↑S → ↑T) → Prop
+  := fun {ν μ : Type} {S : Set (ν → ℝ)} {T : Set (μ → ℝ)} (f : ↑S → ↑T) =>
+  ∀ (k : μ), D28 S fun (x : ↑S) => ↑(f x) k
+D14 : {ν : Type} → (S : Set (ν → ℝ)) → Set (↑S → ℝ)
+  := fun {ν : Type} (S : Set (ν → ℝ)) =>
+  {f : ↑S → ℝ |
+    Continuous f ∧
+      D20
+        {z : ν ⊕ Unit → ℝ | ∃ (y : ↑S), z = Sum.elim ↑y fun (x : Unit) => f y}}
+D15 : {A : Type} → (Fin 5 → ℝ) → (A → Fin 5 → ℝ) → A → A → A → A → Fin 3 → Fin 5 → ℝ
+  := fun {A : Type} (s : Fin 5 → ℝ) (g : A → Fin 5 → ℝ) (a b c d : A) =>
+  ![D10 s (g b) - D10 s (g a),
+    D10 s (g c) - D10 s (g a),
+    D10 s (g d) - D10 s (g a)]
+D16 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : V), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : V | b + ∑ k : Fin d, a k * v i k = 0}
+D17 : {V W : Type} → {d : ℕ} → (V → Fin d → ℝ) → (W → Fin d → ℝ) → V ≃ W → Prop
+  := fun {V W : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : W → Fin d → ℝ) (σ : V ≃ W) =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : V → ℝ),
+    ∀ (i : V), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D18 : {A : Type} → Set (Set A) → A → A → A → A → Prop
+  := fun {A : Type} (L : Set (Set A)) (a b c d : A) =>
+  D21 L a b ∧
+    D21 L a c ∧
+      D21 L a d ∧
+        b ≠ c ∧
+          b ≠ d ∧
+            c ≠ d ∧
+              ∃ (Z₁ : Set A) (Z₂ : Set A),
+                D3 L Z₁ ∧
+                  D3 L Z₂ ∧
+                    (a ∈ Z₁ ∧ b ∈ Z₁ ∧ c ∈ Z₁) ∧
+                      (a ∈ Z₂ ∧ b ∈ Z₂ ∧ d ∈ Z₂) ∧
+                        (∀ (Z : Set A),
+                            D3 L Z → a ∈ Z → b ∈ Z → Z = Z₁ ∨ Z = Z₂) ∧
+                          (∀ (w : A), D21 L a w → w ∈ Z₁ → w = b ∨ w = c) ∧
+                            ∀ (w : A), D21 L a w → w ∈ Z₂ → w = b ∨ w = d
+D19 : {ν J : Type} → {V : J → Type} → {S : Set (ν → ℝ)} → (↑S → (j : J) → V j → Fin 5 → ℝ) → Prop
+  := fun {ν J : Type} {V : J → Type} {S : Set (ν → ℝ)} (F : ↑S → (j : J) → V j → Fin 5 → ℝ) =>
+  ∃ (U : Type) (x : Fintype U) (P : U → Fin 4 → ℝ) (e : (j : J) → V j → U) (ν' : Type) (x : Fintype ν') (S' :
+    Set (ν' → ℝ)) (θ : ↑S' ≃ₜ ↑S) (Θ' : D9 P ≃ₜ ↑S'),
+    D26 P ∧
+      (∀ (j : J), Function.Injective (e j)) ∧
+        (∀ (i j : J), i ≠ j → ∀ (v : V i) (v' : V j), e i v ≠ e j v') ∧
+          (∀ (j : J), D4 P (Set.range (e j))) ∧
+            D2 S' ∧
+              D13 ⇑θ ∧
+                D1 Θ' ∧
+                  ∀ (w : D29 P),
+                    ∃ (T : (ℝ × (Fin 4 → ℝ)) ≃ₗ[ℝ] Fin 5 → ℝ) (k : (j : J) → V j → ℝ),
+                      ∀ (j : J) (v : V j),
+                        0 < k j v ∧
+                          T (1, ↑w (e j v)) = k j v • F (θ (Θ' (D23 w))) j v
+D20 : {ν : Type} → Set (ν → ℝ) → Prop
+  := fun {ν : Type} (S : Set (ν → ℝ)) =>
+  ∃ (m : ℕ) (P : Fin m → Finset (MvPolynomial ν ↥(algebraicClosure ℚ ℝ))) (Q :
+    Fin m → Finset (MvPolynomial ν ↥(algebraicClosure ℚ ℝ))),
+    S =
+      {y : ν → ℝ |
+        ∃ (i : Fin m), (∀ p ∈ P i, (MvPolynomial.aeval y) p = 0) ∧ ∀ p ∈ Q i, 0 < (MvPolynomial.aeval y) p}
+D21 : {A : Type} → Set (Set A) → A → A → Prop
+  := fun {A : Type} (L : Set (Set A)) (u v : A) =>
+  u ≠ v ∧
+    ∀ (w : A), (∀ (Z : Set A), D3 L Z → u ∈ Z → v ∈ Z → w ∈ Z) → w = u ∨ w = v
+D22 : (X : Type) → [TopologicalSpace X] → Set (X → ℝ)
+  := fun (X : Type) [TopologicalSpace X] => {f : X → ℝ | Continuous f}
+D23 : {V : Type} →
+  {d : ℕ} → {v : V → Fin d → ℝ} → D29 v → D9 v
+  := fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : D29 v) =>
+  Quot.mk
+    (fun (w w' : D29 v) =>
+      D17 (↑w) (↑w') (Equiv.refl V))
+    w
+D24 : {J : Type} →
+  {V : J → Type} →
+    {S : Type} →
+      Set (S → ℝ) →
+        ((j : J) → Set (Set (V j))) →
+          (S → (j : J) → V j → Fin 5 → ℝ) →
+            (J → S → Fin 5 → ℝ) → ((j : J) → V j) → ((j : J) → V j) → ((j : J) → V j) → ((j : J) → V j) → Prop
+  := fun {J : Type} {V : J → Type} {S : Type} (C : Set (S → ℝ)) (L : (j : J) → Set (Set (V j)))
+    (F : S → (j : J) → V j → Fin 5 → ℝ) (l : J → S → Fin 5 → ℝ) (a b c d : (j : J) → V j) =>
+  (∀ (j : J) (i : Fin 5), (fun (y : S) => l j y i) ∈ C) ∧
+    (∀ (y : S), D7 (F y) fun (j : J) => l j y) ∧
+      ∀ (j : J), D18 (L j) (a j) (b j) (c j) (d j)
+D25 : ∀ {A : Type} {L : Set (Set A)} {g : A → Fin 5 → ℝ},
+  Module.finrank ℝ ↥(Submodule.span ℝ (Set.range g)) = 4 →
+    ∅ ∈ L →
+      (∀ (v : A), {v} ∈ L) →
+        (∀ (Z : Set A), Z ∈ L ↔ ∃ (q : Fin 5 → ℝ), (∀ v ∈ Z, q ⬝ᵥ g v = 0) ∧ ∀ v ∉ Z, 0 < q ⬝ᵥ g v) →
+          D11 L g
+D26 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D27 : {V W : Type} → {d : ℕ} → (V → Fin d → ℝ) → (W → Fin d → ℝ) → V ≃ W → Prop
+  := fun {V W : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : W → Fin d → ℝ) (σ : V ≃ W) =>
+  ∀ (Z : Set V), D16 v Z ↔ D16 w (⇑σ '' Z)
+D28 : {ν : Type} → (S : Set (ν → ℝ)) → (↑S → ℝ) → Prop
+  := fun {ν : Type} (S : Set (ν → ℝ)) (f : ↑S → ℝ) => D8 Subtype.val f
+D29 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  { w : V → Fin d → ℝ //
+    D26 w ∧ D27 v w (Equiv.refl V) }
+D30 : {ν J : Type} →
+  {V : J → Type} → {S : Set (ν → ℝ)} → ((j : J) → Set (Set (V j))) → (↑S → (j : J) → V j → Fin 5 → ℝ) → Prop
+  := fun {ν J : Type} {V : J → Type} {S : Set (ν → ℝ)} (L : (j : J) → Set (Set (V j)))
+    (F : ↑S → (j : J) → V j → Fin 5 → ℝ) =>
+  (∀ (j : J) (v : V j) (a : Fin 5), D28 S fun (y : ↑S) => F y j v a) ∧
+    ∀ (y : ↑S), D12 L (F y)
+
+=== ITEM Q08: PT4.PrintedJ.numbers
+PRINTED
+Let the equations of $\Sigma$ have the numbers $1,\dots,\bar m$, and put [...] $k_0=12(\bar n+2\bar m+2H)+3$. Let $N_1=2(k_0+H)+10+N$ [...]. There will be $\bar c$ caps of the arithmetic below. Put $M_0=20\bar c+20$ and $b_0=M_0+H$. [...] it is enough to take $M_1=b_0+H+2$.
+
+[This item: the numbers of the base host with $\mathcal I=\varnothing$, for one choice of the positive integer $H$. Here $\bar n$ is the number of the names and $\bar m$ that of the equations. For each name there are three home caps, for each copy $p+x_i$ two copy caps, and for each equation one more cap; each equation has three copies.]
+
+DEFINITIONS PRINTED IN THE SAME PAPER
+\emph{Input.} Let $S$ be a basic set, let $\mathcal I$ be a finite set of names, and for $a\in\mathcal I$ let $\theta_a\colon S\to(0,1)$ be regular and $m_a$ an integer divisible by $12$. Let $H$ be a positive integer with $|m_a|+1<H$ for all $a$, and let $N$ be a natural number. Suppose that the numbers $m_a+\theta_a(y)$ are pairwise different and that their order does not depend on $y$. Take the system $\Sigma$ of Section~\ref{ss:sums} for $S$ and the functions $\theta_a$. We construct columns, rows and caps for each $y\in S$, with names that do not depend on $y$.
+
+\emph{Columns and rows.} Let the equations of $\Sigma$ have the numbers $1,\dots,\bar m$, and put $P_i=12i+3$, $P^\circ_j=12\bar n+24j$ and $k_0=12(\bar n+2\bar m+2H)+3$. Let $N_1=2(k_0+H)+10+N$ and $\ell_0=N_1+100$. The columns are the integers $0,\dots,\ell_0$ and the following numbers, for $x=x(y)$:
+\begin{itemize}
+\item for each name $x_i$ the \emph{home columns} $P_i+x_i$ and $P_i+4+x_i$;
+\item for the sum equation $x_i+x_{i'}=x_l+g$ with the number $j$ the columns $P^\circ_j+3+x_l$, $P^\circ_j+15+x_i$, $P^\circ_j+19+x_{i'}$;
+\item for the equation \eqref{eq:square} with the number $j$ the columns $e-2+\varrho$, $e+2+\varsigma$, $e+14+\chi$, where $e=P^\circ_j+5$;
+\item for each $a\in\mathcal I$ the column $k_0+m_a+\theta_a(y)$.
+\end{itemize}
+The integer below a column that is not an integer is its \emph{place}. All places are $\equiv3$ or $7\pmod{12}$, and they are in $[15,k_0+H]$.
+
+For each $a\in\mathcal I$ we choose, once for all $y$, a name $x_i$ with $x_i(y)=\theta_a(y)$ on $S$. So each column of the last three kinds is given as $p+x_i$ with its place $p$ and a fixed name $x_i$. We call it a \emph{copy} of this $x_i$. Then $p-P_i\ge24$. The order of all columns does not depend on $y$.
+
+Next we choose the rows. The caps of the arithmetic below need a band of rows each, and the window lies above all these bands. There will be $\bar c$ caps of the arithmetic below. Put $M_0=20\bar c+20$ and $b_0=M_0+H$. Let $M_1\ge b_0+H+2$ be an integer that does not depend on $y$, and let $M=M_1+100$. The rows are the integers $0,\dots,M$. The hundred columns after $N_1$ and the hundred rows after $M_1$ make room for the frame caps below. The \emph{window} is the set of the cells with $|x-k_0|\le H$ and $|z-b_0|\le H$.
+
+The sizes can still be chosen freely in two places. The numbers $k_0$, $b_0$ and $H$, the window and the caps of the arithmetic do not depend on $N$ and $M_1$. So $N_1$ can be any integer that is at least $2(k_0+H)+10$, $M_1$ can be any integer that is at least $b_0+H+2$, and the two choices are independent. Only Sections~\ref{ss:layout} and \ref{ss:exact} need this independence. For Theorem~\ref{thm:host} it is enough to take $M_1=b_0+H+2$.
+
+\emph{Caps that force the integer points.} Table~\ref{tab:caps} defines seven caps by their values at cells. They are the caps of \cite[Table~9.1]{PU}. That they force the integer points is \cite[Proposition~9.1]{PU}; Step~\ref{st:integers} proves it again for the base host. The frame caps listed below, with their places, are the set $\mathcal C_0$ of \cite[Section~10]{PU}, and for $d=4$ the model of Section~\ref{ss:caps} is the one of \cite[Section~8]{PU}. The chord caps below are, up to positive factors, those of \cite[Section~11]{PU}. The square caps below are not the ones defined there: their zeros have the same distances $1$, $5$, $7$ from the centre row, but they lie in other columns, and they express another equation.
+
+For a reader of \cite{PU}: our $\F$, $\Cc$, $\ell_0$ and $\mathsf E(\xi,j)$ are $\mathcal F$, $\mathcal C$, $N$ and $D'_\xi(j)$ there, and the seven caps have the same letters in italics. In the present paper $\mathcal F$ is a set of facets, $\mathcal C_m$ is a configuration space, and $N$ is a number given with the input.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+cap & value at the cell $(x,z)$ & zeros at integer cells\\
+\midrule
+$\mathsf D(i,j)$ & $\frac12(x-i)(x-i-1)+(z-j)^2-1$ & $(i,j\pm1),(i+1,j\pm1),(i-1,j),(i+2,j)$\\
+$\mathsf D'(i,j)$ & $(x-i)^2-1+\frac12(z-j)(z-j-1)$ & $(i\pm1,j),(i\pm1,j+1),(i,j-1),(i,j+2)$\\
+$\mathsf X(i,j)$ & $\frac13((x-i)^2-1)+(z-j)^2-1$ & $(i\pm1,j\pm1),(i\pm2,j)$\\
+$\mathsf X'(i,j)$ & $(x-i)^2-1+\frac13((z-j)^2-1)$ & $(i\pm1,j\pm1),(i,j\pm2)$\\
+$\mathsf L_1(i,j)$ & $15(x-i)^2+(z-j)^2-64$ & $(i,j\pm8),(i\pm1,j\pm7),(i\pm2,j\pm2)$\\
+$\mathsf L_2(i,j)$ & $15(x-i)^2+4(z-j)^2-256$ & $(i,j\pm8),(i\pm2,j\pm7),(i\pm4,j\pm2)$\\
+$\mathsf L_3(i,j)$ & $(x-i)^2+15(z-j)^2-64$ & $(i\pm8,j),(i\pm7,j\pm1),(i\pm2,j\pm2)$\\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{Caps with integer zeros.}
+\end{table}
+
+For a column $\xi$ between its neighbours $\xi^-<\xi<\xi^+$ let
+\[
+\mathsf E(\xi,j)=\frac{(x-\xi^-)(x-\xi^+)}{(\xi-\xi^-)(\xi^+-\xi)}+\tfrac12(z-j)(z-j-1).
+\]
+For $1\le j\le M-2$ its hole is $\{(\xi,j),(\xi,j+1)\}$ and its rim is $\{(\xi^\pm,j),(\xi^\pm,j+1),(\xi,j-1),(\xi,j+2)\}$. Let $[u]_m\in\{0,\dots,m-1\}$ be the remainder of $u$ modulo $m$. Let $\mathsf n(z)=N_1+60$ if $M_1+57\le z\le M_1+97$, and $\mathsf n(z)=N_1$ for the other rows. Let $\mathsf m(x)=M_1+60$ if $N_1-3\le x\le N_1+37$, and $\mathsf m(x)=M_1$ for the other columns. The next remarks refer to the numbers in the list of caps below, and they can be read after it. The shifts by $60$ keep the caps (1) to (3) below apart from the caps (4) to (6). The caps (1) and (4) give the zeros that (B3) in Step~\ref{st:basefacts} lists. The other ones force the integer points in Step~\ref{st:integers}: (5) and (6) serve the columns, (2) and (3) serve the rows, and (7) fixes the remaining constants. The \emph{frame caps} are:
+\begin{enumerate}
+\item $\mathsf D(\mathsf n(z)+1+4s+2[z]_2,\ z)$ for $1\le z\le M-1$ and $s=0,1,2$;
+\item $\mathsf D'(\mathsf n(j)+15+3[j]_3,\ j)$ for $1\le j\le M-2$;
+\item $\mathsf X'(\mathsf n(j)+24+3[j]_4,\ j)$ for $2\le j\le M-2$;
+\item $\mathsf E(\xi_t,\ \mathsf m(\xi_t)+1+4s+2[t]_2)$ for each column $\xi_t$, number $t$ in the order of the columns, except the first and the last one, and $s=0,1,2$;
+\item $\mathsf D(i,\ \mathsf m(i)+15+3[i]_3)$ for $1\le i\le\ell_0-2$;
+\item $\mathsf X(i,\ \mathsf m(i)+24+3[i]_4)$ for $2\le i\le\ell_0-2$;
+\item $\mathsf L_1(N_1+40,M_1+45)$, $\mathsf L_2(N_1+48,M_1+45)$, $\mathsf L_3(N_1+47,M_1+56)$.
+\end{enumerate}
+
+\emph{Caps of the arithmetic.} For columns $\xi_1<\xi_3<\xi_4<\xi_2$ with $\xi_1+\xi_2=\xi_3+\xi_4$ and $2(\xi_4-\xi_3)\le\xi_2-\xi_1$ the \emph{chord cap} $\mathsf H[\xi_1,\xi_2\,|\,\xi_3,\xi_4]$ with the centre row $c$ is
+\[
+\frac{(x-\xi_1)(x-\xi_2)}{(\xi_3-\xi_1)(\xi_2-\xi_3)}+(z-c)^2 .
+\]
+We take, with the centre rows $10,30,50,\dots$, one for each cap:
+\begin{itemize}
+\item for each name, with $P=P_i$ and $x=x_i$, the \emph{home caps} $\mathsf H[P-5,P+4+x\,|\,P-1,P+x]$, $\mathsf H[P-4,P+4+x\,|\,P,P+x]$ and $\mathsf H[P-3,P+4+x\,|\,P+x,P+1]$;
+\item for each copy $p+x_i$, with $\Delta=p-P_i$ and $\pi=P_i+\lfloor\Delta/3\rfloor+\epsilon$, the two \emph{copy caps}, $\epsilon=2,3$, $\mathsf H[P_i+x_i,\pi+\Delta\,|\,\pi,p+x_i]$;
+\item for each sum equation the \emph{sum cap} $\mathsf H[P^\circ_j+3+x_l,P^\circ_j+31+g\,|\,P^\circ_j+15+x_i,P^\circ_j+19+x_{i'}]$;
+\item for each equation \eqref{eq:square} the \emph{square cap}
+\[
+(x-e)(x-e-14-\chi)+\varpi\bigl((z-c)^2-25\bigr),\qquad\varpi=\tfrac1{24}(2+\varsigma)(12+\chi-\varsigma).
+\]
+\end{itemize}
+The chord caps are allowed. The equation $\xi_1+\xi_2=\xi_3+\xi_4$ is clear for home and copy caps, and it is the sum equation for the sum caps. The inequality is $2(1+x)\le9+x$, $2x\le8+x$, $2(1-x)\le7+x$ for the home caps. For the copy caps it is $\Delta+3x_i\le3\lfloor\Delta/3\rfloor+3\epsilon$, and the order of the columns follows from $\Delta\ge24$. For the sum caps $\xi_4-\xi_3<5$ and $\xi_2-\xi_1>27$. Let $\Cc=\Cc(y)$ be the set of all frame caps and caps of the arithmetic.
+
+Figure~\ref{fig:squarecap} shows a square cap with its eight zeros.
+
+FORMAL
+∀ {I K R : Type} [inst : Fintype I] [inst_1 : Fintype K] [inst_2 : Fintype R] (E : D3 I K R) (N : ℕ),
+  ∃ (c : ℕ) (k0 : ℕ) (M0 : ℕ) (b0 : ℕ) (H : ℕ),
+    H = 9 ∧
+      c = Fintype.card (D31 I K R ⊕ R) ∧
+        c = 3 * Fintype.card I + 7 * Fintype.card (K ⊕ R) ∧
+          k0 = 12 * (Fintype.card I + 2 * Fintype.card (K ⊕ R) + 2 * H) + 3 ∧
+            D22 (D16 E N) = 2 * (k0 + H) + 10 + N ∧
+              M0 = 20 * c + 20 ∧ b0 = M0 + H ∧ D8 (D16 E N) = b0 + H + 2
+
+DEFINITIONS OF THE ITEM
+D1 : {I : Type} → [Fintype I] → I → ℕ
+  := fun {I : Type} [Fintype I] (i : I) => ↑((Fintype.equivFin I) i)
+D2 : {I K R : Type} → D3 I K R → K → I
+  := fun (I K R : Type) (self : D3 I K R) => self.2
+D3 : Type → Type → Type → Type
+(D3 has exactly 1 constructor: D7. So an object or a proof of D3 is exactly what the premises of D7 list.)
+D4 : D27
+D5 : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → D3 I K R → D31 I K R → ℤ
+  := fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : D3 I K R) (x : D31 I K R) =>
+  match x with
+  | Sum.inl (i, D6) => 2 * (↑(D28 i) - 1)
+  | Sum.inl (i, D4) => 2 * ↑(D28 i)
+  | Sum.inl (i, D9) => 2 * ↑(D28 i) + 1
+  | Sum.inr (Sum.inl (t, s, b)) => 2 * D30 E t s b
+  | Sum.inr (Sum.inr k) => 2 * ↑(D11 I (Sum.inl k) D4) + 1
+D6 : D27
+D7 : {I K R : Type} → (K → I) → (K → I) → (K → I) → (K → ℤ) → (R → I) → (R → I) → (R → I) → D3 I K R
+D8 : {Q R : Type} → D24 Q R → ℕ
+  := fun {Q R : Type} (D : D24 Q R) => 20 * D15 D + 20
+D9 : D27
+D10 : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → D3 I K R → D31 I K R → ℤ
+  := fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : D3 I K R) (x : D31 I K R) =>
+  match x with
+  | Sum.inl (i, snd) => 2 * (↑(D28 i) + 4) + 1
+  | Sum.inr (Sum.inl (t, s, b)) =>
+    2 * (D30 E t s b + (↑(D11 I t s) - ↑(D28 (D32 E t s))))
+  | Sum.inr (Sum.inr k) => 2 * (↑(D25 I (Sum.inl k)) + 31 + D13 E k)
+D11 : {K R : Type} → [Fintype K] → [Fintype R] → (I : Type) → [Fintype I] → K ⊕ R → D27 → ℕ
+  := fun {K R : Type} [Fintype K] [Fintype R] (I : Type) [Fintype I] (t : K ⊕ R) (s : D27) =>
+  D25 I t + D23 t s
+D12 : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → D3 I K R → D31 I K R → ℤ
+  := fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : D3 I K R) (x : D31 I K R) =>
+  match x with
+  | Sum.inl (i, D6) => 2 * (↑(D28 i) - 5)
+  | Sum.inl (i, D4) => 2 * (↑(D28 i) - 4)
+  | Sum.inl (i, D9) => 2 * (↑(D28 i) - 3)
+  | Sum.inr (Sum.inl (t, s, snd)) => 2 * ↑(D28 (D32 E t s)) + 1
+  | Sum.inr (Sum.inr k) => 2 * ↑(D11 I (Sum.inl k) D6) + 1
+D13 : {I K R : Type} → D3 I K R → K → ℤ
+  := fun (I K R : Type) (self : D3 I K R) => self.4
+D14 : {Q R : Type} →
+  ℕ → ℕ → Finset ℕ → (Q → ℤ) → (Q → ℤ) → (Q → ℤ) → (Q → ℤ) → (R → ℤ) → (Q ⊕ R → ℕ) → D24 Q R
+D15 : {Q R : Type} → D24 Q R → ℕ
+  := fun (Q R : Type) (self : D24 Q R) => self.2
+D16 : {I K R : Type} →
+  [Fintype I] → [Fintype K] → [Fintype R] → D3 I K R → ℕ → D24 (D31 I K R) R
+  := fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : D3 I K R) (N : ℕ) =>
+  { N1 := 2 * (12 * (Fintype.card I + 2 * Fintype.card (K ⊕ R) + 18) + 3 + 9) + 10 + N,
+    B := Fintype.card (D31 I K R ⊕ R) + 1, S := Finset.image D18 Finset.univ, o1 := D12 E,
+    o2 := D10 E, o3 := D5 E, o4 := D19, e := fun (r : R) => ↑(D25 I (Sum.inr r)) + 5,
+    row := fun (κ : D31 I K R ⊕ R) => D1 κ }
+D17 : Type → Type → Type → Type
+  := fun (I K R : Type) => I × Bool ⊕ (K ⊕ R) × D27
+D18 : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → D17 I K R → ℕ
+  := fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (x : D17 I K R) =>
+  match x with
+  | Sum.inl (i, Bool.false) => D28 i
+  | Sum.inl (i, Bool.true) => D28 i + 4
+  | Sum.inr (t, s) => D11 I t s
+D19 : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → D31 I K R → ℤ
+  := fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (x : D31 I K R) =>
+  match x with
+  | Sum.inl (i, D6) => 2 * ↑(D28 i) + 1
+  | Sum.inl (i, D4) => 2 * ↑(D28 i) + 1
+  | Sum.inl (i, D9) => 2 * (↑(D28 i) + 1)
+  | Sum.inr (Sum.inl (t, s, snd)) => 2 * ↑(D11 I t s) + 1
+  | Sum.inr (Sum.inr k) => 2 * ↑(D11 I (Sum.inl k) D9) + 1
+D20 : {I K R : Type} → D3 I K R → K → I
+  := fun (I K R : Type) (self : D3 I K R) => self.1
+D21 : {I K R : Type} → D3 I K R → R → I
+  := fun (I K R : Type) (self : D3 I K R) => self.6
+D22 : {Q R : Type} → D24 Q R → ℕ
+  := fun (Q R : Type) (self : D24 Q R) => self.1
+D23 : {K R : Type} → K ⊕ R → D27 → ℕ
+  := fun {K R : Type} (x : K ⊕ R) (x_1 : D27) =>
+  match x, x_1 with
+  | Sum.inl val, D6 => 3
+  | Sum.inl val, D4 => 15
+  | Sum.inl val, D9 => 19
+  | Sum.inr val, D6 => 3
+  | Sum.inr val, D4 => 7
+  | Sum.inr val, D9 => 19
+D24 : Type → Type → Type
+(D24 has exactly 1 constructor: D14. So an object or a proof of D24 is exactly what the premises of D14 list.)
+D25 : {K R : Type} → [Fintype K] → [Fintype R] → (I : Type) → [Fintype I] → K ⊕ R → ℕ
+  := fun {K R : Type} [Fintype K] [Fintype R] (I : Type) [Fintype I] (t : K ⊕ R) =>
+  12 * Fintype.card I + 24 + 24 * D1 t
+D26 : {I K R : Type} → D3 I K R → K → I
+  := fun (I K R : Type) (self : D3 I K R) => self.3
+D27 : Type
+(D27 has exactly 3 constructors: D4, D6, D9.)
+D28 : {I : Type} → [Fintype I] → I → ℕ
+  := fun {I : Type} [Fintype I] (i : I) => 12 * D1 i + 15
+D29 : {I K R : Type} → D3 I K R → R → I
+  := fun (I K R : Type) (self : D3 I K R) => self.5
+D30 : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → D3 I K R → K ⊕ R → D27 → Bool → ℤ
+  := fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : D3 I K R) (t : K ⊕ R) (s : D27)
+    (b : Bool) =>
+  ↑(D28 (D32 E t s)) + (↑(D11 I t s) - ↑(D28 (D32 E t s))) / 3 + 2 +
+    if b = Bool.true then 1 else 0
+D31 : Type → Type → Type → Type
+  := fun (I K R : Type) => I × D27 ⊕ (K ⊕ R) × D27 × Bool ⊕ K
+D32 : {I K R : Type} → D3 I K R → K ⊕ R → D27 → I
+  := fun {I K R : Type} (E : D3 I K R) (x : K ⊕ R) (x_1 : D27) =>
+  match x, x_1 with
+  | Sum.inl k, D6 => D26 E k
+  | Sum.inl k, D4 => D20 E k
+  | Sum.inl k, D9 => D2 E k
+  | Sum.inr r, D6 => D21 E r
+  | Sum.inr r, D4 => D29 E r
+  | Sum.inr r, D9 => D33 E r
+D33 : {I K R : Type} → D3 I K R → R → I
+  := fun (I K R : Type) (self : D3 I K R) => self.7
+
+=== ITEM Q09: PT4.SlackRing.laurent
+PRINTED
+Indeed, scaling the rows and the columns makes the entries on the spanning forest equal to $1$. So the polynomial ring modulo the slack ideal, with the entries off the prescribed zeros inverted, is a ring of Laurent polynomials in the entries on the forest. The coefficients form the ring of the normalized matrices with the same entries inverted, and $A_P$ is a localization of this ring.
+
+[This item: the sentence that begins with "So", and that the coefficients are the ring of the normalized matrices with the entries inverted. The last sentence, on $A_P$, is another item.]
+
+DEFINITIONS PRINTED IN THE SAME PAPER
+Let $P$ be a $d$-polytope. By Section~\ref{s:converse} the points of $\M(P)$ correspond to the \emph{normalized slack matrices} of $P$. These are the real matrices with a row for each vertex and a column for each facet that have the entry $0$ if the vertex lies on the facet and a positive entry otherwise, that have the entry $1$ at certain fixed places, and whose minors of size $d+2$ are all $0$. The fixed places are the edges of a spanning forest of the graph that joins each vertex to the facets on which it does not lie. We take the ring of the polynomials with rational coefficients in the entries of such a matrix, modulo these equations. Let $A_P$ be the ring that we get from it when all elements without a zero on $\M(P)$ are inverted. Another spanning forest gives an isomorphic ring (Section~\ref{ss:ring}).
+
+In the same way, let $I$ be an ideal of $\Q[y_1,\dots,y_n]$ with a non-empty set $S\subseteq\R^n$ of real zeros, and let $B_I$ be the ring $\Q[y_1,\dots,y_n]/I$ with all elements without a zero on $S$ inverted.
+
+The \emph{slack ideal} of $P$ is the ideal of the minors of size $d+2$ of the matrix that has a variable at each place $(a,g)$ with $a\notin g$ and $0$ at the other places, saturated by the product of all variables. It is an ideal of the ring of the polynomials in these variables. A ring is \emph{reduced} if it has no nilpotent element besides $0$.
+
+FORMAL
+∀ {V : Type} [inst : Finite V] {d : ℕ} {v : V → Fin d → ℝ} {T : SimpleGraph (V ⊕ D14 v)},
+  D1 T (D7 v) →
+    ∃ (Φ : D5 v ≃ₐ[ℚ] D18 v T),
+      (∀ (e : D10 v T), Φ (D8 v ↑e) = D9 v T e) ∧
+        ∃ (n : D6 v → D10 v T →₀ ℤ),
+          ∀ (q : D6 v),
+            Φ (D8 v q) = AddMonoidAlgebra.single (n q) (D15 v T q)
+
+DEFINITIONS OF THE ITEM
+D1 : {W : Type} → SimpleGraph W → SimpleGraph W → Prop
+  := fun {W : Type} (T G : SimpleGraph W) =>
+  T ≤ G ∧ SimpleGraph.IsAcyclic T ∧ SimpleGraph.Reachable T = SimpleGraph.Reachable G
+D2 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : ι), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : ι | b + ∑ k : Fin d, a k * v i k = 0}
+D3 : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D14 v) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D14 v)) =>
+  MvPolynomial (V × D14 v) ℚ ⧸ Ideal.span (D16 v T)
+D4 : (K : Type) →
+  [inst : Field K] →
+    {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → V → D14 v → MvPolynomial (D6 v) K
+  := fun (K : Type) [Field K] {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (i : V) (Z : D14 v) =>
+  if h : i ∈ ↑Z then 0 else MvPolynomial.X ⟨(i, Z), h⟩
+D5 : {V : Type} → [Finite V] → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} [Finite V] {d : ℕ} (v : V → Fin d → ℝ) =>
+  Localization.Away
+    ((Ideal.Quotient.mk (D17 ℚ v)) (∏ q : D6 v, MvPolynomial.X q))
+D6 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => { q : V × D14 v // Prod.fst q ∉ ↑(Prod.snd q) }
+D7 : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D14 v)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  SimpleGraph.fromRel fun (a b : V ⊕ D14 v) =>
+    ∃ (i : V) (Z : D14 v), a = Sum.inl i ∧ b = Sum.inr Z ∧ i ∉ ↑Z
+D8 : {V : Type} → [inst : Finite V] → {d : ℕ} → (v : V → Fin d → ℝ) → D6 v → D5 v
+  := fun {V : Type} [Finite V] {d : ℕ} (v : V → Fin d → ℝ) (q : D6 v) =>
+  (Algebra.algebraMap (MvPolynomial (D6 v) ℚ ⧸ D17 ℚ v)
+      (D5 v))
+    ((Ideal.Quotient.mk (D17 ℚ v)) (MvPolynomial.X q))
+D9 : {V : Type} →
+  [inst : Finite V] →
+    {d : ℕ} →
+      (v : V → Fin d → ℝ) →
+        (T : SimpleGraph (V ⊕ D14 v)) → D10 v T → D18 v T
+  := fun {V : Type} [Finite V] {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D14 v))
+    (e : D10 v T) =>
+  AddMonoidAlgebra.single (fun₀ | e => 1) 1
+D10 : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D14 v) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D14 v)) =>
+  { q : D6 v // SimpleGraph.Adj T (Sum.inl (Prod.fst ↑q)) (Sum.inr (Prod.snd ↑q)) }
+D11 : {V : Type} → [Finite V] → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D14 v) → Type
+  := fun {V : Type} [Finite V] {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D14 v)) =>
+  Localization.Away (∏ q : D6 v, (D13 v T) (MvPolynomial.X ↑q))
+D12 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  D2 v Z ∧ Z ≠ Set.univ ∧ ∀ (Z' : Set ι), D2 v Z' → Z ⊆ Z' → Z' = Z ∨ Z' = Set.univ
+D13 : {V : Type} →
+  {d : ℕ} →
+    (v : V → Fin d → ℝ) →
+      (T : SimpleGraph (V ⊕ D14 v)) →
+        MvPolynomial (V × D14 v) ℚ →ₐ[ℚ] D3 v T
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D14 v)) =>
+  Ideal.Quotient.mkₐ ℚ (Ideal.span (D16 v T))
+D14 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => { Z : Set V // D12 v Z }
+D15 : {V : Type} →
+  [inst : Finite V] →
+    {d : ℕ} →
+      (v : V → Fin d → ℝ) →
+        (T : SimpleGraph (V ⊕ D14 v)) → D6 v → D11 v T
+  := fun {V : Type} [Finite V] {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D14 v))
+    (q : D6 v) =>
+  (Algebra.algebraMap (D3 v T) (D11 v T))
+    ((D13 v T) (MvPolynomial.X ↑q))
+D16 : {V : Type} →
+  {d : ℕ} →
+    (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D14 v) → Set (MvPolynomial (V × D14 v) ℚ)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D14 v)) =>
+  {f : MvPolynomial (V × D14 v) ℚ |
+        ∃ (i : V) (Z : D14 v), i ∈ ↑Z ∧ f = MvPolynomial.X (i, Z)} ∪
+      {f : MvPolynomial (V × D14 v) ℚ |
+        ∃ (i : V) (Z : D14 v),
+          SimpleGraph.Adj T (Sum.inl i) (Sum.inr Z) ∧ f = MvPolynomial.X (i, Z) - 1} ∪
+    {f : MvPolynomial (V × D14 v) ℚ |
+      ∃ (a : Fin (d + 1 + 1) → V) (b : Fin (d + 1 + 1) → D14 v),
+        f = Matrix.det (Matrix.of fun (s l : Fin (d + 1 + 1)) => MvPolynomial.X (a s, b l))}
+D17 : (K : Type) →
+  [inst : Field K] →
+    {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → [Finite V] → Ideal (MvPolynomial (D6 v) K)
+  := fun (K : Type) [Field K] {V : Type} {d : ℕ} (v : V → Fin d → ℝ) [Finite V] =>
+  {
+    carrier :=
+      {f : MvPolynomial (D6 v) K |
+        ∃ (k : ℕ), (∏ q : D6 v, MvPolynomial.X q) ^ k * f ∈ D19 K v},
+    add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+D18 : {V : Type} → [Finite V] → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D14 v) → Type
+  := fun {V : Type} [Finite V] {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D14 v)) =>
+  AddMonoidAlgebra (D11 v T) (D10 v T →₀ ℤ)
+D19 : (K : Type) →
+  [inst : Field K] → {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → Ideal (MvPolynomial (D6 v) K)
+  := fun (K : Type) [Field K] {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  Ideal.span
+    {f : MvPolynomial (D6 v) K |
+      ∃ (a : Fin (d + 1 + 1) → V) (b : Fin (d + 1 + 1) → D14 v),
+        f = Matrix.det (Matrix.of fun (s l : Fin (d + 1 + 1)) => D4 K v (a s) (b l))}
+
+=== ITEM Q13: PT4.PrintedJ.r1
+PRINTED
+(R1) \emph{The formulas of Section~\ref{ss:sums} give a bijection $y\mapsto x(y)$ from the set of all $y\in R^n$ with $g_i(y)=0$ for all $i$ to the set of the solutions over $(R,\Omega)$.}
+
+DEFINITIONS PRINTED IN THE SAME PAPER
+\emph{Rings with points.} A \emph{ring with points} is a commutative $\Q$-algebra $R$ with a non-empty set $\Omega$ of homomorphisms of $\Q$-algebras $R\to\R$, such that each $a\in R$ with $\omega(a)\ne0$ for all $\omega\in\Omega$ is a unit. We write $a(\omega)$ for $\omega(a)$, and we say that something holds \emph{at each point} if it holds for the values at each $\omega\in\Omega$. A unit is \emph{positive} if it is positive at each point. Sums and products of positive units are positive units. A \emph{map} from $(R,\Omega)$ to $(R',\Omega')$ is a homomorphism $\varphi\colon R\to R'$ of $\Q$-algebras with $\omega'\circ\varphi\in\Omega$ for all $\omega'\in\Omega'$.
+
+\emph{The equations over a ring.} The ideal $I$ is generated by finitely many polynomials $g_1,\dots,g_k$, so $S$ is a basic set without strict inequalities. Let $\Sigma$ be the system of Section~\ref{ss:sums} for $S$ and no functions $f_l$, with the names $x_1,\dots,x_{\bar n}$. A \emph{solution over} $(R,\Omega)$ is a list $x\in R^{\bar n}$ that satisfies the equations of $\Sigma$ and has values in $(0,1)^{\bar n}$ at each point.
+
+\begin{step}{a normal form of a basic set}
+Let $S$ be a basic set and let $f_1,\dots,f_s$ be regular functions on $S$ with values in $(0,1)$. There are finitely many \emph{names} $1,\dots,n_0$, finitely many equations of the forms
+\begin{equation}
+x_i+x_j=x_l+g\quad(g\in\{0,1\}),\qquad 2(x_j+3)=(x_i+2)^2,
+\end{equation}
+and a bijection $y\mapsto x(y)$ from $S$ to the set of all solutions $x\in(0,1)^{n_0}$, regular in both directions, such that each $f_l(y)$ is one of the coordinates $x_i(y)$, and such that $|x_i-\frac23|<\frac1{1000}$ in each equation of the second form, for each solution.
+
+First we adjoin coordinates $z_l=f_l(y)$ by cross-multiplication. Next we replace $y$ biregularly by
+$t=(2+|y|^2)^{-1}$ and $u_i=1/2+ty_i$, in $(0,1)$ since $2|y_i|<2+|y|^2$.
+For this we impose $2t^2+\sum_i(u_i-1/2)^2=t$ and substitute $y_i=(u_i-1/2)/t$ throughout, and we clear the positive powers of $t$.
+
+We replace the second equation in \eqref{eq:sumsq} by one that a single cap can express, the square cap of Section~\ref{ss:base}. The aim is the last equation below, in which a sum of two squares equals a product of two sums. The new names serve only to write it. This needs some constants, and for them we add names $c_1,\dots,c_6$ with $c_1+c_1=c_2$, $c_2+c_2=c_3$, $c_2+c_3=c_4$, $c_1+c_4=c_5$, $c_3+c_3=c_6$, $c_5+c_5=c_2+1$. All are multiples of $c_1$ and $14c_1=2c_1+1$. So they are $\frac1{12},\frac16,\frac13,\frac12,\frac7{12},\frac23$.
+
+The square cap contains three numbers that sums compute from the two names of the equation. For each equation $2(x'+3)=(x+2)^2$ we add seven names, for these three numbers and for four partial results, with
+\begin{gather*}
+\varsigma+c_2=x,\quad\varrho+\varsigma=c_6,\quad x'+x'=h_1+1,\quad h_2+x=h_1+1,\\
+h_2+h_2=h_3,\quad h_3+h_2=h_4+1,\quad c_1+h_4=\chi.
+\end{gather*}
+So $\varsigma=x-\frac16$, $\varrho=\frac56-x$ and $\chi=6x'-3x-\frac{11}{12}$. At $x=\frac23$ the values of $(\varsigma,\varrho,h_1,h_2,h_3,h_4,\chi)$ are $(\frac12,\frac16,\frac19,\frac49,\frac89,\frac13,\frac5{12})$. For $x=\frac23+a$ with $|a|<\frac1{1000}$ we have $\chi=\frac5{12}+13a+3a^2$, so all values are in $(0,1)$ and
+\begin{equation}
+|\varsigma-\tfrac12|<\tfrac1{1000},\qquad|\chi-\tfrac5{12}|<\tfrac{14}{1000}.
+\end{equation}
+With these names the equation $2(x'+3)=(x+2)^2$ is equivalent to
+\begin{equation}
+(2+\varsigma)^2+(-2+\varrho)^2=(14+\chi)(\varsigma+\varrho),
+\end{equation}
+because the left side is $2x^2+6x+\frac{85}{18}$, the right side is $4x'-2x+\frac{157}{18}$, and the difference is $4(\frac12(x+2)^2-3-x')$. Let $x_1,\dots,x_{\bar n}$ be all names, and let $\Sigma$ be the system of the sum equations and of the equations \eqref{eq:square}. Its solutions in $(0,1)^{\bar n}$ are the points $x(y)$, $y\in S$.
+
+FORMAL
+∀ {s : Type} [inst : Fintype s] {ρ : Type} [Fintype ρ] (g : ρ → MvPolynomial s ℚ),
+  ∃ (S : D12) (Y : D4 S → MvPolynomial (Option s) ℚ) (e : Option s → D4 S) (F :
+    D37 (D62 g) (D3 (D7 S))),
+    D46 (D7 S) ∧
+      (∀ (v : D4 S → ℝ), D38 (D7 S) v → D47 (D7 S) v) ∧
+        (∀ (o : Option s), Y (e o) = MvPolynomial.X o) ∧
+          ∀ (A : Type) [inst_2 : CommRing A] [inst_3 : Algebra ℚ A] (Ω : Set (A →+* ℝ))
+            (H : D33 A Ω) (y : { y : s → A // D62 g A Ω y })
+            (j : D4 S),
+            ↑((D8 F A Ω H) y) j =
+              (MvPolynomial.aeval (D14 (D36 ↑y) ↑y)) (Y j)
+
+DEFINITIONS OF THE ITEM
+D1 : D10
+D2 : D10
+D3 : {I K J : Type} → D43 I K J → D27 I
+  := fun {I K J : Type} (E : D43 I K J) (x : Type) (x_1 : CommRing x) (x_2 : Algebra ℚ x) (Ω : Set (x →+* ℝ))
+    (z : I → x) =>
+  D26 Ω E z
+D4 : D12 → Type
+  := fun (A : D12) => Fin (D60 A) ⊕ D41 ⊕ Fin (List.length (D30 A)) × D10
+D5 : D16
+D6 : ∀ {I K R : Type} {E : D43 I K R} {v : I → ℝ},
+  (∀ (i : I), 0 < v i ∧ v i < 1) →
+    (∀ (k : K), v (D28 E k) + v (D44 E k) = v (D23 E k) + ↑(D21 E k)) →
+      (∀ (r : R),
+          14 + v (D64 E r) =
+            3 / 2 * ((2 + v (D31 E r)) ^ 2 + (-2 + v (D20 E r)) ^ 2)) →
+        D38 E v
+D7 : (A : D12) → D43 (D4 A) (D63 A) (Fin (List.length (D30 A)))
+  := fun (A : D12) =>
+  { a := fun (k : D63 A) => Prod.fst (D59 A k),
+    b := fun (k : D63 A) => Prod.fst (Prod.snd (D59 A k)),
+    c := fun (k : D63 A) => Prod.fst (Prod.snd (Prod.snd (D59 A k))),
+    g := fun (k : D63 A) => Prod.snd (Prod.snd (Prod.snd (D59 A k))),
+    u := fun (r : Fin (List.length (D30 A))) => Sum.inr (Sum.inr (r, D57)),
+    m := fun (r : Fin (List.length (D30 A))) => Sum.inr (Sum.inr (r, D22)),
+    w := fun (r : Fin (List.length (D30 A))) => Sum.inr (Sum.inr (r, D52)) }
+D8 : {σ σ' : Type} →
+  {P : D27 σ} →
+    {P' : D27 σ'} →
+      D37 P P' →
+        (A : Type) →
+          [inst : CommRing A] →
+            [inst_1 : Algebra ℚ A] →
+              (Ω : Set (A →+* ℝ)) →
+                D33 A Ω → { z : σ → A // P A Ω z } ≃ { w : σ' → A // P' A Ω w }
+  := fun (σ σ' : Type) (P : D27 σ) (P' : D27 σ') (self : D37 P P') =>
+  self.1
+D9 : ∀ {I K R : Type} {E : D43 I K R},
+  (∀ (k : K), D21 E k = 0 ∨ D21 E k = 1) →
+    (∀ (v : I → ℝ),
+        (∀ (i : I), 0 < v i ∧ v i < 1) →
+          (∀ (k : K), v (D28 E k) + v (D44 E k) = v (D23 E k) + ↑(D21 E k)) →
+            ∀ (r : R), v (D20 E r) = 2 / 3 - v (D31 E r)) →
+      D46 E
+D10 : Type
+(D10 has exactly 7 constructors: D1, D2, D19, D22, D52, D54, D57.)
+D11 : {I K R : Type} → (K → I) → (K → I) → (K → I) → (K → ℤ) → (R → I) → (R → I) → (R → I) → D43 I K R
+D12 : Type
+(D12 has exactly 1 constructor: D42. So an object or a proof of D12 is exactly what the premises of D42 list.)
+D13 : D41
+D14 : {s A : Type} → [inst : CommRing A] → [Algebra ℚ A] → A → (s → A) → Option s → A
+  := fun {s A : Type} [CommRing A] [Algebra ℚ A] (t : A) (y : s → A) (o : Option s) =>
+  Option.elim o t fun (i : s) => (Algebra.algebraMap ℚ A) (1 / 2) + t * y i
+D15 : D16
+D16 : Type
+(D16 has exactly 7 constructors: D5, D15, D17, D34, D45, D50, D58.)
+D17 : D16
+D18 : D32
+D19 : D10
+D20 : {I K R : Type} → D43 I K R → R → I
+  := fun (I K R : Type) (self : D43 I K R) => self.6
+D21 : {I K R : Type} → D43 I K R → K → ℤ
+  := fun (I K R : Type) (self : D43 I K R) => self.4
+D22 : D10
+D23 : {I K R : Type} → D43 I K R → K → I
+  := fun (I K R : Type) (self : D43 I K R) => self.3
+D24 : D32
+D25 : ∀ {I K J A : Type} [inst : CommRing A] {Ω : Set (A →+* ℝ)} {E : D43 I K J} {z : I → A},
+  (∀ (k : K), z (D28 E k) + z (D44 E k) = z (D23 E k) + ↑(D21 E k)) →
+    (∀ (r : J),
+        2 * (14 + z (D64 E r)) =
+          3 * ((2 + z (D31 E r)) ^ 2 + (-2 + z (D20 E r)) ^ 2)) →
+      (∀ p ∈ Ω, ∀ (i : I), 0 < p (z i) ∧ p (z i) < 1) → D26 Ω E z
+D26 : {I K J A : Type} → [inst : CommRing A] → Set (A →+* ℝ) → D43 I K J → (I → A) → Prop
+(D26 has exactly 1 constructor: D25. So an object or a proof of D26 is exactly what the premises of D25 list.)
+D27 : Type → Type 1
+  := fun (σ : Type) => (A : Type) → [inst : CommRing A] → [Algebra ℚ A] → Set (A →+* ℝ) → (σ → A) → Prop
+D28 : {I K R : Type} → D43 I K R → K → I
+  := fun (I K R : Type) (self : D43 I K R) => self.1
+D29 : D41
+D30 : (self : D12) → List (Fin (D60 self) × Fin (D60 self) × Fin (D60 self))
+  := fun (self : D12) => self.3
+D31 : {I K R : Type} → D43 I K R → R → I
+  := fun (I K R : Type) (self : D43 I K R) => self.5
+D32 : Type
+(D32 has exactly 6 constructors: D18, D24, D35, D39, D48, D53.)
+D33 : (R : Type u_1) → [inst : CommRing R] → Set (R →+* ℝ) → Prop
+(D33 has exactly 1 constructor: D56. So an object or a proof of D33 is exactly what the premises of D56 list.)
+D34 : D16
+D35 : D32
+D36 : {s : Type} → [Fintype s] → {A : Type} → [CommRing A] → (s → A) → A
+  := fun {s : Type} [Fintype s] {A : Type} [CommRing A] (y : s → A) => Ring.inverse (2 + ∑ i : s, y i ^ 2)
+D37 : {σ σ' : Type} → D27 σ → D27 σ' → Type 1
+(D37 has exactly 1 constructor: D61. So an object or a proof of D37 is exactly what the premises of D61 list.)
+D38 : {I K R : Type} → D43 I K R → (I → ℝ) → Prop
+(D38 has exactly 1 constructor: D6. So an object or a proof of D38 is exactly what the premises of D6 list.)
+D39 : D32
+D40 : D41
+D41 : Type
+(D41 has exactly 6 constructors: D13, D29, D40, D51, D55, D65.)
+D42 : (n : ℕ) → List (Fin n × Fin n × Fin n × ℤ) → List (Fin n × Fin n × Fin n) → D12
+D43 : Type → Type → Type → Type
+(D43 has exactly 1 constructor: D11. So an object or a proof of D43 is exactly what the premises of D11 list.)
+D44 : {I K R : Type} → D43 I K R → K → I
+  := fun (I K R : Type) (self : D43 I K R) => self.2
+D45 : D16
+D46 : {I K R : Type} → D43 I K R → Prop
+(D46 has exactly 1 constructor: D9. So an object or a proof of D46 is exactly what the premises of D9 list.)
+D47 : {I K R : Type} → D43 I K R → (I → ℝ) → Prop
+  := fun {I K R : Type} (E : D43 I K R) (v : I → ℝ) =>
+  ∀ (r : R), |v (D31 E r) - 1 / 2| < 1 / 1000 ∧ |v (D64 E r) - 5 / 12| < 14 / 1000
+D48 : D32
+D49 : (self : D12) →
+  List (Fin (D60 self) × Fin (D60 self) × Fin (D60 self) × ℤ)
+  := fun (self : D12) => self.2
+D50 : D16
+D51 : D41
+D52 : D10
+D53 : D32
+D54 : D10
+D55 : D41
+D56 : ∀ {R : Type u_1} [inst : CommRing R] {X : Set (R →+* ℝ)},
+  Set.Nonempty X → (∀ (r : R), (∀ p ∈ X, p r ≠ 0) → IsUnit r) → D33 R X
+D57 : D10
+D58 : D16
+D59 : (A : D12) → D63 A → D4 A × D4 A × D4 A × ℤ
+  := fun (A : D12) (x : D63 A) =>
+  match x with
+  | Sum.inl i =>
+    (Sum.inl (Prod.fst (List.get (D49 A) i)),
+      Sum.inl (Prod.fst (Prod.snd (List.get (D49 A) i))),
+      Sum.inl (Prod.fst (Prod.snd (Prod.snd (List.get (D49 A) i)))),
+      Prod.snd (Prod.snd (Prod.snd (List.get (D49 A) i))))
+  | Sum.inr (Sum.inl D24) =>
+    (Sum.inr (Sum.inl D51), Sum.inr (Sum.inl D51), Sum.inr (Sum.inl D13), 0)
+  | Sum.inr (Sum.inl D39) =>
+    (Sum.inr (Sum.inl D13), Sum.inr (Sum.inl D13), Sum.inr (Sum.inl D29), 0)
+  | Sum.inr (Sum.inl D48) =>
+    (Sum.inr (Sum.inl D29), Sum.inr (Sum.inl D13), Sum.inr (Sum.inl D40), 0)
+  | Sum.inr (Sum.inl D18) =>
+    (Sum.inr (Sum.inl D40), Sum.inr (Sum.inl D51), Sum.inr (Sum.inl D55), 0)
+  | Sum.inr (Sum.inl D35) =>
+    (Sum.inr (Sum.inl D55), Sum.inr (Sum.inl D40), Sum.inr (Sum.inl D51), 1)
+  | Sum.inr (Sum.inl D53) =>
+    (Sum.inr (Sum.inl D29), Sum.inr (Sum.inl D29), Sum.inr (Sum.inl D65), 0)
+  | Sum.inr (Sum.inr (r, D34)) =>
+    (Sum.inr (Sum.inr (r, D57)), Sum.inr (Sum.inl D13),
+      Sum.inl (Prod.fst (List.get (D30 A) r)), 0)
+  | Sum.inr (Sum.inr (r, D17)) =>
+    (Sum.inr (Sum.inr (r, D57)), Sum.inr (Sum.inr (r, D22)), Sum.inr (Sum.inl D65),
+      0)
+  | Sum.inr (Sum.inr (r, D5)) =>
+    (Sum.inl (Prod.snd (Prod.snd (List.get (D30 A) r))),
+      Sum.inl (Prod.snd (Prod.snd (List.get (D30 A) r))), Sum.inr (Sum.inr (r, D1)), 1)
+  | Sum.inr (Sum.inr (r, D58)) =>
+    (Sum.inr (Sum.inr (r, D54)), Sum.inl (Prod.fst (List.get (D30 A) r)),
+      Sum.inr (Sum.inr (r, D1)), 1)
+  | Sum.inr (Sum.inr (r, D45)) =>
+    (Sum.inr (Sum.inr (r, D54)), Sum.inr (Sum.inr (r, D54)),
+      Sum.inr (Sum.inr (r, D19)), 0)
+  | Sum.inr (Sum.inr (r, D50)) =>
+    (Sum.inr (Sum.inr (r, D19)), Sum.inr (Sum.inr (r, D54)),
+      Sum.inr (Sum.inr (r, D2)), 1)
+  | Sum.inr (Sum.inr (r, D15)) =>
+    (Sum.inr (Sum.inr (r, D2)), Sum.inr (Sum.inl D51), Sum.inr (Sum.inr (r, D52)),
+      0)
+D60 : D12 → ℕ
+  := fun (self : D12) => self.1
+D61 : {σ σ' : Type} →
+  {P : D27 σ} →
+    {P' : D27 σ'} →
+      (toFun :
+          (A : Type) →
+            [inst : CommRing A] →
+              [inst_1 : Algebra ℚ A] →
+                (Ω : Set (A →+* ℝ)) →
+                  D33 A Ω → { z : σ → A // P A Ω z } ≃ { w : σ' → A // P' A Ω w }) →
+        (∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℚ A] (Ω : Set (A →+* ℝ))
+            (H : D33 A Ω) (B : Type) [inst_2 : CommRing B] [inst_3 : Algebra ℚ B]
+            (Ω' : Set (B →+* ℝ)) (H' : D33 B Ω') (g : A →+* B),
+            (∀ p ∈ Ω', RingHom.comp p g ∈ Ω) →
+              ∀ (z : { z : σ → A // P A Ω z }) (hz : P B Ω' fun (i : σ) => g (↑z i)),
+                ↑((toFun B Ω' H') ⟨fun (i : σ) => g (↑z i), hz⟩) = fun (j : σ') => g (↑((toFun A Ω H) z) j)) →
+          D37 P P'
+D62 : {s ρ : Type} → (ρ → MvPolynomial s ℚ) → D27 s
+  := fun {s ρ : Type} (g : ρ → MvPolynomial s ℚ) (x : Type) (x_1 : CommRing x) (x_2 : Algebra ℚ x)
+    (x_3 : Set (x →+* ℝ)) (y : s → x) =>
+  ∀ (k : ρ), (MvPolynomial.aeval y) (g k) = 0
+D63 : D12 → Type
+  := fun (A : D12) =>
+  Fin (List.length (D49 A)) ⊕ D32 ⊕ Fin (List.length (D30 A)) × D16
+D64 : {I K R : Type} → D43 I K R → R → I
+  := fun (I K R : Type) (self : D43 I K R) => self.7
+D65 : D41
+
+=== ITEM Q15: PT4.PrintedJ.theorem_J_four
+PRINTED
+Let $d\ge4$, let $I$ be an ideal of $\Q[y_1,\dots,y_n]$ whose set $S$ of real zeros is not empty, and let $N$ be a natural number. There are a $d$-polytope $P$ with more than $N$ vertices and an isomorphism of $\Q$-algebras $A_P\cong B_I$ that induces a homeomorphism $\M(P)\to S$, regular in both directions.
+
+[This item: the case $d=4$.]
+
+DEFINITIONS PRINTED IN THE SAME PAPER
+Let $P$ be a $d$-polytope. By Section~\ref{s:converse} the points of $\M(P)$ correspond to the \emph{normalized slack matrices} of $P$. These are the real matrices with a row for each vertex and a column for each facet that have the entry $0$ if the vertex lies on the facet and a positive entry otherwise, that have the entry $1$ at certain fixed places, and whose minors of size $d+2$ are all $0$. The fixed places are the edges of a spanning forest of the graph that joins each vertex to the facets on which it does not lie. We take the ring of the polynomials with rational coefficients in the entries of such a matrix, modulo these equations. Let $A_P$ be the ring that we get from it when all elements without a zero on $\M(P)$ are inverted. Another spanning forest gives an isomorphic ring (Section~\ref{ss:ring}).
+
+In the same way, let $I$ be an ideal of $\Q[y_1,\dots,y_n]$ with a non-empty set $S\subseteq\R^n$ of real zeros, and let $B_I$ be the ring $\Q[y_1,\dots,y_n]/I$ with all elements without a zero on $S$ inverted.
+
+A function on a subset of $\R^n$ is \emph{regular} if it is given on the whole subset by one quotient of two polynomials with rational coefficients, whose denominator has no zero there.
+
+A homeomorphism $\Theta\colon\M(P)\to S$ is \emph{regular in both directions} if the point $\Theta([w])$ is regular in the coordinates of the realization $w$, and if some choice of one realization in each class is regular in the point of $S$.
+
+FORMAL
+∀ {n : ℕ} (I : Ideal (MvPolynomial (Fin n) ℚ)),
+  (∃ (y : Fin n → ℝ), ∀ f ∈ I, (MvPolynomial.aeval y) f = 0) →
+    ∀ (N : ℕ),
+      ∃ (V : Type) (x : Fintype V) (v : V → Fin 4 → ℝ),
+        N < Fintype.card V ∧
+          D14 v ∧
+            ∀ (T : SimpleGraph (V ⊕ D8 v)),
+              D7 T (D16 v) →
+                ∃ (φ : D1 v T ≃ₐ[ℚ] D5 I) (Θ :
+                  ↑(D9 v T) ≃ₜ ↑{y : Fin n → ℝ | ∀ f ∈ I, (MvPolynomial.aeval y) f = 0}),
+                  ∀ (c : ↑(D9 v T)) (p : D10 v T →ₐ[ℚ] ℝ)
+                    (hp : p ∈ D15 v T) (q : MvPolynomial (Fin n) ℚ ⧸ I →ₐ[ℚ] ℝ),
+                    (∀ (s : V × D8 v), p ((D4 v T) (MvPolynomial.X s)) = ↑c s) →
+                      (∀ (j : Fin n), q ((Ideal.Quotient.mk I) (MvPolynomial.X j)) = ↑(Θ c) j) →
+                        ∀ (r : D1 v T),
+                          (D6 Set.univ q ⋯) (φ r) =
+                            (D6 (D15 v T) p hp) r
+
+DEFINITIONS OF THE ITEM
+D1 : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D8 v) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D8 v)) =>
+  D18 (D15 v T)
+D2 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  D11 v Z ∧ Z ≠ Set.univ ∧ ∀ (Z' : Set ι), D11 v Z' → Z ⊆ Z' → Z' = Z ∨ Z' = Set.univ
+D3 : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → (V × D8 v → ℝ) → Prop
+(D3 has exactly 1 constructor: D13. So an object or a proof of D3 is exactly what the premises of D13 list.)
+D4 : {V : Type} →
+  {d : ℕ} →
+    (v : V → Fin d → ℝ) →
+      (T : SimpleGraph (V ⊕ D8 v)) →
+        MvPolynomial (V × D8 v) ℚ →ₐ[ℚ] D10 v T
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D8 v)) =>
+  Ideal.Quotient.mkₐ ℚ (Ideal.span (D12 v T))
+D5 : {σ : Type} → Ideal (MvPolynomial σ ℚ) → Type
+  := fun {σ : Type} (I : Ideal (MvPolynomial σ ℚ)) => D18 (Set.univ : Set (MvPolynomial σ ℚ ⧸ I →ₐ[ℚ] ℝ))
+D6 : {C : Type} →
+  [inst : CommRing C] →
+    [inst_1 : Algebra ℚ C] → (S : Set (C →ₐ[ℚ] ℝ)) → (p : C →ₐ[ℚ] ℝ) → p ∈ S → D18 S →+* ℝ
+  := fun {C : Type} [CommRing C] [Algebra ℚ C] (S : Set (C →ₐ[ℚ] ℝ)) (p : C →ₐ[ℚ] ℝ) (hp : p ∈ S) =>
+  IsLocalization.lift ⋯
+D7 : {W : Type} → SimpleGraph W → SimpleGraph W → Prop
+  := fun {W : Type} (T G : SimpleGraph W) =>
+  T ≤ G ∧ SimpleGraph.IsAcyclic T ∧ SimpleGraph.Reachable T = SimpleGraph.Reachable G
+D8 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => { Z : Set V // D2 v Z }
+D9 : {V : Type} →
+  {d : ℕ} →
+    (v : V → Fin d → ℝ) → [Finite V] → SimpleGraph (V ⊕ D8 v) → Set (V × D8 v → ℝ)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) [Finite V] (T : SimpleGraph (V ⊕ D8 v)) =>
+  {M : V × D8 v → ℝ |
+    D3 v M ∧
+      Matrix.rank (Matrix.of fun (i : V) (Z : D8 v) => M (i, Z)) ≤ d + 1 ∧
+        ∀ (i : V) (Z : D8 v), SimpleGraph.Adj T (Sum.inl i) (Sum.inr Z) → M (i, Z) = 1}
+D10 : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D8 v) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D8 v)) =>
+  MvPolynomial (V × D8 v) ℚ ⧸ Ideal.span (D12 v T)
+D11 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : ι), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : ι | b + ∑ k : Fin d, a k * v i k = 0}
+D12 : {V : Type} →
+  {d : ℕ} →
+    (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D8 v) → Set (MvPolynomial (V × D8 v) ℚ)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D8 v)) =>
+  {f : MvPolynomial (V × D8 v) ℚ |
+        ∃ (i : V) (Z : D8 v), i ∈ ↑Z ∧ f = MvPolynomial.X (i, Z)} ∪
+      {f : MvPolynomial (V × D8 v) ℚ |
+        ∃ (i : V) (Z : D8 v),
+          SimpleGraph.Adj T (Sum.inl i) (Sum.inr Z) ∧ f = MvPolynomial.X (i, Z) - 1} ∪
+    {f : MvPolynomial (V × D8 v) ℚ |
+      ∃ (a : Fin (d + 1 + 1) → V) (b : Fin (d + 1 + 1) → D8 v),
+        f = Matrix.det (Matrix.of fun (s l : Fin (d + 1 + 1)) => MvPolynomial.X (a s, b l))}
+D13 : ∀ {V : Type} {d : ℕ} {v : V → Fin d → ℝ} {M : V × D8 v → ℝ},
+  (∀ (i : V) (Z : D8 v), i ∈ ↑Z → M (i, Z) = 0) →
+    (∀ (i : V) (Z : D8 v), i ∉ ↑Z → 0 < M (i, Z)) → D3 v M
+D14 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D15 : {V : Type} →
+  {d : ℕ} → (v : V → Fin d → ℝ) → (T : SimpleGraph (V ⊕ D8 v)) → Set (D10 v T →ₐ[ℚ] ℝ)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D8 v)) =>
+  {p : D10 v T →ₐ[ℚ] ℝ |
+    ∀ (i : V) (Z : D8 v), i ∉ ↑Z → 0 < p ((D4 v T) (MvPolynomial.X (i, Z)))}
+D16 : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D8 v)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  SimpleGraph.fromRel fun (a b : V ⊕ D8 v) =>
+    ∃ (i : V) (Z : D8 v), a = Sum.inl i ∧ b = Sum.inr Z ∧ i ∉ ↑Z
+D17 : {C : Type} → [inst : CommRing C] → [inst_1 : Algebra ℚ C] → Set (C →ₐ[ℚ] ℝ) → Submonoid C
+  := fun {C : Type} [CommRing C] [Algebra ℚ C] (S : Set (C →ₐ[ℚ] ℝ)) =>
+  { carrier := {a : C | ∀ p ∈ S, p a ≠ 0}, mul_mem' := ⋯, one_mem' := ⋯ }
+D18 : {C : Type} → [inst : CommRing C] → [inst_1 : Algebra ℚ C] → Set (C →ₐ[ℚ] ℝ) → Type
+  := fun {C : Type} [CommRing C] [Algebra ℚ C] (S : Set (C →ₐ[ℚ] ℝ)) => Localization (D17 S)
+
+=== ITEM Q16: PT4.PrintedJ.r2
+PRINTED
+(R2) \emph{There is a bijection $x\mapsto m(x)$ from the set of the solutions over $(R,\Omega)$ to the set of the matrices over $(R,\Omega)$. It is given by formulas that are compatible with maps of rings with points.}
+
+[The type of a definition: the formal text says that for all these data an object of the last type is given.]
+
+DEFINITIONS PRINTED IN THE SAME PAPER
+\emph{Rings with points.} A \emph{ring with points} is a commutative $\Q$-algebra $R$ with a non-empty set $\Omega$ of homomorphisms of $\Q$-algebras $R\to\R$, such that each $a\in R$ with $\omega(a)\ne0$ for all $\omega\in\Omega$ is a unit. We write $a(\omega)$ for $\omega(a)$, and we say that something holds \emph{at each point} if it holds for the values at each $\omega\in\Omega$. A unit is \emph{positive} if it is positive at each point. Sums and products of positive units are positive units. A \emph{map} from $(R,\Omega)$ to $(R',\Omega')$ is a homomorphism $\varphi\colon R\to R'$ of $\Q$-algebras with $\omega'\circ\varphi\in\Omega$ for all $\omega'\in\Omega'$.
+
+\emph{The equations over a ring.} The ideal $I$ is generated by finitely many polynomials $g_1,\dots,g_k$, so $S$ is a basic set without strict inequalities. Let $\Sigma$ be the system of Section~\ref{ss:sums} for $S$ and no functions $f_l$, with the names $x_1,\dots,x_{\bar n}$. A \emph{solution over} $(R,\Omega)$ is a list $x\in R^{\bar n}$ that satisfies the equations of $\Sigma$ and has values in $(0,1)^{\bar n}$ at each point.
+
+\emph{The polytope.} We take the base host of Section~\ref{ss:base} for $S$, without columns for further functions, that is, with the index set $\mathcal I=\varnothing$ (this is not the ideal $I$), $H=1$, the number $N$ of the theorem and $M_1=b_0+H+2$. Let $d=4$, so $r=0$ and $\F_r=\F$, and let $\mathcal U=\varnothing$. Then (C1) and (C2) are empty conditions, $\mathcal L(y)$ consists of the sides and of the caps in $\Cc(y)$, and the valid cells are those at which no cap is negative. We check the hypotheses of Step~\ref{st:polar}. The sides span $\F$. At a cell of the window all caps are positive by (B1), so the evaluation at a point of the interior of $A\times B$ near this cell is positive on $\mathcal L(y)$. No two elements of $\mathcal L(y)$ are proportional. The factor would be positive, because some form is positive on $\mathcal L(y)$. But each cap is negative at some cell, where all other caps are positive by (S0) and all sides are non-negative, and two different sides have different zeros. For a cell $\sigma\in\OO$ the form $\ev_\sigma$ is non-negative on $\mathcal L(y)$ and is $0$ at four sides of rank $4$, so it is a vertex form. By (B4) the common zeros of the vertex forms that are $0$ at $a\in\mathcal L(y)$ are the multiples of $a$. So $\mathcal L(y)$ is the list of the vertex vectors of a $4$-polytope cone.
+
+By Steps~\ref{st:points} and \ref{st:lattice} its facets are given by the following forms $\psi_g$:
+\begin{itemize}
+\item[(a)] $\ev_\sigma$ for each valid cell $\sigma$;
+\item[(b)] $\phi(\sigma')\ev_\sigma-\phi(\sigma)\ev_{\sigma'}$ for each cap $\phi\in\Cc(y)$ and each pair of neighbours $\sigma,\sigma'$ with $\phi(\sigma)<0<\phi(\sigma')$. It is a positive multiple of the evaluation at the zero of $\phi$ on the edge $\sigma\sigma'$, and the elements of $\mathcal L(y)$ at which it is $0$ are $\phi$ and the three sides that are $0$ at $\sigma$ and at $\sigma'$.
+\end{itemize}
+By (B1) the type of this polytope does not depend on $y$. Let $P$ be this type. It has more than $N$ vertices, since $A$ has more than $N_1>N$ sides. We fix a spanning forest $\mathcal T$ for $P$ as in Section~\ref{s:converse}. A \emph{matrix over} $(R,\Omega)$ is a matrix $m$ over $R$, with a row for each vertex $a$ and a column for each facet $g$ of $P$, such that $m(a,g)=0$ for $a\in g$ and $m(a,g)=1$ for $ag\in\mathcal T$, all minors of size $6$ are $0$, and $m(a,g)$ is positive at each point for $a\notin g$. So at each point $m$ is an element of $\M(P)$.
+
+The definition of the base host allows every positive integer $H$. With $\mathcal I=\varnothing$ the window plays no part. [The formal text takes the half width $9$.]
+
+We write the points of $\R^d$ as $(x,X,z,Z;s)$, $s\in\R^r$. Let $\F=\langle1,x,X,z,Z\rangle$ and $\F_r=\F\oplus\langle s_1,\dots,s_r\rangle$, the space of the affine functions on $\R^d$, of dimension $d+1$. For $q\in\R^d$ let $\ev_q$ be the form $w\mapsto w(q)$ on $\F_r$.
+
+Let $x_0<\dots<x_\ell$ be numbers, the \emph{columns}, and $z_0<\dots<z_M$ numbers, the \emph{rows}. Put $\pt(x)=(x,x^2)$, and let $A,B$ be the polygons with the vertices $\pt(x_t)$ and $\pt(z_c)$. The indices are cyclic.
+
+The \emph{side} $v_t\in\F$ is a function of $(x,X)$ that is $0$ at the columns $x_t,x_{t+1}$ and positive at all other columns; for $t<\ell$ we take $X-(x_t+x_{t+1})x+x_tx_{t+1}$, and for $t=\ell$ we take $(x_0+x_\ell)x-X-x_0x_\ell$. The sides $u_c$ of $B$ are defined in the same way.
+
+A \emph{cell} $\sigma=(x,z)$ is a pair of a column and a row, and a \emph{level} is a set $J\subseteq\{1,\dots,r\}$. They give the point $(\pt(x),\pt(z);1_J)$, and we write $\ev_{\sigma,J}$ for its form. On $\F$ it does not depend on $J$.
+
+Two cells are \emph{neighbours} if they have the same column and consecutive rows, or the same row and consecutive columns.
+
+A \emph{cap} is an element of $\F_r$ with positive coefficients at $X$ and $Z$. At the cells an element of $\F$ is $f(x)+g(z)$ with polynomials $f,g$ of degree at most $2$, and we give it by these values. The \emph{hole} of a cap in $\F$ is the set of the cells at which it is negative, and its \emph{rim} is the set of the cells at which it is $0$.
+
+\emph{Input.} Let $S$ be a basic set, let $\mathcal I$ be a finite set of names, and for $a\in\mathcal I$ let $\theta_a\colon S\to(0,1)$ be regular and $m_a$ an integer divisible by $12$. Let $H$ be a positive integer with $|m_a|+1<H$ for all $a$, and let $N$ be a natural number. Suppose that the numbers $m_a+\theta_a(y)$ are pairwise different and that their order does not depend on $y$. Take the system $\Sigma$ of Section~\ref{ss:sums} for $S$ and the functions $\theta_a$. We construct columns, rows and caps for each $y\in S$, with names that do not depend on $y$.
+
+\emph{Columns and rows.} Let the equations of $\Sigma$ have the numbers $1,\dots,\bar m$, and put $P_i=12i+3$, $P^\circ_j=12\bar n+24j$ and $k_0=12(\bar n+2\bar m+2H)+3$. Let $N_1=2(k_0+H)+10+N$ and $\ell_0=N_1+100$. The columns are the integers $0,\dots,\ell_0$ and the following numbers, for $x=x(y)$:
+\begin{itemize}
+\item for each name $x_i$ the \emph{home columns} $P_i+x_i$ and $P_i+4+x_i$;
+\item for the sum equation $x_i+x_{i'}=x_l+g$ with the number $j$ the columns $P^\circ_j+3+x_l$, $P^\circ_j+15+x_i$, $P^\circ_j+19+x_{i'}$;
+\item for the equation \eqref{eq:square} with the number $j$ the columns $e-2+\varrho$, $e+2+\varsigma$, $e+14+\chi$, where $e=P^\circ_j+5$;
+\item for each $a\in\mathcal I$ the column $k_0+m_a+\theta_a(y)$.
+\end{itemize}
+The integer below a column that is not an integer is its \emph{place}. All places are $\equiv3$ or $7\pmod{12}$, and they are in $[15,k_0+H]$.
+
+For each $a\in\mathcal I$ we choose, once for all $y$, a name $x_i$ with $x_i(y)=\theta_a(y)$ on $S$. So each column of the last three kinds is given as $p+x_i$ with its place $p$ and a fixed name $x_i$. We call it a \emph{copy} of this $x_i$. Then $p-P_i\ge24$. The order of all columns does not depend on $y$.
+
+Next we choose the rows. The caps of the arithmetic below need a band of rows each, and the window lies above all these bands. There will be $\bar c$ caps of the arithmetic below. Put $M_0=20\bar c+20$ and $b_0=M_0+H$. Let $M_1\ge b_0+H+2$ be an integer that does not depend on $y$, and let $M=M_1+100$. The rows are the integers $0,\dots,M$. The hundred columns after $N_1$ and the hundred rows after $M_1$ make room for the frame caps below. The \emph{window} is the set of the cells with $|x-k_0|\le H$ and $|z-b_0|\le H$.
+
+The sizes can still be chosen freely in two places. The numbers $k_0$, $b_0$ and $H$, the window and the caps of the arithmetic do not depend on $N$ and $M_1$. So $N_1$ can be any integer that is at least $2(k_0+H)+10$, $M_1$ can be any integer that is at least $b_0+H+2$, and the two choices are independent. Only Sections~\ref{ss:layout} and \ref{ss:exact} need this independence. For Theorem~\ref{thm:host} it is enough to take $M_1=b_0+H+2$.
+
+\emph{Caps that force the integer points.} Table~\ref{tab:caps} defines seven caps by their values at cells. They are the caps of \cite[Table~9.1]{PU}. That they force the integer points is \cite[Proposition~9.1]{PU}; Step~\ref{st:integers} proves it again for the base host. The frame caps listed below, with their places, are the set $\mathcal C_0$ of \cite[Section~10]{PU}, and for $d=4$ the model of Section~\ref{ss:caps} is the one of \cite[Section~8]{PU}. The chord caps below are, up to positive factors, those of \cite[Section~11]{PU}. The square caps below are not the ones defined there: their zeros have the same distances $1$, $5$, $7$ from the centre row, but they lie in other columns, and they express another equation.
+
+For a reader of \cite{PU}: our $\F$, $\Cc$, $\ell_0$ and $\mathsf E(\xi,j)$ are $\mathcal F$, $\mathcal C$, $N$ and $D'_\xi(j)$ there, and the seven caps have the same letters in italics. In the present paper $\mathcal F$ is a set of facets, $\mathcal C_m$ is a configuration space, and $N$ is a number given with the input.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+cap & value at the cell $(x,z)$ & zeros at integer cells\\
+\midrule
+$\mathsf D(i,j)$ & $\frac12(x-i)(x-i-1)+(z-j)^2-1$ & $(i,j\pm1),(i+1,j\pm1),(i-1,j),(i+2,j)$\\
+$\mathsf D'(i,j)$ & $(x-i)^2-1+\frac12(z-j)(z-j-1)$ & $(i\pm1,j),(i\pm1,j+1),(i,j-1),(i,j+2)$\\
+$\mathsf X(i,j)$ & $\frac13((x-i)^2-1)+(z-j)^2-1$ & $(i\pm1,j\pm1),(i\pm2,j)$\\
+$\mathsf X'(i,j)$ & $(x-i)^2-1+\frac13((z-j)^2-1)$ & $(i\pm1,j\pm1),(i,j\pm2)$\\
+$\mathsf L_1(i,j)$ & $15(x-i)^2+(z-j)^2-64$ & $(i,j\pm8),(i\pm1,j\pm7),(i\pm2,j\pm2)$\\
+$\mathsf L_2(i,j)$ & $15(x-i)^2+4(z-j)^2-256$ & $(i,j\pm8),(i\pm2,j\pm7),(i\pm4,j\pm2)$\\
+$\mathsf L_3(i,j)$ & $(x-i)^2+15(z-j)^2-64$ & $(i\pm8,j),(i\pm7,j\pm1),(i\pm2,j\pm2)$\\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{Caps with integer zeros.}
+\end{table}
+
+For a column $\xi$ between its neighbours $\xi^-<\xi<\xi^+$ let
+\[
+\mathsf E(\xi,j)=\frac{(x-\xi^-)(x-\xi^+)}{(\xi-\xi^-)(\xi^+-\xi)}+\tfrac12(z-j)(z-j-1).
+\]
+For $1\le j\le M-2$ its hole is $\{(\xi,j),(\xi,j+1)\}$ and its rim is $\{(\xi^\pm,j),(\xi^\pm,j+1),(\xi,j-1),(\xi,j+2)\}$. Let $[u]_m\in\{0,\dots,m-1\}$ be the remainder of $u$ modulo $m$. Let $\mathsf n(z)=N_1+60$ if $M_1+57\le z\le M_1+97$, and $\mathsf n(z)=N_1$ for the other rows. Let $\mathsf m(x)=M_1+60$ if $N_1-3\le x\le N_1+37$, and $\mathsf m(x)=M_1$ for the other columns. The next remarks refer to the numbers in the list of caps below, and they can be read after it. The shifts by $60$ keep the caps (1) to (3) below apart from the caps (4) to (6). The caps (1) and (4) give the zeros that (B3) in Step~\ref{st:basefacts} lists. The other ones force the integer points in Step~\ref{st:integers}: (5) and (6) serve the columns, (2) and (3) serve the rows, and (7) fixes the remaining constants. The \emph{frame caps} are:
+\begin{enumerate}
+\item $\mathsf D(\mathsf n(z)+1+4s+2[z]_2,\ z)$ for $1\le z\le M-1$ and $s=0,1,2$;
+\item $\mathsf D'(\mathsf n(j)+15+3[j]_3,\ j)$ for $1\le j\le M-2$;
+\item $\mathsf X'(\mathsf n(j)+24+3[j]_4,\ j)$ for $2\le j\le M-2$;
+\item $\mathsf E(\xi_t,\ \mathsf m(\xi_t)+1+4s+2[t]_2)$ for each column $\xi_t$, number $t$ in the order of the columns, except the first and the last one, and $s=0,1,2$;
+\item $\mathsf D(i,\ \mathsf m(i)+15+3[i]_3)$ for $1\le i\le\ell_0-2$;
+\item $\mathsf X(i,\ \mathsf m(i)+24+3[i]_4)$ for $2\le i\le\ell_0-2$;
+\item $\mathsf L_1(N_1+40,M_1+45)$, $\mathsf L_2(N_1+48,M_1+45)$, $\mathsf L_3(N_1+47,M_1+56)$.
+\end{enumerate}
+
+\emph{Caps of the arithmetic.} For columns $\xi_1<\xi_3<\xi_4<\xi_2$ with $\xi_1+\xi_2=\xi_3+\xi_4$ and $2(\xi_4-\xi_3)\le\xi_2-\xi_1$ the \emph{chord cap} $\mathsf H[\xi_1,\xi_2\,|\,\xi_3,\xi_4]$ with the centre row $c$ is
+\[
+\frac{(x-\xi_1)(x-\xi_2)}{(\xi_3-\xi_1)(\xi_2-\xi_3)}+(z-c)^2 .
+\]
+We take, with the centre rows $10,30,50,\dots$, one for each cap:
+\begin{itemize}
+\item for each name, with $P=P_i$ and $x=x_i$, the \emph{home caps} $\mathsf H[P-5,P+4+x\,|\,P-1,P+x]$, $\mathsf H[P-4,P+4+x\,|\,P,P+x]$ and $\mathsf H[P-3,P+4+x\,|\,P+x,P+1]$;
+\item for each copy $p+x_i$, with $\Delta=p-P_i$ and $\pi=P_i+\lfloor\Delta/3\rfloor+\epsilon$, the two \emph{copy caps}, $\epsilon=2,3$, $\mathsf H[P_i+x_i,\pi+\Delta\,|\,\pi,p+x_i]$;
+\item for each sum equation the \emph{sum cap} $\mathsf H[P^\circ_j+3+x_l,P^\circ_j+31+g\,|\,P^\circ_j+15+x_i,P^\circ_j+19+x_{i'}]$;
+\item for each equation \eqref{eq:square} the \emph{square cap}
+\[
+(x-e)(x-e-14-\chi)+\varpi\bigl((z-c)^2-25\bigr),\qquad\varpi=\tfrac1{24}(2+\varsigma)(12+\chi-\varsigma).
+\]
+\end{itemize}
+The chord caps are allowed. The equation $\xi_1+\xi_2=\xi_3+\xi_4$ is clear for home and copy caps, and it is the sum equation for the sum caps. The inequality is $2(1+x)\le9+x$, $2x\le8+x$, $2(1-x)\le7+x$ for the home caps. For the copy caps it is $\Delta+3x_i\le3\lfloor\Delta/3\rfloor+3\epsilon$, and the order of the columns follows from $\Delta\ge24$. For the sum caps $\xi_4-\xi_3<5$ and $\xi_2-\xi_1>27$. Let $\Cc=\Cc(y)$ be the set of all frame caps and caps of the arithmetic.
+
+Figure~\ref{fig:squarecap} shows a square cap with its eight zeros.
+
+FORMAL
+{I K J : Type} →
+  [inst : Fintype I] →
+    [inst_1 : Fintype K] →
+      [inst_2 : Fintype J] →
+        [DecidableEq I] →
+          [DecidableEq K] →
+            {E : D14 I K J} →
+              (h : D13 E) →
+                (hn : ∀ (v : I → ℝ), D95 E v → D93 E v) →
+                  (N : ℕ) →
+                    {v0 : I → ℝ} →
+                      (h0 : D95 E v0) →
+                        {T : SimpleGraph (D47 E N ⊕ D21 (D108 N h hn h0))} →
+                          D19 T (D109 (D108 N h hn h0)) →
+                            D112 (D101 E)
+                              (D75 (D108 N h hn h0) T)
+
+DEFINITIONS OF THE ITEM
+D1 : Type → ℕ → ℕ → Finset ℝ → Type
+  := fun (ι : Type) (N1 M1 : ℕ) (X : Finset ℝ) =>
+  ZMod (D98 N1 X) ⊕ ZMod (D80 M1) ⊕ D111 ι N1 M1 X
+D2 : {ι : Type} →
+  (N1 M1 : ℕ) →
+    (X : Finset ℝ) →
+      (ι → D76) → D111 ι N1 M1 X → ZMod (D98 N1 X) → ZMod (D80 M1) → ℝ
+  := fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → D76) (c : D111 ι N1 M1 X)
+    (t : ZMod (D98 N1 X)) (r : ZMod (D80 M1)) =>
+  D94 (D30 N1 M1 X C c) (D100 N1 X (ZMod.val t)) ↑(ZMod.val r)
+D3 : Type → Type → Type → Type
+  := fun (I K R : Type) => I × D5 ⊕ (K ⊕ R) × D5 × Bool ⊕ K
+D4 : {K R : Type} → [Fintype K] → [Fintype R] → (I : Type) → [Fintype I] → K ⊕ R → D5 → ℕ
+  := fun {K R : Type} [Fintype K] [Fintype R] (I : Type) [Fintype I] (t : K ⊕ R) (s : D5) =>
+  D78 I t + D48 t s
+D5 : Type
+(D5 has exactly 3 constructors: D58, D62, D96.)
+D6 : ℝ → ℝ → D76
+  := fun (i j : ℝ) => { la := 1, mu := 1 / 3, rho := 4 / 3, c := i, d := j }
+D7 : {A : Type} →
+  [inst : CommRing A] →
+    {V : Type} →
+      {d : ℕ} →
+        Set (A →+* ℝ) →
+          (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D21 v) → (V × D21 v → A) → Prop
+(D7 has exactly 1 constructor: D22. So an object or a proof of D7 is exactly what the premises of D22 list.)
+D8 : ℕ → (ℕ → ℝ) → ℕ → Fin 3 → ℝ
+  := fun (n : ℕ) (f : ℕ → ℝ) (t : ℕ) =>
+  if t + 1 < n then ![f t * f (t + 1), -(f t + f (t + 1)), 1] else ![-(f t * f 0), f t + f 0, -1]
+D9 : {I K R : Type} →
+  [Fintype I] →
+    [Fintype K] → [Fintype R] → D14 I K R → ℕ → (I → ℝ) → D3 I K R ⊕ R → D76
+  := fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : D14 I K R) (N : ℕ) (v : I → ℝ) =>
+  D66 (D10 E N) (D84 E v)
+D10 : {I K R : Type} →
+  [Fintype I] → [Fintype K] → [Fintype R] → D14 I K R → ℕ → D72 (D3 I K R) R
+  := fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : D14 I K R) (N : ℕ) =>
+  { N1 := 2 * (12 * (Fintype.card I + 2 * Fintype.card (K ⊕ R) + 18) + 3 + 9) + 10 + N,
+    B := Fintype.card (D3 I K R ⊕ R) + 1, S := Finset.image D55 Finset.univ, o1 := D23 E,
+    o2 := D87 E, o3 := D69 E, o4 := D15, e := fun (r : R) => ↑(D78 I (Sum.inr r)) + 5,
+    row := fun (κ : D3 I K R ⊕ R) => D99 κ }
+D11 : ℝ → ℝ → ℝ → ℝ → D76
+  := fun (e u w T : ℝ) =>
+  { la := 1, mu := D60 u w, rho := (14 + w) ^ 2 / 4 + 25 * D60 u w, c := e + (14 + w) / 2,
+    d := T }
+D12 : ∀ {I K R : Type} {E : D14 I K R} {v : I → ℝ},
+  (∀ (i : I), 0 < v i ∧ v i < 1) →
+    (∀ (k : K), v (D107 E k) + v (D70 E k) = v (D77 E k) + ↑(D68 E k)) →
+      (∀ (r : R),
+          14 + v (D38 E r) =
+            3 / 2 * ((2 + v (D56 E r)) ^ 2 + (-2 + v (D18 E r)) ^ 2)) →
+        D95 E v
+D13 : {I K R : Type} → D14 I K R → Prop
+(D13 has exactly 1 constructor: D61. So an object or a proof of D13 is exactly what the premises of D61 list.)
+D14 : Type → Type → Type → Type
+(D14 has exactly 1 constructor: D86. So an object or a proof of D14 is exactly what the premises of D86 list.)
+D15 : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → D3 I K R → ℤ
+  := fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (x : D3 I K R) =>
+  match x with
+  | Sum.inl (i, D58) => 2 * ↑(D31 i) + 1
+  | Sum.inl (i, D62) => 2 * ↑(D31 i) + 1
+  | Sum.inl (i, D96) => 2 * (↑(D31 i) + 1)
+  | Sum.inr (Sum.inl (t, s, snd)) => 2 * ↑(D4 I t s) + 1
+  | Sum.inr (Sum.inr k) => 2 * ↑(D4 I (Sum.inl k) D96) + 1
+D16 : ℕ → Fin 3 → D32
+D17 : {ι : Type} → (N1 M1 : ℕ) → (X : Finset ℝ) → (ι → D76) → D1 ι N1 M1 X → Fin 4 → ℝ
+  := fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → D76) (i : D1 ι N1 M1 X) (j : Fin 4) =>
+  D119 N1 M1 X C i (Fin.succ j) / D73 N1 M1 X C (D119 N1 M1 X C i)
+D18 : {I K R : Type} → D14 I K R → R → I
+  := fun (I K R : Type) (self : D14 I K R) => self.6
+D19 : {W : Type} → SimpleGraph W → SimpleGraph W → Prop
+  := fun {W : Type} (T G : SimpleGraph W) =>
+  T ≤ G ∧ SimpleGraph.IsAcyclic T ∧ SimpleGraph.Reachable T = SimpleGraph.Reachable G
+D20 : D76 → ℝ
+  := fun (self : D76) => self.1
+D21 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => { Z : Set V // D50 v Z }
+D22 : ∀ {A : Type} [inst : CommRing A] {V : Type} {d : ℕ} {Ω : Set (A →+* ℝ)} {v : V → Fin d → ℝ}
+  {T : SimpleGraph (V ⊕ D21 v)} {M : V × D21 v → A},
+  (∀ (i : V) (Z : D21 v), i ∈ ↑Z → M (i, Z) = 0) →
+    (∀ (i : V) (Z : D21 v), SimpleGraph.Adj T (Sum.inl i) (Sum.inr Z) → M (i, Z) = 1) →
+      (∀ (a : Fin (d + 1 + 1) → V) (b : Fin (d + 1 + 1) → D21 v),
+          Matrix.det (Matrix.of fun (s l : Fin (d + 1 + 1)) => M (a s, b l)) = 0) →
+        (∀ p ∈ Ω, ∀ (i : V) (Z : D21 v), i ∉ ↑Z → 0 < p (M (i, Z))) → D7 Ω v T M
+D23 : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → D14 I K R → D3 I K R → ℤ
+  := fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : D14 I K R) (x : D3 I K R) =>
+  match x with
+  | Sum.inl (i, D58) => 2 * (↑(D31 i) - 5)
+  | Sum.inl (i, D62) => 2 * (↑(D31 i) - 4)
+  | Sum.inl (i, D96) => 2 * (↑(D31 i) - 3)
+  | Sum.inr (Sum.inl (t, s, snd)) => 2 * ↑(D31 (D88 E t s)) + 1
+  | Sum.inr (Sum.inr k) => 2 * ↑(D4 I (Sum.inl k) D58) + 1
+D24 : (R : Type u_1) → [inst : CommRing R] → Set (R →+* ℝ) → Prop
+(D24 has exactly 1 constructor: D42. So an object or a proof of D24 is exactly what the premises of D42 list.)
+D25 : {Q R : Type} → D72 Q R → Q → ℤ
+  := fun (Q R : Type) (self : D72 Q R) => self.5
+D26 : {Q R : Type} → D72 Q R → ℕ
+  := fun (Q R : Type) (self : D72 Q R) => self.1
+D27 : {Q R : Type} → D72 Q R → Q ⊕ R → ℤ
+  := fun {Q R : Type} (D : D72 Q R) (κ : Q ⊕ R) => 10 + 20 * ↑(D49 D κ)
+D28 : ℝ → ℝ → D76
+  := fun (i j : ℝ) => { la := 1, mu := 1 / 2, rho := 9 / 8, c := i, d := j + 1 / 2 }
+D29 : Type → Type → Type → Type
+  := fun (I K R : Type) => I × Bool ⊕ (K ⊕ R) × D5
+D30 : {ι : Type} → (N1 M1 : ℕ) → (X : Finset ℝ) → (ι → D76) → D111 ι N1 M1 X → D76
+  := fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → D76) (x : D111 ι N1 M1 X) =>
+  match x with
+  | Sum.inl i => C i
+  | Sum.inr c => D110 N1 M1 X ↑c
+D31 : {I : Type} → [Fintype I] → I → ℕ
+  := fun {I : Type} [Fintype I] (i : I) => 12 * D99 i + 15
+D32 : Type
+(D32 has exactly 9 constructors: D16, D35, D36, D41, D44, D65, D85, D89, D113.)
+D33 : D76 → ℝ
+  := fun (self : D76) => self.4
+D34 : ℝ → ℝ → ℝ → ℝ → D76
+  := fun (x1 x2 x3 T : ℝ) =>
+  { la := 1 / ((x3 - x1) * (x2 - x3)), mu := 1, rho := (x2 - x1) ^ 2 / 4 / ((x3 - x1) * (x2 - x3)),
+    c := (x1 + x2) / 2, d := T }
+D35 : ℕ → D32
+D36 : ℕ → D32
+D37 : Finset ℕ → (ℤ → ℝ) → Finset ℝ
+  := fun (S : Finset ℕ) (fr : ℤ → ℝ) => Finset.image (fun (p : ℕ) => D82 fr (2 * ↑p + 1)) S
+D38 : {I K R : Type} → D14 I K R → R → I
+  := fun (I K R : Type) (self : D14 I K R) => self.7
+D39 : {I K R : Type} → D14 I K R → D29 I K R → I
+  := fun {I K R : Type} (E : D14 I K R) (x : D29 I K R) =>
+  match x with
+  | Sum.inl (i, snd) => i
+  | Sum.inr (t, s) => D88 E t s
+D40 : ∀ {I K J A : Type} [inst : CommRing A] {Ω : Set (A →+* ℝ)} {E : D14 I K J} {z : I → A},
+  (∀ (k : K), z (D107 E k) + z (D70 E k) = z (D77 E k) + ↑(D68 E k)) →
+    (∀ (r : J),
+        2 * (14 + z (D38 E r)) =
+          3 * ((2 + z (D56 E r)) ^ 2 + (-2 + z (D18 E r)) ^ 2)) →
+      (∀ p ∈ Ω, ∀ (i : I), 0 < p (z i) ∧ p (z i) < 1) → D105 Ω E z
+D41 : D32
+D42 : ∀ {R : Type u_1} [inst : CommRing R] {X : Set (R →+* ℝ)},
+  Set.Nonempty X → (∀ (r : R), (∀ p ∈ X, p r ≠ 0) → IsUnit r) → D24 R X
+D43 : Type → Type 1
+  := fun (σ : Type) => (A : Type) → [inst : CommRing A] → [Algebra ℚ A] → Set (A →+* ℝ) → (σ → A) → Prop
+D44 : ℕ → D32
+D45 : ℝ → ℝ → D76
+  := fun (i j : ℝ) => { la := 1 / 3, mu := 1, rho := 4 / 3, c := i, d := j }
+D46 : ℕ → ℕ → ℕ → ℕ
+  := fun (e M1 t : ℕ) => if e ≤ t + 3 ∧ t ≤ e + 37 then M1 + 60 else M1
+D47 : {I K J : Type} → [Fintype I] → [Fintype K] → [Fintype J] → D14 I K J → ℕ → Type
+  := fun {I K J : Type} [Fintype I] [Fintype K] [Fintype J] (E : D14 I K J) (N : ℕ) =>
+  D64 (D3 I K J ⊕ J) (D26 (D10 E N))
+    (D90 (D10 E N)) (Finset.card (D103 (D10 E N)))
+D48 : {K R : Type} → K ⊕ R → D5 → ℕ
+  := fun {K R : Type} (x : K ⊕ R) (x_1 : D5) =>
+  match x, x_1 with
+  | Sum.inl val, D58 => 3
+  | Sum.inl val, D62 => 15
+  | Sum.inl val, D96 => 19
+  | Sum.inr val, D58 => 3
+  | Sum.inr val, D62 => 7
+  | Sum.inr val, D96 => 19
+D49 : {Q R : Type} → D72 Q R → Q ⊕ R → ℕ
+  := fun (Q R : Type) (self : D72 Q R) => self.9
+D50 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  D91 v Z ∧ Z ≠ Set.univ ∧ ∀ (Z' : Set ι), D91 v Z' → Z ⊆ Z' → Z' = Z ∨ Z' = Set.univ
+D51 : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → D14 I K R → K ⊕ R → D5 → Bool → ℤ
+  := fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : D14 I K R) (t : K ⊕ R) (s : D5)
+    (b : Bool) =>
+  ↑(D31 (D88 E t s)) + (↑(D4 I t s) - ↑(D31 (D88 E t s))) / 3 + 2 +
+    if b = Bool.true then 1 else 0
+D52 : D76 → ℝ
+  := fun (self : D76) => self.3
+D53 : {Q R : Type} → D72 Q R → Q → ℤ
+  := fun (Q R : Type) (self : D72 Q R) => self.4
+D54 : {σ σ' : Type} →
+  {P : D43 σ} →
+    {P' : D43 σ'} →
+      (toFun :
+          (A : Type) →
+            [inst : CommRing A] →
+              [inst_1 : Algebra ℚ A] →
+                (Ω : Set (A →+* ℝ)) →
+                  D24 A Ω → { z : σ → A // P A Ω z } ≃ { w : σ' → A // P' A Ω w }) →
+        (∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℚ A] (Ω : Set (A →+* ℝ))
+            (H : D24 A Ω) (B : Type) [inst_2 : CommRing B] [inst_3 : Algebra ℚ B]
+            (Ω' : Set (B →+* ℝ)) (H' : D24 B Ω') (g : A →+* B),
+            (∀ p ∈ Ω', RingHom.comp p g ∈ Ω) →
+              ∀ (z : { z : σ → A // P A Ω z }) (hz : P B Ω' fun (i : σ) => g (↑z i)),
+                ↑((toFun B Ω' H') ⟨fun (i : σ) => g (↑z i), hz⟩) = fun (j : σ') => g (↑((toFun A Ω H) z) j)) →
+          D112 P P'
+D55 : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → D29 I K R → ℕ
+  := fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (x : D29 I K R) =>
+  match x with
+  | Sum.inl (i, Bool.false) => D31 i
+  | Sum.inl (i, Bool.true) => D31 i + 4
+  | Sum.inr (t, s) => D4 I t s
+D56 : {I K R : Type} → D14 I K R → R → I
+  := fun (I K R : Type) (self : D14 I K R) => self.5
+D57 : ℕ → Finset ℝ → Finset ℝ
+  := fun (N1 : ℕ) (X : Finset ℝ) => X ∪ Finset.image (fun (k : ℕ) => ↑k) (Finset.range (N1 + 101))
+D58 : D5
+D59 : ℝ → ℝ → D76
+  := fun (i j : ℝ) => { la := 1 / 2, mu := 1, rho := 9 / 8, c := i + 1 / 2, d := j }
+D60 : ℝ → ℝ → ℝ
+  := fun (u w : ℝ) => (2 + u) * (12 + w - u) / 24
+D61 : ∀ {I K R : Type} {E : D14 I K R},
+  (∀ (k : K), D68 E k = 0 ∨ D68 E k = 1) →
+    (∀ (v : I → ℝ),
+        (∀ (i : I), 0 < v i ∧ v i < 1) →
+          (∀ (k : K), v (D107 E k) + v (D70 E k) = v (D77 E k) + ↑(D68 E k)) →
+            ∀ (r : R), v (D18 E r) = 2 / 3 - v (D56 E r)) →
+      D13 E
+D62 : D5
+D63 : D76 → Fin 5 → ℝ
+  := fun (w : D76) =>
+  ![D20 w * D33 w ^ 2 + D97 w * D104 w ^ 2 -
+      D52 w,
+    -2 * D20 w * D33 w, D20 w,
+    -2 * D97 w * D104 w, D97 w]
+D64 : Type → ℕ → ℕ → ℕ → Type
+  := fun (ι : Type) (N1 M1 c : ℕ) =>
+  ZMod (N1 + c + 100 + 1) ⊕ ZMod (D80 M1) ⊕ ι ⊕ { d : D32 // D115 N1 M1 c d }
+D65 : ℕ → Fin 3 → D32
+D66 : {Q R : Type} → D72 Q R → (ℤ → ℝ) → Q ⊕ R → D76
+  := fun {Q R : Type} (D : D72 Q R) (fr : ℤ → ℝ) (x : Q ⊕ R) =>
+  match x with
+  | Sum.inl q =>
+    D34 (D82 fr (D53 D q)) (D82 fr (D25 D q))
+      (D82 fr (D117 D q)) ↑(D27 D (Sum.inl q))
+  | Sum.inr r =>
+    D11 (↑(D116 D r)) (fr (D116 D r + 2)) (fr (D116 D r + 14))
+      ↑(D27 D (Sum.inr r))
+D67 : ℕ → ℕ → ℕ → ℕ
+  := fun (N1 M1 z : ℕ) => if M1 + 57 ≤ z ∧ z ≤ M1 + 97 then N1 + 60 else N1
+D68 : {I K R : Type} → D14 I K R → K → ℤ
+  := fun (I K R : Type) (self : D14 I K R) => self.4
+D69 : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → D14 I K R → D3 I K R → ℤ
+  := fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : D14 I K R) (x : D3 I K R) =>
+  match x with
+  | Sum.inl (i, D58) => 2 * (↑(D31 i) - 1)
+  | Sum.inl (i, D62) => 2 * ↑(D31 i)
+  | Sum.inl (i, D96) => 2 * ↑(D31 i) + 1
+  | Sum.inr (Sum.inl (t, s, b)) => 2 * D51 E t s b
+  | Sum.inr (Sum.inr k) => 2 * ↑(D4 I (Sum.inl k) D62) + 1
+D70 : {I K R : Type} → D14 I K R → K → I
+  := fun (I K R : Type) (self : D14 I K R) => self.2
+D71 : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → D14 I K R → ℕ → (I → ℝ) → Finset ℝ
+  := fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : D14 I K R) (N : ℕ) (v : I → ℝ) =>
+  D37 (D103 (D10 E N)) (D84 E v)
+D72 : Type → Type → Type
+(D72 has exactly 1 constructor: D81. So an object or a proof of D72 is exactly what the premises of D81 list.)
+D73 : {ι : Type} → ℕ → ℕ → Finset ℝ → (ι → D76) → (Fin 5 → ℝ) → ℝ
+  := fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → D76) (e : Fin 5 → ℝ) =>
+  ∑ t : ZMod (D98 N1 X),
+    ∑ r : ZMod (D80 M1), if D106 N1 M1 X C t r then D114 N1 M1 X t r e else 0
+D74 : ℝ → ℝ → ℝ → ℝ → ℝ → D76
+D75 : {V : Type} →
+  {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D21 v) → D43 (V × D21 v)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D21 v)) (x : Type)
+    (x_1 : CommRing x) (x_2 : Algebra ℚ x) (Ω : Set (x →+* ℝ)) (M : V × D21 v → x) =>
+  D7 Ω v T M
+D76 : Type
+(D76 has exactly 1 constructor: D74. So an object or a proof of D76 is exactly what the premises of D74 list.)
+D77 : {I K R : Type} → D14 I K R → K → I
+  := fun (I K R : Type) (self : D14 I K R) => self.3
+D78 : {K R : Type} → [Fintype K] → [Fintype R] → (I : Type) → [Fintype I] → K ⊕ R → ℕ
+  := fun {K R : Type} [Fintype K] [Fintype R] (I : Type) [Fintype I] (t : K ⊕ R) =>
+  12 * Fintype.card I + 24 + 24 * D99 t
+D79 : ℝ → ℝ → ℝ → ℝ → D76
+  := fun (x y x' j : ℝ) =>
+  { la := 1 / ((y - x) * (x' - y)), mu := 1 / 2, rho := (x' - x) ^ 2 / (4 * ((y - x) * (x' - y))) + 1 / 8,
+    c := (x + x') / 2, d := j + 1 / 2 }
+D80 : ℕ → ℕ
+  := fun (M1 : ℕ) => M1 + 100 + 1
+D81 : {Q R : Type} →
+  ℕ → ℕ → Finset ℕ → (Q → ℤ) → (Q → ℤ) → (Q → ℤ) → (Q → ℤ) → (R → ℤ) → (Q ⊕ R → ℕ) → D72 Q R
+D82 : (ℤ → ℝ) → ℤ → ℝ
+  := fun (fr : ℤ → ℝ) (y : ℤ) => ↑(y / 2) + ↑(y % 2) * fr (y / 2)
+D83 : ℝ × ℝ → ℝ × ℝ → (Fin 5 → ℝ) → ℝ
+  := fun (p q : ℝ × ℝ) (x : Fin 5 → ℝ) =>
+  x 0 + Prod.fst p * x 1 + Prod.snd p * x 2 + Prod.fst q * x 3 + Prod.snd q * x 4
+D84 : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → D14 I K R → (I → ℝ) → ℤ → ℝ
+  := fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : D14 I K R) (v : I → ℝ) (p : ℤ) =>
+  if h : ∃ (j : D29 I K R), ↑(D55 j) = p then v (D39 E (Exists.choose h)) else 1 / 2
+D85 : D32
+D86 : {I K R : Type} → (K → I) → (K → I) → (K → I) → (K → ℤ) → (R → I) → (R → I) → (R → I) → D14 I K R
+D87 : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → D14 I K R → D3 I K R → ℤ
+  := fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : D14 I K R) (x : D3 I K R) =>
+  match x with
+  | Sum.inl (i, snd) => 2 * (↑(D31 i) + 4) + 1
+  | Sum.inr (Sum.inl (t, s, b)) =>
+    2 * (D51 E t s b + (↑(D4 I t s) - ↑(D31 (D88 E t s))))
+  | Sum.inr (Sum.inr k) => 2 * (↑(D78 I (Sum.inl k)) + 31 + D68 E k)
+D88 : {I K R : Type} → D14 I K R → K ⊕ R → D5 → I
+  := fun {I K R : Type} (E : D14 I K R) (x : K ⊕ R) (x_1 : D5) =>
+  match x, x_1 with
+  | Sum.inl k, D58 => D77 E k
+  | Sum.inl k, D62 => D107 E k
+  | Sum.inl k, D96 => D70 E k
+  | Sum.inr r, D58 => D18 E r
+  | Sum.inr r, D62 => D56 E r
+  | Sum.inr r, D96 => D38 E r
+D89 : D32
+D90 : {Q R : Type} → D72 Q R → ℕ
+  := fun {Q R : Type} (D : D72 Q R) => 20 * D118 D + 20
+D91 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : ι), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : ι | b + ∑ k : Fin d, a k * v i k = 0}
+D92 : {ι : Type} →
+  (N1 M1 c : ℕ) → (X : Finset ℝ) → (ι → D76) → Finset.card X = c → D64 ι N1 M1 c → Fin 4 → ℝ
+  := fun {ι : Type} (N1 M1 c : ℕ) (X : Finset ℝ) (C : ι → D76) (h : Finset.card X = c) =>
+  Eq.ndrec (motive := fun (c : ℕ) => D64 ι N1 M1 c → Fin 4 → ℝ) (D17 N1 M1 X C) h
+D93 : {I K R : Type} → D14 I K R → (I → ℝ) → Prop
+  := fun {I K R : Type} (E : D14 I K R) (v : I → ℝ) =>
+  ∀ (r : R), |v (D56 E r) - 1 / 2| < 1 / 1000 ∧ |v (D38 E r) - 5 / 12| < 14 / 1000
+D94 : D76 → ℝ → ℝ → ℝ
+  := fun (w : D76) (x z : ℝ) =>
+  D20 w * (x - D33 w) ^ 2 + D97 w * (z - D104 w) ^ 2 -
+    D52 w
+D95 : {I K R : Type} → D14 I K R → (I → ℝ) → Prop
+(D95 has exactly 1 constructor: D12. So an object or a proof of D95 is exactly what the premises of D12 list.)
+D96 : D5
+D97 : D76 → ℝ
+  := fun (self : D76) => self.2
+D98 : ℕ → Finset ℝ → ℕ
+  := fun (N1 : ℕ) (X : Finset ℝ) => N1 + Finset.card X + 100 + 1
+D99 : {I : Type} → [Fintype I] → I → ℕ
+  := fun {I : Type} [Fintype I] (i : I) => ↑((Fintype.equivFin I) i)
+D100 : ℕ → Finset ℝ → ℕ → ℝ
+  := fun (N1 : ℕ) (X : Finset ℝ) (t : ℕ) =>
+  List.getD (Finset.sort (D57 N1 X) fun (x1 x2 : ℝ) => x1 ≤ x2) t 0
+D101 : {I K J : Type} → D14 I K J → D43 I
+  := fun {I K J : Type} (E : D14 I K J) (x : Type) (x_1 : CommRing x) (x_2 : Algebra ℚ x) (Ω : Set (x →+* ℝ))
+    (z : I → x) =>
+  D105 Ω E z
+D102 : ℝ → ℝ × ℝ
+  := fun (t : ℝ) => (t, t ^ 2)
+D103 : {Q R : Type} → D72 Q R → Finset ℕ
+  := fun (Q R : Type) (self : D72 Q R) => self.3
+D104 : D76 → ℝ
+  := fun (self : D76) => self.5
+D105 : {I K J A : Type} → [inst : CommRing A] → Set (A →+* ℝ) → D14 I K J → (I → A) → Prop
+(D105 has exactly 1 constructor: D40. So an object or a proof of D105 is exactly what the premises of D40 list.)
+D106 : {ι : Type} →
+  (N1 M1 : ℕ) →
+    (X : Finset ℝ) → (ι → D76) → ZMod (D98 N1 X) → ZMod (D80 M1) → Prop
+  := fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → D76) (t : ZMod (D98 N1 X))
+    (r : ZMod (D80 M1)) =>
+  ∀ (c : D111 ι N1 M1 X), 0 ≤ D2 N1 M1 X C c t r
+D107 : {I K R : Type} → D14 I K R → K → I
+  := fun (I K R : Type) (self : D14 I K R) => self.1
+D108 : {I K R : Type} →
+  [inst : Fintype I] →
+    [inst_1 : Fintype K] →
+      [inst_2 : Fintype R] →
+        {E : D14 I K R} →
+          (N : ℕ) →
+            D13 E →
+              (∀ (v : I → ℝ), D95 E v → D93 E v) →
+                {v0 : I → ℝ} →
+                  D95 E v0 →
+                    D64 (D3 I K R ⊕ R) (D26 (D10 E N))
+                        (D90 (D10 E N))
+                        (Finset.card (D103 (D10 E N))) →
+                      Fin 4 → ℝ
+  := fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] {E : D14 I K R} (N : ℕ) (h : D13 E)
+    (hn : ∀ (v : I → ℝ), D95 E v → D93 E v) {v0 : I → ℝ} (h0 : D95 E v0) =>
+  D92 (D26 (D10 E N)) (D90 (D10 E N))
+    (Finset.card (D103 (D10 E N))) (D71 E N v0) (D9 E N v0) ⋯
+D109 : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D21 v)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  SimpleGraph.fromRel fun (a b : V ⊕ D21 v) =>
+    ∃ (i : V) (Z : D21 v), a = Sum.inl i ∧ b = Sum.inr Z ∧ i ∉ ↑Z
+D110 : ℕ → ℕ → Finset ℝ → D32 → D76
+  := fun (N1 M1 : ℕ) (X : Finset ℝ) (x : D32) =>
+  match x with
+  | D65 z s => D59 ↑(D67 N1 M1 z + 1 + 4 * ↑s + 2 * (z % 2)) ↑z
+  | D44 j => D28 ↑(D67 N1 M1 j + 15 + 3 * (j % 3)) ↑j
+  | D36 j => D6 ↑(D67 N1 M1 j + 24 + 3 * (j % 4)) ↑j
+  | D16 t s =>
+    D79 (D100 N1 X (t - 1)) (D100 N1 X t) (D100 N1 X (t + 1))
+      ↑(D46 (N1 + Finset.card X) M1 t + 1 + 4 * ↑s + 2 * (t % 2))
+  | D113 i => D59 ↑i ↑(D46 N1 M1 i + 15 + 3 * (i % 3))
+  | D35 i => D45 ↑i ↑(D46 N1 M1 i + 24 + 3 * (i % 4))
+  | D89 => { la := 15, mu := 1, rho := 64, c := ↑N1 + 40, d := ↑M1 + 45 }
+  | D85 => { la := 15, mu := 4, rho := 256, c := ↑N1 + 48, d := ↑M1 + 45 }
+  | D41 => { la := 1, mu := 15, rho := 64, c := ↑N1 + 47, d := ↑M1 + 56 }
+D111 : Type → ℕ → ℕ → Finset ℝ → Type
+  := fun (ι : Type) (N1 M1 : ℕ) (X : Finset ℝ) =>
+  ι ⊕ { c : D32 // D115 N1 M1 (Finset.card X) c }
+D112 : {σ σ' : Type} → D43 σ → D43 σ' → Type 1
+(D112 has exactly 1 constructor: D54. So an object or a proof of D112 is exactly what the premises of D54 list.)
+D113 : ℕ → D32
+D114 : (N1 M1 : ℕ) → (X : Finset ℝ) → ZMod (D98 N1 X) → ZMod (D80 M1) → (Fin 5 → ℝ) → ℝ
+  := fun (N1 M1 : ℕ) (X : Finset ℝ) (t : ZMod (D98 N1 X)) (r : ZMod (D80 M1)) (e : Fin 5 → ℝ) =>
+  D83 (D102 (D100 N1 X (ZMod.val t))) (D102 ↑(ZMod.val r)) e
+D115 : ℕ → ℕ → ℕ → D32 → Prop
+  := fun (N1 M1 k : ℕ) (x : D32) =>
+  match x with
+  | D65 z s => 1 ≤ z ∧ z ≤ M1 + 99
+  | D44 j => 1 ≤ j ∧ j ≤ M1 + 98
+  | D36 j => 2 ≤ j ∧ j ≤ M1 + 98
+  | D16 t s => 1 ≤ t ∧ t ≤ N1 + k + 99
+  | D113 i => 1 ≤ i ∧ i ≤ N1 + 98
+  | D35 i => 2 ≤ i ∧ i ≤ N1 + 98
+  | x => True
+D116 : {Q R : Type} → D72 Q R → R → ℤ
+  := fun (Q R : Type) (self : D72 Q R) => self.8
+D117 : {Q R : Type} → D72 Q R → Q → ℤ
+  := fun (Q R : Type) (self : D72 Q R) => self.6
+D118 : {Q R : Type} → D72 Q R → ℕ
+  := fun (Q R : Type) (self : D72 Q R) => self.2
+D119 : {ι : Type} → (N1 M1 : ℕ) → (X : Finset ℝ) → (ι → D76) → D1 ι N1 M1 X → Fin 5 → ℝ
+  := fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → D76) (x : D1 ι N1 M1 X) =>
+  match (motive := D1 ι N1 M1 X → Fin 5 → ℝ) x with
+  | Sum.inl t =>
+    ![D8 (D98 N1 X) (D100 N1 X) (ZMod.val t) 0,
+      D8 (D98 N1 X) (D100 N1 X) (ZMod.val t) 1,
+      D8 (D98 N1 X) (D100 N1 X) (ZMod.val t) 2, 0, 0]
+  | Sum.inr (Sum.inl r) =>
+    ![D8 (D80 M1) (fun (k : ℕ) => ↑k) (ZMod.val r) 0, 0, 0,
+      D8 (D80 M1) (fun (k : ℕ) => ↑k) (ZMod.val r) 1,
+      D8 (D80 M1) (fun (k : ℕ) => ↑k) (ZMod.val r) 2]
+  | Sum.inr (Sum.inr c) => D63 (D30 N1 M1 X C c)
+
+=== ITEM Q17: PT4.SlackRing.radical_reduced_laurent
+PRINTED
+For $m\ge2$ the element $y$ of $\Q[y]/(y^m)$ is nilpotent and not $0$. If the slack ideal of $P$ were radical, $A_P$ would have no such element.
+
+[This item: the second sentence, for each polytope $P$.]
+
+DEFINITIONS PRINTED IN THE SAME PAPER
+Let $P$ be a $d$-polytope. By Section~\ref{s:converse} the points of $\M(P)$ correspond to the \emph{normalized slack matrices} of $P$. These are the real matrices with a row for each vertex and a column for each facet that have the entry $0$ if the vertex lies on the facet and a positive entry otherwise, that have the entry $1$ at certain fixed places, and whose minors of size $d+2$ are all $0$. The fixed places are the edges of a spanning forest of the graph that joins each vertex to the facets on which it does not lie. We take the ring of the polynomials with rational coefficients in the entries of such a matrix, modulo these equations. Let $A_P$ be the ring that we get from it when all elements without a zero on $\M(P)$ are inverted. Another spanning forest gives an isomorphic ring (Section~\ref{ss:ring}).
+
+In the same way, let $I$ be an ideal of $\Q[y_1,\dots,y_n]$ with a non-empty set $S\subseteq\R^n$ of real zeros, and let $B_I$ be the ring $\Q[y_1,\dots,y_n]/I$ with all elements without a zero on $S$ inverted.
+
+The \emph{slack ideal} of $P$ is the ideal of the minors of size $d+2$ of the matrix that has a variable at each place $(a,g)$ with $a\notin g$ and $0$ at the other places, saturated by the product of all variables. It is an ideal of the ring of the polynomials in these variables. A ring is \emph{reduced} if it has no nilpotent element besides $0$.
+
+FORMAL
+∀ {V : Type} [inst : Finite V] {d : ℕ} {v : V → Fin d → ℝ} {T : SimpleGraph (V ⊕ D16 v)},
+  D14 T (D7 v) →
+    Ideal.IsRadical (D6 ℚ v) → IsReduced (D11 v T)
+
+DEFINITIONS OF THE ITEM
+D1 : (K : Type) →
+  [inst : Field K] →
+    {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → V → D16 v → MvPolynomial (D4 v) K
+  := fun (K : Type) [Field K] {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (i : V) (Z : D16 v) =>
+  if h : i ∈ ↑Z then 0 else MvPolynomial.X ⟨(i, Z), h⟩
+D2 : {V : Type} →
+  {d : ℕ} →
+    (v : V → Fin d → ℝ) →
+      (T : SimpleGraph (V ⊕ D16 v)) →
+        MvPolynomial (V × D16 v) ℚ →ₐ[ℚ] D13 v T
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D16 v)) =>
+  Ideal.Quotient.mkₐ ℚ (Ideal.span (D3 v T))
+D3 : {V : Type} →
+  {d : ℕ} →
+    (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D16 v) → Set (MvPolynomial (V × D16 v) ℚ)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D16 v)) =>
+  {f : MvPolynomial (V × D16 v) ℚ |
+        ∃ (i : V) (Z : D16 v), i ∈ ↑Z ∧ f = MvPolynomial.X (i, Z)} ∪
+      {f : MvPolynomial (V × D16 v) ℚ |
+        ∃ (i : V) (Z : D16 v),
+          SimpleGraph.Adj T (Sum.inl i) (Sum.inr Z) ∧ f = MvPolynomial.X (i, Z) - 1} ∪
+    {f : MvPolynomial (V × D16 v) ℚ |
+      ∃ (a : Fin (d + 1 + 1) → V) (b : Fin (d + 1 + 1) → D16 v),
+        f = Matrix.det (Matrix.of fun (s l : Fin (d + 1 + 1)) => MvPolynomial.X (a s, b l))}
+D4 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => { q : V × D16 v // Prod.fst q ∉ ↑(Prod.snd q) }
+D5 : (K : Type) →
+  [inst : Field K] → {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → Ideal (MvPolynomial (D4 v) K)
+  := fun (K : Type) [Field K] {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  Ideal.span
+    {f : MvPolynomial (D4 v) K |
+      ∃ (a : Fin (d + 1 + 1) → V) (b : Fin (d + 1 + 1) → D16 v),
+        f = Matrix.det (Matrix.of fun (s l : Fin (d + 1 + 1)) => D1 K v (a s) (b l))}
+D6 : (K : Type) →
+  [inst : Field K] →
+    {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → [Finite V] → Ideal (MvPolynomial (D4 v) K)
+  := fun (K : Type) [Field K] {V : Type} {d : ℕ} (v : V → Fin d → ℝ) [Finite V] =>
+  {
+    carrier :=
+      {f : MvPolynomial (D4 v) K |
+        ∃ (k : ℕ), (∏ q : D4 v, MvPolynomial.X q) ^ k * f ∈ D5 K v},
+    add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+D7 : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D16 v)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  SimpleGraph.fromRel fun (a b : V ⊕ D16 v) =>
+    ∃ (i : V) (Z : D16 v), a = Sum.inl i ∧ b = Sum.inr Z ∧ i ∉ ↑Z
+D8 : {C : Type} → [inst : CommRing C] → [inst_1 : Algebra ℚ C] → Set (C →ₐ[ℚ] ℝ) → Type
+  := fun {C : Type} [CommRing C] [Algebra ℚ C] (S : Set (C →ₐ[ℚ] ℝ)) => Localization (D10 S)
+D9 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  D15 v Z ∧ Z ≠ Set.univ ∧ ∀ (Z' : Set ι), D15 v Z' → Z ⊆ Z' → Z' = Z ∨ Z' = Set.univ
+D10 : {C : Type} → [inst : CommRing C] → [inst_1 : Algebra ℚ C] → Set (C →ₐ[ℚ] ℝ) → Submonoid C
+  := fun {C : Type} [CommRing C] [Algebra ℚ C] (S : Set (C →ₐ[ℚ] ℝ)) =>
+  { carrier := {a : C | ∀ p ∈ S, p a ≠ 0}, mul_mem' := ⋯, one_mem' := ⋯ }
+D11 : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D16 v) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D16 v)) =>
+  D8 (D12 v T)
+D12 : {V : Type} →
+  {d : ℕ} → (v : V → Fin d → ℝ) → (T : SimpleGraph (V ⊕ D16 v)) → Set (D13 v T →ₐ[ℚ] ℝ)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D16 v)) =>
+  {p : D13 v T →ₐ[ℚ] ℝ |
+    ∀ (i : V) (Z : D16 v), i ∉ ↑Z → 0 < p ((D2 v T) (MvPolynomial.X (i, Z)))}
+D13 : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D16 v) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D16 v)) =>
+  MvPolynomial (V × D16 v) ℚ ⧸ Ideal.span (D3 v T)
+D14 : {W : Type} → SimpleGraph W → SimpleGraph W → Prop
+  := fun {W : Type} (T G : SimpleGraph W) =>
+  T ≤ G ∧ SimpleGraph.IsAcyclic T ∧ SimpleGraph.Reachable T = SimpleGraph.Reachable G
+D15 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : ι), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : ι | b + ∑ k : Fin d, a k * v i k = 0}
+D16 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => { Z : Set V // D9 v Z }
+
+=== ITEM Q21: MarkedFacets.Solution.theorem_G_a
+PRINTED
+Let $m\ge2$, let $S$ be a non-empty basic set, and let $F$ be a regular family of systems of $m$ facets on $S$.
+
+(a) Let $S$ be compact. Then $F$ is realized if and only if its joint frame map is homotopic to one constant. If this holds, it can be realized without a model, that is, with $S'=S$ and $\theta=\mathrm{id}$ in Definition~\ref{def:real}.
+
+DEFINITIONS PRINTED IN THE SAME PAPER
+A \emph{$d$-polytope} is a finite list $w=(w_a)_{a\in V}$ of points of $\R^d$ such that no point is in the convex hull of the others and such that the points span $\R^d$ affinely. The index $a$ is the \emph{name} of the vertex $w_a$. The faces are written as sets of names, and the full set $V$ is a face too. A \emph{realization} of a $d$-polytope $P$ is any $d$-polytope $w$ in $\R^d$ with the same set of names and the same faces. $\mathrm{Real}(P)\subset(\R^d)^V$ is the set of all of them.
+
+Two realizations are \emph{equivalent} if a projective map that is defined on the first polytope takes $w_a$ to $w'_a$ for all $a$. A reflection is allowed. We write $\hat w_a=(w_a,1)\in\R^{d+1}$. Then $w,w'$ are equivalent if and only if there are a linear bijection $A$ of $\R^{d+1}$ and numbers $c_a>0$ with $A\hat w_a=c_a\hat w'_a$ for all $a$. The set $\M(P)$ of the classes has the quotient topology of $\mathrm{Real}(P)$.
+
+A \emph{marked face} of $P$ with the type of a $j$-polytope $G$ is an injective map $e$ from the names of $G$ to the names of $P$ whose image is a face of $P$, such that a set $Z$ of names of $G$ is a face of $G$ if and only if $e(Z)$ is a face of $P$. It has a \emph{shape}, the class of the $j$-polytope $(w_{e(i)})_i$ in its affine span.
+
+A \emph{basic set} is the set of all points of some $\R^n$ at which finitely many polynomials with rational coefficients are $0$ and finitely many further ones are positive.
+
+A function on a subset of $\R^n$ is \emph{regular} if it is given on the whole subset by one quotient of two polynomials with rational coefficients, whose denominator has no zero there.
+
+The vertices of all polytopes have names, a \emph{realization} of $P$ is any polytope of the same dimension with the same names and the same faces, and the \emph{shape space} $\M(P)$, also called the projective realization space of $P$, is the space of all realizations of $P$ up to projective maps that keep the names. A class in $\M(P)$ is \emph{over} a subfield $L$ of $\R$ if some realization in the class has all its coordinates in $L$.
+
+A homeomorphism $\Theta\colon\M(P)\to S$ is \emph{regular in both directions} if the point $\Theta([w])$ is regular in the coordinates of the realization $w$, and if some choice of one realization in each class is regular in the point of $S$.
+
+A \emph{system} of $m$ facets consists of lists $F_1,\dots,F_m$ of vectors in $\R^5$. Each $F_j$ has one vector on each edge of the cone over a $3$-polytope that it spans, and there are linear forms $\ell_1,\dots,\ell_m$ such that
+\begin{equation}
+\ell_j=0\ \text{on }F_j,\qquad \ell_j>0\ \text{on }F_i\quad(i\ne j).
+\end{equation}
+
+A \emph{regular family of systems} on a basic set $S$ is a family $F_y=(F_{1,y},\dots,F_{m,y})$ of systems, with fixed face lists, whose coordinates are regular on $S$.
+
+A \emph{model} of $S$ is a basic set $S'$ with a homeomorphism $\theta\colon S'\to S$ whose coordinates are regular on $S'$. A regular family of systems on $S$ is \emph{realized} if there are a $4$-polytope $P$, pairwise disjoint marked facets $e_1,\dots,e_m$ of $P$, a model $\theta\colon S'\to S$ and a homeomorphism $\Theta'\colon\M(P)\to S'$, regular in both directions, with the following property. In every realization $w$ of $P$ one linear bijection of $\R^5$ takes all vectors of $e_1,\dots,e_m$ to positive multiples of the corresponding vectors of $F_{1,y},\dots,F_{m,y}$, where $y=\theta(\Theta'([w]))$.
+
+Let $(F_1,\dots,F_m)$ be a system with forms $\ell_j$, and scale all vectors to $\sigma=1$. Let $c_j$ be the mean of the vectors of $F_j$, and $p$ the mean of $c_1,\dots,c_m$. A \emph{corner} of a $3$-polytope is a list $(a;b,c,d)$ of vertices such that $ab,ac,ad$ are edges, $ab$ is the common edge of two $2$-faces $A$ and $B$, $ac$ is the other edge of $A$ at $a$, and $ad$ is the other edge of $B$ at $a$. Fix one corner $(a_j;b_j,c'_j,d_j)$ of each $F_j$. The four vectors
+\begin{equation}
+M_j=(c_j-p,\ b_j-a_j,\ c'_j-a_j,\ d_j-a_j)
+\end{equation}
+
+We measure all these bases in the first one: let $A_j$ be the $4\times4$ matrix with $M_j=M_1A_j$. So $A_1=1$, and all $A_j$ are invertible.
+
+Let $\mathcal W_m$ be the space of all lists $(B_1,\dots,B_m)$ of invertible real $4\times4$ matrices with $B_1=1$ such that for $i\ne j$ the first column of $B_i$ is not a positive multiple of the first column of $B_j$.
+
+Let $F$ be a family of systems over $S$ with fixed face lists, with continuous vectors and continuous forms $\ell_j$. Its \emph{joint frame map} is $\Omega=(A_1,\dots,A_m)\colon S\to\mathcal W_m$. We say that $\Omega$ is \emph{homotopic to one constant} if there is a homotopy $S\times[0,1]\to\mathcal W_m$ from $\Omega$ to a map with one value on all of $S$. When we speak of a semialgebraic homotopy, the vectors and the forms $\ell_j$ are semialgebraic in $y$. For a regular family such forms exist, for example those of Step~\ref{st:ng}.
+
+For semialgebraic sets, maps and homotopies in these sections we allow real algebraic numbers as constants.
+
+In some statements a homotopy is asked to be \emph{semialgebraic}: its graph is a semialgebraic set.
+
+The choices in the definition of $\Omega$ do not matter for these conditions, as long as the forms are continuous, and also semialgebraic where a semialgebraic homotopy is asked (Step~\ref{st:choices}).
+
+FORMAL
+∀ (ν : Type) [Fintype ν] (S : Set (ν → ℝ)),
+  D8 S →
+    Set.Nonempty S →
+      IsCompact S →
+        ∀ (J : Type) [inst : Fintype J],
+          2 ≤ Fintype.card J →
+            ∀ (V : J → Type) [inst_1 : (j : J) → Fintype (V j)] (L : (j : J) → Set (Set (V j)))
+              (F : ↑S → (j : J) → V j → Fin 5 → ℝ),
+              D14 L F →
+                (∀ (j0 : J) (A : J → ↑S → Matrix (Fin 4) (Fin 4) ℝ),
+                    D6 (D31 ↑S) L F
+                        j0 A →
+                      (D19 F ↔
+                          D20 j0
+                            (D31 (↑unitInterval × ↑S)) A) ∧
+                        (D20 j0
+                            (D31 (↑unitInterval × ↑S)) A →
+                          D30 F)) ∧
+                  (ContractibleSpace ↑S → D19 F)
+
+DEFINITIONS OF THE ITEM
+D1 : {V W : Type} → {d : ℕ} → (V → Fin d → ℝ) → (W → Fin d → ℝ) → V ≃ W → Prop
+  := fun {V W : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : W → Fin d → ℝ) (σ : V ≃ W) =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : V → ℝ),
+    ∀ (i : V), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D2 : {J : Type} →
+  {V : J → Type} →
+    {S : Type} →
+      Set (S → ℝ) →
+        ((j : J) → Set (Set (V j))) →
+          (S → (j : J) → V j → Fin 5 → ℝ) →
+            (J → S → Fin 5 → ℝ) → ((j : J) → V j) → ((j : J) → V j) → ((j : J) → V j) → ((j : J) → V j) → Prop
+  := fun {J : Type} {V : J → Type} {S : Type} (C : Set (S → ℝ)) (L : (j : J) → Set (Set (V j)))
+    (F : S → (j : J) → V j → Fin 5 → ℝ) (l : J → S → Fin 5 → ℝ) (a b c d : (j : J) → V j) =>
+  (∀ (j : J) (i : Fin 5), (fun (y : S) => l j y i) ∈ C) ∧
+    (∀ (y : S), D21 (F y) fun (j : J) => l j y) ∧
+      ∀ (j : J), D11 (L j) (a j) (b j) (c j) (d j)
+D3 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  { w : V → Fin d → ℝ //
+    D23 w ∧ D25 v w (Equiv.refl V) }
+D4 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  Quot fun (w w' : D3 v) =>
+    D1 (↑w) (↑w') (Equiv.refl V)
+D5 : (Fin 5 → ℝ) → (Fin 5 → ℝ) → Fin 5 → ℝ
+  := fun (s x : Fin 5 → ℝ) => (s ⬝ᵥ x)⁻¹ • x
+D6 : {J : Type} →
+  {V : J → Type} →
+    [Fintype J] →
+      [(j : J) → Fintype (V j)] →
+        {S : Type} →
+          Set (S → ℝ) →
+            ((j : J) → Set (Set (V j))) →
+              (S → (j : J) → V j → Fin 5 → ℝ) → J → (J → S → Matrix (Fin 4) (Fin 4) ℝ) → Prop
+  := fun {J : Type} {V : J → Type} [Fintype J] [(j : J) → Fintype (V j)] {S : Type} (C : Set (S → ℝ))
+    (L : (j : J) → Set (Set (V j))) (F : S → (j : J) → V j → Fin 5 → ℝ) (j0 : J)
+    (A : J → S → Matrix (Fin 4) (Fin 4) ℝ) =>
+  ∃ (l : J → S → Fin 5 → ℝ) (a : (j : J) → V j) (b : (j : J) → V j) (c : (j : J) → V j) (d : (j : J) → V j),
+    D2 C L F l a b c d ∧
+      ∀ (y : S) (j : J) (n : Fin 4),
+        D18 (fun (j : J) => l j y) (F y) a b c d j n =
+          ∑ i : Fin 4, A j y i n • D18 (fun (j : J) => l j y) (F y) a b c d j0 i
+D7 : {J : Type} →
+  {V : J → Type} →
+    [Fintype J] → [(j : J) → Fintype (V j)] → (J → Fin 5 → ℝ) → ((j : J) → V j → Fin 5 → ℝ) → J → Fin 5 → ℝ
+  := fun {J : Type} {V : J → Type} [Fintype J] [(j : J) → Fintype (V j)] (l : J → Fin 5 → ℝ)
+    (F : (j : J) → V j → Fin 5 → ℝ) (j : J) =>
+  (↑(Fintype.card (V j)))⁻¹ • ∑ v : V j, D5 (∑ i : J, l i) (F j v)
+D8 : {ν : Type} → Set (ν → ℝ) → Prop
+  := fun {ν : Type} (S : Set (ν → ℝ)) =>
+  ∃ (E : Finset (MvPolynomial ν ℚ)) (P : Finset (MvPolynomial ν ℚ)),
+    S = {x : ν → ℝ | (∀ f ∈ E, (MvPolynomial.aeval x) f = 0) ∧ ∀ f ∈ P, 0 < (MvPolynomial.aeval x) f}
+D9 : {A : Type} → (Fin 5 → ℝ) → (A → Fin 5 → ℝ) → A → A → A → A → Fin 3 → Fin 5 → ℝ
+  := fun {A : Type} (s : Fin 5 → ℝ) (g : A → Fin 5 → ℝ) (a b c d : A) =>
+  ![D5 s (g b) - D5 s (g a),
+    D5 s (g c) - D5 s (g a),
+    D5 s (g d) - D5 s (g a)]
+D10 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) =>
+  D28 v Z ∧
+    Z ≠ Set.univ ∧ ∀ (Z' : Set V), D28 v Z' → Z ⊆ Z' → Z' = Z ∨ Z' = Set.univ
+D11 : {A : Type} → Set (Set A) → A → A → A → A → Prop
+  := fun {A : Type} (L : Set (Set A)) (a b c d : A) =>
+  D27 L a b ∧
+    D27 L a c ∧
+      D27 L a d ∧
+        b ≠ c ∧
+          b ≠ d ∧
+            c ≠ d ∧
+              ∃ (Z₁ : Set A) (Z₂ : Set A),
+                D13 L Z₁ ∧
+                  D13 L Z₂ ∧
+                    (a ∈ Z₁ ∧ b ∈ Z₁ ∧ c ∈ Z₁) ∧
+                      (a ∈ Z₂ ∧ b ∈ Z₂ ∧ d ∈ Z₂) ∧
+                        (∀ (Z : Set A),
+                            D13 L Z → a ∈ Z → b ∈ Z → Z = Z₁ ∨ Z = Z₂) ∧
+                          (∀ (w : A), D27 L a w → w ∈ Z₁ → w = b ∨ w = c) ∧
+                            ∀ (w : A), D27 L a w → w ∈ Z₂ → w = b ∨ w = d
+D12 : {A : Type} → Set (Set A) → (A → Fin 5 → ℝ) → Prop
+(D12 has exactly 1 constructor: D32. So an object or a proof of D12 is exactly what the premises of D32 list.)
+D13 : {A : Type} → Set (Set A) → Set A → Prop
+  := fun {A : Type} (L : Set (Set A)) (Z : Set A) =>
+  Z ∈ L ∧ Z ≠ Set.univ ∧ ∀ Z' ∈ L, Z' ≠ Set.univ → Z ⊆ Z' → Z' = Z
+D14 : {ν J : Type} →
+  {V : J → Type} → {S : Set (ν → ℝ)} → ((j : J) → Set (Set (V j))) → (↑S → (j : J) → V j → Fin 5 → ℝ) → Prop
+  := fun {ν J : Type} {V : J → Type} {S : Set (ν → ℝ)} (L : (j : J) → Set (Set (V j)))
+    (F : ↑S → (j : J) → V j → Fin 5 → ℝ) =>
+  (∀ (j : J) (v : V j) (a : Fin 5), D17 S fun (y : ↑S) => F y j v a) ∧
+    ∀ (y : ↑S), D15 L (F y)
+D15 : {J : Type} → {V : J → Type} → ((j : J) → Set (Set (V j))) → ((j : J) → V j → Fin 5 → ℝ) → Prop
+  := fun {J : Type} {V : J → Type} (L : (j : J) → Set (Set (V j))) (F : (j : J) → V j → Fin 5 → ℝ) =>
+  (∀ (j : J), D12 (L j) (F j)) ∧
+    ∃ (l : J → Fin 5 → ℝ), D21 F l
+D16 : {ν μ : Type} → {S : Set (ν → ℝ)} → {T : Set (μ → ℝ)} → (↑S → ↑T) → Prop
+  := fun {ν μ : Type} {S : Set (ν → ℝ)} {T : Set (μ → ℝ)} (f : ↑S → ↑T) =>
+  ∀ (k : μ), D17 S fun (x : ↑S) => ↑(f x) k
+D17 : {ν : Type} → (S : Set (ν → ℝ)) → (↑S → ℝ) → Prop
+  := fun {ν : Type} (S : Set (ν → ℝ)) (f : ↑S → ℝ) => D24 Subtype.val f
+D18 : {J : Type} →
+  {V : J → Type} →
+    [Fintype J] →
+      [(j : J) → Fintype (V j)] →
+        (J → Fin 5 → ℝ) →
+          ((j : J) → V j → Fin 5 → ℝ) →
+            ((j : J) → V j) → ((j : J) → V j) → ((j : J) → V j) → ((j : J) → V j) → J → Fin 4 → Fin 5 → ℝ
+  := fun {J : Type} {V : J → Type} [Fintype J] [(j : J) → Fintype (V j)] (l : J → Fin 5 → ℝ)
+    (F : (j : J) → V j → Fin 5 → ℝ) (a b c d : (j : J) → V j) (j : J) =>
+  Matrix.vecCons (D7 l F j - D22 l F)
+    (D9 (∑ i : J, l i) (F j) (a j) (b j) (c j) (d j))
+D19 : {ν J : Type} → {V : J → Type} → {S : Set (ν → ℝ)} → (↑S → (j : J) → V j → Fin 5 → ℝ) → Prop
+  := fun {ν J : Type} {V : J → Type} {S : Set (ν → ℝ)} (F : ↑S → (j : J) → V j → Fin 5 → ℝ) =>
+  ∃ (U : Type) (x : Fintype U) (P : U → Fin 4 → ℝ) (e : (j : J) → V j → U) (ν' : Type) (x : Fintype ν') (S' :
+    Set (ν' → ℝ)) (θ : ↑S' ≃ₜ ↑S) (Θ' : D4 P ≃ₜ ↑S'),
+    D23 P ∧
+      (∀ (j : J), Function.Injective (e j)) ∧
+        (∀ (i j : J), i ≠ j → ∀ (v : V i) (v' : V j), e i v ≠ e j v') ∧
+          (∀ (j : J), D10 P (Set.range (e j))) ∧
+            D8 S' ∧
+              D16 ⇑θ ∧
+                D26 Θ' ∧
+                  ∀ (w : D3 P),
+                    ∃ (T : (ℝ × (Fin 4 → ℝ)) ≃ₗ[ℝ] Fin 5 → ℝ) (k : (j : J) → V j → ℝ),
+                      ∀ (j : J) (v : V j),
+                        0 < k j v ∧
+                          T (1, ↑w (e j v)) = k j v • F (θ (Θ' (D29 w))) j v
+D20 : {J S : Type} → J → Set (↑unitInterval × S → ℝ) → (J → S → Matrix (Fin 4) (Fin 4) ℝ) → Prop
+  := fun {J S : Type} (j0 : J) (C : Set (↑unitInterval × S → ℝ)) (A : J → S → Matrix (Fin 4) (Fin 4) ℝ) =>
+  ∃ (K : J → Matrix (Fin 4) (Fin 4) ℝ) (H : J → ↑unitInterval × S → Matrix (Fin 4) (Fin 4) ℝ),
+    (∀ (j : J) (a b : Fin 4), (fun (x : ↑unitInterval × S) => H j x a b) ∈ C) ∧
+      (∀ (j : J) (x : ↑unitInterval × S), Matrix.det (H j x) ≠ 0) ∧
+        (∀ (x : ↑unitInterval × S), H j0 x = 1) ∧
+          (∀ (x : ↑unitInterval × S) (i j : J),
+              i ≠ j → ∀ (t : ℝ), 0 < t → (fun (a : Fin 4) => H i x a 0) ≠ t • fun (a : Fin 4) => H j x a 0) ∧
+            (∀ (j : J) (y : S), H j (0, y) = K j) ∧ ∀ (j : J) (y : S), H j (1, y) = A j y
+D21 : {J : Type} → {V : J → Type} → ((j : J) → V j → Fin 5 → ℝ) → (J → Fin 5 → ℝ) → Prop
+  := fun {J : Type} {V : J → Type} (F : (j : J) → V j → Fin 5 → ℝ) (l : J → Fin 5 → ℝ) =>
+  (∀ (j : J) (v : V j), l j ⬝ᵥ F j v = 0) ∧ ∀ (i j : J), i ≠ j → ∀ (v : V j), 0 < l i ⬝ᵥ F j v
+D22 : {J : Type} →
+  {V : J → Type} →
+    [Fintype J] → [(j : J) → Fintype (V j)] → (J → Fin 5 → ℝ) → ((j : J) → V j → Fin 5 → ℝ) → Fin 5 → ℝ
+  := fun {J : Type} {V : J → Type} [Fintype J] [(j : J) → Fintype (V j)] (l : J → Fin 5 → ℝ)
+    (F : (j : J) → V j → Fin 5 → ℝ) =>
+  (↑(Fintype.card J))⁻¹ • ∑ j : J, D7 l F j
+D23 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D24 : {X ν : Type} → (X → ν → ℝ) → (X → ℝ) → Prop
+  := fun {X ν : Type} (co : X → ν → ℝ) (f : X → ℝ) =>
+  ∃ (p : MvPolynomial ν ℚ) (q : MvPolynomial ν ℚ),
+    ∀ (x : X),
+      (MvPolynomial.aeval (co x)) q ≠ 0 ∧ f x = (MvPolynomial.aeval (co x)) p / (MvPolynomial.aeval (co x)) q
+D25 : {V W : Type} → {d : ℕ} → (V → Fin d → ℝ) → (W → Fin d → ℝ) → V ≃ W → Prop
+  := fun {V W : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : W → Fin d → ℝ) (σ : V ≃ W) =>
+  ∀ (Z : Set V), D28 v Z ↔ D28 w (⇑σ '' Z)
+D26 : {V ν : Type} →
+  {d : ℕ} → {v : V → Fin d → ℝ} → {S : Set (ν → ℝ)} → D4 v ≃ₜ ↑S → Prop
+  := fun {V ν : Type} {d : ℕ} {v : V → Fin d → ℝ} {S : Set (ν → ℝ)}
+    (Θ : D4 v ≃ₜ ↑S) =>
+  (∀ (n : ν),
+      D24
+        (fun (w : D3 v) (p : V × Fin d) => ↑w (Prod.fst p) (Prod.snd p))
+        fun (w : D3 v) => ↑(Θ (D29 w)) n) ∧
+    ∃ (W : ↑S → D3 v),
+      (∀ (y : ↑S), D29 (W y) = (Homeomorph.symm Θ) y) ∧
+        ∀ (a : V) (k : Fin d), D17 S fun (y : ↑S) => ↑(W y) a k
+D27 : {A : Type} → Set (Set A) → A → A → Prop
+  := fun {A : Type} (L : Set (Set A)) (u v : A) =>
+  u ≠ v ∧
+    ∀ (w : A), (∀ (Z : Set A), D13 L Z → u ∈ Z → v ∈ Z → w ∈ Z) → w = u ∨ w = v
+D28 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : V), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : V | b + ∑ k : Fin d, a k * v i k = 0}
+D29 : {V : Type} →
+  {d : ℕ} → {v : V → Fin d → ℝ} → D3 v → D4 v
+  := fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : D3 v) =>
+  Quot.mk
+    (fun (w w' : D3 v) =>
+      D1 (↑w) (↑w') (Equiv.refl V))
+    w
+D30 : {ν J : Type} → {V : J → Type} → {S : Set (ν → ℝ)} → (↑S → (j : J) → V j → Fin 5 → ℝ) → Prop
+  := fun {ν J : Type} {V : J → Type} {S : Set (ν → ℝ)} (F : ↑S → (j : J) → V j → Fin 5 → ℝ) =>
+  ∃ (U : Type) (x : Fintype U) (P : U → Fin 4 → ℝ) (e : (j : J) → V j → U) (Θ :
+    D4 P ≃ₜ ↑S),
+    D23 P ∧
+      (∀ (j : J), Function.Injective (e j)) ∧
+        (∀ (i j : J), i ≠ j → ∀ (v : V i) (v' : V j), e i v ≠ e j v') ∧
+          (∀ (j : J), D10 P (Set.range (e j))) ∧
+            D26 Θ ∧
+              ∀ (w : D3 P),
+                ∃ (T : (ℝ × (Fin 4 → ℝ)) ≃ₗ[ℝ] Fin 5 → ℝ) (k : (j : J) → V j → ℝ),
+                  ∀ (j : J) (v : V j),
+                    0 < k j v ∧ T (1, ↑w (e j v)) = k j v • F (Θ (D29 w)) j v
+D31 : (X : Type) → [TopologicalSpace X] → Set (X → ℝ)
+  := fun (X : Type) [TopologicalSpace X] => {f : X → ℝ | Continuous f}
+D32 : ∀ {A : Type} {L : Set (Set A)} {g : A → Fin 5 → ℝ},
+  Module.finrank ℝ ↥(Submodule.span ℝ (Set.range g)) = 4 →
+    ∅ ∈ L →
+      (∀ (v : A), {v} ∈ L) →
+        (∀ (Z : Set A), Z ∈ L ↔ ∃ (q : Fin 5 → ℝ), (∀ v ∈ Z, q ⬝ᵥ g v = 0) ∧ ∀ v ∉ Z, 0 < q ⬝ᵥ g v) →
+          D12 L g
+
+=== ITEM Q22: MarkedFacets.VertexCounts.PrintedLock.printed_ii_image
+PRINTED
+\textup{(ii)} If a star $\sigma$ has hosts with every large number of vertices, then so has each star near $\sigma$, and so has the image of $\sigma$ under a rational linear bijection of $E$, also after its forms $p_i$ are multiplied by positive rational numbers.
+
+[This item: the claim on the image under a rational linear bijection, also after the multiplication by positive rational numbers.]
+
+DEFINITIONS PRINTED IN THE SAME PAPER
+Let $E$ be a real vector space of dimension $d+1$ with a rational structure, for example $\R^{d+1}$.
+
+\begin{definition}
+A \emph{star} is a form $h$ on $E$ with a finite list $(p_i)_{i\in I}$ of forms such that $\Phi=\{h=0,\ p_i\ge0\ (i\in I)\}$ is the cone over a simple $D$-polytope, the sets $\Phi\cap\{p_i=0\}$ are its facets, each of them for exactly one $i\in I$, and such that some vector $x$ has $h(x)<0$ and $p_i(x)>0$ for all $i$.
+\end{definition}
+
+We say that a family of stars $\sigma_y=(h_y;(p_{i,y}))$ over a basic set $S$ \emph{has hosts with at least $N$ vertices} if there are cones $R_y$ of $d$-polytopes, $y\in S$, with the same names of the vertices and facets for all $y$, such that:
+\begin{itemize}
+\item[(H1)] each $R_y$ has at least $N$ vertices; the facets of $R_y$ are given by the forms $-h_y$, $p_{i,y}$ $(i\in I)$ and further forms $q_{k,y}$ $(k\in K)$; which vertex lies on which facet does not depend on $y$; and up to positive factors the vertex vectors are regular in $y$;
+\item[(H2)] all $q_{k,y}$ are non-negative on $\Phi_y$; and if $a$ is a vertex of $R_y$ on $h_y=0$ and $a'$ is a vertex that lies on every facet $p_{i,y}=0$ that contains $a$, then $a'=a$;
+\item[(H3)] \emph{(lock)} let $w_a$ be vectors, one for each name of a vertex, and $t_k$, $k\in K$, forms on a space of dimension $d+1$ with $t_k(w_a)\ge0$, and $t_k(w_a)=0$ exactly if the vertex $a$ lies on the facet $q_k$. Then there are a point $y\in S$, a linear bijection $\Psi$ from $E$ to this space, and numbers $c_a>0$ such that $\Psi$ takes the vertex vector $x_a(y)$ of $R_y$ to $c_aw_a$ for all $a$.
+\end{itemize}
+
+We say that a family of stars \emph{has hosts with exactly $n$ vertices} if there are cones $R_y$ with (H1), (H2) and (H3) that have exactly $n$ vertices. A star $\sigma$ has \emph{hosts with every large number of vertices} if there is an $\varepsilon>0$ such that for each non-empty basic set $S$ and each regular family of stars $\sigma_y$, $y\in S$, with coefficients that differ from those of $\sigma$ by less than $\varepsilon$, there is a number $n_1$ with the following property: for every integer $n\ge n_1$ the family has hosts with exactly $n$ vertices. The number $\varepsilon$ is chosen before the family, and $n_1$ after it.
+
+A \emph{basic set} is the set of all points of some $\R^n$ at which finitely many polynomials with rational coefficients are $0$ and finitely many further ones are positive.
+
+A function on a subset of $\R^n$ is \emph{regular} if it is given on the whole subset by one quotient of two polynomials with rational coefficients, whose denominator has no zero there.
+
+FORMAL
+∀ {m : ℕ} {I : Type} [inst : Fintype I] {h h' : D12 m} {p p' : I → D12 m},
+  D8 h p →
+    D7 h' p' →
+      ∀ {M : Matrix (Fin m) (Fin m) ℝ},
+        Matrix.det M ≠ 0 →
+          (∀ (i j : Fin m), M i j ∈ D9) →
+            ∀ {b : I → ℝ},
+              (∀ (e : I), 0 < b e) →
+                (∀ (e : I), b e ∈ D9) →
+                  Matrix.vecMul h' M = h →
+                    (∀ (e : I), b e • Matrix.vecMul (p' e) M = p e) →
+                      D8 h' p'
+
+DEFINITIONS OF THE ITEM
+D1 : {m : ℕ} → {ι φ : Type} → [Fintype ι] → [Fintype φ] → (ι → D12 m) → (φ → D12 m) → Prop
+(D1 has exactly 1 constructor: D10. So an object or a proof of D1 is exactly what the premises of D10 list.)
+D2 : {s : Type} → (E H : Finset (MvPolynomial s ℚ)) → (↑(D3 E H) → ℝ) → Prop
+  := fun {s : Type} (E H : Finset (MvPolynomial s ℚ)) (f : ↑(D3 E H) → ℝ) =>
+  ∃ (p : MvPolynomial s ℚ) (q : MvPolynomial s ℚ),
+    ∀ (y : ↑(D3 E H)), D6 (↑y) q ≠ 0 ∧ f y = D6 (↑y) p / D6 (↑y) q
+D3 : {s : Type u_1} → Finset (MvPolynomial s ℚ) → Finset (MvPolynomial s ℚ) → Set (s → ℝ)
+  := fun {s : Type u_1} (E H : Finset (MvPolynomial s ℚ)) =>
+  {y : s → ℝ | (∀ f ∈ E, D6 y f = 0) ∧ ∀ f ∈ H, 0 < D6 y f}
+D4 : ∀ {m : ℕ} {I : Type} [inst : Fintype I] {h : D12 m} {p : I → D12 m},
+  (∀ (y : Fin m → ℝ), h ⬝ᵥ y = 0 → (∀ (e : I), p e ⬝ᵥ y = 0) → y = 0) →
+    (∀ (y : Fin m → ℝ),
+        y ≠ 0 →
+          h ⬝ᵥ y = 0 →
+            (∀ (e : I), 0 ≤ p e ⬝ᵥ y) →
+              ∀ (a : ℝ) (c : I → ℝ),
+                (∀ (e : I), p e ⬝ᵥ y ≠ 0 → c e = 0) →
+                  a • h + ∑ e : I, c e • p e = 0 → a = 0 ∧ ∀ (e : I), c e = 0) →
+      (∀ (e : I), ∃ (y : Fin m → ℝ), h ⬝ᵥ y = 0 ∧ p e ⬝ᵥ y = 0 ∧ ∀ (e' : I), e' ≠ e → 0 < p e' ⬝ᵥ y) →
+        (∃ (u : Fin m → ℝ), h ⬝ᵥ u < 0 ∧ ∀ (e : I), 0 < p e ⬝ᵥ u) → D7 h p
+D5 : {m : ℕ} →
+  {s : Type} →
+    (E H : Finset (MvPolynomial s ℚ)) →
+      ℕ →
+        {I : Type} →
+          [Fintype I] → (↑(D3 E H) → D12 m) → (↑(D3 E H) → I → D12 m) → Prop
+  := fun {m : ℕ} {s : Type} (E H : Finset (MvPolynomial s ℚ)) (n : ℕ) {I : Type} [Fintype I]
+    (h : ↑(D3 E H) → D12 m) (p : ↑(D3 E H) → I → D12 m) =>
+  ∃ (U : Type) (S : Type) (x : Fintype U) (x_1 : Fintype S) (x_2 : ↑(D3 E H) → U → D12 m) (f
+    : ↑(D3 E H) → S → D12 m) (Z : Option I ⊕ S → U → Prop),
+    Fintype.card U = n ∧
+      (∀ (y : ↑(D3 E H)), D1 (x_2 y) (D11 (h y) (p y) (f y))) ∧
+        (∀ (y : ↑(D3 E H)) (g : Option I ⊕ S) (u : U),
+            D11 (h y) (p y) (f y) g ⬝ᵥ x_2 y u = 0 ↔ Z g u) ∧
+          (∀ (y : ↑(D3 E H)) (z : Fin m → ℝ),
+              h y ⬝ᵥ z = 0 → (∀ (e : I), 0 ≤ p y e ⬝ᵥ z) → ∀ (σ : S), 0 ≤ f y σ ⬝ᵥ z) ∧
+            (∀ (u u' : U),
+                Z (Sum.inl Option.none) u →
+                  (∀ (e : I), Z (Sum.inl (Option.some e)) u → Z (Sum.inl (Option.some e)) u') → u' = u) ∧
+              (∀ (u : U),
+                  ∃ (κ : ↑(D3 E H) → ℝ),
+                    (∀ (y : ↑(D3 E H)), 0 < κ y) ∧
+                      ∀ (a : Fin m), D2 E H fun (y : ↑(D3 E H)) => κ y * x_2 y u a) ∧
+                ∀ (w : U → D12 m) (t : S → D12 m),
+                  (∀ (σ : S) (u : U), 0 ≤ t σ ⬝ᵥ w u ∧ (t σ ⬝ᵥ w u = 0 ↔ Z (Sum.inr σ) u)) →
+                    ∃ (y : ↑(D3 E H)) (Ψ : D12 m ≃ₗ[ℝ] D12 m) (c : U → ℝ),
+                      ∀ (u : U), 0 < c u ∧ Ψ (x_2 y u) = c u • w u
+D6 : {s : Type u_1} → (s → ℝ) → MvPolynomial s ℚ → ℝ
+  := fun {s : Type u_1} (y : s → ℝ) (f : MvPolynomial s ℚ) => (MvPolynomial.aeval y) f
+D7 : {m : ℕ} → {I : Type} → [Fintype I] → D12 m → (I → D12 m) → Prop
+(D7 has exactly 1 constructor: D4. So an object or a proof of D7 is exactly what the premises of D4 list.)
+D8 : {m : ℕ} → {I : Type} → [Fintype I] → D12 m → (I → D12 m) → Prop
+  := fun {m : ℕ} {I : Type} [Fintype I] (h0 : D12 m) (p0 : I → D12 m) =>
+  D7 h0 p0 ∧
+    ∃ (ε : ℝ),
+      0 < ε ∧
+        ∀ (s : Type) [Fintype s] (E H : Finset (MvPolynomial s ℚ)),
+          Set.Nonempty (D3 E H) →
+            ∀ (h : ↑(D3 E H) → D12 m) (p : ↑(D3 E H) → I → D12 m),
+              (∀ (a : Fin m), D2 E H fun (y : ↑(D3 E H)) => h y a) →
+                (∀ (e : I) (a : Fin m), D2 E H fun (y : ↑(D3 E H)) => p y e a) →
+                  (∀ (y : ↑(D3 E H)) (a : Fin m), |h y a - h0 a| < ε) →
+                    (∀ (y : ↑(D3 E H)) (e : I) (a : Fin m), |p y e a - p0 e a| < ε) →
+                      D13 E H h p
+D9 : Subfield ℝ
+  := RingHom.fieldRange (Rat.castHom ℝ)
+D10 : ∀ {m : ℕ} {ι φ : Type} [inst : Fintype ι] [inst_1 : Fintype φ] {x : ι → D12 m} {h : φ → D12 m},
+  (∀ (f : φ) (i : ι), 0 ≤ h f ⬝ᵥ x i) →
+    (∃ (l : D12 m), ∀ (i : ι), 0 < l ⬝ᵥ x i) →
+      (∀ (f : φ), ∃ (i : ι), 0 < h f ⬝ᵥ x i) →
+        (∀ (i : ι) (y : Fin m → ℝ), (∀ (f : φ), h f ⬝ᵥ x i = 0 → h f ⬝ᵥ y = 0) → ∃ (c : ℝ), y = c • x i) →
+          (∀ (f : φ) (y : Fin m → ℝ), (∀ (i : ι), h f ⬝ᵥ x i = 0 → y ⬝ᵥ x i = 0) → ∃ (c : ℝ), y = c • h f) →
+            (∀ (i j : ι) (c : ℝ), x j = c • x i → j = i) →
+              (∀ (f g : φ) (c : ℝ), h g = c • h f → g = f) →
+                (∀ (y : Fin m → ℝ),
+                    (∀ (f : φ), 0 ≤ h f ⬝ᵥ y) →
+                      ∃ (c : ι → ℝ), (∀ (i : ι), 0 ≤ c i) ∧ y = ∑ i : ι, c i • x i) →
+                  D1 x h
+D11 : {m : ℕ} → {I S : Type} → D12 m → (I → D12 m) → (S → D12 m) → Option I ⊕ S → D12 m
+  := fun {m : ℕ} {I S : Type} (h : D12 m) (p : I → D12 m) (s : S → D12 m) (x : Option I ⊕ S) =>
+  match x with
+  | Sum.inl Option.none => -h
+  | Sum.inl (Option.some e) => p e
+  | Sum.inr σ => s σ
+D12 : ℕ → Type
+  := fun (m : ℕ) => Fin m → ℝ
+D13 : {m : ℕ} →
+  {s : Type} →
+    (E H : Finset (MvPolynomial s ℚ)) →
+      {I : Type} →
+        [Fintype I] → (↑(D3 E H) → D12 m) → (↑(D3 E H) → I → D12 m) → Prop
+  := fun {m : ℕ} {s : Type} (E H : Finset (MvPolynomial s ℚ)) {I : Type} [Fintype I]
+    (h : ↑(D3 E H) → D12 m) (p : ↑(D3 E H) → I → D12 m) =>
+  ∃ (n1 : ℕ), ∀ (n : ℕ), n1 ≤ n → D5 E H n h p
+
+=== ITEM Q26: PL.M5.closed_deformation
+PRINTED
+Let $S$ be a closed semialgebraic set. There are a compact semialgebraic set $S_0\subset S$ and a continuous semialgebraic deformation of $S$ inside $S$, that is, a homotopy that begins with the identity of $S$ and ends with a map into $S_0$. The points of $S_0$ need not stay fixed.
+
+DEFINITIONS PRINTED IN THE SAME PAPER
+A \emph{semialgebraic} set is a finite union of sets in some $\R^n$, each of them given by finitely many polynomial equations and strict inequalities with real algebraic coefficients.
+
+For semialgebraic sets, maps and homotopies in these sections we allow real algebraic numbers as constants.
+
+FORMAL
+∀ {n : ℕ} {S : Set (Fin n → ℝ)},
+  IsClosed S →
+    D1 S →
+      ∃ (S0 : Set (Fin n → ℝ)) (R : ↑unitInterval × ↑S → Fin n → ℝ), D1 S0 ∧ D2 S S0 R
+
+DEFINITIONS OF THE ITEM
+D1 : {k : Type} → Set (k → ℝ) → Prop
+  := fun {k : Type} (G : Set (k → ℝ)) =>
+  ∃ (m : ℕ) (P : Fin m → Finset (MvPolynomial k ↥D3)) (Q :
+    Fin m → Finset (MvPolynomial k ↥D3)),
+    G =
+      {y : k → ℝ |
+        ∃ (i : Fin m), (∀ p ∈ P i, (MvPolynomial.aeval y) p = 0) ∧ ∀ p ∈ Q i, 0 < (MvPolynomial.aeval y) p}
+D2 : {n : ℕ} → (S : Set (Fin n → ℝ)) → Set (Fin n → ℝ) → (↑unitInterval × ↑S → Fin n → ℝ) → Prop
+(D2 has exactly 1 constructor: D4. So an object or a proof of D2 is exactly what the premises of D4 list.)
+D3 : IntermediateField ℚ ℝ
+  := algebraicClosure ℚ ℝ
+D4 : ∀ {n : ℕ} {S S0 : Set (Fin n → ℝ)} {R : ↑unitInterval × ↑S → Fin n → ℝ},
+  S0 ⊆ S →
+    IsCompact S0 →
+      (∀ (i : Fin n), (fun (z : ↑unitInterval × ↑S) => R z i) ∈ D5 S) →
+        (∀ (z : ↑unitInterval × ↑S), R z ∈ S) →
+          (∀ (y : ↑S), R (0, y) = ↑y) → (∀ (y : ↑S), R (1, y) ∈ S0) → D2 S S0 R
+D5 : {k : Type} → (S : Set (k → ℝ)) → Set (↑unitInterval × ↑S → ℝ)
+  := fun {k : Type} (S : Set (k → ℝ)) =>
+  {f : ↑unitInterval × ↑S → ℝ |
+    Continuous f ∧
+      D1
+        {z : (k ⊕ Unit) ⊕ Unit → ℝ |
+          ∃ (t : ↑unitInterval) (y : ↑S),
+            z = Sum.elim (Sum.elim ↑y fun (x : Unit) => ↑t) fun (x : Unit) => f (t, y)}}
+
+=== ITEM Q28: MarkedFacets.sa_homotopy
+PRINTED
+Let $S$ be a closed semialgebraic set, $\mathcal W$ an open semialgebraic subset of some $\R^k$, and $f\colon S\to\mathcal W$ a continuous semialgebraic map that is homotopic to one constant. Then there is a semialgebraic homotopy in $\mathcal W$ from $f$ to one constant.
+
+DEFINITIONS PRINTED IN THE SAME PAPER
+A \emph{semialgebraic} set is a finite union of sets in some $\R^n$, each of them given by finitely many polynomial equations and strict inequalities with real algebraic coefficients.
+
+For semialgebraic sets, maps and homotopies in these sections we allow real algebraic numbers as constants.
+
+FORMAL
+∀ {n k : ℕ} {S : Set (Fin n → ℝ)},
+  IsClosed S →
+    D5 S →
+      ∀ {W : Set (Fin k → ℝ)},
+        IsOpen W →
+          D5 W →
+            ∀ {f : ↑S → Fin k → ℝ},
+              (∀ (i : Fin k), (fun (y : ↑S) => f y i) ∈ D2 S) →
+                (∀ (y : ↑S), f y ∈ W) →
+                  (∃ (H : ↑unitInterval × ↑S → Fin k → ℝ) (c : Fin k → ℝ),
+                      Continuous H ∧
+                        (∀ (z : ↑unitInterval × ↑S), H z ∈ W) ∧
+                          (∀ (y : ↑S), H (0, y) = f y) ∧ ∀ (y : ↑S), H (1, y) = c) →
+                    ∃ (H : ↑unitInterval × ↑S → Fin k → ℝ) (c : Fin k → ℝ),
+                      (∀ (i : Fin k), (fun (z : ↑unitInterval × ↑S) => H z i) ∈ D1 S) ∧
+                        (∀ (z : ↑unitInterval × ↑S), H z ∈ W) ∧
+                          (∀ (y : ↑S), H (0, y) = f y) ∧ ∀ (y : ↑S), H (1, y) = c
+
+DEFINITIONS OF THE ITEM
+D1 : {k : Type} → (S : Set (k → ℝ)) → Set (↑unitInterval × ↑S → ℝ)
+  := fun {k : Type} (S : Set (k → ℝ)) =>
+  {f : ↑unitInterval × ↑S → ℝ |
+    Continuous f ∧
+      D5
+        {z : (k ⊕ Unit) ⊕ Unit → ℝ |
+          ∃ (t : ↑unitInterval) (y : ↑S),
+            z = Sum.elim (Sum.elim ↑y fun (x : Unit) => ↑t) fun (x : Unit) => f (t, y)}}
+D2 : {k : Type} → (S : Set (k → ℝ)) → Set (↑S → ℝ)
+  := fun {k : Type} (S : Set (k → ℝ)) => {f : ↑S → ℝ | Continuous f ∧ D5 (D3 f)}
+D3 : {k : Type} → {S : Set (k → ℝ)} → (↑S → ℝ) → Set (k ⊕ Unit → ℝ)
+  := fun {k : Type} {S : Set (k → ℝ)} (f : ↑S → ℝ) =>
+  {z : k ⊕ Unit → ℝ | ∃ (y : ↑S), z = Sum.elim ↑y fun (x : Unit) => f y}
+D4 : IntermediateField ℚ ℝ
+  := algebraicClosure ℚ ℝ
+D5 : {k : Type} → Set (k → ℝ) → Prop
+  := fun {k : Type} (G : Set (k → ℝ)) =>
+  ∃ (m : ℕ) (P : Fin m → Finset (MvPolynomial k ↥D4)) (Q :
+    Fin m → Finset (MvPolynomial k ↥D4)),
+    G =
+      {y : k → ℝ |
+        ∃ (i : Fin m), (∀ p ∈ P i, (MvPolynomial.aeval y) p = 0) ∧ ∀ p ∈ Q i, 0 < (MvPolynomial.aeval y) p}
+
+=== ITEM Q30: PT4.PrintedJ.NatBij.iso
+PRINTED
+So by (R1) and (R2) there is for each $(R,\Omega)$ a bijection between the maps from $(B_I,S)$ to $(R,\Omega)$ and the maps from $(A_P,\M(P))$ to $(R,\Omega)$, and it is compatible with composition by maps $(R,\Omega)\to(R',\Omega')$. The identity map of $(B_I,S)$ gives a map $\alpha\colon A_P\to B_I$, and the identity map of $(A_P,\M(P))$ gives a map $\beta\colon B_I\to A_P$. The bijection takes a map $\varphi$ from $B_I$ to $\varphi\circ\alpha$. For $\varphi=\beta$ this is the identity map of $A_P$, so $\beta\circ\alpha=\mathrm{id}$. Then $\alpha\circ\beta$ and the identity map of $B_I$ both go to $\alpha$, so $\alpha\circ\beta=\mathrm{id}$. Thus $\alpha$ is an isomorphism of $\Q$-algebras.
+
+[This item: the general form of this argument. For two rings of this kind, a bijection between the maps to every ring with points that is compatible with composition by maps of rings with points gives an isomorphism of the two $\Q$-algebras. It takes the images of the variables to the values of the bijection at the identity map, and it induces a bijection of the points.]
+
+DEFINITIONS PRINTED IN THE SAME PAPER
+\emph{Rings with points.} A \emph{ring with points} is a commutative $\Q$-algebra $R$ with a non-empty set $\Omega$ of homomorphisms of $\Q$-algebras $R\to\R$, such that each $a\in R$ with $\omega(a)\ne0$ for all $\omega\in\Omega$ is a unit. We write $a(\omega)$ for $\omega(a)$, and we say that something holds \emph{at each point} if it holds for the values at each $\omega\in\Omega$. A unit is \emph{positive} if it is positive at each point. Sums and products of positive units are positive units. A \emph{map} from $(R,\Omega)$ to $(R',\Omega')$ is a homomorphism $\varphi\colon R\to R'$ of $\Q$-algebras with $\omega'\circ\varphi\in\Omega$ for all $\omega'\in\Omega'$.
+
+A ring of this kind: a polynomial ring over $\Q$ modulo an ideal, with a non-empty set of points (homomorphisms to $\R$), and with all elements inverted that have no zero on this set. Examples are $B_I$ with $S$ and $A_P$ with $\M(P)$. A map from such a ring to $(R,\Omega)$ is the same as the list of the images of the variables.
+
+FORMAL
+∀ {σ : Type} {W : Set (MvPolynomial σ ℚ)} {S : Set (D6 W →ₐ[ℚ] ℝ)} {σ' : Type}
+  {W' : Set (MvPolynomial σ' ℚ)} {S' : Set (D6 W' →ₐ[ℚ] ℝ)},
+  Set.Nonempty S →
+    Set.Nonempty S' →
+      ∀ (F : D9 (D13 S) (D13 S')),
+        ∃ (φ : D7 S' ≃ₐ[ℚ] D7 S),
+          D1 φ ∧
+            ∀ (H : D3 (D7 S) (D4 S))
+              (h : D13 S (D7 S) (D4 S) (D12 S))
+              (j : σ'),
+              φ (D12 S' j) =
+                ↑((D14 F (D7 S) (D4 S) H)
+                      ⟨D12 S, h⟩)
+                  j
+
+DEFINITIONS OF THE ITEM
+D1 : {C C' : Type} →
+  [inst : CommRing C] →
+    [inst_1 : Algebra ℚ C] →
+      [inst_2 : CommRing C'] →
+        [inst_3 : Algebra ℚ C'] →
+          {S : Set (C →ₐ[ℚ] ℝ)} →
+            {S' : Set (C' →ₐ[ℚ] ℝ)} → (D7 S ≃ₐ[ℚ] D7 S') → Prop
+  := fun {C C' : Type} [CommRing C] [Algebra ℚ C] [CommRing C'] [Algebra ℚ C'] {S : Set (C →ₐ[ℚ] ℝ)}
+    {S' : Set (C' →ₐ[ℚ] ℝ)} (φ : D7 S ≃ₐ[ℚ] D7 S') =>
+  (∀ (x' : C' →ₐ[ℚ] ℝ) (h' : x' ∈ S'),
+      ∃ (x : C →ₐ[ℚ] ℝ) (h : x ∈ S),
+        ∀ (r : D7 S), (D16 S' x' h') (φ r) = (D16 S x h) r) ∧
+    ∀ (x : C →ₐ[ℚ] ℝ) (h : x ∈ S),
+      ∃ (x' : C' →ₐ[ℚ] ℝ) (h' : x' ∈ S'),
+        ∀ (r : D7 S), (D16 S' x' h') (φ r) = (D16 S x h) r
+D2 : ∀ {R : Type u_1} [inst : CommRing R] {X : Set (R →+* ℝ)},
+  Set.Nonempty X → (∀ (r : R), (∀ p ∈ X, p r ≠ 0) → IsUnit r) → D3 R X
+D3 : (R : Type u_1) → [inst : CommRing R] → Set (R →+* ℝ) → Prop
+(D3 has exactly 1 constructor: D2. So an object or a proof of D3 is exactly what the premises of D2 list.)
+D4 : {σ : Type} →
+  {W : Set (MvPolynomial σ ℚ)} → (S : Set (D6 W →ₐ[ℚ] ℝ)) → Set (D7 S →+* ℝ)
+  := fun {σ : Type} {W : Set (MvPolynomial σ ℚ)} (S : Set (D6 W →ₐ[ℚ] ℝ)) =>
+  {q : D7 S →+* ℝ |
+    ∃ (p : D6 W →ₐ[ℚ] ℝ) (hp : p ∈ S), q = D16 S p hp}
+D5 : Type → Type 1
+  := fun (σ : Type) => (A : Type) → [inst : CommRing A] → [Algebra ℚ A] → Set (A →+* ℝ) → (σ → A) → Prop
+D6 : {σ : Type} → Set (MvPolynomial σ ℚ) → Type
+  := fun {σ : Type} (W : Set (MvPolynomial σ ℚ)) => MvPolynomial σ ℚ ⧸ Ideal.span W
+D7 : {C : Type} → [inst : CommRing C] → [inst_1 : Algebra ℚ C] → Set (C →ₐ[ℚ] ℝ) → Type
+  := fun {C : Type} [CommRing C] [Algebra ℚ C] (S : Set (C →ₐ[ℚ] ℝ)) => Localization (D10 S)
+D8 : {σ : Type} → (W : Set (MvPolynomial σ ℚ)) → MvPolynomial σ ℚ →ₐ[ℚ] D6 W
+  := fun {σ : Type} (W : Set (MvPolynomial σ ℚ)) => Ideal.Quotient.mkₐ ℚ (Ideal.span W)
+D9 : {σ σ' : Type} → D5 σ → D5 σ' → Type 1
+(D9 has exactly 1 constructor: D15. So an object or a proof of D9 is exactly what the premises of D15 list.)
+D10 : {C : Type} → [inst : CommRing C] → [inst_1 : Algebra ℚ C] → Set (C →ₐ[ℚ] ℝ) → Submonoid C
+  := fun {C : Type} [CommRing C] [Algebra ℚ C] (S : Set (C →ₐ[ℚ] ℝ)) =>
+  { carrier := {a : C | ∀ p ∈ S, p a ≠ 0}, mul_mem' := ⋯, one_mem' := ⋯ }
+D11 : ∀ {σ : Type} {W : Set (MvPolynomial σ ℚ)} {S : Set (D6 W →ₐ[ℚ] ℝ)} {A : Type}
+  [inst : CommRing A] [inst_1 : Algebra ℚ A] {Ω : Set (A →+* ℝ)} {z : σ → A},
+  (∀ f ∈ W, (MvPolynomial.aeval z) f = 0) →
+    (∀ p ∈ Ω, ∃ x ∈ S, ∀ (i : σ), x ((D8 W) (MvPolynomial.X i)) = p (z i)) →
+      D13 S A Ω z
+D12 : {σ : Type} → {W : Set (MvPolynomial σ ℚ)} → (S : Set (D6 W →ₐ[ℚ] ℝ)) → σ → D7 S
+  := fun {σ : Type} {W : Set (MvPolynomial σ ℚ)} (S : Set (D6 W →ₐ[ℚ] ℝ)) (i : σ) =>
+  (Algebra.algebraMap (D6 W) (D7 S)) ((D8 W) (MvPolynomial.X i))
+D13 : {σ : Type} →
+  {W : Set (MvPolynomial σ ℚ)} →
+    Set (D6 W →ₐ[ℚ] ℝ) →
+      (A : Type) → [inst : CommRing A] → [Algebra ℚ A] → Set (A →+* ℝ) → (σ → A) → Prop
+(D13 has exactly 1 constructor: D11. So an object or a proof of D13 is exactly what the premises of D11 list.)
+D14 : {σ σ' : Type} →
+  {P : D5 σ} →
+    {P' : D5 σ'} →
+      D9 P P' →
+        (A : Type) →
+          [inst : CommRing A] →
+            [inst_1 : Algebra ℚ A] →
+              (Ω : Set (A →+* ℝ)) →
+                D3 A Ω → { z : σ → A // P A Ω z } ≃ { w : σ' → A // P' A Ω w }
+  := fun (σ σ' : Type) (P : D5 σ) (P' : D5 σ') (self : D9 P P') =>
+  self.1
+D15 : {σ σ' : Type} →
+  {P : D5 σ} →
+    {P' : D5 σ'} →
+      (toFun :
+          (A : Type) →
+            [inst : CommRing A] →
+              [inst_1 : Algebra ℚ A] →
+                (Ω : Set (A →+* ℝ)) →
+                  D3 A Ω → { z : σ → A // P A Ω z } ≃ { w : σ' → A // P' A Ω w }) →
+        (∀ (A : Type) [inst : CommRing A] [inst_1 : Algebra ℚ A] (Ω : Set (A →+* ℝ))
+            (H : D3 A Ω) (B : Type) [inst_2 : CommRing B] [inst_3 : Algebra ℚ B]
+            (Ω' : Set (B →+* ℝ)) (H' : D3 B Ω') (g : A →+* B),
+            (∀ p ∈ Ω', RingHom.comp p g ∈ Ω) →
+              ∀ (z : { z : σ → A // P A Ω z }) (hz : P B Ω' fun (i : σ) => g (↑z i)),
+                ↑((toFun B Ω' H') ⟨fun (i : σ) => g (↑z i), hz⟩) = fun (j : σ') => g (↑((toFun A Ω H) z) j)) →
+          D9 P P'
+D16 : {C : Type} →
+  [inst : CommRing C] →
+    [inst_1 : Algebra ℚ C] → (S : Set (C →ₐ[ℚ] ℝ)) → (p : C →ₐ[ℚ] ℝ) → p ∈ S → D7 S →+* ℝ
+  := fun {C : Type} [CommRing C] [Algebra ℚ C] (S : Set (C →ₐ[ℚ] ℝ)) (p : C →ₐ[ℚ] ℝ) (hp : p ∈ S) =>
+  IsLocalization.lift ⋯
+
+=== ITEM Q32: PT4.PrintedJ.printed_ring
+PRINTED
+First let $d=4$. [...] It has more than $N$ vertices [...]. Thus $\alpha$ is an isomorphism of $\Q$-algebras.
+
+The map $\omega\mapsto\omega\circ\alpha$ takes $S$ to $\M(P)$, and $\omega\mapsto\omega\circ\beta$ is its inverse.
+
+[Here $\alpha\colon A_P\to B_I$, $\beta=\alpha^{-1}$, $P$ is a $4$-polytope and $N$ is any natural number. The ideal $I$ is given by finitely many generators, and the set $S$ of its real zeros is not empty. The points of $S$ and $\M(P)$ are read as homomorphisms to $\R$ of $B_I$ and of $A_P$.]
+
+DEFINITIONS PRINTED IN THE SAME PAPER
+Let $P$ be a $d$-polytope. By Section~\ref{s:converse} the points of $\M(P)$ correspond to the \emph{normalized slack matrices} of $P$. These are the real matrices with a row for each vertex and a column for each facet that have the entry $0$ if the vertex lies on the facet and a positive entry otherwise, that have the entry $1$ at certain fixed places, and whose minors of size $d+2$ are all $0$. The fixed places are the edges of a spanning forest of the graph that joins each vertex to the facets on which it does not lie. We take the ring of the polynomials with rational coefficients in the entries of such a matrix, modulo these equations. Let $A_P$ be the ring that we get from it when all elements without a zero on $\M(P)$ are inverted. Another spanning forest gives an isomorphic ring (Section~\ref{ss:ring}).
+
+In the same way, let $I$ be an ideal of $\Q[y_1,\dots,y_n]$ with a non-empty set $S\subseteq\R^n$ of real zeros, and let $B_I$ be the ring $\Q[y_1,\dots,y_n]/I$ with all elements without a zero on $S$ inverted.
+
+FORMAL
+∀ {s ρ : Type} [Fintype s] [Fintype ρ] (g : ρ → MvPolynomial s ℚ) {ys : s → ℝ},
+  (∀ (k : ρ), (MvPolynomial.aeval ys) (g k) = 0) →
+    ∀ (N : ℕ),
+      ∃ (V : Type) (x : Fintype V) (v : V → Fin 4 → ℝ),
+        N < Fintype.card V ∧
+          D13 v ∧
+            ∀ (T : SimpleGraph (V ⊕ D5 v)),
+              D12 T (D9 v) →
+                ∃ (φ : D15 v T ≃ₐ[ℚ] D6 (Ideal.span (Set.range g))),
+                  D7 φ
+
+DEFINITIONS OF THE ITEM
+D1 : {C : Type} → [inst : CommRing C] → [inst_1 : Algebra ℚ C] → Set (C →ₐ[ℚ] ℝ) → Submonoid C
+  := fun {C : Type} [CommRing C] [Algebra ℚ C] (S : Set (C →ₐ[ℚ] ℝ)) =>
+  { carrier := {a : C | ∀ p ∈ S, p a ≠ 0}, mul_mem' := ⋯, one_mem' := ⋯ }
+D2 : {V : Type} →
+  {d : ℕ} →
+    (v : V → Fin d → ℝ) →
+      (T : SimpleGraph (V ⊕ D5 v)) →
+        MvPolynomial (V × D5 v) ℚ →ₐ[ℚ] D4 v T
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D5 v)) =>
+  Ideal.Quotient.mkₐ ℚ (Ideal.span (D16 v T))
+D3 : {V : Type} →
+  {d : ℕ} → (v : V → Fin d → ℝ) → (T : SimpleGraph (V ⊕ D5 v)) → Set (D4 v T →ₐ[ℚ] ℝ)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D5 v)) =>
+  {p : D4 v T →ₐ[ℚ] ℝ |
+    ∀ (i : V) (Z : D5 v), i ∉ ↑Z → 0 < p ((D2 v T) (MvPolynomial.X (i, Z)))}
+D4 : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D5 v) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D5 v)) =>
+  MvPolynomial (V × D5 v) ℚ ⧸ Ideal.span (D16 v T)
+D5 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => { Z : Set V // D10 v Z }
+D6 : {σ : Type} → Ideal (MvPolynomial σ ℚ) → Type
+  := fun {σ : Type} (I : Ideal (MvPolynomial σ ℚ)) => D14 (Set.univ : Set (MvPolynomial σ ℚ ⧸ I →ₐ[ℚ] ℝ))
+D7 : {C C' : Type} →
+  [inst : CommRing C] →
+    [inst_1 : Algebra ℚ C] →
+      [inst_2 : CommRing C'] →
+        [inst_3 : Algebra ℚ C'] →
+          {S : Set (C →ₐ[ℚ] ℝ)} →
+            {S' : Set (C' →ₐ[ℚ] ℝ)} → (D14 S ≃ₐ[ℚ] D14 S') → Prop
+  := fun {C C' : Type} [CommRing C] [Algebra ℚ C] [CommRing C'] [Algebra ℚ C'] {S : Set (C →ₐ[ℚ] ℝ)}
+    {S' : Set (C' →ₐ[ℚ] ℝ)} (φ : D14 S ≃ₐ[ℚ] D14 S') =>
+  (∀ (x' : C' →ₐ[ℚ] ℝ) (h' : x' ∈ S'),
+      ∃ (x : C →ₐ[ℚ] ℝ) (h : x ∈ S),
+        ∀ (r : D14 S), (D11 S' x' h') (φ r) = (D11 S x h) r) ∧
+    ∀ (x : C →ₐ[ℚ] ℝ) (h : x ∈ S),
+      ∃ (x' : C' →ₐ[ℚ] ℝ) (h' : x' ∈ S'),
+        ∀ (r : D14 S), (D11 S' x' h') (φ r) = (D11 S x h) r
+D8 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : ι), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : ι | b + ∑ k : Fin d, a k * v i k = 0}
+D9 : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D5 v)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  SimpleGraph.fromRel fun (a b : V ⊕ D5 v) =>
+    ∃ (i : V) (Z : D5 v), a = Sum.inl i ∧ b = Sum.inr Z ∧ i ∉ ↑Z
+D10 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  D8 v Z ∧ Z ≠ Set.univ ∧ ∀ (Z' : Set ι), D8 v Z' → Z ⊆ Z' → Z' = Z ∨ Z' = Set.univ
+D11 : {C : Type} →
+  [inst : CommRing C] →
+    [inst_1 : Algebra ℚ C] → (S : Set (C →ₐ[ℚ] ℝ)) → (p : C →ₐ[ℚ] ℝ) → p ∈ S → D14 S →+* ℝ
+  := fun {C : Type} [CommRing C] [Algebra ℚ C] (S : Set (C →ₐ[ℚ] ℝ)) (p : C →ₐ[ℚ] ℝ) (hp : p ∈ S) =>
+  IsLocalization.lift ⋯
+D12 : {W : Type} → SimpleGraph W → SimpleGraph W → Prop
+  := fun {W : Type} (T G : SimpleGraph W) =>
+  T ≤ G ∧ SimpleGraph.IsAcyclic T ∧ SimpleGraph.Reachable T = SimpleGraph.Reachable G
+D13 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D14 : {C : Type} → [inst : CommRing C] → [inst_1 : Algebra ℚ C] → Set (C →ₐ[ℚ] ℝ) → Type
+  := fun {C : Type} [CommRing C] [Algebra ℚ C] (S : Set (C →ₐ[ℚ] ℝ)) => Localization (D1 S)
+D15 : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D5 v) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D5 v)) =>
+  D14 (D3 v T)
+D16 : {V : Type} →
+  {d : ℕ} →
+    (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D5 v) → Set (MvPolynomial (V × D5 v) ℚ)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D5 v)) =>
+  {f : MvPolynomial (V × D5 v) ℚ |
+        ∃ (i : V) (Z : D5 v), i ∈ ↑Z ∧ f = MvPolynomial.X (i, Z)} ∪
+      {f : MvPolynomial (V × D5 v) ℚ |
+        ∃ (i : V) (Z : D5 v),
+          SimpleGraph.Adj T (Sum.inl i) (Sum.inr Z) ∧ f = MvPolynomial.X (i, Z) - 1} ∪
+    {f : MvPolynomial (V × D5 v) ℚ |
+      ∃ (a : Fin (d + 1 + 1) → V) (b : Fin (d + 1 + 1) → D5 v),
+        f = Matrix.det (Matrix.of fun (s l : Fin (d + 1 + 1)) => MvPolynomial.X (a s, b l))}
+
+=== ITEM Q35: MarkedFacets.VertexCounts.PrintedLock.printed_i
+PRINTED
+\textup{(i)} Let $h^0$, $p^0$ and $c$ be as in Theorem~\ref{thm:host}. Then every neighbourhood of $p^0$ contains a non-empty open set of lists $p$ for which $h^0$ with the forms $p_i+c_i(p)h^0$ is a star that has hosts with every large number of vertices.
+
+DEFINITIONS PRINTED IN THE SAME PAPER
+Let $d\ge4$, let $h^0$ be a form on $E$ and $p^0=(p^0_i)_{i\in I}$ a finite list of forms. Let $c$ be a function that gives to each list $p=(p_i)_{i\in I}$ real numbers $c_i(p)$, $i\in I$, and that is continuous near $p^0$. Suppose that $h^0$ with the forms $p^0_i+c_i(p^0)h^0$ is a star.
+
+Let $E$ be a real vector space of dimension $d+1$ with a rational structure, for example $\R^{d+1}$.
+
+\begin{definition}
+A \emph{star} is a form $h$ on $E$ with a finite list $(p_i)_{i\in I}$ of forms such that $\Phi=\{h=0,\ p_i\ge0\ (i\in I)\}$ is the cone over a simple $D$-polytope, the sets $\Phi\cap\{p_i=0\}$ are its facets, each of them for exactly one $i\in I$, and such that some vector $x$ has $h(x)<0$ and $p_i(x)>0$ for all $i$.
+\end{definition}
+
+We say that a family of stars $\sigma_y=(h_y;(p_{i,y}))$ over a basic set $S$ \emph{has hosts with at least $N$ vertices} if there are cones $R_y$ of $d$-polytopes, $y\in S$, with the same names of the vertices and facets for all $y$, such that:
+\begin{itemize}
+\item[(H1)] each $R_y$ has at least $N$ vertices; the facets of $R_y$ are given by the forms $-h_y$, $p_{i,y}$ $(i\in I)$ and further forms $q_{k,y}$ $(k\in K)$; which vertex lies on which facet does not depend on $y$; and up to positive factors the vertex vectors are regular in $y$;
+\item[(H2)] all $q_{k,y}$ are non-negative on $\Phi_y$; and if $a$ is a vertex of $R_y$ on $h_y=0$ and $a'$ is a vertex that lies on every facet $p_{i,y}=0$ that contains $a$, then $a'=a$;
+\item[(H3)] \emph{(lock)} let $w_a$ be vectors, one for each name of a vertex, and $t_k$, $k\in K$, forms on a space of dimension $d+1$ with $t_k(w_a)\ge0$, and $t_k(w_a)=0$ exactly if the vertex $a$ lies on the facet $q_k$. Then there are a point $y\in S$, a linear bijection $\Psi$ from $E$ to this space, and numbers $c_a>0$ such that $\Psi$ takes the vertex vector $x_a(y)$ of $R_y$ to $c_aw_a$ for all $a$.
+\end{itemize}
+
+We say that a family of stars \emph{has hosts with exactly $n$ vertices} if there are cones $R_y$ with (H1), (H2) and (H3) that have exactly $n$ vertices. A star $\sigma$ has \emph{hosts with every large number of vertices} if there is an $\varepsilon>0$ such that for each non-empty basic set $S$ and each regular family of stars $\sigma_y$, $y\in S$, with coefficients that differ from those of $\sigma$ by less than $\varepsilon$, there is a number $n_1$ with the following property: for every integer $n\ge n_1$ the family has hosts with exactly $n$ vertices. The number $\varepsilon$ is chosen before the family, and $n_1$ after it.
+
+A \emph{basic set} is the set of all points of some $\R^n$ at which finitely many polynomials with rational coefficients are $0$ and finitely many further ones are positive.
+
+A function on a subset of $\R^n$ is \emph{regular} if it is given on the whole subset by one quotient of two polynomials with rational coefficients, whose denominator has no zero there.
+
+FORMAL
+∀ (r : ℕ) (I : Type) [inst : Fintype I] (h0 : D12 (r + 5)) (p0 : I → D12 (r + 5))
+  (c : (I → D12 (r + 5)) → I → ℝ),
+  (∀ᶠ (p : I → D12 (r + 5)) in nhds p0, ContinuousAt c p) →
+    (D11 h0 fun (e : I) => p0 e + c p0 e • h0) →
+      p0 ∈
+        closure
+          (interior
+            {p : I → D12 (r + 5) |
+              D5 h0 fun (e : I) => p e + c p e • h0})
+
+DEFINITIONS OF THE ITEM
+D1 : {m : ℕ} → {ι φ : Type} → [Fintype ι] → [Fintype φ] → (ι → D12 m) → (φ → D12 m) → Prop
+(D1 has exactly 1 constructor: D6. So an object or a proof of D1 is exactly what the premises of D6 list.)
+D2 : {m : ℕ} → {I S : Type} → D12 m → (I → D12 m) → (S → D12 m) → Option I ⊕ S → D12 m
+  := fun {m : ℕ} {I S : Type} (h : D12 m) (p : I → D12 m) (s : S → D12 m) (x : Option I ⊕ S) =>
+  match x with
+  | Sum.inl Option.none => -h
+  | Sum.inl (Option.some e) => p e
+  | Sum.inr σ => s σ
+D3 : {m : ℕ} →
+  {s : Type} →
+    (E H : Finset (MvPolynomial s ℚ)) →
+      ℕ →
+        {I : Type} →
+          [Fintype I] → (↑(D9 E H) → D12 m) → (↑(D9 E H) → I → D12 m) → Prop
+  := fun {m : ℕ} {s : Type} (E H : Finset (MvPolynomial s ℚ)) (n : ℕ) {I : Type} [Fintype I]
+    (h : ↑(D9 E H) → D12 m) (p : ↑(D9 E H) → I → D12 m) =>
+  ∃ (U : Type) (S : Type) (x : Fintype U) (x_1 : Fintype S) (x_2 : ↑(D9 E H) → U → D12 m) (f
+    : ↑(D9 E H) → S → D12 m) (Z : Option I ⊕ S → U → Prop),
+    Fintype.card U = n ∧
+      (∀ (y : ↑(D9 E H)), D1 (x_2 y) (D2 (h y) (p y) (f y))) ∧
+        (∀ (y : ↑(D9 E H)) (g : Option I ⊕ S) (u : U),
+            D2 (h y) (p y) (f y) g ⬝ᵥ x_2 y u = 0 ↔ Z g u) ∧
+          (∀ (y : ↑(D9 E H)) (z : Fin m → ℝ),
+              h y ⬝ᵥ z = 0 → (∀ (e : I), 0 ≤ p y e ⬝ᵥ z) → ∀ (σ : S), 0 ≤ f y σ ⬝ᵥ z) ∧
+            (∀ (u u' : U),
+                Z (Sum.inl Option.none) u →
+                  (∀ (e : I), Z (Sum.inl (Option.some e)) u → Z (Sum.inl (Option.some e)) u') → u' = u) ∧
+              (∀ (u : U),
+                  ∃ (κ : ↑(D9 E H) → ℝ),
+                    (∀ (y : ↑(D9 E H)), 0 < κ y) ∧
+                      ∀ (a : Fin m), D7 E H fun (y : ↑(D9 E H)) => κ y * x_2 y u a) ∧
+                ∀ (w : U → D12 m) (t : S → D12 m),
+                  (∀ (σ : S) (u : U), 0 ≤ t σ ⬝ᵥ w u ∧ (t σ ⬝ᵥ w u = 0 ↔ Z (Sum.inr σ) u)) →
+                    ∃ (y : ↑(D9 E H)) (Ψ : D12 m ≃ₗ[ℝ] D12 m) (c : U → ℝ),
+                      ∀ (u : U), 0 < c u ∧ Ψ (x_2 y u) = c u • w u
+D4 : ∀ {m : ℕ} {I : Type} [inst : Fintype I] {h : D12 m} {p : I → D12 m},
+  (∀ (y : Fin m → ℝ), h ⬝ᵥ y = 0 → (∀ (e : I), p e ⬝ᵥ y = 0) → y = 0) →
+    (∀ (y : Fin m → ℝ),
+        y ≠ 0 →
+          h ⬝ᵥ y = 0 →
+            (∀ (e : I), 0 ≤ p e ⬝ᵥ y) →
+              ∀ (a : ℝ) (c : I → ℝ),
+                (∀ (e : I), p e ⬝ᵥ y ≠ 0 → c e = 0) →
+                  a • h + ∑ e : I, c e • p e = 0 → a = 0 ∧ ∀ (e : I), c e = 0) →
+      (∀ (e : I), ∃ (y : Fin m → ℝ), h ⬝ᵥ y = 0 ∧ p e ⬝ᵥ y = 0 ∧ ∀ (e' : I), e' ≠ e → 0 < p e' ⬝ᵥ y) →
+        (∃ (u : Fin m → ℝ), h ⬝ᵥ u < 0 ∧ ∀ (e : I), 0 < p e ⬝ᵥ u) → D11 h p
+D5 : {m : ℕ} → {I : Type} → [Fintype I] → D12 m → (I → D12 m) → Prop
+  := fun {m : ℕ} {I : Type} [Fintype I] (h0 : D12 m) (p0 : I → D12 m) =>
+  D11 h0 p0 ∧
+    ∃ (ε : ℝ),
+      0 < ε ∧
+        ∀ (s : Type) [Fintype s] (E H : Finset (MvPolynomial s ℚ)),
+          Set.Nonempty (D9 E H) →
+            ∀ (h : ↑(D9 E H) → D12 m) (p : ↑(D9 E H) → I → D12 m),
+              (∀ (a : Fin m), D7 E H fun (y : ↑(D9 E H)) => h y a) →
+                (∀ (e : I) (a : Fin m), D7 E H fun (y : ↑(D9 E H)) => p y e a) →
+                  (∀ (y : ↑(D9 E H)) (a : Fin m), |h y a - h0 a| < ε) →
+                    (∀ (y : ↑(D9 E H)) (e : I) (a : Fin m), |p y e a - p0 e a| < ε) →
+                      D10 E H h p
+D6 : ∀ {m : ℕ} {ι φ : Type} [inst : Fintype ι] [inst_1 : Fintype φ] {x : ι → D12 m} {h : φ → D12 m},
+  (∀ (f : φ) (i : ι), 0 ≤ h f ⬝ᵥ x i) →
+    (∃ (l : D12 m), ∀ (i : ι), 0 < l ⬝ᵥ x i) →
+      (∀ (f : φ), ∃ (i : ι), 0 < h f ⬝ᵥ x i) →
+        (∀ (i : ι) (y : Fin m → ℝ), (∀ (f : φ), h f ⬝ᵥ x i = 0 → h f ⬝ᵥ y = 0) → ∃ (c : ℝ), y = c • x i) →
+          (∀ (f : φ) (y : Fin m → ℝ), (∀ (i : ι), h f ⬝ᵥ x i = 0 → y ⬝ᵥ x i = 0) → ∃ (c : ℝ), y = c • h f) →
+            (∀ (i j : ι) (c : ℝ), x j = c • x i → j = i) →
+              (∀ (f g : φ) (c : ℝ), h g = c • h f → g = f) →
+                (∀ (y : Fin m → ℝ),
+                    (∀ (f : φ), 0 ≤ h f ⬝ᵥ y) →
+                      ∃ (c : ι → ℝ), (∀ (i : ι), 0 ≤ c i) ∧ y = ∑ i : ι, c i • x i) →
+                  D1 x h
+D7 : {s : Type} → (E H : Finset (MvPolynomial s ℚ)) → (↑(D9 E H) → ℝ) → Prop
+  := fun {s : Type} (E H : Finset (MvPolynomial s ℚ)) (f : ↑(D9 E H) → ℝ) =>
+  ∃ (p : MvPolynomial s ℚ) (q : MvPolynomial s ℚ),
+    ∀ (y : ↑(D9 E H)), D8 (↑y) q ≠ 0 ∧ f y = D8 (↑y) p / D8 (↑y) q
+D8 : {s : Type u_1} → (s → ℝ) → MvPolynomial s ℚ → ℝ
+  := fun {s : Type u_1} (y : s → ℝ) (f : MvPolynomial s ℚ) => (MvPolynomial.aeval y) f
+D9 : {s : Type u_1} → Finset (MvPolynomial s ℚ) → Finset (MvPolynomial s ℚ) → Set (s → ℝ)
+  := fun {s : Type u_1} (E H : Finset (MvPolynomial s ℚ)) =>
+  {y : s → ℝ | (∀ f ∈ E, D8 y f = 0) ∧ ∀ f ∈ H, 0 < D8 y f}
+D10 : {m : ℕ} →
+  {s : Type} →
+    (E H : Finset (MvPolynomial s ℚ)) →
+      {I : Type} →
+        [Fintype I] → (↑(D9 E H) → D12 m) → (↑(D9 E H) → I → D12 m) → Prop
+  := fun {m : ℕ} {s : Type} (E H : Finset (MvPolynomial s ℚ)) {I : Type} [Fintype I]
+    (h : ↑(D9 E H) → D12 m) (p : ↑(D9 E H) → I → D12 m) =>
+  ∃ (n1 : ℕ), ∀ (n : ℕ), n1 ≤ n → D3 E H n h p
+D11 : {m : ℕ} → {I : Type} → [Fintype I] → D12 m → (I → D12 m) → Prop
+(D11 has exactly 1 constructor: D4. So an object or a proof of D11 is exactly what the premises of D4 list.)
+D12 : ℕ → Type
+  := fun (m : ℕ) => Fin m → ℝ
+
+=== ITEM Q36: MarkedFacets.VertexCounts.PrintedLock.printed_ii_near
+PRINTED
+\textup{(ii)} If a star $\sigma$ has hosts with every large number of vertices, then so has each star near $\sigma$, and so has the image of $\sigma$ under a rational linear bijection of $E$, also after its forms $p_i$ are multiplied by positive rational numbers.
+
+[This item: the claim on the stars near $\sigma$.]
+
+DEFINITIONS PRINTED IN THE SAME PAPER
+Let $E$ be a real vector space of dimension $d+1$ with a rational structure, for example $\R^{d+1}$.
+
+\begin{definition}
+A \emph{star} is a form $h$ on $E$ with a finite list $(p_i)_{i\in I}$ of forms such that $\Phi=\{h=0,\ p_i\ge0\ (i\in I)\}$ is the cone over a simple $D$-polytope, the sets $\Phi\cap\{p_i=0\}$ are its facets, each of them for exactly one $i\in I$, and such that some vector $x$ has $h(x)<0$ and $p_i(x)>0$ for all $i$.
+\end{definition}
+
+We say that a family of stars $\sigma_y=(h_y;(p_{i,y}))$ over a basic set $S$ \emph{has hosts with at least $N$ vertices} if there are cones $R_y$ of $d$-polytopes, $y\in S$, with the same names of the vertices and facets for all $y$, such that:
+\begin{itemize}
+\item[(H1)] each $R_y$ has at least $N$ vertices; the facets of $R_y$ are given by the forms $-h_y$, $p_{i,y}$ $(i\in I)$ and further forms $q_{k,y}$ $(k\in K)$; which vertex lies on which facet does not depend on $y$; and up to positive factors the vertex vectors are regular in $y$;
+\item[(H2)] all $q_{k,y}$ are non-negative on $\Phi_y$; and if $a$ is a vertex of $R_y$ on $h_y=0$ and $a'$ is a vertex that lies on every facet $p_{i,y}=0$ that contains $a$, then $a'=a$;
+\item[(H3)] \emph{(lock)} let $w_a$ be vectors, one for each name of a vertex, and $t_k$, $k\in K$, forms on a space of dimension $d+1$ with $t_k(w_a)\ge0$, and $t_k(w_a)=0$ exactly if the vertex $a$ lies on the facet $q_k$. Then there are a point $y\in S$, a linear bijection $\Psi$ from $E$ to this space, and numbers $c_a>0$ such that $\Psi$ takes the vertex vector $x_a(y)$ of $R_y$ to $c_aw_a$ for all $a$.
+\end{itemize}
+
+We say that a family of stars \emph{has hosts with exactly $n$ vertices} if there are cones $R_y$ with (H1), (H2) and (H3) that have exactly $n$ vertices. A star $\sigma$ has \emph{hosts with every large number of vertices} if there is an $\varepsilon>0$ such that for each non-empty basic set $S$ and each regular family of stars $\sigma_y$, $y\in S$, with coefficients that differ from those of $\sigma$ by less than $\varepsilon$, there is a number $n_1$ with the following property: for every integer $n\ge n_1$ the family has hosts with exactly $n$ vertices. The number $\varepsilon$ is chosen before the family, and $n_1$ after it.
+
+A \emph{basic set} is the set of all points of some $\R^n$ at which finitely many polynomials with rational coefficients are $0$ and finitely many further ones are positive.
+
+A function on a subset of $\R^n$ is \emph{regular} if it is given on the whole subset by one quotient of two polynomials with rational coefficients, whose denominator has no zero there.
+
+FORMAL
+∀ {m : ℕ} {I : Type} [inst : Fintype I] {h : D8 m} {p : I → D8 m},
+  D5 h p →
+    ∀ᶠ (σ : D8 m × (I → D8 m)) in nhds (h, p),
+      D1 (Prod.fst σ) (Prod.snd σ) →
+        D5 (Prod.fst σ) (Prod.snd σ)
+
+DEFINITIONS OF THE ITEM
+D1 : {m : ℕ} → {I : Type} → [Fintype I] → D8 m → (I → D8 m) → Prop
+(D1 has exactly 1 constructor: D12. So an object or a proof of D1 is exactly what the premises of D12 list.)
+D2 : {m : ℕ} → {ι φ : Type} → [Fintype ι] → [Fintype φ] → (ι → D8 m) → (φ → D8 m) → Prop
+(D2 has exactly 1 constructor: D4. So an object or a proof of D2 is exactly what the premises of D4 list.)
+D3 : {m : ℕ} →
+  {s : Type} →
+    (E H : Finset (MvPolynomial s ℚ)) →
+      ℕ →
+        {I : Type} →
+          [Fintype I] → (↑(D9 E H) → D8 m) → (↑(D9 E H) → I → D8 m) → Prop
+  := fun {m : ℕ} {s : Type} (E H : Finset (MvPolynomial s ℚ)) (n : ℕ) {I : Type} [Fintype I]
+    (h : ↑(D9 E H) → D8 m) (p : ↑(D9 E H) → I → D8 m) =>
+  ∃ (U : Type) (S : Type) (x : Fintype U) (x_1 : Fintype S) (x_2 : ↑(D9 E H) → U → D8 m) (f
+    : ↑(D9 E H) → S → D8 m) (Z : Option I ⊕ S → U → Prop),
+    Fintype.card U = n ∧
+      (∀ (y : ↑(D9 E H)), D2 (x_2 y) (D6 (h y) (p y) (f y))) ∧
+        (∀ (y : ↑(D9 E H)) (g : Option I ⊕ S) (u : U),
+            D6 (h y) (p y) (f y) g ⬝ᵥ x_2 y u = 0 ↔ Z g u) ∧
+          (∀ (y : ↑(D9 E H)) (z : Fin m → ℝ),
+              h y ⬝ᵥ z = 0 → (∀ (e : I), 0 ≤ p y e ⬝ᵥ z) → ∀ (σ : S), 0 ≤ f y σ ⬝ᵥ z) ∧
+            (∀ (u u' : U),
+                Z (Sum.inl Option.none) u →
+                  (∀ (e : I), Z (Sum.inl (Option.some e)) u → Z (Sum.inl (Option.some e)) u') → u' = u) ∧
+              (∀ (u : U),
+                  ∃ (κ : ↑(D9 E H) → ℝ),
+                    (∀ (y : ↑(D9 E H)), 0 < κ y) ∧
+                      ∀ (a : Fin m), D11 E H fun (y : ↑(D9 E H)) => κ y * x_2 y u a) ∧
+                ∀ (w : U → D8 m) (t : S → D8 m),
+                  (∀ (σ : S) (u : U), 0 ≤ t σ ⬝ᵥ w u ∧ (t σ ⬝ᵥ w u = 0 ↔ Z (Sum.inr σ) u)) →
+                    ∃ (y : ↑(D9 E H)) (Ψ : D8 m ≃ₗ[ℝ] D8 m) (c : U → ℝ),
+                      ∀ (u : U), 0 < c u ∧ Ψ (x_2 y u) = c u • w u
+D4 : ∀ {m : ℕ} {ι φ : Type} [inst : Fintype ι] [inst_1 : Fintype φ] {x : ι → D8 m} {h : φ → D8 m},
+  (∀ (f : φ) (i : ι), 0 ≤ h f ⬝ᵥ x i) →
+    (∃ (l : D8 m), ∀ (i : ι), 0 < l ⬝ᵥ x i) →
+      (∀ (f : φ), ∃ (i : ι), 0 < h f ⬝ᵥ x i) →
+        (∀ (i : ι) (y : Fin m → ℝ), (∀ (f : φ), h f ⬝ᵥ x i = 0 → h f ⬝ᵥ y = 0) → ∃ (c : ℝ), y = c • x i) →
+          (∀ (f : φ) (y : Fin m → ℝ), (∀ (i : ι), h f ⬝ᵥ x i = 0 → y ⬝ᵥ x i = 0) → ∃ (c : ℝ), y = c • h f) →
+            (∀ (i j : ι) (c : ℝ), x j = c • x i → j = i) →
+              (∀ (f g : φ) (c : ℝ), h g = c • h f → g = f) →
+                (∀ (y : Fin m → ℝ),
+                    (∀ (f : φ), 0 ≤ h f ⬝ᵥ y) →
+                      ∃ (c : ι → ℝ), (∀ (i : ι), 0 ≤ c i) ∧ y = ∑ i : ι, c i • x i) →
+                  D2 x h
+D5 : {m : ℕ} → {I : Type} → [Fintype I] → D8 m → (I → D8 m) → Prop
+  := fun {m : ℕ} {I : Type} [Fintype I] (h0 : D8 m) (p0 : I → D8 m) =>
+  D1 h0 p0 ∧
+    ∃ (ε : ℝ),
+      0 < ε ∧
+        ∀ (s : Type) [Fintype s] (E H : Finset (MvPolynomial s ℚ)),
+          Set.Nonempty (D9 E H) →
+            ∀ (h : ↑(D9 E H) → D8 m) (p : ↑(D9 E H) → I → D8 m),
+              (∀ (a : Fin m), D11 E H fun (y : ↑(D9 E H)) => h y a) →
+                (∀ (e : I) (a : Fin m), D11 E H fun (y : ↑(D9 E H)) => p y e a) →
+                  (∀ (y : ↑(D9 E H)) (a : Fin m), |h y a - h0 a| < ε) →
+                    (∀ (y : ↑(D9 E H)) (e : I) (a : Fin m), |p y e a - p0 e a| < ε) →
+                      D10 E H h p
+D6 : {m : ℕ} → {I S : Type} → D8 m → (I → D8 m) → (S → D8 m) → Option I ⊕ S → D8 m
+  := fun {m : ℕ} {I S : Type} (h : D8 m) (p : I → D8 m) (s : S → D8 m) (x : Option I ⊕ S) =>
+  match x with
+  | Sum.inl Option.none => -h
+  | Sum.inl (Option.some e) => p e
+  | Sum.inr σ => s σ
+D7 : {s : Type u_1} → (s → ℝ) → MvPolynomial s ℚ → ℝ
+  := fun {s : Type u_1} (y : s → ℝ) (f : MvPolynomial s ℚ) => (MvPolynomial.aeval y) f
+D8 : ℕ → Type
+  := fun (m : ℕ) => Fin m → ℝ
+D9 : {s : Type u_1} → Finset (MvPolynomial s ℚ) → Finset (MvPolynomial s ℚ) → Set (s → ℝ)
+  := fun {s : Type u_1} (E H : Finset (MvPolynomial s ℚ)) =>
+  {y : s → ℝ | (∀ f ∈ E, D7 y f = 0) ∧ ∀ f ∈ H, 0 < D7 y f}
+D10 : {m : ℕ} →
+  {s : Type} →
+    (E H : Finset (MvPolynomial s ℚ)) →
+      {I : Type} →
+        [Fintype I] → (↑(D9 E H) → D8 m) → (↑(D9 E H) → I → D8 m) → Prop
+  := fun {m : ℕ} {s : Type} (E H : Finset (MvPolynomial s ℚ)) {I : Type} [Fintype I]
+    (h : ↑(D9 E H) → D8 m) (p : ↑(D9 E H) → I → D8 m) =>
+  ∃ (n1 : ℕ), ∀ (n : ℕ), n1 ≤ n → D3 E H n h p
+D11 : {s : Type} → (E H : Finset (MvPolynomial s ℚ)) → (↑(D9 E H) → ℝ) → Prop
+  := fun {s : Type} (E H : Finset (MvPolynomial s ℚ)) (f : ↑(D9 E H) → ℝ) =>
+  ∃ (p : MvPolynomial s ℚ) (q : MvPolynomial s ℚ),
+    ∀ (y : ↑(D9 E H)), D7 (↑y) q ≠ 0 ∧ f y = D7 (↑y) p / D7 (↑y) q
+D12 : ∀ {m : ℕ} {I : Type} [inst : Fintype I] {h : D8 m} {p : I → D8 m},
+  (∀ (y : Fin m → ℝ), h ⬝ᵥ y = 0 → (∀ (e : I), p e ⬝ᵥ y = 0) → y = 0) →
+    (∀ (y : Fin m → ℝ),
+        y ≠ 0 →
+          h ⬝ᵥ y = 0 →
+            (∀ (e : I), 0 ≤ p e ⬝ᵥ y) →
+              ∀ (a : ℝ) (c : I → ℝ),
+                (∀ (e : I), p e ⬝ᵥ y ≠ 0 → c e = 0) →
+                  a • h + ∑ e : I, c e • p e = 0 → a = 0 ∧ ∀ (e : I), c e = 0) →
+      (∀ (e : I), ∃ (y : Fin m → ℝ), h ⬝ᵥ y = 0 ∧ p e ⬝ᵥ y = 0 ∧ ∀ (e' : I), e' ≠ e → 0 < p e' ⬝ᵥ y) →
+        (∃ (u : Fin m → ℝ), h ⬝ᵥ u < 0 ∧ ∀ (e : I), 0 < p e ⬝ᵥ u) → D1 h p
+
+=== ITEM Q37: PT4.SlackRing.ap_of_coefficients
+PRINTED
+Indeed, scaling the rows and the columns makes the entries on the spanning forest equal to $1$. So the polynomial ring modulo the slack ideal, with the entries off the prescribed zeros inverted, is a ring of Laurent polynomials in the entries on the forest. The coefficients form the ring of the normalized matrices with the same entries inverted, and $A_P$ is a localization of this ring.
+
+[This item: the last clause, that $A_P$ is a localization of the ring of the normalized matrices with the entries off the prescribed zeros inverted.]
+
+DEFINITIONS PRINTED IN THE SAME PAPER
+Let $P$ be a $d$-polytope. By Section~\ref{s:converse} the points of $\M(P)$ correspond to the \emph{normalized slack matrices} of $P$. These are the real matrices with a row for each vertex and a column for each facet that have the entry $0$ if the vertex lies on the facet and a positive entry otherwise, that have the entry $1$ at certain fixed places, and whose minors of size $d+2$ are all $0$. The fixed places are the edges of a spanning forest of the graph that joins each vertex to the facets on which it does not lie. We take the ring of the polynomials with rational coefficients in the entries of such a matrix, modulo these equations. Let $A_P$ be the ring that we get from it when all elements without a zero on $\M(P)$ are inverted. Another spanning forest gives an isomorphic ring (Section~\ref{ss:ring}).
+
+In the same way, let $I$ be an ideal of $\Q[y_1,\dots,y_n]$ with a non-empty set $S\subseteq\R^n$ of real zeros, and let $B_I$ be the ring $\Q[y_1,\dots,y_n]/I$ with all elements without a zero on $S$ inverted.
+
+FORMAL
+∀ {V : Type} [inst : Finite V] {d : ℕ} {v : V → Fin d → ℝ} {T : SimpleGraph (V ⊕ D10 v)},
+  ∃ (f : D7 v T →+* D2 v T),
+    (∀ (a : D6 v T),
+        f ((Algebra.algebraMap (D6 v T) (D7 v T)) a) =
+          (Algebra.algebraMap (D6 v T) (D2 v T)) a) ∧
+      IsLocalization
+        (Submonoid.map (Algebra.algebraMap (D6 v T) (D7 v T))
+          (D5 (D1 v T)))
+        (D2 v T)
+
+DEFINITIONS OF THE ITEM
+D1 : {V : Type} →
+  {d : ℕ} → (v : V → Fin d → ℝ) → (T : SimpleGraph (V ⊕ D10 v)) → Set (D6 v T →ₐ[ℚ] ℝ)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D10 v)) =>
+  {p : D6 v T →ₐ[ℚ] ℝ |
+    ∀ (i : V) (Z : D10 v), i ∉ ↑Z → 0 < p ((D8 v T) (MvPolynomial.X (i, Z)))}
+D2 : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D10 v) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D10 v)) =>
+  D11 (D1 v T)
+D3 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : ι), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : ι | b + ∑ k : Fin d, a k * v i k = 0}
+D4 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => { q : V × D10 v // Prod.fst q ∉ ↑(Prod.snd q) }
+D5 : {C : Type} → [inst : CommRing C] → [inst_1 : Algebra ℚ C] → Set (C →ₐ[ℚ] ℝ) → Submonoid C
+  := fun {C : Type} [CommRing C] [Algebra ℚ C] (S : Set (C →ₐ[ℚ] ℝ)) =>
+  { carrier := {a : C | ∀ p ∈ S, p a ≠ 0}, mul_mem' := ⋯, one_mem' := ⋯ }
+D6 : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D10 v) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D10 v)) =>
+  MvPolynomial (V × D10 v) ℚ ⧸ Ideal.span (D9 v T)
+D7 : {V : Type} → [Finite V] → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D10 v) → Type
+  := fun {V : Type} [Finite V] {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D10 v)) =>
+  Localization.Away (∏ q : D4 v, (D8 v T) (MvPolynomial.X ↑q))
+D8 : {V : Type} →
+  {d : ℕ} →
+    (v : V → Fin d → ℝ) →
+      (T : SimpleGraph (V ⊕ D10 v)) →
+        MvPolynomial (V × D10 v) ℚ →ₐ[ℚ] D6 v T
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D10 v)) =>
+  Ideal.Quotient.mkₐ ℚ (Ideal.span (D9 v T))
+D9 : {V : Type} →
+  {d : ℕ} →
+    (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D10 v) → Set (MvPolynomial (V × D10 v) ℚ)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D10 v)) =>
+  {f : MvPolynomial (V × D10 v) ℚ |
+        ∃ (i : V) (Z : D10 v), i ∈ ↑Z ∧ f = MvPolynomial.X (i, Z)} ∪
+      {f : MvPolynomial (V × D10 v) ℚ |
+        ∃ (i : V) (Z : D10 v),
+          SimpleGraph.Adj T (Sum.inl i) (Sum.inr Z) ∧ f = MvPolynomial.X (i, Z) - 1} ∪
+    {f : MvPolynomial (V × D10 v) ℚ |
+      ∃ (a : Fin (d + 1 + 1) → V) (b : Fin (d + 1 + 1) → D10 v),
+        f = Matrix.det (Matrix.of fun (s l : Fin (d + 1 + 1)) => MvPolynomial.X (a s, b l))}
+D10 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => { Z : Set V // D12 v Z }
+D11 : {C : Type} → [inst : CommRing C] → [inst_1 : Algebra ℚ C] → Set (C →ₐ[ℚ] ℝ) → Type
+  := fun {C : Type} [CommRing C] [Algebra ℚ C] (S : Set (C →ₐ[ℚ] ℝ)) => Localization (D5 S)
+D12 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  D3 v Z ∧ Z ≠ Set.univ ∧ ∀ (Z' : Set ι), D3 v Z' → Z ⊆ Z' → Z' = Z ∨ Z' = Set.univ
+
+=== ITEM Q40: MarkedFacets.Remarks.continuous_iff_semialgebraic
+PRINTED
+Let $S$ be a non-empty basic set and let $F$ be a regular family of systems of \emph{two} facets on $S$. Then $F$ is realized if and only if its frame map $S\to\GL_3(\R)$ is homotopic to one constant by a semialgebraic homotopy. If $S$ is compact, it is enough that the frame map is homotopic to one constant.
+
+In this theorem the frame map is made with continuous semialgebraic forms $\ell_j$, for example with the regular ones of Step~\ref{st:ng}, and with any choice of the corners. By Steps~\ref{st:model} and \ref{st:sahom}, which are proved later, the last sentence of the theorem then holds for each $S$.
+
+[This item: the reason for the last sentence of the second paragraph. For each $S$, the frame map is homotopic to one constant if and only if it is so by a semialgebraic homotopy.]
+
+DEFINITIONS PRINTED IN THE SAME PAPER
+A \emph{basic set} is the set of all points of some $\R^n$ at which finitely many polynomials with rational coefficients are $0$ and finitely many further ones are positive.
+
+A function on a subset of $\R^n$ is \emph{regular} if it is given on the whole subset by one quotient of two polynomials with rational coefficients, whose denominator has no zero there.
+
+A \emph{system} of $m$ facets consists of lists $F_1,\dots,F_m$ of vectors in $\R^5$. Each $F_j$ has one vector on each edge of the cone over a $3$-polytope that it spans, and there are linear forms $\ell_1,\dots,\ell_m$ such that
+\begin{equation}
+\ell_j=0\ \text{on }F_j,\qquad \ell_j>0\ \text{on }F_i\quad(i\ne j).
+\end{equation}
+
+A \emph{regular family of systems} on a basic set $S$ is a family $F_y=(F_{1,y},\dots,F_{m,y})$ of systems, with fixed face lists, whose coordinates are regular on $S$.
+
+Let $(F_1,\dots,F_m)$ be a system with forms $\ell_j$, and scale all vectors to $\sigma=1$. Let $c_j$ be the mean of the vectors of $F_j$, and $p$ the mean of $c_1,\dots,c_m$. A \emph{corner} of a $3$-polytope is a list $(a;b,c,d)$ of vertices such that $ab,ac,ad$ are edges, $ab$ is the common edge of two $2$-faces $A$ and $B$, $ac$ is the other edge of $A$ at $a$, and $ad$ is the other edge of $B$ at $a$. Fix one corner $(a_j;b_j,c'_j,d_j)$ of each $F_j$. The four vectors
+\begin{equation}
+M_j=(c_j-p,\ b_j-a_j,\ c'_j-a_j,\ d_j-a_j)
+\end{equation}
+
+We measure all these bases in the first one: let $A_j$ be the $4\times4$ matrix with $M_j=M_1A_j$. So $A_1=1$, and all $A_j$ are invertible.
+
+Let $\mathcal W_m$ be the space of all lists $(B_1,\dots,B_m)$ of invertible real $4\times4$ matrices with $B_1=1$ such that for $i\ne j$ the first column of $B_i$ is not a positive multiple of the first column of $B_j$.
+
+Let $F$ be a family of systems over $S$ with fixed face lists, with continuous vectors and continuous forms $\ell_j$. Its \emph{joint frame map} is $\Omega=(A_1,\dots,A_m)\colon S\to\mathcal W_m$. We say that $\Omega$ is \emph{homotopic to one constant} if there is a homotopy $S\times[0,1]\to\mathcal W_m$ from $\Omega$ to a map with one value on all of $S$. When we speak of a semialgebraic homotopy, the vectors and the forms $\ell_j$ are semialgebraic in $y$. For a regular family such forms exist, for example those of Step~\ref{st:ng}.
+
+For semialgebraic sets, maps and homotopies in these sections we allow real algebraic numbers as constants.
+
+In some statements a homotopy is asked to be \emph{semialgebraic}: its graph is a semialgebraic set.
+
+The choices in the definition of $\Omega$ do not matter for these conditions, as long as the forms are continuous, and also semialgebraic where a semialgebraic homotopy is asked (Step~\ref{st:choices}).
+
+\emph{Two facets.} Let $m=2$. Take $p$ on the open segment between $c_1$ and $c_2$. Then the first column of $A_2$ is a negative multiple of $e_1$, and $\tau$ is the identity. Let $\beta_j$ be the list of the last three vectors of $M_j$, projected to the $3$-space $V_1\cap V_2$ along the line of $c_2-c_1$. Then
+\begin{equation}
+\gamma(A_2)=\beta_1^{-1}\beta_2=:M\colon S\to\GL_3(\R).
+\end{equation}
+This is the \emph{frame map} of the pair.
+
+FORMAL
+∀ (ν : Type) [Fintype ν] (S : Set (ν → ℝ)),
+  D12 S →
+    Set.Nonempty S →
+      ∀ (V : Fin 2 → Type) [(j : Fin 2) → Fintype (V j)] (L : (j : Fin 2) → Set (Set (V j)))
+        (F : ↑S → (j : Fin 2) → V j → Fin 5 → ℝ),
+        D5 L F →
+          ∀ (M : ↑S → Matrix (Fin 3) (Fin 3) ℝ),
+            D9 (D18 S) L F M →
+              (D19
+                  (D16 (↑unitInterval × ↑S)) M ↔
+                D19
+                  (D3 S) M)
+
+DEFINITIONS OF THE ITEM
+D1 : (Fin 5 → ℝ) → (Fin 5 → ℝ) → Fin 5 → ℝ
+  := fun (s x : Fin 5 → ℝ) => (s ⬝ᵥ x)⁻¹ • x
+D2 : {A : Type} → Set (Set A) → A → A → A → A → Prop
+  := fun {A : Type} (L : Set (Set A)) (a b c d : A) =>
+  D15 L a b ∧
+    D15 L a c ∧
+      D15 L a d ∧
+        b ≠ c ∧
+          b ≠ d ∧
+            c ≠ d ∧
+              ∃ (Z₁ : Set A) (Z₂ : Set A),
+                D17 L Z₁ ∧
+                  D17 L Z₂ ∧
+                    (a ∈ Z₁ ∧ b ∈ Z₁ ∧ c ∈ Z₁) ∧
+                      (a ∈ Z₂ ∧ b ∈ Z₂ ∧ d ∈ Z₂) ∧
+                        (∀ (Z : Set A),
+                            D17 L Z → a ∈ Z → b ∈ Z → Z = Z₁ ∨ Z = Z₂) ∧
+                          (∀ (w : A), D15 L a w → w ∈ Z₁ → w = b ∨ w = c) ∧
+                            ∀ (w : A), D15 L a w → w ∈ Z₂ → w = b ∨ w = d
+D3 : {ν : Type} → (S : Set (ν → ℝ)) → Set (↑unitInterval × ↑S → ℝ)
+  := fun {ν : Type} (S : Set (ν → ℝ)) =>
+  {f : ↑unitInterval × ↑S → ℝ |
+    Continuous f ∧
+      D14
+        {z : (ν ⊕ Unit) ⊕ Unit → ℝ |
+          ∃ (t : ↑unitInterval) (y : ↑S),
+            z = Sum.elim (Sum.elim ↑y fun (x : Unit) => ↑t) fun (x : Unit) => f (t, y)}}
+D4 : {J : Type} → {V : J → Type} → ((j : J) → V j → Fin 5 → ℝ) → (J → Fin 5 → ℝ) → Prop
+  := fun {J : Type} {V : J → Type} (F : (j : J) → V j → Fin 5 → ℝ) (l : J → Fin 5 → ℝ) =>
+  (∀ (j : J) (v : V j), l j ⬝ᵥ F j v = 0) ∧ ∀ (i j : J), i ≠ j → ∀ (v : V j), 0 < l i ⬝ᵥ F j v
+D5 : {ν J : Type} →
+  {V : J → Type} → {S : Set (ν → ℝ)} → ((j : J) → Set (Set (V j))) → (↑S → (j : J) → V j → Fin 5 → ℝ) → Prop
+  := fun {ν J : Type} {V : J → Type} {S : Set (ν → ℝ)} (L : (j : J) → Set (Set (V j)))
+    (F : ↑S → (j : J) → V j → Fin 5 → ℝ) =>
+  (∀ (j : J) (v : V j) (a : Fin 5), D13 S fun (y : ↑S) => F y j v a) ∧
+    ∀ (y : ↑S), D20 L (F y)
+D6 : {A : Type} → (Fin 5 → ℝ) → (A → Fin 5 → ℝ) → A → A → A → A → Fin 3 → Fin 5 → ℝ
+  := fun {A : Type} (s : Fin 5 → ℝ) (g : A → Fin 5 → ℝ) (a b c d : A) =>
+  ![D1 s (g b) - D1 s (g a),
+    D1 s (g c) - D1 s (g a),
+    D1 s (g d) - D1 s (g a)]
+D7 : {A : Type} → Set (Set A) → (A → Fin 5 → ℝ) → Prop
+(D7 has exactly 1 constructor: D11. So an object or a proof of D7 is exactly what the premises of D11 list.)
+D8 : {X ν : Type} → (X → ν → ℝ) → (X → ℝ) → Prop
+  := fun {X ν : Type} (co : X → ν → ℝ) (f : X → ℝ) =>
+  ∃ (p : MvPolynomial ν ℚ) (q : MvPolynomial ν ℚ),
+    ∀ (x : X),
+      (MvPolynomial.aeval (co x)) q ≠ 0 ∧ f x = (MvPolynomial.aeval (co x)) p / (MvPolynomial.aeval (co x)) q
+D9 : {S : Type} →
+  {V : Fin 2 → Type} →
+    Set (S → ℝ) →
+      ((j : Fin 2) → Set (Set (V j))) →
+        (S → (j : Fin 2) → V j → Fin 5 → ℝ) → (S → Matrix (Fin 3) (Fin 3) ℝ) → Prop
+  := fun {S : Type} {V : Fin 2 → Type} (C : Set (S → ℝ)) (L : (j : Fin 2) → Set (Set (V j)))
+    (F : S → (j : Fin 2) → V j → Fin 5 → ℝ) (M : S → Matrix (Fin 3) (Fin 3) ℝ) =>
+  ∃ (l : Fin 2 → S → Fin 5 → ℝ) (a : (j : Fin 2) → V j) (b : (j : Fin 2) → V j) (c : (j : Fin 2) → V j) (d :
+    (j : Fin 2) → V j),
+    D10 C L F l a b c d ∧
+      ∀ (y : S) (j : Fin 3),
+        D6 (∑ i : Fin 2, l i y) (F y 1) (a 1) (b 1) (c 1) (d 1) j =
+          ∑ i : Fin 3,
+            M y i j •
+              D6 (∑ i : Fin 2, l i y) (F y 0) (a 0) (b 0) (c 0) (d 0) i
+D10 : {J : Type} →
+  {V : J → Type} →
+    {S : Type} →
+      Set (S → ℝ) →
+        ((j : J) → Set (Set (V j))) →
+          (S → (j : J) → V j → Fin 5 → ℝ) →
+            (J → S → Fin 5 → ℝ) → ((j : J) → V j) → ((j : J) → V j) → ((j : J) → V j) → ((j : J) → V j) → Prop
+  := fun {J : Type} {V : J → Type} {S : Type} (C : Set (S → ℝ)) (L : (j : J) → Set (Set (V j)))
+    (F : S → (j : J) → V j → Fin 5 → ℝ) (l : J → S → Fin 5 → ℝ) (a b c d : (j : J) → V j) =>
+  (∀ (j : J) (i : Fin 5), (fun (y : S) => l j y i) ∈ C) ∧
+    (∀ (y : S), D4 (F y) fun (j : J) => l j y) ∧
+      ∀ (j : J), D2 (L j) (a j) (b j) (c j) (d j)
+D11 : ∀ {A : Type} {L : Set (Set A)} {g : A → Fin 5 → ℝ},
+  Module.finrank ℝ ↥(Submodule.span ℝ (Set.range g)) = 4 →
+    ∅ ∈ L →
+      (∀ (v : A), {v} ∈ L) →
+        (∀ (Z : Set A), Z ∈ L ↔ ∃ (q : Fin 5 → ℝ), (∀ v ∈ Z, q ⬝ᵥ g v = 0) ∧ ∀ v ∉ Z, 0 < q ⬝ᵥ g v) →
+          D7 L g
+D12 : {ν : Type} → Set (ν → ℝ) → Prop
+  := fun {ν : Type} (S : Set (ν → ℝ)) =>
+  ∃ (E : Finset (MvPolynomial ν ℚ)) (P : Finset (MvPolynomial ν ℚ)),
+    S = {x : ν → ℝ | (∀ f ∈ E, (MvPolynomial.aeval x) f = 0) ∧ ∀ f ∈ P, 0 < (MvPolynomial.aeval x) f}
+D13 : {ν : Type} → (S : Set (ν → ℝ)) → (↑S → ℝ) → Prop
+  := fun {ν : Type} (S : Set (ν → ℝ)) (f : ↑S → ℝ) => D8 Subtype.val f
+D14 : {ν : Type} → Set (ν → ℝ) → Prop
+  := fun {ν : Type} (S : Set (ν → ℝ)) =>
+  ∃ (m : ℕ) (P : Fin m → Finset (MvPolynomial ν ↥(algebraicClosure ℚ ℝ))) (Q :
+    Fin m → Finset (MvPolynomial ν ↥(algebraicClosure ℚ ℝ))),
+    S =
+      {y : ν → ℝ |
+        ∃ (i : Fin m), (∀ p ∈ P i, (MvPolynomial.aeval y) p = 0) ∧ ∀ p ∈ Q i, 0 < (MvPolynomial.aeval y) p}
+D15 : {A : Type} → Set (Set A) → A → A → Prop
+  := fun {A : Type} (L : Set (Set A)) (u v : A) =>
+  u ≠ v ∧
+    ∀ (w : A), (∀ (Z : Set A), D17 L Z → u ∈ Z → v ∈ Z → w ∈ Z) → w = u ∨ w = v
+D16 : (X : Type) → [TopologicalSpace X] → Set (X → ℝ)
+  := fun (X : Type) [TopologicalSpace X] => {f : X → ℝ | Continuous f}
+D17 : {A : Type} → Set (Set A) → Set A → Prop
+  := fun {A : Type} (L : Set (Set A)) (Z : Set A) =>
+  Z ∈ L ∧ Z ≠ Set.univ ∧ ∀ Z' ∈ L, Z' ≠ Set.univ → Z ⊆ Z' → Z' = Z
+D18 : {ν : Type} → (S : Set (ν → ℝ)) → Set (↑S → ℝ)
+  := fun {ν : Type} (S : Set (ν → ℝ)) =>
+  {f : ↑S → ℝ |
+    Continuous f ∧
+      D14
+        {z : ν ⊕ Unit → ℝ | ∃ (y : ↑S), z = Sum.elim ↑y fun (x : Unit) => f y}}
+D19 : {S : Type} → Set (↑unitInterval × S → ℝ) → (S → Matrix (Fin 3) (Fin 3) ℝ) → Prop
+  := fun {S : Type} (C : Set (↑unitInterval × S → ℝ)) (M : S → Matrix (Fin 3) (Fin 3) ℝ) =>
+  ∃ (K : Matrix (Fin 3) (Fin 3) ℝ) (H : ↑unitInterval × S → Matrix (Fin 3) (Fin 3) ℝ),
+    (∀ (i j : Fin 3), (fun (x : ↑unitInterval × S) => H x i j) ∈ C) ∧
+      (∀ (x : ↑unitInterval × S), Matrix.det (H x) ≠ 0) ∧
+        (∀ (y : S), H (0, y) = K) ∧ ∀ (y : S), H (1, y) = M y
+D20 : {J : Type} → {V : J → Type} → ((j : J) → Set (Set (V j))) → ((j : J) → V j → Fin 5 → ℝ) → Prop
+  := fun {J : Type} {V : J → Type} (L : (j : J) → Set (Set (V j))) (F : (j : J) → V j → Fin 5 → ℝ) =>
+  (∀ (j : J), D7 (L j) (F j)) ∧
+    ∃ (l : J → Fin 5 → ℝ), D4 F l
+
+=== ITEM Q41: PT4.PrintedJ.example_printed
+PRINTED
+For example, let $I=(y^m)$ in $\Q[y]$, $m\ge1$. The only real zero is $0$, and a polynomial that is not $0$ there is already a unit modulo $y^m$. So for each $d\ge4$ there is a projectively unique $d$-polytope $P$ with $A_P\cong\Q[y]/(y^m)$: the equations of $P$ have exactly one real solution whose entries are positive outside the prescribed zeros, and it has the multiplicity $m$. This polytope has a realization with rational coordinates, because $\M(P)$ is one point that corresponds to the rational point $0$. For $m\ge2$ the element $y$ of $\Q[y]/(y^m)$ is nilpotent and not $0$. If the slack ideal of $P$ were radical, $A_P$ would have no such element. [...] Hence the slack ideal is not radical.
+
+[The last sentence is for $m\ge2$.]
+
+DEFINITIONS PRINTED IN THE SAME PAPER
+Let $P$ be a $d$-polytope. By Section~\ref{s:converse} the points of $\M(P)$ correspond to the \emph{normalized slack matrices} of $P$. These are the real matrices with a row for each vertex and a column for each facet that have the entry $0$ if the vertex lies on the facet and a positive entry otherwise, that have the entry $1$ at certain fixed places, and whose minors of size $d+2$ are all $0$. The fixed places are the edges of a spanning forest of the graph that joins each vertex to the facets on which it does not lie. We take the ring of the polynomials with rational coefficients in the entries of such a matrix, modulo these equations. Let $A_P$ be the ring that we get from it when all elements without a zero on $\M(P)$ are inverted. Another spanning forest gives an isomorphic ring (Section~\ref{ss:ring}).
+
+In the same way, let $I$ be an ideal of $\Q[y_1,\dots,y_n]$ with a non-empty set $S\subseteq\R^n$ of real zeros, and let $B_I$ be the ring $\Q[y_1,\dots,y_n]/I$ with all elements without a zero on $S$ inverted.
+
+If $S$ is one point, the polytope $P$ in Theorem~\ref{thm:A}(i) has one shape. Such polytopes are called \emph{projectively unique}.
+
+The \emph{slack ideal} of $P$ is the ideal of the minors of size $d+2$ of the matrix that has a variable at each place $(a,g)$ with $a\notin g$ and $0$ at the other places, saturated by the product of all variables. It is an ideal of the ring of the polynomials in these variables. A ring is \emph{reduced} if it has no nilpotent element besides $0$.
+
+FORMAL
+∀ {d : ℕ},
+  4 ≤ d →
+    ∀ (m : ℕ),
+      1 ≤ m →
+        ∀ (N : ℕ),
+          ∃ (V : Type) (x : Fintype V) (v : V → Fin d → ℝ),
+            N < Fintype.card V ∧
+              D3 v ∧
+                D23 v ∧
+                  (∃ (w : D14 v), ∀ (i : V) (k : Fin d), ∃ (q : ℚ), ↑w i k = ↑q) ∧
+                    (∀ (T : SimpleGraph (V ⊕ D16 v)),
+                        D25 T (D1 v) →
+                          (∃! M : V × D16 v → ℝ, M ∈ D19 v T) ∧
+                            Nonempty
+                                (D22 v T ≃ₐ[ℚ] Polynomial ℚ ⧸ Ideal.span {Polynomial.X ^ m}) ∧
+                              Nonempty
+                                (D22 v T ≃ₐ[ℚ]
+                                  D17 (Ideal.span {MvPolynomial.X 0 ^ m}))) ∧
+                      (2 ≤ m →
+                        ∀ (K : Type) [inst : Field K] [CharZero K],
+                          ¬Ideal.IsRadical (D2 K v))
+
+DEFINITIONS OF THE ITEM
+D1 : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D16 v)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  SimpleGraph.fromRel fun (a b : V ⊕ D16 v) =>
+    ∃ (i : V) (Z : D16 v), a = Sum.inl i ∧ b = Sum.inr Z ∧ i ∉ ↑Z
+D2 : (K : Type) →
+  [inst : Field K] →
+    {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → [Finite V] → Ideal (MvPolynomial (D9 v) K)
+  := fun (K : Type) [Field K] {V : Type} {d : ℕ} (v : V → Fin d → ℝ) [Finite V] =>
+  {
+    carrier :=
+      {f : MvPolynomial (D9 v) K |
+        ∃ (k : ℕ), (∏ q : D9 v, MvPolynomial.X q) ^ k * f ∈ D13 K v},
+    add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+D3 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) => affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+D4 : {C : Type} → [inst : CommRing C] → [inst_1 : Algebra ℚ C] → Set (C →ₐ[ℚ] ℝ) → Submonoid C
+  := fun {C : Type} [CommRing C] [Algebra ℚ C] (S : Set (C →ₐ[ℚ] ℝ)) =>
+  { carrier := {a : C | ∀ p ∈ S, p a ≠ 0}, mul_mem' := ⋯, one_mem' := ⋯ }
+D5 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  D8 v Z ∧ Z ≠ Set.univ ∧ ∀ (Z' : Set ι), D8 v Z' → Z ⊆ Z' → Z' = Z ∨ Z' = Set.univ
+D6 : {V : Type} →
+  {d : ℕ} →
+    (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D16 v) → Set (MvPolynomial (V × D16 v) ℚ)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D16 v)) =>
+  {f : MvPolynomial (V × D16 v) ℚ |
+        ∃ (i : V) (Z : D16 v), i ∈ ↑Z ∧ f = MvPolynomial.X (i, Z)} ∪
+      {f : MvPolynomial (V × D16 v) ℚ |
+        ∃ (i : V) (Z : D16 v),
+          SimpleGraph.Adj T (Sum.inl i) (Sum.inr Z) ∧ f = MvPolynomial.X (i, Z) - 1} ∪
+    {f : MvPolynomial (V × D16 v) ℚ |
+      ∃ (a : Fin (d + 1 + 1) → V) (b : Fin (d + 1 + 1) → D16 v),
+        f = Matrix.det (Matrix.of fun (s l : Fin (d + 1 + 1)) => MvPolynomial.X (a s, b l))}
+D7 : (K : Type) →
+  [inst : Field K] →
+    {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → V → D16 v → MvPolynomial (D9 v) K
+  := fun (K : Type) [Field K] {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (i : V) (Z : D16 v) =>
+  if h : i ∈ ↑Z then 0 else MvPolynomial.X ⟨(i, Z), h⟩
+D8 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) =>
+  ∃ (b : ℝ) (a : Fin d → ℝ),
+    (∀ (i : ι), 0 ≤ b + ∑ k : Fin d, a k * v i k) ∧ Z = {i : ι | b + ∑ k : Fin d, a k * v i k = 0}
+D9 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => { q : V × D16 v // Prod.fst q ∉ ↑(Prod.snd q) }
+D10 : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D16 v) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D16 v)) =>
+  MvPolynomial (V × D16 v) ℚ ⧸ Ideal.span (D6 v T)
+D11 : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → (V × D16 v → ℝ) → Prop
+(D11 has exactly 1 constructor: D21. So an object or a proof of D11 is exactly what the premises of D21 list.)
+D12 : {V : Type} →
+  {d : ℕ} → (v : V → Fin d → ℝ) → (T : SimpleGraph (V ⊕ D16 v)) → Set (D10 v T →ₐ[ℚ] ℝ)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D16 v)) =>
+  {p : D10 v T →ₐ[ℚ] ℝ |
+    ∀ (i : V) (Z : D16 v), i ∉ ↑Z → 0 < p ((D15 v T) (MvPolynomial.X (i, Z)))}
+D13 : (K : Type) →
+  [inst : Field K] → {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → Ideal (MvPolynomial (D9 v) K)
+  := fun (K : Type) [Field K] {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  Ideal.span
+    {f : MvPolynomial (D9 v) K |
+      ∃ (a : Fin (d + 1 + 1) → V) (b : Fin (d + 1 + 1) → D16 v),
+        f = Matrix.det (Matrix.of fun (s l : Fin (d + 1 + 1)) => D7 K v (a s) (b l))}
+D14 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) =>
+  { w : V → Fin d → ℝ // D3 w ∧ D20 v w (Equiv.refl V) }
+D15 : {V : Type} →
+  {d : ℕ} →
+    (v : V → Fin d → ℝ) →
+      (T : SimpleGraph (V ⊕ D16 v)) →
+        MvPolynomial (V × D16 v) ℚ →ₐ[ℚ] D10 v T
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D16 v)) =>
+  Ideal.Quotient.mkₐ ℚ (Ideal.span (D6 v T))
+D16 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) => { Z : Set V // D5 v Z }
+D17 : {σ : Type} → Ideal (MvPolynomial σ ℚ) → Type
+  := fun {σ : Type} (I : Ideal (MvPolynomial σ ℚ)) => D24 (Set.univ : Set (MvPolynomial σ ℚ ⧸ I →ₐ[ℚ] ℝ))
+D18 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] ℝ × (Fin d → ℝ)) (k : ι → ℝ),
+    ∀ (i : ι), 0 < k i ∧ g (1, v i) = k i • (1, w (σ i))
+D19 : {V : Type} →
+  {d : ℕ} →
+    (v : V → Fin d → ℝ) → [Finite V] → SimpleGraph (V ⊕ D16 v) → Set (V × D16 v → ℝ)
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) [Finite V] (T : SimpleGraph (V ⊕ D16 v)) =>
+  {M : V × D16 v → ℝ |
+    D11 v M ∧
+      Matrix.rank (Matrix.of fun (i : V) (Z : D16 v) => M (i, Z)) ≤ d + 1 ∧
+        ∀ (i : V) (Z : D16 v), SimpleGraph.Adj T (Sum.inl i) (Sum.inr Z) → M (i, Z) = 1}
+D20 : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop
+  := fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → ℝ) (σ : ι ≃ κ) =>
+  ∀ (Z : Set ι), D8 v Z ↔ D8 w (⇑σ '' Z)
+D21 : ∀ {V : Type} {d : ℕ} {v : V → Fin d → ℝ} {M : V × D16 v → ℝ},
+  (∀ (i : V) (Z : D16 v), i ∈ ↑Z → M (i, Z) = 0) →
+    (∀ (i : V) (Z : D16 v), i ∉ ↑Z → 0 < M (i, Z)) → D11 v M
+D22 : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ D16 v) → Type
+  := fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ D16 v)) =>
+  D24 (D12 v T)
+D23 : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop
+  := fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) =>
+  ∀ (κ : Type) [Fintype κ] (w : κ → Fin d → ℝ),
+    D3 w → ∀ (σ : ι ≃ κ), D20 v w σ → D18 v w σ
+D24 : {C : Type} → [inst : CommRing C] → [inst_1 : Algebra ℚ C] → Set (C →ₐ[ℚ] ℝ) → Type
+  := fun {C : Type} [CommRing C] [Algebra ℚ C] (S : Set (C →ₐ[ℚ] ℝ)) => Localization (D4 S)
+D25 : {W : Type} → SimpleGraph W → SimpleGraph W → Prop
+  := fun {W : Type} (T G : SimpleGraph W) =>
+  T ≤ G ∧ SimpleGraph.IsAcyclic T ∧ SimpleGraph.Reachable T = SimpleGraph.Reachable G

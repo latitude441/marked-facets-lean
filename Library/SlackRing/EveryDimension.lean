@@ -3,6 +3,7 @@ Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Library.SlackRing.PyramidRing
+import Library.PrintedRing.TheoremJ
 import Library.AllDims.Main
 
 /-!
@@ -12,7 +13,7 @@ import Library.AllDims.Main
 Theorem J of the paper: "Let d ≥ 4, let I be an ideal of ℚ[y_1, .., y_n] whose set S of real zeros is not empty, and let N be a natural number. There are a d-polytope P with more than N vertices and an isomorphism of ℚ-algebras A_P ≅ B_I that induces a homeomorphism M(P) → S, regular in both directions." The example is the paragraph after it.
 
 === HAND PROOF
-(1) d = 4 is `ideal_poly` of `Library/SlackRing/AllIdeals.lean`: a 4-polytope with more than N vertices and, for each spanning forest, an isomorphism A_P ≅ B_I that takes points to points. By `ap_pyr` a pyramid has the same ring with the same points, and it has one vertex more. Induction on d gives each d ≥ 4 (`poly_allD`).
+(1) d = 4 is `printed_ring` of `Library/PrintedRing/TheoremJ.lean`, the printed proof of Section A.10 with the facts (R1) and (R2): a 4-polytope with more than N vertices and, for each spanning forest, an isomorphism A_P ≅ B_I that takes points to points. (`Library/SlackRing/AllIdeals.lean` has a second proof of this case, by local rings at the real points.) By `ap_pyr` a pyramid has the same ring with the same points, and it has one vertex more. Induction on d gives each d ≥ 4 (`poly_allD`).
 (2) An isomorphism that takes points to points gives the homeomorphism Θ from M(P) to S (`points_iso`). The coordinate y_j of Θ(c) is the value at c of the element φ⁻¹(y_j) of A_P. An element of A_P is a quotient of the classes of two polynomials, and the denominator has no zero on M(P) (`at_frac`). So Θ is regular. In the same way the entry of Θ⁻¹(y) at a place s is the value at y of φ(X_s), so Θ⁻¹ is regular.
 (3) The classes of the realizations of P correspond to the normalized slack matrices by a homeomorphism that is regular in both directions (`classes_are_matrices`). Compose it with Θ (`theorem_J_shape`).
 (4) The example. For d = 4 there is a projectively unique polytope with rational vertices and A_P ≅ ℚ[y]/(y^m) (`truncated_ring`). A pyramid over it is projectively unique, since the classes of a pyramid are the classes of its base (`pyrCls`), its apex is (0, .., 0, 1), so its vertices are rational, and its ring is the same. A projectively unique polytope has one class, so it has one normalized slack matrix (`one_matrix`). B_I ≅ ℚ[y]/(y^m) is `bi_pow`: a polynomial that is not 0 at the only real zero 0 is a unit modulo y^m.
@@ -22,7 +23,7 @@ Theorem J of the paper: "Let d ≥ 4, let I be an ideal of ℚ[y_1, .., y_n] who
 FIDELITY. `theorem_J`: for every d ≥ 4, n, ideal I of ℚ[y_1, .., y_n] with a real zero, and N there is a list v of points of ℝ^d that is a d-polytope, each vertex listed once, with more than N vertices, such that FOR EACH spanning forest T there are φ : AP v T ≅ BI I over ℚ and a homeomorphism Θ from M(P) = `NF v T` (the normalized slack matrices as a subset of ℝ^(V × facets)) to S with: φ(r) at Θ(c) equals r at c for every r; each coordinate of Θ and of Θ⁻¹ is ONE quotient of two polynomials over ℚ whose denominator has no zero on the set. The points p and q in the statement are the homomorphisms with the coordinates c and Θ(c); they exist and are unique. The paper fixes one forest; here every forest is allowed, and `forest_ex` says that one exists.
 `theorem_J_shape` is the same with the space `Cls v` of the projective classes of the realizations, with the quotient topology, in the place of `NF v T`.
 `example_pow`: for every d ≥ 4, m ≥ 1, N there is a projectively unique d-polytope with rational vertices and more than N vertices such that for each spanning forest there is exactly one normalized slack matrix and AP v T ≅ ℚ[y]/(y^m) ≅ BI (y^m) as ℚ-algebras.
-NOT STATED. No bound on the number of vertices. `theorem_J` does not say that P has rational vertices. The last sentences of the example, on the slack ideal, are in `Library/SlackRing/SlackIdealNotRadical.lean`.
+NOT STATED. No bound on the number of vertices. `theorem_J` does not say that P has rational vertices. The last sentences of the example, on the slack ideal, are in `Library/SlackRing/SlackIdealNotRadical.lean`. The polytope of `example_pow` is the one of `truncated_ring`; the example with the polytope of `theorem_J`, as in the paper, is `example_printed` in `Library/PrintedRing/Example.lean`.
 No cited theorem and no hypothesis beyond the statement.
 Reader. A separate AI reader read the statements of `theorem_J`, `theorem_J_shape` and `example_pow` and their definitions without the proofs and compared them with the printed text: each of the three is faithful to the print. `theorem_J` and `theorem_J_shape` each give their own polytope P; no theorem says that it is the same one, and the print needs only one of the two.
 -/
@@ -38,7 +39,7 @@ theorem poly_allD {n r : ℕ} (g : Fin r → MvPolynomial (Fin n) ℚ) {ys : Fin
     ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ), N < Fintype.card V ∧ IsPolytope v ∧
       ∀ T : SimpleGraph (V ⊕ Fac v), SpanForest T (graph v) → ∃ φ : AP v T ≃ₐ[ℚ] BI (Ideal.span (Set.range g)), PtIso φ := by
   induction d, hd using Nat.le_induction with
-  | base => exact ideal_poly g hys N
+  | base => exact PT4.PrintedJ.printed_ring g (ys := ys) (fun k => by rw [← evq_real]; exact hys k) N
   | succ d _ ih =>
     obtain ⟨V, fV, v, h1, h2, h3⟩ := ih
     refine ⟨Option V, inferInstance, pyr v, ?_, PT4.G.poly_pyr h2, fun T hT => ?_⟩

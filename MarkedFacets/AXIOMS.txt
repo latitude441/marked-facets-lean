@@ -29,6 +29,7 @@ PT4.SlackRing.theorem_J: Classical.choice, Quot.sound, propext
 PT4.SlackRing.theorem_J_shape: Classical.choice, Quot.sound, propext
 PT4.SlackRing.question_all: Classical.choice, Quot.sound, propext
 PT4.SlackRing.forest_ex: Classical.choice, Quot.sound, propext
+PT4.PrintedJ.theorem_J_four: Classical.choice, Quot.sound, propext
 MarkedFacets.Marked.FacesEveryDimension.independent_faces: Classical.choice, Quot.sound, propext
 MarkedFacets.Marked.JointPositions.sets_of_joint_positions: Classical.choice, Quot.sound, propext
 MarkedFacets.Marked.JointPositions.orientation_needed: Classical.choice, Quot.sound, propext
@@ -106,6 +107,7 @@ MarkedFacets.choices_semialgebraic: Classical.choice, Quot.sound, propext
 MarkedFacets.split: Classical.choice, Quot.sound, propext
 MarkedFacets.sa_homotopy: Classical.choice, Quot.sound, propext
 MarkedFacets.sa_homotopy_compact: Classical.choice, Quot.sound, propext
+PL.M5.closed_deformation: Classical.choice, Quot.sound, propext
 MarkedFacets.flags: Classical.choice, Quot.sound, propext
 MarkedFacets.two_facets: Classical.choice, Quot.sound, propext
 MarkedFacets.disjoint_facets: Classical.choice, Quot.sound, propext
@@ -503,10 +505,21 @@ PT4.SlackRing.radical_reduced: Classical.choice, Quot.sound, propext
 PT4.SlackRing.truncated_ring: Classical.choice, Quot.sound, propext
 PT4.SlackRing.question_pow: Classical.choice, Quot.sound, propext
 PT4.SlackRing.bi_pow: Classical.choice, Quot.sound, propext
+PT4.PrintedJ.example_printed: Classical.choice, Quot.sound, propext
+PT4.SlackRing.laurent: Classical.choice, Quot.sound, propext
+PT4.SlackRing.ap_of_coefficients: Classical.choice, Quot.sound, propext
+PT4.SlackRing.radical_reduced_laurent: Classical.choice, Quot.sound, propext
 PT4.SlackRing.ap_pyr: Classical.choice, Quot.sound, propext
 PT4.SlackRing.ker_eq: Classical.choice, Quot.sound, propext
 PT4.SlackRing.ker_inj: Classical.choice, Quot.sound, propext
 PT4.SlackRing.cyc3: Classical.choice, Quot.sound, propext
+PT4.PrintedJ.r1: Classical.choice, Quot.sound, propext
+PT4.PrintedJ.r2: Classical.choice, Quot.sound, propext
+PT4.PrintedJ.r2_rel: Classical.choice, Quot.sound, propext
+PT4.PrintedJ.NatBij.iso: Classical.choice, Quot.sound, propext
+PT4.PrintedJ.printed_ring: Classical.choice, Quot.sound, propext
+PT4.PrintedJ.numbers: Classical.choice, Quot.sound, propext
+PT4.PrintedJ.base_host: Classical.choice, Quot.sound, propext
 MarkedFacets.Solution.classOf_eq: Classical.choice, Quot.sound, propext
 MarkedFacets.Solution.theorem_A: Classical.choice, Quot.sound, propext
 MarkedFacets.Solution.theorem_B: Classical.choice, Quot.sound, propext
@@ -543,6 +556,9 @@ MarkedFacets.LargeLayouts.HasHostsOfEveryLargeSize: Classical.choice, Quot.sound
 MarkedFacets.LargeLayouts.HasHostsOfEveryLargeSize.good: Classical.choice, Quot.sound, propext
 MarkedFacets.LargeLayouts.exists_large: Classical.choice, Quot.sound, propext
 MarkedFacets.VertexCounts.every_large_number: Classical.choice, Quot.sound, propext
+MarkedFacets.VertexCounts.PrintedLock.printed_i: Classical.choice, Quot.sound, propext
+MarkedFacets.VertexCounts.PrintedLock.printed_ii_near: Classical.choice, Quot.sound, propext
+MarkedFacets.VertexCounts.PrintedLock.printed_ii_image: Classical.choice, Quot.sound, propext
 MarkedFacets.VertexCounts.proposition_A_3_i: Classical.choice, Quot.sound, propext
 MarkedFacets.VertexCounts.proposition_A_3_ii_near_full: Classical.choice, Quot.sound, propext
 MarkedFacets.VertexCounts.proposition_A_3_ii_near: Classical.choice, Quot.sound, propext

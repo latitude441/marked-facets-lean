@@ -22,9 +22,8 @@ Lean: `every_continuous_homotopy`: for each non-empty basic set S (compact or no
 homotopic to one constant in GL₃(ℝ) by a continuous homotopy. `continuous_iff_semialgebraic`: for such M a continuous homotopy exists if and only if a semialgebraic one exists.
 The last sentence is read as in the statement of Theorem F in Challenge.lean: "it is enough that the frame map is homotopic to one constant" means that the criterion holds with continuous homotopies in the place of semialgebraic ones.
 "Semialgebraic" functions are continuous with a semialgebraic graph over the real algebraic numbers (`SemialgebraicFunctions`).
-One cited hypothesis, `PL.M5.BCR937`, as in Steps 8.d and 9.f: Bochnak, Coste and Roy, Real Algebraic Geometry (Springer 1998), Corollary 9.3.7 with Proposition 5.2.3, in a weaker form: a closed semialgebraic set has a continuous semialgebraic
-deformation into a compact semialgebraic subset. It is a hypothesis of the theorems, not an axiom.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `continuous_iff_semialgebraic` SAME and `every_continuous_homotopy` SAME, both under the cited hypothesis `BCR937`.
+No cited theorem is a hypothesis. The proof of Step 8.d in the paper cites Bochnak, Coste and Roy, Real Algebraic Geometry (Springer 1998), Corollary 9.3.7 with Proposition 5.2.3; the part that is needed is proved in `Library/MarkedFacetSteps/BoundedDeformation.lean`.
+Reader verdict, for the statements of `marked-facets-v2.1`, which had this cited theorem as a hypothesis (the Lean statements were read without the printed text, and then compared with it): `continuous_iff_semialgebraic` SAME and `every_continuous_homotopy` SAME. The statements here are the same without the hypothesis.
 -/
 
 open Module Matrix unitInterval
@@ -58,12 +57,12 @@ theorem pair_entries {V : Fin 2 → Type} [∀ j, Fintype (V j)] {L : ∀ j, Set
     exact sub_eq_zero.1 (Fintype.linearIndependent_iff.1 (PT4.Jl.frm_li ((S.sys y).fac 0) (PL4J.pos2 (h2 y)).a1 C0) _ z i)
   rw [this]; exact m1
 
-/-- On every basic set, closed or not: a continuous semialgebraic map to `GL₃(ℝ)` that is homotopic to one constant is so by a semialgebraic homotopy. The hypothesis is the cited theorem. -/
-theorem null_semialgebraic (B : PL.M5.BCR937) {f : Basic E H → M3} (hf : ∀ i j, (fun y => f y i j) ∈ CD (Basic E H)) (N : NullG {g : I × Basic E H → ℝ | Continuous g} f) : NullG (CsG (Basic E H)) f := by
+/-- On every basic set, closed or not: a continuous semialgebraic map to `GL₃(ℝ)` that is homotopic to one constant is so by a semialgebraic homotopy. -/
+theorem null_semialgebraic {f : Basic E H → M3} (hf : ∀ i j, (fun y => f y i j) ∈ CD (Basic E H)) (N : NullG {g : I × Basic E H → ℝ | Continuous g} f) : NullG (CsG (Basic E H)) f := by
   obtain ⟨E', H', θ, cl, mo⟩ := close_step E H
   obtain ⟨K, Z, z1, z2, z3, z4⟩ := N
   have f0 : ∀ y, (f y).det ≠ 0 := fun y => by rw [← z4]; exact z2 _
-  obtain ⟨K', Z', w1, w2, w3, w4⟩ := PaperM.homotopies_of_BCR B cl (fun y => f (θ y)) (fun i j => PT4.Jc.cd_pull θ.continuous mo (hf i j)) (fun y => f0 _)
+  obtain ⟨K', Z', w1, w2, w3, w4⟩ := PaperM.semialgebraic_homotopies cl (fun y => f (θ y)) (fun i j => PT4.Jc.cd_pull θ.continuous mo (hf i j)) (fun y => f0 _)
     ⟨K, fun x => Z (x.1, θ x.2), fun i j => (z1 i j).comp (continuous_fst.prodMk (θ.continuous.comp continuous_snd)), fun x => z2 _, fun y => z3 _, fun y => z4 _⟩
   rw [csG_eq (basic_dn E H)]
   exact ⟨K', fun x => Z' (x.1, θ.symm x.2), fun i j => PT4.Jf.cdt_pullD (φ := θ.symm) (PT4.Jf.symm_cd θ mo) (w1 i j), fun x => w2 _, fun y => w3 _, fun y => (w4 _).trans (congrArg f (θ.apply_symm_apply y))⟩
@@ -71,21 +70,21 @@ theorem null_semialgebraic (B : PL.M5.BCR937) {f : Basic E H → M3} (hf : ∀ i
 end
 
 /-- **The sentence after Theorem F.** Let `S` be any non-empty basic set and let `F` be a regular family of systems of two facets on `S`. For each choice of semialgebraic forms and each choice of the corners every
-continuous homotopy can be used: `F` is realized if and only if its frame map is homotopic to one constant in `GL₃(ℝ)` by a continuous homotopy. The hypothesis `BCR937` is the published theorem of Step 8.d. -/
-theorem every_continuous_homotopy (B : PL.M5.BCR937) (ν : Type) [Fintype ν] (S : Set (ν → ℝ)) (hS : IsBasic S) (ne : S.Nonempty) (V : Fin 2 → Type) [∀ j, Fintype (V j)]
+continuous homotopy can be used: `F` is realized if and only if its frame map is homotopic to one constant in `GL₃(ℝ)` by a continuous homotopy. -/
+theorem every_continuous_homotopy (ν : Type) [Fintype ν] (S : Set (ν → ℝ)) (hS : IsBasic S) (ne : S.Nonempty) (V : Fin 2 → Type) [∀ j, Fintype (V j)]
     (L : ∀ j, Set (Set (V j))) (F : S → ∀ j, V j → Fin 5 → ℝ) (hF : IsRegularFamily L F) (M : S → Matrix (Fin 3) (Fin 3) ℝ) (hM : IsPairFrameMap (SemialgebraicFunctions S) L F M) :
     IsRealized F ↔ MatrixHomotopicToOneConstant (ContinuousFunctions (unitInterval × S)) M := by
   refine ((theorem_F ν S hS ne V L F hF).1 M hM).trans ⟨fun ⟨K, H, h1, h2⟩ => ⟨K, H, fun i j => (h1 i j).1, h2⟩, fun h => ?_⟩
   obtain ⟨E, H, hS⟩ := hS
   have hS' : S = Basic E H := hS
   subst hS'
-  exact null_semialgebraic B (pair_entries (family_of hF) (pairFrameMap_iff.1 hM)) h
+  exact null_semialgebraic (pair_entries (family_of hF) (pairFrameMap_iff.1 hM)) h
 
 /-- The two kinds of homotopy agree: for semialgebraic forms the frame map is homotopic to one constant by a continuous homotopy if and only if it is so by a semialgebraic one. -/
-theorem continuous_iff_semialgebraic (B : PL.M5.BCR937) (ν : Type) [Fintype ν] (S : Set (ν → ℝ)) (hS : IsBasic S) (ne : S.Nonempty) (V : Fin 2 → Type) [∀ j, Fintype (V j)]
+theorem continuous_iff_semialgebraic (ν : Type) [Fintype ν] (S : Set (ν → ℝ)) (hS : IsBasic S) (ne : S.Nonempty) (V : Fin 2 → Type) [∀ j, Fintype (V j)]
     (L : ∀ j, Set (Set (V j))) (F : S → ∀ j, V j → Fin 5 → ℝ) (hF : IsRegularFamily L F) (M : S → Matrix (Fin 3) (Fin 3) ℝ) (hM : IsPairFrameMap (SemialgebraicFunctions S) L F M) :
     MatrixHomotopicToOneConstant (ContinuousFunctions (unitInterval × S)) M ↔ MatrixHomotopicToOneConstant (SemialgebraicHomotopies S) M :=
-  (every_continuous_homotopy B ν S hS ne V L F hF M hM).symm.trans ((theorem_F ν S hS ne V L F hF).1 M hM)
+  (every_continuous_homotopy ν S hS ne V L F hF M hM).symm.trans ((theorem_F ν S hS ne V L F hF).1 M hM)
 
 end MarkedFacets.Remarks
 

@@ -13,7 +13,7 @@ F	thm:D	theorem	MarkedFacets.theorem_two MarkedFacets.Marked.StepTwelve.contains
 G	thm:E	theorem	MarkedFacets.theorem_compact MarkedFacets.theorem_bounded MarkedFacets.Marked.compact_exact MarkedFacets.Marked.StepTwelve.contains_G_a MarkedFacets.Marked.StepTwelve.contains_G_b	MarkedFacets.Solution.theorem_G_a MarkedFacets.Solution.theorem_G_b	proved	none	-
 H	thm:jointall	theorem	MarkedFacets.Marked.EveryDimension.joint_every_dimension MarkedFacets.Marked.EveryDimension.realized_four MarkedFacets.Marked.EveryDimension.family_four MarkedFacets.Marked.CompactEveryDimension.compact_every_dimension MarkedFacets.Marked.CompactEveryDimension.exactly_four	MarkedFacets.Solution.theorem_H	proved	none	-
 I	thm:jointfaces	theorem	MarkedFacets.Marked.FacesEveryDimension.joint_faces_every_dimension	AuditExtra.Solution.theorem_I	proved	none	-
-J	thm:ring	theorem	PT4.SlackRing.theorem_J PT4.SlackRing.theorem_J_shape PT4.SlackRing.question_all PT4.SlackRing.forest_ex	AuditExtra.Solution.theorem_J	proved	none	-
+J	thm:ring	theorem	PT4.SlackRing.theorem_J PT4.SlackRing.theorem_J_shape PT4.SlackRing.question_all PT4.SlackRing.forest_ex PT4.PrintedJ.theorem_J_four	AuditExtra.Solution.theorem_J	proved	none	-
 K	thm:count	theorem	MarkedFacets.VertexCounts.every_large_number	AuditExtra.SolutionK.theorem_K	proved	none	-
 1.6	cor:independent	corollary	MarkedFacets.Marked.FacesEveryDimension.independent_faces	AuditExtra.Solution.theorem_1_6	proved	none	-
 1.7	cor:positions	corollary	MarkedFacets.Marked.JointPositions.sets_of_joint_positions MarkedFacets.Marked.JointPositions.orientation_needed	AuditExtra.Solution.theorem_1_7	proved	none	-
@@ -55,7 +55,7 @@ K	thm:count	theorem	MarkedFacets.VertexCounts.every_large_number	AuditExtra.Solu
 8.1	-	definition	MarkedFacets.Challenge.IsJointFrameMap MarkedFacets.Challenge.HomotopicToOneConstant MarkedFacets.Definitions.FrameSpace MarkedFacets.Definitions.jointFrameMap_exists_unique MarkedFacets.Definitions.homotopicToOneConstant_iff MarkedFacets.Definitions.semialgebraic_frame_map	MarkedFacets.Challenge.IsJointFrameMap	definition	none	-
 8.b	st:choices	step	MarkedFacets.choices_continuous MarkedFacets.choices_semialgebraic	-	proved	none	MarkedFacetsShort.CornerChoices.choices_continuous_short MarkedFacetsShort.CornerChoices.choices_semialgebraic_short
 8.c	st:split	step	MarkedFacets.split	-	proved	none	-
-8.d	st:sahom	step	MarkedFacets.sa_homotopy MarkedFacets.sa_homotopy_compact	-	proved relative to a cited hypothesis	Bochnak, Coste and Roy, Real Algebraic Geometry (1998), Corollary 9.3.7 with Proposition 5.2.3, as the named hypothesis BCR937	-
+8.d	st:sahom	step	MarkedFacets.sa_homotopy MarkedFacets.sa_homotopy_compact PL.M5.closed_deformation	-	proved	none	-
 8.e	st:flags	step (version 1 only)	MarkedFacets.flags	-	proved	none	-
 8.f	st:necframe	step (version 1 only)	MarkedFacets.two_facets	-	proved	none	MarkedFacetsShort.FrameNecessity.two_facets_short
 8.g	st:necpoints	step (version 1 only)	MarkedFacets.disjoint_facets	-	proved	none	MarkedFacetsShort.PointNecessity.disjoint_facets_short
@@ -68,7 +68,7 @@ K	thm:count	theorem	MarkedFacets.VertexCounts.every_large_number	AuditExtra.Solu
 9.c	st:corner3	step (version 1 only)	MarkedFacets.to_tetrahedron	-	proved	none	-
 9.d	st:mat	step	MarkedFacets.single_matrices	-	proved	none	MarkedFacetsShort.SlabMatrices.single_matrices_short
 9.e	st:steps	step	MarkedFacets.finitely_many_small_steps	-	proved	none	-
-9.f	st:null	step	MarkedFacets.null_homotopic_changes_cited	-	proved relative to a cited hypothesis	Bochnak, Coste and Roy, Real Algebraic Geometry (1998), Corollary 9.3.7 with Proposition 5.2.3, as the named hypothesis BCR937	MarkedFacetsShort.NullHomotopicSlabs.null_homotopic_changes_short
+9.f	st:null	step	MarkedFacets.null_homotopic_changes_cited	-	proved	none	MarkedFacetsShort.NullHomotopicSlabs.null_homotopic_changes_short
 10.a	st:change	step (version 1 only)	MarkedFacets.change	-	proved	none	MarkedFacetsShort.ChangeOfFacets.change_short
 10.b	st:tri	step (version 1 only)	MarkedFacets.tri MarkedFacets.tri_enough	-	proved	none	MarkedFacetsShort.TriangularFaces.tri_short MarkedFacetsShort.TriangularFaces.tri_enough_short
 10.c	st:refine	step (version 1 only)	MarkedFacets.refine_fan	-	proved	none	-
@@ -112,7 +112,7 @@ A.o	st:onecut	step	MarkedFacets.st_onecut_star	-	proved	none	-
 A.p	st:thin	step	MarkedFacets.st_thin_star	-	proved	none	-
 A.1	def:layout	definition	MarkedFacets.LargeLayouts.IsHostFamily MarkedFacets.LargeLayouts.ContainsCorner MarkedFacets.LargeLayouts.IsValid MarkedFacets.LargeLayouts.IsEmptyCell MarkedFacets.LargeLayouts.IsCap MarkedFacets.LargeLayouts.IsLargeLayout MarkedFacets.LargeLayouts.IsLargeLayout.exact MarkedFacets.LargeLayouts.IsHostFamily.simplex	-	definition	none	-
 A.2	prop:layout	proposition	MarkedFacets.LargeLayouts.proposition_A_2_i MarkedFacets.LargeLayouts.proposition_A_2_ii MarkedFacets.LargeLayouts.HasHostsOfEveryLargeSize MarkedFacets.LargeLayouts.HasHostsOfEveryLargeSize.good MarkedFacets.LargeLayouts.exists_large	-	proved	none	-
-A.3	prop:exact	proposition	MarkedFacets.VertexCounts.proposition_A_3_i MarkedFacets.VertexCounts.proposition_A_3_ii_near_full MarkedFacets.VertexCounts.proposition_A_3_ii_near MarkedFacets.VertexCounts.proposition_A_3_ii_image	-	proved	none	-
+A.3	prop:exact	proposition	MarkedFacets.VertexCounts.PrintedLock.printed_i MarkedFacets.VertexCounts.PrintedLock.printed_ii_near MarkedFacets.VertexCounts.PrintedLock.printed_ii_image MarkedFacets.VertexCounts.proposition_A_3_i MarkedFacets.VertexCounts.proposition_A_3_ii_near_full MarkedFacets.VertexCounts.proposition_A_3_ii_near MarkedFacets.VertexCounts.proposition_A_3_ii_image	-	proved	none	-
 -	-	remark after Corollary 1.1	MarkedFacets.Remarks.infinitely_many_unique MarkedFacets.Remarks.number_field_unique MarkedFacets.Remarks.number_field_many	-	proved	none	-
 -	-	text of Section 8.1 (which lists are systems)	MarkedFacets.Remarks.which_lists	-	proved	none	-
 -	-	text of Section 8.2 (two facets)	MarkedFacets.Marked.joint_iff_pair MarkedFacets.Remarks.first_pair_frame_homotopic	-	proved	none	-
@@ -135,7 +135,7 @@ A.3	prop:exact	proposition	MarkedFacets.VertexCounts.proposition_A_3_i MarkedFac
 -	-	sentence after Step 12.b and text of Section 8.4 (families that are only continuous)	MarkedFacets.Marked.StepTwelve.walk_continuous MarkedFacets.disjoint_facets	-	proved	none	-
 -	-	text of the section "Open questions and further directions" (over a compact set no model is needed)	MarkedFacets.Marked.CompactEveryDimension.compact_exact_every_dimension MarkedFacets.Marked.CompactEveryDimension.realized_of_exactly	-	proved	none	-
 -	-	text of Sections 1.5 and 12.1 (the joint frame map for d ≥ 4)	MarkedFacets.Marked.EveryDimension.joint_frame_map_exists MarkedFacets.Marked.EveryDimension.joint_frame_map_continuous MarkedFacets.Marked.EveryDimension.frame_map_class MarkedFacets.Marked.EveryDimension.tame_joint_frame_map MarkedFacets.Marked.EveryDimension.frame_map_of_class MarkedFacets.Marked.EveryDimension.frame_map_continuous_of_continuous MarkedFacets.Marked.EveryDimension.position_forms_unique_every_dimension MarkedFacets.Marked.EveryDimension.systems_every_dimension MarkedFacets.Marked.EveryDimension.systems_every_dimension_cones MarkedFacets.Marked.EveryDimension.which_lists_every_dimension	-	proved	none	-
--	-	sentence after Theorem F (continuous homotopies for each S)	MarkedFacets.Remarks.continuous_iff_semialgebraic MarkedFacets.Remarks.every_continuous_homotopy	-	proved relative to a cited hypothesis	Bochnak, Coste and Roy, Real Algebraic Geometry (1998), Corollary 9.3.7 with Proposition 5.2.3, as the named hypothesis BCR937	-
+-	-	sentence after Theorem F (continuous homotopies for each S)	MarkedFacets.Remarks.continuous_iff_semialgebraic MarkedFacets.Remarks.every_continuous_homotopy	-	proved	none	-
 -	-	text of Section 1.8 (completion conditions and first-order formulas)	MarkedFacets.Remarks.semialgebraic_iff_formula MarkedFacets.Remarks.completion_conditions	-	proved	none	-
 -	-	text of Section 2.2 (regular functions, graphs and biregular maps)	MarkedFacets.Remarks.regular_add MarkedFacets.Remarks.regular_mul MarkedFacets.Remarks.regular_inv MarkedFacets.Remarks.regular_comp MarkedFacets.Remarks.regular_map_comp MarkedFacets.Remarks.graph_basic MarkedFacets.Remarks.biregular_comp	-	proved	none	-
 -	-	text at the end of Section 2 (a fixed list is not enough)	MarkedFacets.Remarks.fixed_list_fails	-	proved	none	-
@@ -177,6 +177,7 @@ A.3	prop:exact	proposition	MarkedFacets.VertexCounts.proposition_A_3_i MarkedFac
 -	-	text of Appendix A.5 (the conditions (W1) to (W4))	MarkedFacets.Remarks.window_conditions	-	proved	none	-
 -	-	caption of Figure 17 (50 pins, 15 rim cells)	MarkedFacets.Remarks.window_counts MarkedFacets.Remarks.pin_count MarkedFacets.Remarks.simplex_count MarkedFacets.Remarks.rim_cells_differ MarkedFacets.Remarks.cap_disc MarkedFacets.Remarks.drawn_discs MarkedFacets.Remarks.rim_signs MarkedFacets.Remarks.rim_columns MarkedFacets.Remarks.drawn_columns MarkedFacets.Remarks.cap_disc_slightly MarkedFacets.Remarks.drawn_discs_slightly MarkedFacets.Remarks.rim_cells_are_zeros MarkedFacets.Remarks.drawn_curve_ends	-	proved	none	-
 -	-	published theorem assumed in Section 5	MarkedFacets.Remarks.SteinitzOpenBall	-	hypothesis	-	-
--	-	example after Theorem J (the ideal (y^m))	PT4.SlackRing.example_pow PT4.SlackRing.example_not_radical PT4.SlackRing.radical_reduced PT4.SlackRing.truncated_ring PT4.SlackRing.question_pow PT4.SlackRing.bi_pow	-	proved in part	none	-
+-	-	example after Theorem J (the ideal (y^m))	PT4.SlackRing.example_pow PT4.SlackRing.example_not_radical PT4.SlackRing.radical_reduced PT4.SlackRing.truncated_ring PT4.SlackRing.question_pow PT4.SlackRing.bi_pow PT4.PrintedJ.example_printed PT4.SlackRing.laurent PT4.SlackRing.ap_of_coefficients PT4.SlackRing.radical_reduced_laurent	-	proved	none	-
 -	-	text of Appendix A.10 (larger dimensions: the ring of a pyramid)	PT4.SlackRing.ap_pyr	-	proved	none	-
 -	-	text of Appendix A.10 (the fact (L), and the identity (A.14))	PT4.SlackRing.ker_eq PT4.SlackRing.ker_inj PT4.SlackRing.cyc3	-	proved	none	-
+-	-	text of Appendix A.10 (the facts (R1) and (R2), the isomorphism, the polytope)	PT4.PrintedJ.r1 PT4.PrintedJ.r2 PT4.PrintedJ.r2_rel PT4.PrintedJ.NatBij.iso PT4.PrintedJ.printed_ring PT4.PrintedJ.numbers PT4.PrintedJ.base_host	-	proved	none	-

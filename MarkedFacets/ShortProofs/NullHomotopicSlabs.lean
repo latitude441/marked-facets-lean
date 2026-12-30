@@ -11,8 +11,8 @@ import Library.MarkedFacetSteps.SlabRules
 === HAND PROOF
 Statement. A : S → GL_3(R) is explicit and homotopic to one constant. Then there is a model θ : S' → S such that (A ∘ θ)B ~ B on S'.
 
-The homotopy. By the step on semialgebraic homotopies the homotopy can be taken semialgebraic; if S is closed and not compact this uses a theorem on
-semialgebraic homotopies, see below. The sign of det A does not change along it, so it is one sign ρ. Let Q = diag(1, 1, ρ), an algebraic orthogonal
+The homotopy. By the step on semialgebraic homotopies the homotopy can be taken semialgebraic; S is closed and need not be
+compact. The sign of det A does not change along it, so it is one sign ρ. Let Q = diag(1, 1, ρ), an algebraic orthogonal
 matrix. The map Q^(-1)A has positive determinant and is homotopic to a constant with positive determinant, so to 1.
 
 Gram and Schmidt (`good_of_null`). Write Q^(-1)A = R U with R in SO(3) and U upper triangular with positive diagonal. Both are explicit, because the
@@ -32,10 +32,8 @@ Step 9.a(b) reverses it: AB ~ B.
 
 === STATEMENTS
 * null_homotopic_changes_short : S is a closed non-empty basic set and A an explicit map to GL_3(R) that is homotopic to a constant by a continuous
-  homotopy. First part: under the hypothesis `BCR937` there is a model θ of S on which the image A(θ y)B of the cube is related to the cube. Second
-  part: for compact S the same without this hypothesis. This is the statement of the paper. `BCR937` is Corollary 9.3.7 with Proposition 5.2.3 of Bochnak, Coste and Roy,
-  Real Algebraic Geometry (1998), which the paper cites at this place: a closed semialgebraic set S has a compact semialgebraic subset onto which it
-  deforms. The hypothesis asks for less than the book gives, because the points of the subset need not stay fixed; it is not proved here. Difference
+  homotopy. There is a model θ of S on which the image A(θ y)B of the cube is related to the cube. This is the statement of the paper, with no hypothesis
+  from the literature. Difference
   in the proof: the text takes for Q the orthogonal part of the constant end of the homotopy; here Q is diag(1, 1, 1) or diag(1, 1, -1), with the same
   sign of the determinant, which is enough because GL_3(R) has two components. Used from the library: the steps on semialgebraic homotopies, on small
   steps and on approximation, and Steps 9.a and 9.d.
@@ -189,14 +187,13 @@ theorem sign_ex [Nonempty (Basic E H)] {A : Basic E H → M3} {K : M3} (k0 : K.d
 
 /-- **Step 9.f.** -/
 theorem null_homotopic_changes_short (cl : IsClosed (Basic E H)) (ne : (Basic E H).Nonempty) (A : Basic E H → M3) (hA : ∀ i j, Expl E H fun y => A y i j) (A0 : ∀ y, (A y).det ≠ 0) (N : NullG {g : I × Basic E H → ℝ | Continuous g} A) :
-    (PL.M5.BCR937 → ∃ (s' : Type) (_ : Fintype s') (E' H' : Finset (MvPolynomial s' ℚ)) (θ : Basic E' H' ≃ₜ Basic E H), PT4.Jc.IsModel E H E' H' θ ∧ Rel {f | Expl E' H' f} (fun y v => A (θ y) *ᵥ cube v) fun _ => cube) ∧
-    (IsCompact (Basic E H) → ∃ (s' : Type) (_ : Fintype s') (E' H' : Finset (MvPolynomial s' ℚ)) (θ : Basic E' H' ≃ₜ Basic E H), PT4.Jc.IsModel E H E' H' θ ∧ Rel {f | Expl E' H' f} (fun y v => A (θ y) *ᵥ cube v) fun _ => cube) := by
+    ∃ (s' : Type) (_ : Fintype s') (E' H' : Finset (MvPolynomial s' ℚ)) (θ : Basic E' H' ≃ₜ Basic E H), PT4.Jc.IsModel E H E' H' θ ∧ Rel {f | Expl E' H' f} (fun y v => A (θ y) *ᵥ cube v) fun _ => cube := by
   have : Nonempty (Basic E H) := ne.to_subtype
   have hF := expl_cls E H
   have fin : Good {f | Expl E H f} A → ∃ (s' : Type) (_ : Fintype s') (E' H' : Finset (MvPolynomial s' ℚ)) (θ : Basic E' H' ≃ₜ Basic E H), PT4.Jc.IsModel E H E' H' θ ∧ Rel {f | Expl E' H' f} (fun y v => A (θ y) *ᵥ cube v) fun _ => cube := fun h =>
     ⟨s, inferInstance, E, H, Homeomorph.refl _, fun i => PT4.Fp.Reg.coord i, (rules_for_slabs hF (body_const hF cube_poly cube_alg) (body_const hF cube_poly cube_alg) (cube_body hF h.1 h.2.1)).2.1 h.2.2⟩
-  refine ⟨fun B => fin ?_, fun hc => fin ?_⟩
-  · obtain ⟨K, Ho, h1, h2, h3, h4⟩ := homotopies_of_BCR B cl A (fun i j => PT4.Jc.expl_cd (hA i j)) A0 N
+  refine fin ?_
+  · obtain ⟨K, Ho, h1, h2, h3, h4⟩ := semialgebraic_homotopies cl A (fun i j => PT4.Jc.expl_cd (hA i j)) A0 N
     have k0 : K.det ≠ 0 := by rw [← h3 (Classical.arbitrary _)]; exact h2 _
     obtain ⟨ρ, ra, rr, sg⟩ := sign_ex k0 (PT4.Jf.null_sign (G := CDT (Basic E H)) (fun f hf => And.left hf) h1 h2 h3 h4)
     have r0 : ρ ≠ 0 := by rintro rfl; simp at rr
@@ -204,16 +201,6 @@ theorem null_homotopic_changes_short (cl : IsClosed (Basic E H)) (ne : (Basic E 
     refine good_of_null cl hA ra rr sg fun R hR => (nullS_iff (basic_dn E H)).2 ⟨⟨Rg (Qc ρ * K), gs_mem (cr_q (q0 k0))⟩, fun x => ⟨Rg (Qc ρ * Ho x), gs_mem (cr_q (q0 (h2 x)))⟩, c_rg (PT4.Jc.cdt_cls _) (qc_cls (PT4.Jc.cdt_cls _) ra h1) fun x => q0 (h2 x), fun y => Subtype.ext ?_, fun y => Subtype.ext ?_⟩
     · show Rg (Qc ρ * Ho (0, y)) = _; rw [h3]
     · show Rg (Qc ρ * Ho (1, y)) = _; rw [h4, hR]
-  · obtain ⟨K, Ho, h1, h2, h3, h4⟩ := N
-    have k0 : K.det ≠ 0 := by rw [← h3 (Classical.arbitrary _)]; exact h2 _
-    obtain ⟨ρ, ra, rr, sg⟩ := sign_ex k0 (PT4.Jf.null_sign (fun f hf => hf) h1 h2 h3 h4)
-    have r0 : ρ ≠ 0 := by rintro rfl; simp at rr
-    have q0 : ∀ {M : M3}, M.det ≠ 0 → (Qc ρ * M).det ≠ 0 := fun h => by rw [det_mul, qc_det]; exact mul_ne_zero r0 h
-    refine good_of_null cl hA ra rr sg fun R hR => PT4.Jc.nullS_compact hc R (fun i j => by simp only [hR]; exact c_rg hF (qc_cls hF ra hA) (fun y => q0 (A0 y)) i j) ?_
-    have e1 := c_rg (cont_cls _) (qc_cls (cont_cls _) ra h1) fun x => q0 (h2 x)
-    have f1 : (ContinuousMap.const (Basic E H) (⟨Rg (Qc ρ * K), gs_mem (cr_q (q0 k0))⟩ : SO3)).Homotopic R :=
-      ⟨⟨⟨fun x => ⟨Rg (Qc ρ * Ho x), gs_mem (cr_q (q0 (h2 x)))⟩, ent_cont e1⟩, fun y => Subtype.ext (congrArg (fun M => Rg (Qc ρ * M)) (h3 y)), fun y => Subtype.ext ((congrArg (fun M => Rg (Qc ρ * M)) (h4 y)).trans (hR y).symm)⟩⟩
-    exact ⟨_, f1.symm⟩
 
 end null
 

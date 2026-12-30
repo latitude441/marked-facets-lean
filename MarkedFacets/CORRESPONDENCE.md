@@ -6,7 +6,7 @@ For each numbered statement and each lettered step: the printed text, the Lean s
 Marks: "Reader" is a separate AI reader, which compared a Lean statement with the printed text; SAME, STRONGER, WEAKER and DIFFERENT are its results. "Reader verdict: FAITHFUL" in a comment of a Lean file says that the sentence in words next to it says what the Lean statement says.
 "Proved" means that the theorem compiles without `sorry` and uses the axioms `propext`, `Classical.choice` and `Quot.sound` only; see `AXIOMS.txt`.
 
-Hypotheses: Steps 8.d and 9.f and the sentence after Theorem F use Corollary 9.3.7 of Bochnak, Coste and Roy, with their Proposition 5.2.3, as a named hypothesis (`BCR937`) when `S` is not compact. `CLAIMS.tsv` gives them, and the next entry, the status "proved relative to a cited hypothesis".
+Hypotheses: one published theorem is a named hypothesis, and only for a text without a number. `CLAIMS.tsv` gives this entry the status "proved relative to a cited hypothesis".
 The case `d = 3` of the text of Section 5 (`M(P)` is connected) uses the theorem of Steinitz in the form of Richter-Gebert and Ziegler (1995), Definition 2 and Section 2, as the named hypothesis `SteinitzOpenBall`.
 
 `Statements.lean` and `Separate.lean` have one theorem for each printed statement or part. `Challenge.lean` states Theorems A to H and Corollaries 1.1 to 1.4, and
@@ -15,7 +15,7 @@ The definitions of Theorem H, for every dimension d ≥ 4, are at the end of `Ch
 
 The folder `AuditExtra/` states each theorem and corollary of the introduction a second time, written from the printed text, and proves these statements from the theorems of this list. Two AI readers of different families compared the statements with the print; `AuditExtra/READERS.md` has their results. The entries below have the earlier readings.
 
-**What is not formal.** The formula for the number of the vertices of a host, (A.11), has no formal statement. In the formal version of Proposition A.3 the lock (H3) has one more clause than the print. In the example after Theorem J the sentences on the ring of Laurent polynomials have no formal statement. The entries say so.
+**What is not formal.** The formula for the number of the vertices of a host, (A.11), has no formal statement. The entries say so.
 
 **Version 1 only.** Version 2 of the paper proves Theorems E, F and G from Theorem H, so it does not print Steps 8.e to 8.g, 9.c, 10.a to 10.f and 11.a, the statement (∗) of Section 10 with its proof, the examples after Definition 11.1, and the sentence on rings of functions after Question 13.4. The entries of these texts begin with the words "Version 1 only", and they quote version 1. The comments of the Lean files also quote version 1 at these places. Two more comments quote an earlier wording of the text: that of `rules_for_slabs` in `Statements.lean` (Step 9.a (c)) and the first comment of `FrameSpaceType.lean` (Section 1.5). The entries here have the printed words. No number of a theorem, step, equation or figure of version 1 has another meaning in version 2. Question 13.4 has a new content: Theorem J answers the old one. Theorem K answers a part of the old Question 13.5.
 
@@ -68,7 +68,7 @@ have parts (1) to (3) of the proof of (∗) in Section 10 of version 1. Their st
 
 `JointFaces.lean` has the definitions for marked faces of any dimensions and Theorem I, `IndependentFaces.lean` has Corollary 1.6, and `ModelNeeded.lean` has Example 12.1. Theorem I and Corollary 1.6 are not in `Challenge.lean`. A separate AI reader compared their statements, without the names, the comments and the proofs, with the printed text beside them.
 
-`RingsOfPolytopes.lean` has no declarations. It imports the theorems on Theorem J, for every `d ≥ 4`, and on the example after it, which are in `Library/SlackRing/`, and compares them with the paper. `VertexCountsNearStars.lean` has the first claim of Proposition A.3 (ii). `VertexCounts.lean` with the folder `VertexCountSteps/` has Theorem K, and the statements for Proposition A.3. They are not in `Challenge.lean`.
+`RingsOfPolytopes.lean` has no declarations. It imports the theorems on Theorem J, for every `d ≥ 4`, and on the example after it, which are in `Library/SlackRing/`, and compares them with the paper. `VertexCountsPrintedLock.lean` has Proposition A.3 with the lock (H3) as printed, and `VertexCountsNearStars.lean` has the first claim of (ii) for a lock with one more clause. `VertexCounts.lean` with the folder `VertexCountSteps/` has Theorem K, and the statements for Proposition A.3. They are not in `Challenge.lean`.
 
 `JointPositionSets.lean` with the folder `JointPositionSteps/` has Corollary 1.7, and `TouchingFaces.lean` with the folder `TouchingFaceSteps/` has the statement of Section 7.1 on marked faces that may touch. They are not in `Challenge.lean`. A separate AI reader compared their statements and definitions with the printed text.
 
@@ -985,7 +985,7 @@ Differences and notes:
 - The last line of `Theorem_G_a`, and the last part of `theorem_compact`, on a contractible `S`, are not printed in the paper. There the Lean statement says more.
 - One Lean theorem for each of the two parts.
 - The facets are indexed by any finite set with at least two elements.
-- Reader, against the printed text: `theorem_compact` WEAKER: the first sentence of (a) only; missing is that no model is needed. `compact_exact` has the rest. The same reader said this of `Solution.theorem_G_a`, whose statement then did not have "without a model". The statement above has it. The readers of `AuditExtra/READERS.md` read part (a) in full, in the form of `AuditExtra/Challenge.lean`, and found it the same; Lean proves that form from this one. `theorem_bounded`, `Solution.theorem_G_b` SAME: part (b).
+- Reader, against the printed text: `theorem_compact` WEAKER: the first sentence of (a) only; missing is that no model is needed. `compact_exact` has the rest. The same reader said this of `Solution.theorem_G_a`, whose statement then did not have "without a model". The statement above has it, and a later reader found this statement SAME (`AuditExtra/READERS.md`, "Reading for `marked-facets-v2.3`"). The readers of `AuditExtra/READERS.md` read part (a) in full, in the form of `AuditExtra/Challenge.lean`, and found it the same; Lean proves that form from this one. `theorem_bounded`, `Solution.theorem_G_b` SAME: part (b).
 
 ## Theorem H
 
@@ -1173,7 +1173,7 @@ Printed text (the definitions before the theorem, and the theorem):
 >
 > Let $d\ge4$, let $I$ be an ideal of $\mathbb Q[y_1,\dots,y_n]$ whose set $S$ of real zeros is not empty, and let $N$ be a natural number. There are a $d$-polytope $P$ with more than $N$ vertices and an isomorphism of $\mathbb Q$-algebras $A_P\cong B_I$ that induces a homeomorphism $\mathcal M(P)\to S$, regular in both directions.
 
-Status: proved. Lean: `PT4.SlackRing.theorem_J`, `PT4.SlackRing.theorem_J_shape`, `PT4.SlackRing.question_all`, `PT4.SlackRing.forest_ex`; in `AuditExtra/Challenge.lean`: `Theorem_J`.
+Status: proved. Lean: `PT4.SlackRing.theorem_J`, `PT4.SlackRing.theorem_J_shape`, `PT4.SlackRing.question_all`, `PT4.SlackRing.forest_ex`, `PT4.PrintedJ.theorem_J_four`; in `AuditExtra/Challenge.lean`: `Theorem_J`.
 
 In `Library/SlackRing/EveryDimension.lean`:
 
@@ -1193,7 +1193,7 @@ theorem theorem_J_shape {d : ℕ} (hd : 4 ≤ d) {n : ℕ} (I : Ideal (MvPolynom
         PT4.G.Biregular Θ.toEquiv
 ```
 
-In `Library/SlackRing/AllIdeals.lean` (the case `d = 4`, from which the proof starts):
+In `Library/SlackRing/AllIdeals.lean` (the case `d = 4`; `PT4.PrintedJ.theorem_J_four` in `Library/PrintedRing/TheoremJ.lean` is the same statement as `question_all`, by the printed proof):
 
 ```lean
 theorem question_all {n : ℕ} (I : Ideal (MvPolynomial (Fin n) ℚ)) (hI : ∃ y : Fin n → ℝ, ∀ f ∈ I, aeval y f = 0) (N : ℕ) :
@@ -1259,17 +1259,18 @@ def IsSlack {v : V → Fin d → ℝ} (w : V → Fin d → ℝ) (M : V × Fac v 
 
 Differences and notes:
 
-- `theorem_J` is the printed theorem, for every `d ≥ 4`. The proof goes from `d = 4` (`question_all`) to each larger `d` by pyramids, as the paper does at the end of Section A.10; the entry "Appendix A.10, larger dimensions" has this step.
+- `theorem_J` is the printed theorem, for every `d ≥ 4`. The proof goes from `d = 4` (`printed_ring`, entry "Appendix A.10, the facts (R1) and (R2) and the isomorphism") to each larger `d` by pyramids, as the paper does at the end of Section A.10; the entry "Appendix A.10, larger dimensions" has this step.
 - `theorem_J_shape` is the same with the space of the projective classes of the realizations in the place of the set of the normalized slack matrices. Each of the two theorems gives its own polytope `P`; no theorem says that it is the same one. The print needs only one of the two.
 - `theorem_J` is for each number `n` of variables, each ideal `I` with a real zero and each `N`. `AP v T` is the ring `A_P`, `BI I` is the ring `B_I`, and `N < Fintype.card V` says that `P` has more than `N` vertices.
 - Lean says more than the print: the isomorphism exists for each spanning forest `T`, not only for a fixed one. `forest_ex` says that there is a spanning forest.
 - The set `M(P)` in the theorem is `NF v T`, the set of the normalized slack matrices. `slack_homeo` (entry "Section 3, the normalized matrix") is the homeomorphism from the shape space to it, regular in both directions.
 - One clause says that the isomorphism `φ` induces the homeomorphism `Θ`: `φ(r)` has at `Θ(c)` the value that `r` has at `c`. "Regular in both directions" is the last two clauses of `theorem_J`: each coordinate of `Θ` and of its inverse is one quotient of two polynomials with rational coefficients whose denominator has no zero on the set. In `theorem_J_shape` it is `Biregular`. `question_all` does not have these clauses.
 - In `CP` the minors are given by all maps from `d + 2` numbers to the rows and the columns. A map with a repeated value gives the equation `0 = 0`, so the ideal is the printed one.
-- For `d = 4` the formal proof takes another route than Section A.10. The polytope is that of a step system of the first paper of the series, not the base host of Appendix A. The equations are followed in local rings at the real points, and an element of `A_P` that is 0 in all of them is 0 (`Library/SlackRing/LocalGlobal.lean`).
+- For `d = 4` the formal proof is the printed one, with the facts (R1) and (R2) of Section A.10. `question_all` is a second proof by another route: the equations are followed in local rings at the real points, and an element of `A_P` that is 0 in all of them is 0 (`Library/SlackRing/LocalGlobal.lean`).
 - The sentence that another spanning forest gives an isomorphic ring, for every polytope of any dimension, has no Lean statement of its own.
 - Reader: a separate AI reader read `question_all`, `forest_ex` and the definitions without the proofs, before the paper printed Theorem J, and compared them with the question that Theorem J answers (Question 13.4 of version 1): STRONGER for `d = 4`. A second AI reader, who knew this result, compared `question_all` with the printed Theorem J: for `d = 4` the print does not say more than Lean.
 - Reader of the theorem for every `d ≥ 4`: a separate AI reader read `theorem_J`, `theorem_J_shape` and the definitions without the proofs and compared them with the printed theorem: each of the two is FAITHFUL, that is, the same statement, and Lean says more (each spanning forest).
+- Reader of the case `d = 4` with the printed proof: `theorem_J_four` SAME (`AuditExtra/READERS.md`, "Reading for `marked-facets-v2.3`").
 
 ## Theorem K
 
@@ -3102,15 +3103,13 @@ Printed text:
 
 > Let $S$ be a closed semialgebraic set, $\mathcal W$ an open semialgebraic subset of some $\mathbb R^k$, and $f\colon S\to\mathcal W$ a continuous semialgebraic map that is homotopic to one constant. Then there is a semialgebraic homotopy in $\mathcal W$ from $f$ to one constant.
 
-Status: proved relative to a cited hypothesis; for compact `S` proved without it (`sa_homotopy_compact`). Lean: `MarkedFacets.sa_homotopy`, `MarkedFacets.sa_homotopy_compact`.
-
-Hypothesis: Bochnak, Coste and Roy, Real Algebraic Geometry (1998), Corollary 9.3.7 with Proposition 5.2.3, as the named hypothesis BCR937
+Status: proved. Lean: `MarkedFacets.sa_homotopy`, `MarkedFacets.sa_homotopy_compact`, `PL.M5.closed_deformation`.
 
 Formal text:
 
 ```lean
 variable {S : Type} {k : ℕ} {G : Set (I × S → ℝ)} {W : Set (Fin k → ℝ)}
-theorem sa_homotopy (B : BCR937) {n k : ℕ} {S : Set (Fin n → ℝ)} (cS : IsClosed S) (hS : SAlg S) {W : Set (Fin k → ℝ)} (oW : IsOpen W) (_ : SAlg W) {f : S → Fin k → ℝ} (hf : ∀ i, (fun y => f y i) ∈ CsF S) (fW : ∀ y, f y ∈ W)
+theorem sa_homotopy {n k : ℕ} {S : Set (Fin n → ℝ)} (cS : IsClosed S) (hS : SAlg S) {W : Set (Fin k → ℝ)} (oW : IsOpen W) (_ : SAlg W) {f : S → Fin k → ℝ} (hf : ∀ i, (fun y => f y i) ∈ CsF S) (fW : ∀ y, f y ∈ W)
     (h : ∃ (H : I × S → Fin k → ℝ) (c : Fin k → ℝ), Continuous H ∧ (∀ z, H z ∈ W) ∧ (∀ y, H (0, y) = f y) ∧ ∀ y, H (1, y) = c) :
     ∃ (H : I × S → Fin k → ℝ) (c : Fin k → ℝ), (∀ i, (fun z => H z i) ∈ CsG S) ∧ (∀ z, H z ∈ W) ∧ (∀ y, H (0, y) = f y) ∧ ∀ y, H (1, y) = c
 ```
@@ -3126,10 +3125,22 @@ theorem sa_homotopy_compact {n k : ℕ} {S : Set (Fin n → ℝ)} (cS : IsCompac
 
 Differences and notes:
 
-- One hypothesis: `BCR937`, that is Corollary 9.3.7 with Proposition 5.2.3 (p. 99) of Bochnak, Coste and Roy, *Real Algebraic Geometry* (Springer 1998). The hypothesis asks for less than the two together give: the points of the smaller set need not stay fixed. The coefficients
-  in the hypothesis are real algebraic numbers. The corollary holds over the field of these numbers, and the proposition carries it to the real numbers.
-- For compact `S` the second theorem has no such hypothesis.
-- Reader, against the printed text: `sa_homotopy` SAME: under the named hypothesis BCR937. `sa_homotopy_compact` WEAKER: only for compact S, but with no hypothesis. `sa_homotopy` has the rest.
+- No hypothesis beyond the statement. The printed proof cites Corollary 9.3.7 with Proposition 5.2.3 (p. 99) of Bochnak, Coste and Roy, *Real Algebraic Geometry* (Springer 1998), for a retraction of `S` to a compact set. `closed_deformation` in `Library/MarkedFacetSteps/BoundedDeformation.lean` proves what the step needs, by another argument (an induction on the dimension, without a triangulation):
+
+```lean
+theorem closed_deformation {n : ℕ} {S : Set (Fin n → ℝ)} (cS : IsClosed S) (hS : SAlg S) : ∃ S0 R, SAlg S0 ∧ Defo S S0 R
+structure Defo {n : ℕ} (S S0 : Set (Fin n → ℝ)) (R : I × S → Fin n → ℝ) : Prop where
+  sub : S0 ⊆ S
+  cpt : IsCompact S0
+  sa : ∀ i, (fun z => R z i) ∈ CsG S
+  mem : ∀ z, R z ∈ S
+  zero : ∀ y : S, R (0, y) = y
+  one : ∀ y : S, R (1, y) ∈ S0
+```
+
+- `closed_deformation` says less than the cited corollary at one point: the points of `S0` need not stay fixed. The step does not need it.
+- For compact `S` the second theorem has a shorter proof.
+- Reader, against the printed text: `sa_homotopy` SAME; `sa_homotopy_compact` WEAKER: only for compact S. `sa_homotopy` has the rest. The reader saw the statement of release `marked-facets-v2.1`, which had the cited corollary as a hypothesis; the statement now is the same without it, and a later reader found it SAME. The same later reader compared `closed_deformation` with the description in words that this entry gives, not with a printed text: SAME (`AuditExtra/READERS.md`, "Reading for `marked-facets-v2.3`").
 
 ## Step 8.e (flags give no obstruction)
 
@@ -3663,26 +3674,21 @@ Printed text:
 
 > Let $A\colon S\to\mathrm{GL}_3(\mathbb R)$ be explicit and homotopic to one constant. Then there is a model $\theta\colon S'\to S$ such that $(A\circ\theta)B\sim B$ on $S'$.
 
-Status: proved relative to a cited hypothesis; the hypothesis is used only if `S` is not compact. Lean: `MarkedFacets.null_homotopic_changes_cited`.
-
-Hypothesis: Bochnak, Coste and Roy, Real Algebraic Geometry (1998), Corollary 9.3.7 with Proposition 5.2.3, as the named hypothesis BCR937
+Status: proved. Lean: `MarkedFacets.null_homotopic_changes_cited`.
 
 Formal text:
 
 ```lean
 variable {s : Type} [Fintype s] {E H : Finset (MvPolynomial s ℚ)}
 theorem null_homotopic_changes_cited (cl : IsClosed (Basic E H)) (ne : (Basic E H).Nonempty) (A : Basic E H → M3) (hA : ∀ i j, Expl E H fun y => A y i j) (A0 : ∀ y, (A y).det ≠ 0) (N : NullG {g : I × Basic E H → ℝ | Continuous g} A) :
-    (PL.M5.BCR937 → ∃ (s' : Type) (_ : Fintype s') (E' H' : Finset (MvPolynomial s' ℚ)) (θ : Basic E' H' ≃ₜ Basic E H), PT4.Jc.IsModel E H E' H' θ ∧ Rel {f | Expl E' H' f} (fun y v => A (θ y) *ᵥ cube v) fun _ => cube) ∧
-    (IsCompact (Basic E H) → ∃ (s' : Type) (_ : Fintype s') (E' H' : Finset (MvPolynomial s' ℚ)) (θ : Basic E' H' ≃ₜ Basic E H), PT4.Jc.IsModel E H E' H' θ ∧ Rel {f | Expl E' H' f} (fun y v => A (θ y) *ᵥ cube v) fun _ => cube)
+    ∃ (s' : Type) (_ : Fintype s') (E' H' : Finset (MvPolynomial s' ℚ)) (θ : Basic E' H' ≃ₜ Basic E H), PT4.Jc.IsModel E H E' H' θ ∧ Rel {f | Expl E' H' f} (fun y v => A (θ y) *ᵥ cube v) fun _ => cube
 ```
 
 Differences and notes:
 
-- One hypothesis: `BCR937`, that is Corollary 9.3.7 with Proposition 5.2.3 (p. 99) of Bochnak, Coste and Roy, *Real Algebraic Geometry* (Springer 1998). The hypothesis asks for less than the two together give: the points of the smaller set need not stay fixed. The coefficients
-  in the hypothesis are real algebraic numbers. The corollary holds over the field of these numbers, and the proposition carries it to the real numbers.
-- The hypothesis is used only for a set `S` that is not compact: the second part of the Lean theorem, for compact `S`, does not have it.
-- Reader, against the printed text: `null_homotopic_changes_cited` SAME: under the named hypothesis BCR937 if S is not compact. The second proof `NullHomotopicSlabs.null_homotopic_changes_short` has the same statement and the same result.
-- Second proof: `MarkedFacetsShort.NullHomotopicSlabs.null_homotopic_changes_short` in `ShortProofs/NullHomotopicSlabs.lean`, with the same statement. It follows the printed proof, except that `Q` is a diagonal matrix with the entries 1 and -1 and the sign of the determinant of `A`. It has the same hypothesis `BCR937`.
+- No hypothesis beyond the statement, and `S` need not be compact. The name of the theorem is from the first releases, where it had a cited hypothesis for a set `S` that is not compact.
+- Reader, against the printed text: `null_homotopic_changes_cited` SAME. The reader saw the statement of release `marked-facets-v2.1`, which had a cited hypothesis for a set `S` that is not compact; the statement now is the same without it, and a later reader found it SAME (`AuditExtra/READERS.md`, "Reading for `marked-facets-v2.3`"). The second proof `NullHomotopicSlabs.null_homotopic_changes_short` has the same statement and the same result.
+- Second proof: `MarkedFacetsShort.NullHomotopicSlabs.null_homotopic_changes_short` in `ShortProofs/NullHomotopicSlabs.lean`, with the same statement. It follows the printed proof, except that `Q` is a diagonal matrix with the entries 1 and -1 and the sign of the determinant of `A`.
 
 ## Step 10.a (change of facets)
 
@@ -5402,9 +5408,34 @@ Printed text (the definition before the proposition, and the proposition):
 >
 > (ii) If a star $\sigma$ has hosts with every large number of vertices, then so has each star near $\sigma$, and so has the image of $\sigma$ under a rational linear bijection of $E$, also after its forms $p_i$ are multiplied by positive rational numbers.
 
-Status: proved, for hosts whose lock (H3) has one more clause (see the notes). Lean: `MarkedFacets.VertexCounts.proposition_A_3_i`, `MarkedFacets.VertexCounts.proposition_A_3_ii_near_full`, `MarkedFacets.VertexCounts.proposition_A_3_ii_near`, `MarkedFacets.VertexCounts.proposition_A_3_ii_image`.
+Status: proved. Lean: `MarkedFacets.VertexCounts.PrintedLock.printed_i`, `MarkedFacets.VertexCounts.PrintedLock.printed_ii_near`, `MarkedFacets.VertexCounts.PrintedLock.printed_ii_image`; for hosts whose lock has one more clause: `MarkedFacets.VertexCounts.proposition_A_3_i`, `MarkedFacets.VertexCounts.proposition_A_3_ii_near_full`, `MarkedFacets.VertexCounts.proposition_A_3_ii_near`, `MarkedFacets.VertexCounts.proposition_A_3_ii_image`.
 
-In `VertexCounts.lean`:
+In `VertexCountsPrintedLock.lean`:
+
+```lean
+def HostsCard {m : ℕ} {s : Type} (E H : Finset (MvPolynomial s ℚ)) (n : ℕ) {I : Type} [Fintype I] (h : Basic E H → EV m) (p : Basic E H → I → EV m) : Prop :=
+  ∃ (U S : Type) (_ : Fintype U) (_ : Fintype S) (x : Basic E H → U → EV m) (f : Basic E H → S → EV m) (Z : Option I ⊕ S → U → Prop),
+    Fintype.card U = n ∧ (∀ y, Pol (x y) (fct (h y) (p y) (f y))) ∧
+    (∀ y g u, fct (h y) (p y) (f y) g ⬝ᵥ x y u = 0 ↔ Z g u) ∧
+    (∀ y z, h y ⬝ᵥ z = 0 → (∀ e, 0 ≤ p y e ⬝ᵥ z) → ∀ σ, 0 ≤ f y σ ⬝ᵥ z) ∧
+    (∀ u u', Z (.inl none) u → (∀ e, Z (.inl (some e)) u → Z (.inl (some e)) u') → u' = u) ∧
+    (∀ u, ∃ κ : Basic E H → ℝ, (∀ y, 0 < κ y) ∧ ∀ a, Reg E H fun y => κ y * x y u a) ∧
+    ∀ (w : U → EV m) (t : S → EV m), (∀ σ u, 0 ≤ t σ ⬝ᵥ w u ∧ (t σ ⬝ᵥ w u = 0 ↔ Z (.inr σ) u)) →
+      ∃ (y : Basic E H) (Ψ : EV m ≃ₗ[ℝ] EV m) (c : U → ℝ), ∀ u, 0 < c u ∧ Ψ (x y u) = c u • w u
+def HostsLarge {m : ℕ} {s : Type} (E H : Finset (MvPolynomial s ℚ)) {I : Type} [Fintype I] (h : Basic E H → EV m) (p : Basic E H → I → EV m) : Prop :=
+  ∃ n1 : ℕ, ∀ n, n1 ≤ n → HostsCard E H n h p
+def EveryLargeStar {m : ℕ} {I : Type} [Fintype I] (h0 : EV m) (p0 : I → EV m) : Prop :=
+  Star h0 p0 ∧ ∃ ε : ℝ, 0 < ε ∧ ∀ (s : Type) [Fintype s] (E H : Finset (MvPolynomial s ℚ)), (Basic E H).Nonempty → ∀ (h : Basic E H → EV m) (p : Basic E H → I → EV m),
+    (∀ a, Reg E H fun y => h y a) → (∀ e a, Reg E H fun y => p y e a) → (∀ y a, |h y a - h0 a| < ε) → (∀ y e a, |p y e a - p0 e a| < ε) → HostsLarge E H h p
+theorem printed_i (r : ℕ) (I : Type) [Fintype I] (h0 : EV (r + 5)) (p0 : I → EV (r + 5)) (c : (I → EV (r + 5)) → I → ℝ) (hc : ∀ᶠ p in 𝓝 p0, ContinuousAt c p) (hs : Star h0 fun e => p0 e + c p0 e • h0) :
+    p0 ∈ closure (interior {p : I → EV (r + 5) | EveryLargeStar h0 fun e => p e + c p e • h0})
+theorem printed_ii_near {m : ℕ} {I : Type} [Fintype I] {h : EV m} {p : I → EV m} (G : EveryLargeStar h p) :
+    ∀ᶠ σ in 𝓝 (h, p), Star σ.1 σ.2 → EveryLargeStar σ.1 σ.2
+theorem printed_ii_image {m : ℕ} {I : Type} [Fintype I] {h h' : EV m} {p p' : I → EV m} (G : EveryLargeStar h p) (S' : Star h' p') {M : Matrix (Fin m) (Fin m) ℝ} (hM : M.det ≠ 0)
+    (Ma : ∀ i j, M i j ∈ RQ) {b : I → ℝ} (b0 : ∀ e, 0 < b e) (ba : ∀ e, b e ∈ RQ) (hh : h' ᵥ* M = h) (hp : ∀ e, b e • (p' e ᵥ* M) = p e) : EveryLargeStar h' p'
+```
+
+With one more clause in the lock, in `VertexCounts.lean`:
 
 ```lean
 theorem proposition_A_3_i (r : ℕ) : PT4.Fdm.FamHostLarge (r + 5)
@@ -5445,14 +5476,15 @@ def FamHostLarge (m : ℕ) : Prop := ∀ (I : Type) [Fintype I] (h0 : EV m) (p0 
 Differences and notes:
 
 - `FGoodStarLarge h p` says that the star `h`, `p` has hosts with every large number of vertices: the number `ε` comes before the basic set and the family, and `n₁` after them. `FServedCard` has the properties (H1), (H2) and (H3) with exactly `n` vertices.
-- **One more clause.** In Lean the lock (H3) also says: if the given vectors have coordinates in a subfield `L` of `ℝ`, then so has the point `y`. The print does not have this clause. It makes (i) stronger. In (ii) it is in the hypothesis and in the conclusion, so (ii) is proved for hosts with this clause.
+- **The lock (H3).** `HostsCard` has (H3) as printed. `FServedCard` has one more clause: if the given vectors have coordinates in a subfield `L` of `ℝ`, then so has the point `y`. The proof of Theorem K uses hosts with this clause. `HostsCard` is `FServedCard` without it, and `EveryLargeStar` is `FGoodStarLarge` with `HostsCard`.
+- The three theorems of `PrintedLock` are the whole of Proposition A.3. Reader, against the printed text: `printed_i`, `printed_ii_near`, `printed_ii_image` SAME (`AuditExtra/READERS.md`, "Reading for `marked-facets-v2.3`").
 - (i) is `proposition_A_3_i`. The space has the dimension `r + 5` with `r = d - 4`. As in the entry of Theorem 4.2, "every neighbourhood of `p^0` contains a non-empty open set" is written as: `p^0` lies in the closure of the interior.
 - (ii), first claim: `proposition_A_3_ii_near_full`. The form `h` and the forms `p_i` vary together, as in the print. `proposition_A_3_ii_near` is the case in which `h` stays the same; the formal proof of Theorem K uses only this case.
 - (ii), second claim: `proposition_A_3_ii_image` is for each invertible matrix with rational entries and rational positive factors at the forms `p_i`.
 - The formula (A.11) for the number of the vertices has no formal statement; it is a step inside the proof of `hostLarge`. `every_residue` is only the arithmetic modulo 6.
 - The proofs are `famHostLarge` in `VertexCountSteps/Hosts.lean` and `largeGood_open` and `largeGood_tr` in `VertexCountSteps/Gluing.lean`.
 - `VertexCounts.lean` cannot be imported together with `Statements.lean`, because two files of the library use one name. `Separate.lean` imports it.
-- Reader: a separate AI reader read `proposition_A_3_ii_near_full` and its definitions without the proof: FAITHFUL to the first claim of (ii). The scope of this reading is that claim only. The reader did not have the printed definition of "hosts with every large number of vertices", and asked if `n₁` may depend on the family; the printed definition above says that it is chosen after the family, as in Lean. (i) and the second claim of (ii) were not compared word by word with the print by a separate reader. An AI reader found that the order of the choices is the same.
+- Reader: a separate AI reader read `proposition_A_3_ii_near_full` and its definitions without the proof: FAITHFUL to the first claim of (ii). The scope of this reading is that claim only. The reader did not have the printed definition of "hosts with every large number of vertices", and asked if `n₁` may depend on the family; the printed definition above says that it is chosen after the family, as in Lean. For the versions with the clause on subfields, (i) and the second claim of (ii) were not compared word by word with the print by a separate reader. An AI reader found that the order of the choices is the same.
 
 ## Remark after Corollary 1.1
 
@@ -6110,7 +6142,7 @@ Differences and notes:
 - The sentence on corners: `corner_flag` (with the flag) and `corner_is_vertex_flag`. The proofs of the three theorems: `contains_E`, `contains_F`, `contains_G_a` and `contains_G_b` deduce the four statements of `Challenge.lean`, that of Theorem G (a) without the words "without a model", from the statement of Theorem H for `d = 4` (`TheoremHFour`; `theorem_H_four` says that it is `joint_every_dimension` with `d = 4`). Step 8.d for lists of matrices: `semialgebraic_homotopy`. The part of the proof of (b) on a contraction: `contraction_realized`.
 - `contains_G_a` proves `TheoremGaWithModels` (`SolutionSystems.lean`): Theorem G (a) without the words "without a model", so "realized" allows a model of `S`; "without a model" is the last sentence of Theorem H, `compact_every_dimension` in the entry of that theorem, and `exactly_four` says that for `d = 4` it has the meaning of Theorem G(a). `TheoremHFour` does not have this sentence.
 - `corner_flag`: A is the 2-face `Z`. `L` is the list of the vertex sets of the faces of F_j, so "a < ab < A < F_j" are the four members of `L` with three proper inclusions, and the last three clauses say that a, b, c', d' is a vertex flag for this flag.
-- `semialgebraic_homotopy`: S is a compact semialgebraic set, and A is any list of semialgebraic maps. The constant can be another one, as in Step 8.d. For S that is not compact, Step 8.d uses a published theorem; this case is not here, and Theorems E, F and G do not need it.
+- `semialgebraic_homotopy`: S is a compact semialgebraic set, and A is any list of semialgebraic maps. The constant can be another one, as in Step 8.d. For S that is not compact, Step 8.d is `MarkedFacets.sa_homotopy`; this case is not here, and Theorems E, F and G do not need it.
 - `contraction_realized`: d = 4, with the statement of Theorem H for d = 4 as the hypothesis. `c` is a continuous map [0,1] × S → S with semialgebraic graph, c(0, y) = y₀ and c(1, y) = y. No condition says that F is bounded. "Realized" is the word of Theorem H (a model of S is allowed).
 - `corners_iff_vertex_flags`: `S` is any semialgebraic set and `F` any tame family of systems of facets of 4-polytopes, realized or not, regular or not. `A` is a joint frame map for any tame forms and corners in the words of Theorems E and G (`IsJointFrameMap`), `A'` for any other tame forms and any vertex flags in the words of Theorem H. The two forms of "homotopic to one constant" are those of the two statement files.
 - `pairs_iff_vertex_flags`: `M` is the frame map of the pair in the words of Theorem F, for any tame forms and corners; `A'` is the joint frame map in the words of Theorem H, for any other tame forms and any vertex flags, with the first facet `0`. `S` is any semialgebraic set and `F` any tame family of systems of two facets, realized or not.
@@ -6246,15 +6278,15 @@ Printed text:
 
 > In this theorem the frame map is made with continuous semialgebraic forms $\ell_j$, for example with the regular ones of Step 2.d, and with any choice of the corners. By Steps 2.b and 8.d, which are proved later, the last sentence of the theorem then holds for each $S$.
 
-Status: proved, under the named hypothesis `BCR937`. Lean: `MarkedFacets.Remarks.continuous_iff_semialgebraic`, `MarkedFacets.Remarks.every_continuous_homotopy`.
+Status: proved. Lean: `MarkedFacets.Remarks.continuous_iff_semialgebraic`, `MarkedFacets.Remarks.every_continuous_homotopy`.
 
 In `EveryContinuousHomotopy.lean`:
 
 ```lean
-theorem continuous_iff_semialgebraic (B : PL.M5.BCR937) (ν : Type) [Fintype ν] (S : Set (ν → ℝ)) (hS : IsBasic S) (ne : S.Nonempty) (V : Fin 2 → Type) [∀ j, Fintype (V j)]
+theorem continuous_iff_semialgebraic (ν : Type) [Fintype ν] (S : Set (ν → ℝ)) (hS : IsBasic S) (ne : S.Nonempty) (V : Fin 2 → Type) [∀ j, Fintype (V j)]
     (L : ∀ j, Set (Set (V j))) (F : S → ∀ j, V j → Fin 5 → ℝ) (hF : IsRegularFamily L F) (M : S → Matrix (Fin 3) (Fin 3) ℝ) (hM : IsPairFrameMap (SemialgebraicFunctions S) L F M) :
     MatrixHomotopicToOneConstant (ContinuousFunctions (unitInterval × S)) M ↔ MatrixHomotopicToOneConstant (SemialgebraicHomotopies S) M
-theorem every_continuous_homotopy (B : PL.M5.BCR937) (ν : Type) [Fintype ν] (S : Set (ν → ℝ)) (hS : IsBasic S) (ne : S.Nonempty) (V : Fin 2 → Type) [∀ j, Fintype (V j)]
+theorem every_continuous_homotopy (ν : Type) [Fintype ν] (S : Set (ν → ℝ)) (hS : IsBasic S) (ne : S.Nonempty) (V : Fin 2 → Type) [∀ j, Fintype (V j)]
     (L : ∀ j, Set (Set (V j))) (F : S → ∀ j, V j → Fin 5 → ℝ) (hF : IsRegularFamily L F) (M : S → Matrix (Fin 3) (Fin 3) ℝ) (hM : IsPairFrameMap (SemialgebraicFunctions S) L F M) :
     IsRealized F ↔ MatrixHomotopicToOneConstant (ContinuousFunctions (unitInterval × S)) M
 ```
@@ -6262,7 +6294,8 @@ theorem every_continuous_homotopy (B : PL.M5.BCR937) (ν : Type) [Fintype ν] (S
 Differences and notes:
 
 - The last sentence of Theorem F is: "If $S$ is compact, it is enough that the frame map is homotopic to one constant." `every_continuous_homotopy` is Theorem F with continuous homotopies, for each non-empty basic set and semialgebraic forms.
-- Both theorems assume `BCR937`, the hypothesis of Steps 8.d and 9.f.
+- No hypothesis beyond the statement. In release `marked-facets-v2.1` both theorems had the hypothesis of Step 8.d.
+- Reader, against the printed text: `every_continuous_homotopy`, `continuous_iff_semialgebraic` SAME (`AuditExtra/READERS.md`, "Reading for `marked-facets-v2.3`").
 
 ## Section 1.8, completion conditions
 
@@ -8713,7 +8746,35 @@ Printed text:
 
 > For example, let $I=(y^m)$ in $\mathbb Q[y]$, $m\ge1$. The only real zero is $0$, and a polynomial that is not $0$ there is already a unit modulo $y^m$. So for each $d\ge4$ there is a projectively unique $d$-polytope $P$ with $A_P\cong\mathbb Q[y]/(y^m)$: the equations of $P$ have exactly one real solution whose entries are positive outside the prescribed zeros, and it has the multiplicity $m$. This polytope has a realization with rational coordinates, because $\mathcal M(P)$ is one point that corresponds to the rational point $0$. For $m\ge2$ the element $y$ of $\mathbb Q[y]/(y^m)$ is nilpotent and not $0$. If the slack ideal of $P$ were radical, $A_P$ would have no such element. Indeed, scaling the rows and the columns makes the entries on the spanning forest equal to $1$. So the polynomial ring modulo the slack ideal, with the entries off the prescribed zeros inverted, is a ring of Laurent polynomials in the entries on the forest. The coefficients form the ring of the normalized matrices with the same entries inverted, and $A_P$ is a localization of this ring. Hence the slack ideal is not radical.
 
-Status: proved in part. The results are proved for every d ≥ 4; the two sentences on the ring of Laurent polynomials, a step of the printed argument, have no formal statement. Lean: `PT4.SlackRing.example_pow`, `PT4.SlackRing.example_not_radical`, `PT4.SlackRing.radical_reduced`, `PT4.SlackRing.truncated_ring`, `PT4.SlackRing.question_pow`, `PT4.SlackRing.bi_pow`.
+Status: proved. Lean: `PT4.SlackRing.example_pow`, `PT4.SlackRing.example_not_radical`, `PT4.SlackRing.radical_reduced`, `PT4.SlackRing.truncated_ring`, `PT4.SlackRing.question_pow`, `PT4.SlackRing.bi_pow`, `PT4.PrintedJ.example_printed`, `PT4.SlackRing.laurent`, `PT4.SlackRing.ap_of_coefficients`, `PT4.SlackRing.radical_reduced_laurent`.
+
+In `Library/PrintedRing/Example.lean` (the example by the printed argument):
+
+```lean
+theorem example_printed {d : ℕ} (hd : 4 ≤ d) (m : ℕ) (hm : 1 ≤ m) (N : ℕ) :
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ), N < Fintype.card V ∧ IsPolytope v ∧ ProjectivelyUnique v ∧ (∃ w : PT4.G.Real v, ∀ i k, ∃ q : ℚ, w.1 i k = q) ∧
+      (∀ T : SimpleGraph (V ⊕ Fac v), SpanForest T (graph v) → (∃! M, M ∈ NF v T) ∧
+        Nonempty (AP v T ≃ₐ[ℚ] (Polynomial ℚ ⧸ Ideal.span {(Polynomial.X : Polynomial ℚ) ^ m})) ∧ Nonempty (AP v T ≃ₐ[ℚ] BI (Ideal.span {(X 0 : MvPolynomial (Fin 1) ℚ) ^ m}))) ∧
+      (2 ≤ m → ∀ (K : Type) [Field K] [CharZero K], ¬ (slackIdeal K v).IsRadical)
+```
+
+In `Library/PrintedRing/Laurent.lean` (the ring of Laurent polynomials and its ring of coefficients):
+
+```lean
+variable {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ Fac v)) [Finite V]
+abbrev Edge : Type := {q : Off v // T.Adj (.inl q.1.1) (.inr q.1.2)}
+abbrev SInv : Type := Localization.Away (Ideal.Quotient.mk (slackIdeal ℚ v) (∏ q : Off v, X q))
+noncomputable def sx (q : Off v) : SInv v := algebraMap _ (SInv v) (Ideal.Quotient.mk (slackIdeal ℚ v) (X q))
+abbrev CInv : Type := Localization.Away (∏ q : Off v, mk v T (X q.1))
+noncomputable def nx (q : Off v) : CInv v T := algebraMap _ (CInv v T) (mk v T (X q.1))
+abbrev Laurent : Type := AddMonoidAlgebra (CInv v T) (Edge v T →₀ ℤ)
+noncomputable def lx (e : Edge v T) : Laurent v T := AddMonoidAlgebra.single (Finsupp.single e 1) 1
+theorem laurent (hT : SpanForest T (graph v)) : ∃ Φ : SInv v ≃ₐ[ℚ] Laurent v T, (∀ e : Edge v T, Φ (sx v e.1) = lx v T e) ∧
+    ∃ n : Off v → (Edge v T →₀ ℤ), ∀ q, Φ (sx v q) = AddMonoidAlgebra.single (n q) (nx v T q)
+theorem ap_of_coefficients : ∃ f : CInv v T →+* AP v T, (∀ a : CP v T, f (algebraMap (CP v T) (CInv v T) a) = algebraMap (CP v T) (AP v T) a) ∧
+    @IsLocalization (CInv v T) _ ((NoZero (MP v T)).map (algebraMap (CP v T) (CInv v T))) (AP v T) _ f.toAlgebra
+theorem radical_reduced_laurent (hT : SpanForest T (graph v)) (h : (slackIdeal ℚ v).IsRadical) : IsReduced (AP v T)
+```
 
 In `Library/SlackRing/EveryDimension.lean`:
 
@@ -8768,11 +8829,12 @@ Differences and notes:
 
 - `example_pow` has, for each `d ≥ 4` and `m ≥ 1`, the projectively unique `d`-polytope with rational vertices, exactly one normalized slack matrix, `A_P ≅ ℚ[X]/(X^m)` and `A_P ≅ B_I`, for each spanning forest, and with more than `N` vertices.
 - `example_not_radical` has, for each `d ≥ 4` and `m ≥ 2`, such a polytope whose slack ideal is not radical, over each field of characteristic 0; the print has the coefficients `ℚ`. `slackIdeal K v` is the ideal of the minors of size `d + 2` of the matrix with a variable at each place off the incidences, saturated by the product of the variables. `radical_reduced` is the sentence "If the slack ideal of `P` were radical, `A_P` would have no such element", for each list of points.
-- **Not stated:** that the inverted ring is a ring of Laurent polynomials over the ring of the normalized matrices, and that `A_P` is a localization of the latter. The formal proof uses maps between the two rings in their place.
+- `laurent` is the sentence that the inverted ring is the ring of the Laurent polynomials in the entries on the forest; `CInv v T` is the ring of the coefficients. `ap_of_coefficients` says that `A_P` is a localization of `CInv v T`. `radical_reduced_laurent` is the conclusion from the two; `radical_reduced` is the same statement with another proof.
 - `truncated_ring` has the projectively unique 4-polytope with rational vertices and `A_P ≅ ℚ[X]/(X^m)`, for each `m ≥ 1`, each spanning forest, and with more than `N` vertices. `question_pow` is the same with `B_I` for `I = (t^m)`, and `bi_pow` says that this `B_I` is `ℚ[X]/(X^m)`.
-- The paper deduces the example from Theorem J. The formal proof for `d = 4` is a separate one, and it takes the polytope from the first paper of the series. Larger `d` follow by pyramids, as in the paper.
+- The paper deduces the example from Theorem J, and so does `example_printed`: the polytope is that of `theorem_J_shape` for `I = (y^m)`; it has a realization with rational coordinates. `example_pow` and `example_not_radical` have a separate proof with another polytope, whose own vertices are rational; larger `d` follow by pyramids.
 - The words "multiplicity `m`" are the sentence on the ring, so they have no statement of their own.
 - Reader: a separate AI reader read `example_pow` and `example_not_radical` without the proofs and compared them with the printed example. `example_pow`: FAITHFUL. `example_not_radical`: FAITHFUL on a smaller scope, that is, for the conclusion that the slack ideal is not radical; the sentences on the structure of the ring are outside this scope. That reader did not see `radical_reduced`, so this theorem has no reader verdict.
+- Reader, against the printed text: `example_printed`, `laurent`, `ap_of_coefficients`, `radical_reduced_laurent` SAME, each for its sentences (`AuditExtra/READERS.md`, "Reading for `marked-facets-v2.3`").
 - Reader of `truncated_ring`, `question_pow` and `bi_pow`: a separate AI reader compared these theorems with a description in words, not with the printed example: SAME.
 
 ## Appendix A.10, larger dimensions (the ring of a pyramid)
@@ -8826,5 +8888,93 @@ Differences and notes:
 
 - `RealPointed R X` is the notion of a ring with points, for any commutative ring and any homomorphisms of rings to `ℝ`. The vectors `a_j` are the columns of `E`, and the forms `ψ_i` are the rows of `Φ`. `ker_inj` says that the vectors are independent over `R`, and `ker_eq` that they span the common kernel.
 - `cyc3` has the three equations (A.14) for the pairs (1,2), (2,3) and (3,1), with `e_l` for `δ_l`, and the conclusion that all three elements are 0.
-- The formal proof of Theorem J does not use these three theorems; for `d = 4` it takes the local route. The other steps of Section A.10, (R1) and (R2), have no Lean statement in the printed form.
+- The formal proof of Theorem J uses `ker_eq` (`Library/PrintedRing/Reverse.lean`) and `cyc3` (`Library/PrintedRing/Planes.lean`), as the print does. The next entry has the other steps of Section A.10.
 - Reader: a separate AI reader compared these theorems with a description in words, not with the printed text: SAME.
+
+## Appendix A.10, the facts (R1) and (R2) and the isomorphism
+
+Printed text:
+
+> (R1) The formulas of Section A.2 give a bijection $y\mapsto x(y)$ from the set of all $y\in R^n$ with $g_i(y)=0$ for all $i$ to the set of the solutions over $(R,\Omega)$.
+>
+> (R2) There is a bijection $x\mapsto m(x)$ from the set of the solutions over $(R,\Omega)$ to the set of the matrices over $(R,\Omega)$. It is given by formulas that are compatible with maps of rings with points.
+
+Status: proved. Lean: `PT4.PrintedJ.r1`, `PT4.PrintedJ.r2`, `PT4.PrintedJ.r2_rel`, `PT4.PrintedJ.NatBij.iso`, `PT4.PrintedJ.printed_ring`, `PT4.PrintedJ.numbers`, `PT4.PrintedJ.base_host`.
+
+In `Library/PrintedRing/RingMaps.lean` (bijections for all rings with points, and the ring from them):
+
+```lean
+abbrev Fam (σ : Type) := ∀ (A : Type) [CommRing A] [Algebra ℚ A], Set (A →+* ℝ) → (σ → A) → Prop
+structure NatBij {σ σ' : Type} (P : Fam σ) (P' : Fam σ') where
+  /-- the bijection for (A, Ω) -/
+  toFun : ∀ (A : Type) [CommRing A] [Algebra ℚ A] (Ω : Set (A →+* ℝ)), RealPointed A Ω → {z : σ → A // P A Ω z} ≃ {w : σ' → A // P' A Ω w}
+  nat : ∀ (A : Type) [CommRing A] [Algebra ℚ A] (Ω : Set (A →+* ℝ)) (H : RealPointed A Ω) (B : Type) [CommRing B] [Algebra ℚ B] (Ω' : Set (B →+* ℝ)) (H' : RealPointed B Ω') (g : A →+* B),
+    (∀ p ∈ Ω', p.comp g ∈ Ω) → ∀ (z : {z : σ → A // P A Ω z}) (hz : P B Ω' fun i => g (z.1 i)), (toFun B Ω' H' ⟨_, hz⟩).1 = fun j => g ((toFun A Ω H z).1 j)
+theorem NatBij.iso (hS : S.Nonempty) (hS' : S'.Nonempty) (F : NatBij (Pnt S) (Pnt S')) : ∃ φ : At S' ≃ₐ[ℚ] At S, PtIso φ ∧
+    ∀ (H : RealPointed (At S) (PtS S)) (h : Pnt S (At S) (PtS S) (gen S)) j, φ (gen S' j) = (F.toFun _ _ H ⟨_, h⟩).1 j
+```
+
+In `Library/PrintedRing/Parametrization.lean`, with `SolR` from `Values.lean`:
+
+```lean
+structure SolR (Ω : Set (A →+* ℝ)) (E : ES I K J) (z : I → A) : Prop where
+  ln : ∀ k, z (E.a k) + z (E.b k) = z (E.c k) + (E.g k : A)
+  sq : ∀ r, 2 * (14 + z (E.w r)) = 3 * ((2 + z (E.u r)) ^ 2 + (-2 + z (E.m r)) ^ 2)
+  bd : ∀ p ∈ Ω, ∀ i, 0 < p (z i) ∧ p (z i) < 1
+def Zers {ρ : Type} (g : ρ → MvPolynomial s ℚ) : Fam s := fun _ _ _ _ y => ∀ k, aeval y (g k) = 0
+theorem r1 {ρ : Type} [Fintype ρ] (g : ρ → MvPolynomial s ℚ) : ∃ (S : Sys) (Y : In S → MvPolynomial (Option s) ℚ) (e : Option s → In S) (F : NatBij (Zers g) (Sols (big S))),
+    (big S).Ok ∧ (∀ v, (big S).Sl v → (big S).Nr v) ∧ (∀ o, Y (e o) = X o) ∧
+      ∀ (A : Type) [CommRing A] [Algebra ℚ A] (Ω : Set (A →+* ℝ)) (H : RealPointed A Ω) (y : {y : s → A // Zers g A Ω y}) (j : In S), ((F.toFun A Ω H y).1 j) = aeval (tuR (tinv y.1) y.1) (Y j)
+```
+
+In `Library/PrintedRing/Matrices.lean`, with `NR` and `Rel` from `Normalized.lean`:
+
+```lean
+structure NR (Ω : Set (A →+* ℝ)) (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ Fac v)) (M : V × Fac v → A) : Prop where
+  zero : ∀ i (Z : Fac v), i ∈ Z.1 → M (i, Z) = 0
+  one : ∀ i Z, T.Adj (.inl i) (.inr Z) → M (i, Z) = 1
+  minor : ∀ (a : Fin (d + 1 + 1) → V) (b : Fin (d + 1 + 1) → Fac v), (Matrix.of fun s l => M (a s, b l)).det = 0
+  pos : ∀ p ∈ Ω, ∀ i (Z : Fac v), i ∉ Z.1 → 0 < p (M (i, Z))
+def Rel {n : ℕ} (x : V → Fin n → A) (M : V × Fac v → A) : Prop := ∃ (u : V → A) (w : Fac v → Fin n → A), (∀ i, IsUnit (u i)) ∧ ∀ i Z, M (i, Z) = u i * (w Z ⬝ᵥ x i)
+def Sols : Fam I := fun _ _ _ Ω z => SolR Ω E z
+def Mats {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ Fac v)) : Fam (V × Fac v) := fun _ _ _ Ω M => NR Ω v T M
+noncomputable def r2 (h : E.Ok) (hn : ∀ v, E.Sl v → E.Nr v) (N : ℕ) {v0 : I → ℝ} (h0 : E.Sl v0) {T : SimpleGraph (Vz E N ⊕ Fac (PS N h hn h0))} (hT : SpanForest T (graph (PS N h hn h0))) :
+    NatBij (Sols E) (Mats (PS N h hn h0) T)
+theorem r2_rel (h : E.Ok) (hn : ∀ v, E.Sl v → E.Nr v) (N : ℕ) {v0 : I → ℝ} (h0 : E.Sl v0) {T : SimpleGraph (Vz E N ⊕ Fac (PS N h hn h0))} (hT : SpanForest T (graph (PS N h hn h0)))
+    (A : Type) [CommRing A] [Algebra ℚ A] (Ω : Set (A →+* ℝ)) (H : RealPointed A Ω) (z : {z : I → A // Sols E A Ω z}) : Rel (xR E N z.1) ((r2 h hn N h0 hT).toFun A Ω H z).1
+```
+
+In `Library/PrintedRing/TheoremJ.lean`:
+
+```lean
+theorem printed_ring {s ρ : Type} [Fintype s] [Fintype ρ] (g : ρ → MvPolynomial s ℚ) {ys : s → ℝ} (hys : ∀ k, aeval ys (g k) = 0) (N : ℕ) :
+    ∃ (V : Type) (_ : Fintype V) (v : V → Fin 4 → ℝ), N < Fintype.card V ∧ PU6.IsPolytope v ∧
+      ∀ T : SimpleGraph (V ⊕ Fac v), SpanForest T (graph v) → ∃ φ : AP v T ≃ₐ[ℚ] BI (Ideal.span (Set.range g)), PtIso φ
+```
+
+In `Library/PrintedRing/Host.lean` (the numbers of the base host):
+
+```lean
+theorem numbers : ∃ c k0 M0 b0 H : ℕ, H = 9 ∧ c = Fintype.card (Qc' I K R ⊕ R) ∧ c = 3 * Fintype.card I + 7 * Fintype.card (K ⊕ R) ∧
+    k0 = 12 * (Fintype.card I + 2 * Fintype.card (K ⊕ R) + 2 * H) + 3 ∧ (lay E N).N1 = 2 * (k0 + H) + 10 + N ∧
+    M0 = 20 * c + 20 ∧ b0 = M0 + H ∧ (lay E N).M1 = b0 + H + 2
+```
+
+In `Library/PrintedRing/BaseHost.lean` (the comparison with the base host of Step A.i, `Library/MarkedFacetSteps/LockLayout.lean`):
+
+```lean
+theorem base_host {I K R Y : Type} [Fintype I] [Fintype K] [Fintype R] (E : ES I K R) (x : Y → I → ℝ) (vm : Empty → I) (mw : Empty → ℤ) (N : ℕ) :
+    (lay E N).N1 = PaperM.Np I K R 9 N ∧ (lay E N).M1 = PaperM.Mp I K R Empty 9 ∧
+      (∀ y (c : ℝ), c ∈ Xv E N (x y) ↔ ∃ a, PaperM.colP E x vm mw 9 N y a = c) ∧
+      ∀ y κ, Cv E N (x y) κ = PaperM.capP E x vm mw 9 N y (.inl κ)
+```
+
+Differences and notes:
+
+- `RealPointed A Ω` is a ring with points. A map of rings with points is a homomorphism `g` of rings with `p ∘ g` in `Ω` for each `p` in `Ω'`. `NatBij` is a bijection for each ring with points, with the compatibility as the field `nat`.
+- In `r1` the equation (square) is written as `2(14 + χ) = 3((2 + ς)² + (-2 + ϱ)²)`; with the sum `ς + ϱ = 2/3` of the system this is the printed equation. Each coordinate of `x(y)` is one polynomial over `ℚ` in `t` and `1/2 + t y_i`, with `t = 1/(2 + Σ y_i²)`.
+- In `r2` the matrix `m(x)` is the only normalized matrix that arises from the values of the forms of the facets at the vectors of the polytope over the ring by units of the rows and columns (`r2_rel`, `norm_uniq`). The steps of the printed proof are in the files `Values`, `Facets`, `Normalized` (the read-off), `Planes` (the planes, with the identity (A.14)), `IntegerPoints`, `Arithmetic` and `Reverse` (the comparison).
+- The polytope is the base host of Section A.3 for the system, with the index set `∅` and an empty window; `base_host` says that its columns, caps and numbers are those of the formal base host of Step A.i. The formal proof takes `H = 9` for the half width of the window. Section A.3 allows every positive integer `H`, and the window plays no part in the proof of Section A.10.
+- One difference to the printed proof: the facts on the real polytope (that it is a polytope, its facets, and all its realizations) are the theorems of the first paper of the series for such polytopes (`PT4.Cls.poly_c`, `PT4.Eng.engine_Qc`). The print uses Steps A.c and A.i there, which have their own entries (`MarkedFacets.st_polar`, `MarkedFacets.st_lock`).
+- In `r1` one of the six sums for the constants differs from the print: `c_5 + c_4 = c_1 + 1` in place of `c_5 + c_5 = c_2 + 1`. With the other five sums each of the two says `12 c_1 = 1`, so the six constants are the printed ones.
+- Reader, against the printed text: `r1`, `r2`, `NatBij.iso`, `printed_ring`, `numbers` SAME (`AuditExtra/READERS.md`, "Reading for `marked-facets-v2.3`"). For `r2` and `numbers` the reader knew that the half width of the empty window is one fixed positive integer. `r2_rel` and `base_host` compare two formal notions, so they have no reader verdict.

@@ -55,7 +55,7 @@ import Library.MarkedFacetsExact.Approximation
 === HAND PROOF
 Printed: the numbered theorems, corollaries and steps of the paper Universality for projective realization spaces of polytopes and the joint position of marked facets that have a proof here.
 
-Each theorem of this file is one use of the theorem with the same content in the library, and the statement is a copy of the one there. The hand proofs stand in the library files, at the head of the file or beside the theorem. So this file has no argument of its own. The label at the start of each line below is the printed one. Two theorems have the theorem of Bochnak, Coste and Roy on retractions of semialgebraic sets (Real Algebraic Geometry, 1998, Corollary 9.3.7 with Proposition 5.2.3) as a hypothesis with a name: sa_homotopy (Step 8.d) and null_homotopic_changes_cited (Step 9.f). All others have no such hypothesis.
+Each theorem of this file is one use of the theorem with the same content in the library, and the statement is a copy of the one there. The hand proofs stand in the library files, at the head of the file or beside the theorem. So this file has no argument of its own. The label at the start of each line below is the printed one. No theorem has a published theorem as a hypothesis. The proof of Step 8.d in the paper cites a theorem of Bochnak, Coste and Roy on retractions of semialgebraic sets (Real Algebraic Geometry, 1998, Corollary 9.3.7 with Proposition 5.2.3); the library proves the part of it that is needed (`Library/MarkedFacetSteps/BoundedDeformation.lean`).
 
 The proofs of the theorems that the head of their library file does not name:
 
@@ -233,8 +233,8 @@ What the Lean statements say that the printed text does not, and what they leave
 * choices_continuous : Two Lean theorems: `S` is any topological space, or `S` is any semialgebraic set. The statement on linear bijections and positive factors is stated once, in the first theorem. Hand proof: `Library/MarkedFacetSteps/JointChoices.lean`.
 * choices_semialgebraic : Two Lean theorems: `S` is any topological space, or `S` is any semialgebraic set. The statement on linear bijections and positive factors is stated once, in the first theorem. Hand proof: `Library/MarkedFacetSteps/JointChoices.lean`.
 * split : `S` is any topological space, and the number of facets is any finite number. Hand proof: `Library/MarkedFacetSteps/PointsFrames.lean`.
-* sa_homotopy : One hypothesis: `BCR937`, that is Corollary 9.3.7 with Proposition 5.2.3 (p. 99) of Bochnak, Coste and Roy, *Real Algebraic Geometry* (Springer 1998). The hypothesis asks for less than the two together give: the points of the smaller set need not stay fixed. The coefficients in the hypothesis are real algebraic numbers. The corollary holds over the field of these numbers, and the proposition carries it to the real numbers. For compact `S` the second theorem has no such hypothesis. Hand proof: `Library/MarkedFacetSteps/SaHomotopy.lean`.
-* sa_homotopy_compact : The case of a compact `S`. It has no cited hypothesis. Hand proof: `Library/MarkedFacetSteps/SaHomotopy.lean`.
+* sa_homotopy : No hypothesis beyond the statement. The proof in print cites Corollary 9.3.7 with Proposition 5.2.3 (p. 99) of Bochnak, Coste and Roy, *Real Algebraic Geometry* (Springer 1998). `closed_deformation` in `Library/MarkedFacetSteps/BoundedDeformation.lean` proves what is needed of it: the points of the smaller set need not stay fixed. Hand proof: `Library/MarkedFacetSteps/SaHomotopy.lean`.
+* sa_homotopy_compact : The case of a compact `S`, with a shorter proof. Hand proof: `Library/MarkedFacetSteps/SaHomotopy.lean`.
 * flags : `S` is any topological space. Hand proof: `Library/MarkedFacetSteps/FlagFrames.lean`.
 * two_facets : `S` is any topological space, and the forms and corners are any choice. The two Lean proofs use no cited theorem. The printed one does. Hand proof: `Library/MarkedFacetSteps/FlagFrames.lean`.
 * disjoint_facets : `S` is any topological space. The proof in `Library/` moves points along paths of edges. The printed one uses another argument. Hand proof: `Library/MarkedFacetSteps/FlagFrames.lean`.
@@ -243,7 +243,7 @@ What the Lean statements say that the printed text does not, and what they leave
 * to_tetrahedron : The matrix and the vector are given by a corner of the body. Holds for each class of functions that is closed as the explicit functions are. Hand proof: `Library/MarkedFacetSteps/SlabCuts.lean`.
 * single_matrices : The proof in `Library/` uses corners of bodies. Holds for each class of functions that is closed as the explicit functions are. Hand proof: `Library/MarkedFacetSteps/SlabMatrices.lean`.
 * finitely_many_small_steps : `S` is any semialgebraic set. The Lean proof does not use the cited theorem of the print. Hand proof: `Library/MarkedFacetSteps/AnalysisSteps.lean`.
-* null_homotopic_changes_cited : One hypothesis: `BCR937`, that is Corollary 9.3.7 with Proposition 5.2.3 (p. 99) of Bochnak, Coste and Roy, *Real Algebraic Geometry* (Springer 1998). The hypothesis asks for less than the two together give: the points of the smaller set need not stay fixed. The coefficients in the hypothesis are real algebraic numbers. The corollary holds over the field of these numbers, and the proposition carries it to the real numbers. The hypothesis is used only for a set `S` that is not compact: the second part of the Lean theorem, for compact `S`, does not have it. Hand proof: `Library/MarkedFacetSteps/NullHomotopic.lean`.
+* null_homotopic_changes_cited : No hypothesis beyond the statement; `S` need not be compact. The name is from the first releases, where the theorem had a cited hypothesis. Hand proof: `Library/MarkedFacetSteps/NullHomotopic.lean`.
 * change : `S` is any topological space. Two hypotheses of the print are not needed: that `F_j` lies in the relative interior of `K_j`, and that `c_j` is an inner point of `F_j`. Hand proof: `Library/MarkedFacetSteps/FacetChange.lean`.
 * tri : `S` is compact and Hausdorff. Lean says that the joint frame map of the new family is null-homotopic. It does not say that the joint frame maps of the two families are homotopic to each other. The proof of the null-homotopy in `Library/` uses the sufficiency theorem for compact `S`. Hand proof: `Library/MarkedFacetSteps/Triangles.lean`.
 * tri_enough : The printed sentence itself, for a compact Hausdorff space `S`: if each system with triangles only and a null-homotopic frame map has an extension, then each system with a null-homotopic frame map has one. Hand proof: `Library/MarkedFacetSteps/Triangles.lean`.
@@ -1180,10 +1180,10 @@ open PT4.Jk (HCls KCls bc ph0 ph1 ph0_0 ph0_1 ph1_0 ph1_1 ph_or)
 variable {S : Type} {k : ℕ} {G : Set (I × S → ℝ)} {W : Set (Fin k → ℝ)}
 
 /-- **Step 8.d.** -/
-theorem sa_homotopy (B : BCR937) {n k : ℕ} {S : Set (Fin n → ℝ)} (cS : IsClosed S) (hS : SAlg S) {W : Set (Fin k → ℝ)} (oW : IsOpen W) (_ : SAlg W) {f : S → Fin k → ℝ} (hf : ∀ i, (fun y => f y i) ∈ CsF S) (fW : ∀ y, f y ∈ W)
+theorem sa_homotopy {n k : ℕ} {S : Set (Fin n → ℝ)} (cS : IsClosed S) (hS : SAlg S) {W : Set (Fin k → ℝ)} (oW : IsOpen W) (_ : SAlg W) {f : S → Fin k → ℝ} (hf : ∀ i, (fun y => f y i) ∈ CsF S) (fW : ∀ y, f y ∈ W)
     (h : ∃ (H : I × S → Fin k → ℝ) (c : Fin k → ℝ), Continuous H ∧ (∀ z, H z ∈ W) ∧ (∀ y, H (0, y) = f y) ∧ ∀ y, H (1, y) = c) :
     ∃ (H : I × S → Fin k → ℝ) (c : Fin k → ℝ), (∀ i, (fun z => H z i) ∈ CsG S) ∧ (∀ z, H z ∈ W) ∧ (∀ y, H (0, y) = f y) ∧ ∀ y, H (1, y) = c :=
-  PL.M5.sa_homotopy B cS hS oW (by assumption) hf fW h
+  PL.M5.sa_homotopy cS hS oW (by assumption) hf fW h
 
 end
 
@@ -1359,8 +1359,7 @@ variable {s : Type} [Fintype s] {E H : Finset (MvPolynomial s ℚ)}
 
 /-- **Step 9.f.** -/
 theorem null_homotopic_changes_cited (cl : IsClosed (Basic E H)) (ne : (Basic E H).Nonempty) (A : Basic E H → M3) (hA : ∀ i j, Expl E H fun y => A y i j) (A0 : ∀ y, (A y).det ≠ 0) (N : NullG {g : I × Basic E H → ℝ | Continuous g} A) :
-    (PL.M5.BCR937 → ∃ (s' : Type) (_ : Fintype s') (E' H' : Finset (MvPolynomial s' ℚ)) (θ : Basic E' H' ≃ₜ Basic E H), PT4.Jc.IsModel E H E' H' θ ∧ Rel {f | Expl E' H' f} (fun y v => A (θ y) *ᵥ cube v) fun _ => cube) ∧
-    (IsCompact (Basic E H) → ∃ (s' : Type) (_ : Fintype s') (E' H' : Finset (MvPolynomial s' ℚ)) (θ : Basic E' H' ≃ₜ Basic E H), PT4.Jc.IsModel E H E' H' θ ∧ Rel {f | Expl E' H' f} (fun y v => A (θ y) *ᵥ cube v) fun _ => cube) :=
+    ∃ (s' : Type) (_ : Fintype s') (E' H' : Finset (MvPolynomial s' ℚ)) (θ : Basic E' H' ≃ₜ Basic E H), PT4.Jc.IsModel E H E' H' θ ∧ Rel {f | Expl E' H' f} (fun y v => A (θ y) *ᵥ cube v) fun _ => cube :=
   PaperM.null_homotopic_changes_cited cl ne A hA A0 N
 
 end

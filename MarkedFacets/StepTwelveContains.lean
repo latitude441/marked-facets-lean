@@ -84,7 +84,7 @@ theorem null_of_open {T : Type} {C : Set (I × T → ℝ)} (hC : FunCls C) {A : 
 
 /-- **Step 8.d for the space W_m, over a compact set.** Version 2 of the paper does not print this sentence; it takes the case of a compact S from the last sentence of Theorem H.
 Hand proof. Without the condition that the first matrix is 1, the lists with determinants that are not 0 and with first columns on different rays form an open set of lists of 16 m numbers. By Step 8.d for a compact set S (polynomial approximation of the homotopy, `PL.M5.sa_homotopy_compact`) there is a semialgebraic homotopy G in this open set from a constant to A. Then G_{j0}⁻¹ G_j is a homotopy in W_m; it ends at A, because A_{j0} = 1.
-Fidelity. S is a compact semialgebraic set, and A is any list of semialgebraic maps. The constant can be another one, as in Step 8.d. For S that is not compact, Step 8.d uses a published theorem; this case is not here, and Theorems E, F and G do not need it. -/
+Fidelity. S is a compact semialgebraic set, and A is any list of semialgebraic maps. The constant can be another one, as in Step 8.d. For S that is not compact, Step 8.d is `MarkedFacets.sa_homotopy`; this case is not here, and Theorems E, F and G do not need it. -/
 theorem semialgebraic_homotopy (cS : IsCompact S) (hS : IsSemialgebraic S) {A : J → S → Matrix (Fin 4) (Fin 4) ℝ} (hA : ∀ j a b, (fun y => A j y a b) ∈ SemialgebraicFunctions S)
     (h : HomotopicToOneConstant j0 (ContinuousFunctions (I × S)) A) : HomotopicToOneConstant j0 (SemialgebraicHomotopies S) A := by
   classical

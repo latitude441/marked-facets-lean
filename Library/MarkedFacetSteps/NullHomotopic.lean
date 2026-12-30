@@ -9,12 +9,13 @@ import Library.MarkedFacetSteps.SaHomotopy
 # Hand proof and fidelity statement
 
 === HAND PROOF
-homotopies_of_BCR. Number the coordinates of `S` and of the 3 x 3 matrices. Then this is st:sahom (`PL.M5.sa_homotopy`; here its main lemma `PL.M5.core`) for the open set of the lists of 9 numbers with a determinant that is not 0. The homotopy there goes from the map to the constant; turn the time around.
+semialgebraic_homotopies. Number the coordinates of `S` and of the 3 x 3 matrices. Then this is st:sahom (`PL.M5.sa_homotopy`; here its main lemma `PL.M5.core`) for the open set of the lists of 9 numbers with a determinant that is not 0. The homotopy there goes from the map to the constant; turn the time around.
 
-null_homotopic_changes_cited. By st:sahom the homotopy may be taken semialgebraic (`homotopies_of_BCR`). Then the proof of `null_homotopic_changes`: Gram and Schmidt give A = R U; for such factors use st:mat.
+null_homotopic_changes_cited. By st:sahom the homotopy may be taken semialgebraic (`semialgebraic_homotopies`). Then the proof of `null_homotopic_changes`: Gram and Schmidt give A = R U; for such factors use st:mat.
 
 === STATEMENTS
-* homotopies_of_BCR : st:sahom for `GL₃(ℝ)` and `S = Basic E H`, from the cited theorem `PL.M5.BCR937` (Bochnak, Coste, Roy, Real Algebraic Geometry, Corollary 9.3.7 with Proposition 5.2.3). Note: A bridge between two forms of one statement; the only hypothesis is the cited theorem.
+* semialgebraic_homotopies : st:sahom for `GL₃(ℝ)` and a closed `S = Basic E H`. Note: A bridge between two forms of one statement.
+* null_homotopic_changes_cited : STEP st:null for each closed non-empty basic set S. Note: the name is from the first releases, where the theorem had a cited hypothesis for a set S that is not compact; now it has none.
 -/
 
 /-! # Marked facet steps: null homotopic
@@ -37,10 +38,10 @@ open PT4.Jf (M3 NullG csF_eq csG_eq)
 
 variable {s : Type} [Fintype s] {E H : Finset (MvPolynomial s ℚ)}
 
-/-- st:sahom for `GL₃(ℝ)` and `S = Basic E H`, from the cited theorem `PL.M5.BCR937` (Bochnak, Coste, Roy, Real Algebraic Geometry, Corollary 9.3.7 with Proposition 5.2.3).
+/-- st:sahom for `GL₃(ℝ)` and a closed `S = Basic E H`.
 HAND PROOF. Number the coordinates of `S` and of the 3 x 3 matrices. Then this is st:sahom (`PL.M5.sa_homotopy`; here its main lemma `PL.M5.core`) for the open set of the lists of 9 numbers with a determinant that is not 0. The homotopy there goes from the map to the constant; turn the time around.
-FIDELITY. A bridge between two forms of one statement; the only hypothesis is the cited theorem. -/
-theorem homotopies_of_BCR (B : PL.M5.BCR937) (cl : IsClosed (Basic E H)) : SemialgebraicHomotopies E H := by
+FIDELITY. A bridge between two forms of one statement. No cited theorem is a hypothesis. -/
+theorem semialgebraic_homotopies (cl : IsClosed (Basic E H)) : SemialgebraicHomotopies E H := by
   intro f hf f0 ⟨K, N, n1, n2, n3, n4⟩
   let e := Fintype.equivFin s
   let S' : Set (Fin (Fintype.card s) → ℝ) := {v | (fun i => v (e i)) ∈ Basic E H}
@@ -62,7 +63,7 @@ theorem homotopies_of_BCR (B : PL.M5.BCR937) (cl : IsClosed (Basic E H)) : Semia
   have cmt : Continuous mt := continuous_pi fun i => continuous_pi fun j => continuous_apply _
   let W : Set (Fin (3 * 3) → ℝ) := {v | (mt v).det ≠ 0}
   have oW : IsOpen W := isOpen_ne.preimage cmt.matrix_det
-  obtain ⟨S0, R, -, D⟩ := B _ S' cS' aS'
+  obtain ⟨S0, R, -, D⟩ := PL.M5.closed_deformation cS' aS'
   obtain ⟨c, G, g1, g2, g3, g4⟩ := PL.M5.core (W := W) aS' D oW (f := fun v => vc (f (φ v))) (fun k => by
       rw [csF_eq dS']
       obtain ⟨a, f', b, c⟩ := hf (q k).1 (q k).2
@@ -91,11 +92,10 @@ theorem homotopies_of_BCR (B : PL.M5.BCR937) (cl : IsClosed (Basic E H)) : Semia
   · show mt (G (σ 1, ψ y)) = _; rw [symm_one, g3]; show mt (vc (f (φ (ψ y)))) = _; rw [φψ, mv]
 
 /-- SOURCE. S is closed in the whole section. In plain words: let A : S -> GL_3(R) be explicit and homotopic to one constant. Then there is a model theta : S' -> S such that (A o theta) B ~ B on S'.
-HAND PROOF. By st:sahom the homotopy may be taken semialgebraic (`homotopies_of_BCR`). Then the proof of `null_homotopic_changes`: Gram and Schmidt give A = R U; for such factors use st:mat.
-FIDELITY. S = `Basic E H` is a closed non-empty basic set, `Expl` are the explicit functions, B is the cube [-1, 1]^3 (`cube`, as in st:mat), `Rel` is the relation ~. `NullG` with the continuous functions is a continuous homotopy in GL_3(R) between A and one constant matrix. The model is a closed basic set with a homeomorphism to S with regular coordinates. (1) has ONE HYPOTHESIS from the literature, `PL.M5.BCR937`: Bochnak, Coste, Roy, Real Algebraic Geometry, Springer 1998, Corollary 9.3.7 with Proposition 5.2.3, the citation of the paper in st:sahom, in a weaker form. (2) has no hypothesis: S compact. -/
+HAND PROOF. By st:sahom the homotopy may be taken semialgebraic (`semialgebraic_homotopies`). Then the proof of `null_homotopic_changes`: Gram and Schmidt give A = R U; for such factors use st:mat.
+FIDELITY. S = `Basic E H` is a closed non-empty basic set, `Expl` are the explicit functions, B is the cube [-1, 1]^3 (`cube`, as in st:mat), `Rel` is the relation ~. `NullG` with the continuous functions is a continuous homotopy in GL_3(R) between A and one constant matrix. The model is a closed basic set with a homeomorphism to S with regular coordinates. No cited theorem is a hypothesis, and S need not be compact. -/
 theorem null_homotopic_changes_cited (cl : IsClosed (Basic E H)) (ne : (Basic E H).Nonempty) (A : Basic E H → M3) (hA : ∀ i j, Expl E H fun y => A y i j) (A0 : ∀ y, (A y).det ≠ 0) (N : NullG {g : I × Basic E H → ℝ | Continuous g} A) :
-    (PL.M5.BCR937 → ∃ (s' : Type) (_ : Fintype s') (E' H' : Finset (MvPolynomial s' ℚ)) (θ : Basic E' H' ≃ₜ Basic E H), PT4.Jc.IsModel E H E' H' θ ∧ Rel {f | Expl E' H' f} (fun y v => A (θ y) *ᵥ cube v) fun _ => cube) ∧
-    (IsCompact (Basic E H) → ∃ (s' : Type) (_ : Fintype s') (E' H' : Finset (MvPolynomial s' ℚ)) (θ : Basic E' H' ≃ₜ Basic E H), PT4.Jc.IsModel E H E' H' θ ∧ Rel {f | Expl E' H' f} (fun y v => A (θ y) *ᵥ cube v) fun _ => cube) :=
-  ⟨fun B => (null_homotopic_changes cl ne A hA A0).1 (homotopies_of_BCR B cl) N, fun hc => (null_homotopic_changes cl ne A hA A0).2.1 hc N⟩
+    ∃ (s' : Type) (_ : Fintype s') (E' H' : Finset (MvPolynomial s' ℚ)) (θ : Basic E' H' ≃ₜ Basic E H), PT4.Jc.IsModel E H E' H' θ ∧ Rel {f | Expl E' H' f} (fun y v => A (θ y) *ᵥ cube v) fun _ => cube :=
+  (null_homotopic_changes cl ne A hA A0).1 (semialgebraic_homotopies cl) N
 
 end PaperM

@@ -354,7 +354,7 @@ def Reg {X ν : Type} (co : X → ν → ℝ) (f : X → ℝ) : Prop := ∃ p q 
 
 The theorem has the isomorphism `φ` and the homeomorphism `Θ`. Its first clause says that `φ` induces `Θ`, and the last two say that `Θ` is regular in both directions.
 
-`Library/SlackRing/EveryDimension.lean`, line 68
+`Library/SlackRing/EveryDimension.lean`, line 69
 
 ```lean
 theorem theorem_J {d : ℕ} (hd : 4 ≤ d) {n : ℕ} (I : Ideal (MvPolynomial (Fin n) ℚ)) (hI : ∃ y : Fin n → ℝ, ∀ f ∈ I, aeval y f = 0) (N : ℕ) :

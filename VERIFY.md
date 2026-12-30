@@ -1,6 +1,6 @@
 # Verification guide: *Universality for projective realization spaces of polytopes and the joint position of marked facets*
 
-This guide says, for each theorem of the paper that this release has, what Lean has proved and how you can check it yourself. It is for release `marked-facets-v2.2`.
+This guide says, for each theorem of the paper that this release has, what Lean has proved and how you can check it yourself. It is for release `marked-facets-v2.3`.
 The statements and the axiom lists below were printed by Lean from the compiled files. `CORRESPONDENCE.md` compares each statement with the printed text.
 
 What you must trust, and what you need not:
@@ -13,7 +13,7 @@ What you must trust, and what you need not:
 |---|---|
 | 1 | The main theorems (22 Lean theorems for the eleven theorems (A to K) and six corollaries (1.1 to 1.4, 1.6 and 1.7) of the introduction) |
 | 2 | The other statements of the paper: in the file [`VERIFY-OTHER.md`](VERIFY-OTHER.md) |
-| 3 | The definitions that the main theorems use (115); the 977 other ones are in `VERIFY-OTHER.md` |
+| 3 | The definitions that the main theorems use (115); the 1030 other ones are in `VERIFY-OTHER.md` |
 | 4 | Commit, toolchain and versions |
 | 5 | How to repeat the check |
 | 6 | What this does not show |
@@ -84,7 +84,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -155,7 +155,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -227,7 +227,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -303,7 +303,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -402,7 +402,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -484,7 +484,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -571,7 +571,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -680,7 +680,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -788,7 +788,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -888,7 +888,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -997,7 +997,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1112,7 +1112,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1245,7 +1245,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1331,7 +1331,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the statement assumes no published result.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1416,7 +1416,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1521,7 +1521,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1619,7 +1619,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1632,9 +1632,9 @@ EOF
 lake env lean .lake/look.lean
 ```
 
-**Hand proof.** In words in the first comment of `Library/SlackRing/EveryDimension.lean`; the step from a polytope to its pyramid is in `Library/SlackRing/PyramidRing.lean`, and the case `d = 4` in `Library/SlackRing/AllIdeals.lean`. The files that these files import have the hand proofs of the steps. They use the files of `Library/LocalStructure/`, which come from the formal proof of the first paper of the series.
+**Hand proof.** In words in the first comment of `Library/SlackRing/EveryDimension.lean`; the step from a polytope to its pyramid is in `Library/SlackRing/PyramidRing.lean`, and the case `d = 4` in `Library/PrintedRing/TheoremJ.lean`. The files that these files import have the hand proofs of the steps. They use the files of `Library/LocalStructure/`, which come from the formal proof of the first paper of the series.
 
-**Differences from the print.** Lean says more than the print: the isomorphism exists for each spanning forest. `forest_ex` (in the entry of Theorem J in `CORRESPONDENCE.md`) says that there is one. The first clause after `φ` and `Θ` says that `φ` induces `Θ`, and the last two clauses say that `Θ` is regular in both directions. The set `M(P)` is `NF v T`; `slack_homeo` in `MarkedFacets/SlackShapeSpace.lean` is the homeomorphism from the shape space to it, and the next entry is the theorem for the shape space itself. The step from `d` to `d + 1` is the printed one, by pyramids. For `d = 4` (`PT4.SlackRing.question_all`) the formal proof takes another route than Section A.10, and another polytope: that of a step system of the first paper, not the base host. This theorem is not in `MarkedFacets/Challenge.lean`. `AuditExtra/Challenge.lean` states the printed result a second time (`Theorem_J`), and the comparison of Section 5 covers that statement. Its definitions are in `Library/SlackRing/Definitions.lean`, `Library/Restrict/` and `Library/Restriction/Defs.lean`.
+**Differences from the print.** Lean says more than the print: the isomorphism exists for each spanning forest. `forest_ex` (in the entry of Theorem J in `CORRESPONDENCE.md`) says that there is one. The first clause after `φ` and `Θ` says that `φ` induces `Θ`, and the last two clauses say that `Θ` is regular in both directions. The set `M(P)` is `NF v T`; `slack_homeo` in `MarkedFacets/SlackShapeSpace.lean` is the homeomorphism from the shape space to it, and the next entry is the theorem for the shape space itself. The step from `d` to `d + 1` is the printed one, by pyramids. For `d = 4` (`PT4.PrintedJ.printed_ring`) the formal proof is that of Section A.10, with the facts (R1) and (R2) (`PT4.PrintedJ.r1`, `PT4.PrintedJ.r2`) and the base host of Section A.3; the half width `H` of its empty window is 9. One difference is left: the facts on the real polytope (that it is a polytope, its facets, and all its realizations) are the theorems of the first paper of the series for such polytopes (`PT4.Cls.poly_c`, `PT4.Eng.engine_Qc`), and the print uses Steps A.c and A.i. This theorem is not in `MarkedFacets/Challenge.lean`. `AuditExtra/Challenge.lean` states the printed result a second time (`Theorem_J`), and the comparison of Section 5 covers that statement. Its definitions are in `Library/SlackRing/Definitions.lean`, `Library/Restrict/` and `Library/Restriction/Defs.lean`.
 
 ### 1.18 Theorem J, for the shape space
 
@@ -1725,7 +1725,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1806,7 +1806,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1821,7 +1821,7 @@ lake env lean .lake/look.lean
 
 **Hand proof.** In words in the first comment of `MarkedFacets/VertexCounts.lean`; the files of `MarkedFacets/VertexCountSteps/` have the hand proofs of the steps.
 
-**Differences from the print.** The number `n₀` comes after `d`, `G`, `S` and the family and before `n`. Lean gives no explicit `n₀`, and the paper gives none. The formula (A.11) for the number of the vertices of a host, and the sum over the hosts in Section 5, have no formal statement; they are steps inside the formal proof. This theorem uses the definitions of `Challenge.lean`, but it has no copy there, so the comparison program of Section 5 does not cover it; `check.sh` does.
+**Differences from the print.** The number `n₀` comes after `d`, `G`, `S` and the family and before `n`. Lean gives no explicit `n₀`, and the paper gives none. The formula (A.11) for the number of the vertices of a host, and the sum over the hosts in Section 5, have no formal statement; they are steps inside the formal proof. This theorem uses the definitions of `Challenge.lean`. This theorem is not in `MarkedFacets/Challenge.lean`. `AuditExtra/Challenge.lean` states the printed result a second time (`Theorem_K`), and the comparison of Section 5 covers that statement.
 
 ### 1.20 Corollary 1.6
 
@@ -1886,7 +1886,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1975,7 +1975,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -2055,7 +2055,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.2` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -3760,7 +3760,7 @@ Uses: [`MarkedFacets.Challenge.IsFace`](#def-markedfacets-challenge-isface), [`M
 
 | What | Value |
 |---|---|
-| Release tag | `marked-facets-v2.2` |
+| Release tag | `marked-facets-v2.3` |
 | Lean toolchain | `leanprover/lean4:v4.36.0-rc1` |
 | Mathlib | `957aaac3eedba59f06dde6e25469a7a0c556097c` |
 | Address | <https://github.com/latitude441/marked-facets-lean> |
@@ -3784,13 +3784,13 @@ All packages, from `lake-manifest.json`:
 1. Ask git for the commit of the tag. If you have the hash from another source, for example from the author or from an archive copy, compare the two:
 
 ```bash
-git rev-parse 'marked-facets-v2.2^{commit}'
+git rev-parse 'marked-facets-v2.3^{commit}'
 ```
 
 2. Compare the files with this guide. This guide lies outside the three folders of Lean files, so it can hold their hashes. The command must print exactly the lines below:
 
 ```bash
-for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library MarkedFacets AuditExtra; do echo "$(git rev-parse "marked-facets-v2.2:$f")  $f"; done
+for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library MarkedFacets AuditExtra; do echo "$(git rev-parse "marked-facets-v2.3:$f")  $f"; done
 ```
 
 ```text
@@ -3798,13 +3798,13 @@ for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library Marked
 8351d1ca3a3ed4f307d4f2e334be25581767e1ef  lakefile.toml
 786b7235f99e858fe8ef77a0d9dc716a89a4b708  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
-5da2f2ad658d58652abc84a053c54eb8df84a71a  Library
-a76ecad0c3d3c0a48c1aa6984bb9ae6ecfe66b27  MarkedFacets
-6598abe085a5543fea6b5fab357184803ca751ad  AuditExtra
+135af518b845c75b272039f4eae576a25c31bcbb  Library
+afb10602660d3124d1185a07d5ec099f608aec58  MarkedFacets
+e7dd6473b0fa7cfa00f5c37d585708c902d65be6  AuditExtra
 ```
 
 If step 2 agrees, the Lean files, the settings and the check script are the ones that this guide describes, whatever the commit is. Run it before you build. Only the commit hash covers this guide, `README.md` and the licences.
-If only step 1 fails, the tag was moved or a different revision was cited; `git log --oneline marked-facets-v2.2` and the changes of this file show what is new. A later revision gets a new tag, as this one did after `marked-facets-v2.1`; a published tag is not moved.
+If only step 1 fails, the tag was moved or a different revision was cited; `git log --oneline marked-facets-v2.3` and the changes of this file show what is new. A later revision gets a new tag, as this one did after `marked-facets-v2.2`; a published tag is not moved.
 
 ## 5. How to repeat the check
 
@@ -3815,18 +3815,18 @@ curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y   # only if you 
 . "$HOME/.elan/env"                                                # puts lake on the PATH of this shell
 git clone https://github.com/latitude441/marked-facets-lean
 cd marked-facets-lean
-git checkout marked-facets-v2.2
+git checkout marked-facets-v2.3
 # now compare the hashes of Section 4
 lake exe cache get                          # compiled Mathlib
 bash check.sh MarkedFacets
 bash check.sh AuditExtra                     # the second statements of the main theorems, after the first check
 ```
 
-The last lines must be `CHECK PASS: MarkedFacets` and `CHECK PASS: AuditExtra`. The script builds the paper and its library, lists the axioms of 584 theorems, and compares the list with `MarkedFacets/AXIOMS.txt`. For `AuditExtra` there are 38 theorems.
+The last lines must be `CHECK PASS: MarkedFacets` and `CHECK PASS: AuditExtra`. The script builds the paper and its library, lists the axioms of 600 theorems, and compares the list with `MarkedFacets/AXIOMS.txt`. For `AuditExtra` there are 38 theorems.
 
 The first step prints nothing until the build ends; its progress is in `.lake/build-MarkedFacets.log`. The warnings in that file are about style and old names, not about the proofs. `LEAN_NUM_THREADS=10 bash check.sh MarkedFacets` limits the number of build threads to 10; without it Lean starts one for each processor.
 
-**What it costs.** These figures are for `marked-facets-v2.1`; this release has 8 more small files. We built the Lean files of that release from an empty build folder, with 16 build threads on a shared Linux machine with 32 processors that also ran other jobs (load 85 to 130), with the compiled Mathlib in place. It took 23 minutes and 47 seconds of wall time, 134 minutes of user time and 86 minutes of system time, for 1052 Lean files. The build folder has 6.7 GB. Then `check.sh` ran in the same folder with the files of that release and passed. The resident memory of one Lean process was at most 6.0 GB (`Library/Classes/Host.lean`), and that of all Lean processes together at most 6.6 GB, with shared pages counted once; we read these figures every few seconds, so a short peak can be higher. Most files need less than 4 GB. On top of the build folder: 7.3 GB for the compiled Mathlib and its packages, 3.1 GB for the Lean toolchain and 0.5 GB for the download cache, about 18 GB in all; with the exports of the comparison below 19 GB. The same test of `marked-facets-v2` (1048 files), from a clone of the public repository and with 8 threads, took 25 minutes and 47 seconds for the whole of `check.sh`.
+**What it costs.** These figures are for `marked-facets-v2.1`; this release has 27 more files. We built the Lean files of that release from an empty build folder, with 16 build threads on a shared Linux machine with 32 processors that also ran other jobs (load 85 to 130), with the compiled Mathlib in place. It took 23 minutes and 47 seconds of wall time, 134 minutes of user time and 86 minutes of system time, for 1052 Lean files. The build folder has 6.7 GB. Then `check.sh` ran in the same folder with the files of that release and passed. The resident memory of one Lean process was at most 6.0 GB (`Library/Classes/Host.lean`), and that of all Lean processes together at most 6.6 GB, with shared pages counted once; we read these figures every few seconds, so a short peak can be higher. Most files need less than 4 GB. On top of the build folder: 7.3 GB for the compiled Mathlib and its packages, 3.1 GB for the Lean toolchain and 0.5 GB for the download cache, about 18 GB in all; with the exports of the comparison below 19 GB. The same test of `marked-facets-v2` (1048 files), from a clone of the public repository and with 8 threads, took 25 minutes and 47 seconds for the whole of `check.sh`.
 
 **Look at one theorem yourself.** This prints the type, the statement and the axioms from the compiled files:
 
@@ -3850,9 +3850,11 @@ bash AuditExtra/compare.sh
 
 The script does this twice, because the proof of Theorem K cannot be imported together with the others: for the 14 theorems of `MarkedFacets/Solution.lean` with 17 theorems of `AuditExtra/Solution.lean`, and for Theorem K (`AuditExtra/SolutionK.lean`). It first writes a file that states the theorems again, from the two `Challenge.lean` files only. The `sorry` in that file is the place of the proof that the solution must give. The files are in `.lake/compare-main` and `.lake/compare-K`. The last line must be `COMPARE PASS`.
 
-Our run, `bash AuditExtra/compare.sh --paranoid --inadvisably-no-sandbox`, was on the Lean files of this release. With the option `--paranoid` the program also runs the other checkers that come with this Lean version: `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche` and `con-ron`. Each of these five and the kernel of Lean accepted the proofs of the 31 theorems (80,285 declarations) and of Theorem K (46,621 declarations), and both runs ended with `Your solution is okay!`. This is the best answer here to the doubt that the kernel of Lean itself has a fault. As a test we put a wrong statement in the place of a right one, in each of the two runs: that of Theorem G (b) for Theorem G (a), and that of Theorem A for Theorem K. The program refused both. The exported files need 2 GB of disk. On a shared machine with a high load the first run took 40 minutes and the second one about 20; without `--paranoid` only the kernel of Lean runs, which took about 10 of these 40 minutes.
+Our run, `bash AuditExtra/compare.sh --paranoid`, was on the Lean files of this release, with the sandbox. With the option `--paranoid` the program also runs the other checkers that come with this Lean version: `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche` and `con-ron`. Each of these five and the kernel of Lean accepted the proofs of the 31 theorems (80,480 declarations) and of Theorem K (46,621 declarations), and both runs ended with `Your solution is okay!`. This is the best answer here to the doubt that the kernel of Lean itself has a fault. As a test we put a wrong statement in the place of a right one, in each of the two runs: that of Theorem I for Theorem J, and that of Theorem A for Theorem K. The program refused both. The exported files need 2 GB of disk.
 
-**The sandbox, and containers.** In this Lean version `lake comparator` runs on Linux only and needs the program `bwrap` (package `bubblewrap`; on a new Ubuntu image run `apt-get update` first). In most containers (Docker, rented machines) `bwrap` is there but cannot start: "No permissions to create new namespace", and then the last line of the program is `Lean default kernel rejected the solution`, although no kernel has looked at the proof. Then use a real or virtual machine that allows unprivileged user namespaces, or add the option `--inadvisably-no-sandbox`. We could only do the second. Lean then prints that the run is not trustworthy, because the sandbox protects the verdict against hostile files. A run with the sandbox is still missing.
+**The statements that are new in this release.** `compare.sh` does not have them. We compared 14 of them in the same way in three more runs, each with a file that states them again on top of the files that they use: (R1), the theorem for `d = 4` with its two forms, the example after Theorem J and the two theorems on the ring of Laurent polynomials; `closed_deformation`, Steps 8.d and 9.f and the two theorems of the sentence after Theorem F; and the three theorems of `VertexCountsPrintedLock.lean`. All six programs accepted them (44,680, 56,734 and 44,574 declarations). A changed statement in each of the three runs was refused. The definition `r2` is not a theorem, so the program does not compare it.
+
+**The sandbox, and containers.** In this Lean version `lake comparator` runs on Linux only and needs the program `bwrap` (package `bubblewrap`; on a new Ubuntu image run `apt-get update` first). In most containers (Docker, rented machines) `bwrap` is there but cannot start: "No permissions to create new namespace", and then the last line of the program is `Lean default kernel rejected the solution`, although no kernel has looked at the proof. Then use a real or virtual machine that allows unprivileged user namespaces, or add the option `--inadvisably-no-sandbox`; Lean then prints that the run is not trustworthy, because the sandbox protects the verdict against hostile files. Our run was on a rented machine on which `bwrap` starts, but cannot make a new `/proc`. So we set the variable `COMPARATOR_BWRAP` to a small wrapper that changes one option of the command: in place of a new `/proc` the sandbox gets a read-only view of a fresh private one. All other options are those of Lean. A run with `bwrap` as Lean calls it is still missing.
 
 **Optional: run the kernel again on the compiled files.**
 
@@ -3870,7 +3872,7 @@ LEAN_PATH="$PWD/.lake/one:$(for p in .lake/packages/*/; do printf '%s:' "$PWD/${
 
 Reckon with more than one hour for the first command with `-P 4`. In a test on a shared machine, with 4 to 12 processes, it took 42 minutes. You can raise the number after `-P`. The command prints nothing before the line `END:`, unless a module fails.
 
-For `marked-facets-v2` we ran this program on each of its modules, in several groups and in part on earlier states of the same files; it refused none (the first guide of that release has the details). For `marked-facets-v2.1` we ran it on 12 new, changed or dependent modules, and for this release on the 7 modules of `MarkedFacets/` whose file changed and on the 8 modules of `AuditExtra/`; it refused none. We did not repeat it on all 1060 modules of the new build. A new build does not give the same compiled files byte for byte, so hashes of compiled files are no test. As a test we gave the program a file with a false theorem that was added without the kernel; it refused that file. The line `END:` must name 1059 modules, no line may start with `FAIL`, and the last line must be `OK Library/ThirdParty/Analysis/Normed/Module/Ball`. The list leaves this module out, because `leanchecker` takes with a name also the modules in the folder of the same name (here `Ball/Homeomorph.lean`), and for the two together the program ended with a segmentation fault on our machine. Each of the two alone passes.
+We ran this program on all modules of this release, in the build folder of the check above: it accepted each of the 1078 modules of the list and the one module that the list leaves out. A new build does not give the same compiled files byte for byte, so hashes of compiled files are no test. As a test, for an earlier release, we gave the program a file with a false theorem that was added without the kernel; it refused that file. The line `END:` must name 1078 modules, no line may start with `FAIL`, and the last line must be `OK Library/ThirdParty/Analysis/Normed/Module/Ball`. The list leaves this module out, because `leanchecker` takes with a name also the modules in the folder of the same name (here `Ball/Homeomorph.lean`), and for the two together the program ended with a segmentation fault on our machine. Each of the two alone passes.
 
 This is the same kernel, not an independent one. It finds a file in which something other than the kernel put a theorem.
 
@@ -3880,28 +3882,25 @@ This is the same kernel, not an independent one. It finds a file in which someth
 
 **Who wrote and who compared.** AI systems wrote the formal statements, the formal proofs and the hand proofs in the comments. "Reader verdict" in the Lean files, and "Reader" in `CORRESPONDENCE.md`, mean that another AI system, which had not written the statement, read the Lean statement, and that this reading was compared with the sentence in the file or with the printed text. This is not a check by a person. For the main theorems, please compare Section 1 with the paper yourself.
 
-**What the files record.** For each main theorem `CORRESPONDENCE.md` has the verdict of such a reader. It is "the same statement" for all but these: Theorem E, and the clause of Theorem H on a compact `S`, say more in Lean than the print; `Theorem_H` as one statement was read only for `AuditExtra/READERS.md`, and before that its two parts; and `theorem_G_a` was read when it did not have the last sentence of part (a). Theorem K was read before the paper printed it: "the same statement" as the question that it answers, with the properties of Theorem A (i). A second AI reader, who knew that result, compared it with the printed theorem. Theorem J for every `d ≥ 4` (`theorem_J` and `theorem_J_shape`) was read against the printed theorem, without the proofs: "faithful", and Lean says more, because it has each spanning forest. Proposition A.3 was read only for the first claim of (ii); the example after Theorem J was read with the scope that `CORRESPONDENCE.md` gives. Many lemmas of `Library/` have no sentence of their own and no verdict.
+**What the files record.** For each main theorem `CORRESPONDENCE.md` has the verdict of such a reader. It is "the same statement" for all but these: Theorem E, and the clause of Theorem H on a compact `S`, say more in Lean than the print; `Theorem_H` as one statement was read only for `AuditExtra/READERS.md`, and before that its two parts; and `theorem_G_a` was first read when it did not have the last sentence of part (a). Theorem K was read before the paper printed it: "the same statement" as the question that it answers, with the properties of Theorem A (i). A second AI reader, who knew that result, compared it with the printed theorem. Theorem J for every `d ≥ 4` (`theorem_J` and `theorem_J_shape`) was read against the printed theorem, without the proofs: "faithful", and Lean says more, because it has each spanning forest. Before this release Proposition A.3 was read only for the first claim of (ii), with one more clause in the lock, and the example after Theorem J with the scope that `CORRESPONDENCE.md` gives. One more AI reader read 19 statements for this release without the proofs, among altered ones: the new ones for Theorem J and its example, those without the hypothesis on closed semialgebraic sets, Proposition A.3 with the lock (H3) as printed, and `theorem_G_a` in its present form. It found the same meaning in all 19 and refused all 12 altered statements; `closed_deformation`, which the paper does not print, it compared with a sentence in words (`AuditExtra/READERS.md`). Many lemmas of `Library/` have no sentence of their own and no verdict.
 
 **A second reading, by two AI readers of different families.** They got the 18 statements of `AuditExtra/Challenge.lean`, mixed with copies in another form and with altered ones, and the printed text, but no proof. Both say that 17 of the 18 are the same as the print. On Theorem C one of them says "not the same", because Lean says more in part (ii). `AuditExtra/READERS.md` has the method, all answers, the faults on the way, and what is still missing: a second formalization by somebody who has not seen this one, a review by a person, and a repetition by another group.
 
-**Published theorems that are assumed.** No main theorem uses them. They are conditions of the only or the first proof in these entries:
+**One published theorem is assumed.** No main theorem and no lettered step uses it. It is a condition in one entry: the text of Section 5 on the connected space `M(P)`, in the case `d = 3`, assumes the theorem of Steinitz in the form of Richter-Gebert and Ziegler (1995) (`SteinitzOpenBall`).
 
-- Step 8.d, Step 9.f and the sentence after Theorem F on continuous homotopies, when `S` is not compact: Corollary 9.3.7 of Bochnak, Coste and Roy (1998), with their Proposition 5.2.3 (`BCR937`).
-- The text of Section 5 on the connected space `M(P)`, in the case `d = 3`: the theorem of Steinitz in the form of Richter-Gebert and Ziegler (1995) (`SteinitzOpenBall`).
+Releases up to `marked-facets-v2.2` assumed one more, for Step 8.d, Step 9.f and the sentence after Theorem F when `S` is not compact: Corollary 9.3.7 of Bochnak, Coste and Roy (1998). What these entries need of it is now proved (`PL.M5.closed_deformation`): a closed semialgebraic set has a continuous semialgebraic deformation inside itself into a compact semialgebraic subset. The points of the subset need not stay fixed; the corollary says more there.
 
 Releases up to `marked-facets-v2.1` had second proofs of Steps 7.a and 7.c that assumed two more published theorems. They are gone; the proofs of these steps have no such hypothesis. At one point each, no formal proof takes the printed route (`CORRESPONDENCE.md`, Steps 7.a and 7.c).
 
-**Printed text without a Lean statement.** Each numbered theorem, corollary, proposition, definition and example and each lettered step has an entry, and each of these entries has the status "proved" or "definition", or, for Steps 8.d and 9.f, "proved relative to a cited hypothesis". These limits remain:
+**Printed text without a Lean statement.** Each numbered theorem, corollary, proposition, definition and example and each lettered step has an entry, and each of these entries has the status "proved" or "definition". These limits remain:
 
-- **Proposition A.3 has one more clause in Lean.** The lock (H3) also says there: if the given vectors have coordinates in a subfield `L` of `ℝ`, then so has the point `y`. This makes (i) stronger, and (ii) is proved for hosts with this clause.
-- **Two sentences of the example after Theorem J have no formal statement**: that the ring of the slack ideal with its variables inverted is a ring of Laurent polynomials, and that `A_P` is a localization of its ring of coefficients. The results of the example are proved for every `d ≥ 4`, also that the slack ideal is not radical.
-- **The facts (R1) and (R2) of Section A.10 are not formal.** The formal proof of Theorem J for `d = 4` does not use them. The sentence that another spanning forest gives an isomorphic ring, for every polytope, has no formal statement either.
+- **One sentence before Theorem J has no formal statement**: that another spanning forest gives an isomorphic ring, for every polytope. For the polytopes of Theorem J it follows, because the theorem is proved for each spanning forest.
 - **The formula for the number of the vertices has no formal statement.** Theorem K itself is proved. The formula (A.11) for one host and the sum over the hosts in Section 5 are steps inside its formal proof.
 - *Some connecting sentences have no Lean statement*, for example the remark after Theorem I (for facets it is Theorem H) and the sentences after Corollaries 1.6 and 1.7. We do not say that the list of `CLAIMS.tsv` is complete for text without a number.
 - *An entry can need all its theorems together.* `CORRESPONDENCE.md` marks a theorem WEAKER if it alone says less than the print, and then names the theorem that has the rest.
 - *Another route.* The statement (∗) of Section 10 of version 1 is proved without a hypothesis on slabs, by another route than the one printed there (`MarkedFacets.Remarks.star`). The parts (1) to (4) of that proof have their own entries; a few of their sentences occur only inside longer formal proofs.
 - *Version 1 only.* Version 2 of the paper does not print Steps 8.e to 8.g, 9.c, 10.a to 10.f and 11.a, Section 10 with (∗), the examples after Definition 11.1, and the sentence on rings of functions in Section 13. Their entries have the words "version 1 only".
-- *Two proofs.* The proofs of Theorems E, F and G in `Solution.lean` do not use Theorem H. A deduction from Theorem H is in `StepTwelveContains.lean`; for a compact set `S`, its proofs of Theorems F and G (a) use Step 8.d in place of the last sentence of Theorem H, which the paper uses. `MarkedFacets/PROOF-ROUTES.md` lists the 27 results and lettered steps whose formal proof takes another route, in the whole argument or in at least one step. That of Theorem J for `d = 4` takes another route and another polytope.
+- *Two proofs.* The proofs of Theorems E, F and G in `Solution.lean` do not use Theorem H. A deduction from Theorem H is in `StepTwelveContains.lean`; for a compact set `S`, its proofs of Theorems F and G (a) use Step 8.d in place of the last sentence of Theorem H, which the paper uses. `MarkedFacets/PROOF-ROUTES.md` lists the 27 results and lettered steps whose formal proof takes another route, in the whole argument or in at least one step. That of Theorem J is the printed one but for one point: it takes the facts on the real polytope from the first paper of the series.
 - Credits to other papers and the questions of Section 13 are not claims of the paper, so they are not stated.
 
 **Statements that the paper does not print.** Three rows of `CLAIMS.tsv` have the words "not printed in the paper". They are on joint frame maps for lower faces, in the plane, and at a common vertex.

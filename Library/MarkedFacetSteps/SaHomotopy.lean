@@ -4,23 +4,24 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Library.FacetsJointCompact.AllChoices
 import Library.TwoPolygonsJointAll.CompactSteps
+import Library.MarkedFacetSteps.BoundedDeformation
 
 /-!
 # Hand proof and fidelity statement
 
 === HAND PROOF
-sa_homotopy. Let R be the deformation of S to the compact part S0 (cited theorem), and r = R_1. The map f o R_t joins f to f o r. The homotopy H of the hypothesis is continuous on the compact set [0,1] x S0, so its values have a distance delta > 0 from the complement of W. By the theorem of Stone and Weierstrass there is a polynomial map P with rational coefficients with |P - H| < delta on [0,1] x S0, in the maximum norm. Join f o r to P(0, r) by segments, go along P(t, r), and join P(1, r) by segments to a rational point near the constant H_1. All segments are in cubes of radius delta around values of H, so in W. All maps are compositions of semialgebraic maps. Put the four homotopies one after the other.
+sa_homotopy. Let R be the deformation of S to the compact part S0 (`closed_deformation`), and r = R_1. The map f o R_t joins f to f o r. The homotopy H of the hypothesis is continuous on the compact set [0,1] x S0, so its values have a distance delta > 0 from the complement of W. By the theorem of Stone and Weierstrass there is a polynomial map P with rational coefficients with |P - H| < delta on [0,1] x S0, in the maximum norm. Join f o r to P(0, r) by segments, go along P(t, r), and join P(1, r) by segments to a rational point near the constant H_1. All segments are in cubes of radius delta around values of H, so in W. All maps are compositions of semialgebraic maps. Put the four homotopies one after the other.
 
 sa_homotopy_compact. That of `sa_homotopy` with S0 = S and R_t the identity.
 
-Definitions. `Defo`: S0 is a compact part of S, and R is a continuous semialgebraic deformation of S into S0 inside S (it is not asked that the points of S0 stay fixed). `BCR937`: THE CITED THEOREM (Bochnak, Coste, Roy, Real Algebraic Geometry, Corollary 9.3.7 with Proposition 5.2.3), in the form that the paper uses: for a closed semialgebraic set S there are a compact semialgebraic set S0 in S and a semialgebraic retraction by deformation of S to S0. The hypothesis is WEAKER than the citation: the points of S0 need not stay fixed. The book has any real closed field as the base; the coefficients here are the real algebraic numbers. The coefficients come from the book over the field of the real algebraic numbers, and Proposition 5.2.3 of the same book (p. 99) carries the result to the real numbers. `Jn`: f and g are joined by a homotopy in W with components in the class G.
+Definitions. `Defo` and `closed_deformation`, in `Library/MarkedFacetSteps/BoundedDeformation.lean`: a closed semialgebraic set S has a compact semialgebraic subset S0 and a continuous semialgebraic deformation inside S into S0. The proof of the paper cites Bochnak, Coste and Roy, Real Algebraic Geometry (Springer 1998), Corollary 9.3.7 with Proposition 5.2.3, at this place; here it is proved, in the weaker form that is needed: the points of S0 need not stay fixed. `Jn`: f and g are joined by a homotopy in W with components in the class G.
 
 === STATEMENTS
 * Jn.seg : segments
 * cdt_comp : a definable function of functions of the class
 * core : The step for a set with a deformation to a compact part
-* sa_homotopy : STEP st:sahom. "Let S be a closed semialgebraic set, W an open semialgebraic subset of some R^k, and f: S -> W a continuous semialgebraic map that is homotopic to one constant. Note: S is a closed semialgebraic set in R^n and W an open semialgebraic set in R^k, both with real algebraic coefficients. The given homotopy is continuous only; the new one has components in `CsG S`, so it is continuous with semialgebraic graph. The new constant can be another one, as in the paper. The hypothesis that W is semialgebraic is not used. ONE CITED THEOREM is a hypothesis: `BCR937` (Bochnak, Coste, Roy, Corollary 9.3.7), the same citation as in the paper.
-* sa_homotopy_compact : STEP st:sahom for a COMPACT set S, with no cited theorem. Note: A special case of the step: S is compact. No hypothesis from the literature.
+* sa_homotopy : STEP st:sahom. "Let S be a closed semialgebraic set, W an open semialgebraic subset of some R^k, and f: S -> W a continuous semialgebraic map that is homotopic to one constant. Note: S is a closed semialgebraic set in R^n and W an open semialgebraic set in R^k, both with real algebraic coefficients. The given homotopy is continuous only; the new one has components in `CsG S`, so it is continuous with semialgebraic graph. The new constant can be another one, as in the paper. The hypothesis that W is semialgebraic is not used. No cited theorem is a hypothesis.
+* sa_homotopy_compact : STEP st:sahom for a COMPACT set S. Note: A special case of the step, with a proof that does not use the deformation.
 -/
 
 /-! # Marked facet steps: sa homotopy
@@ -38,19 +39,6 @@ namespace PL.M5
 open PT4.Dm PT4.Jc PT4.Jl PT4.Jf
 
 open PT4.Jk (HCls KCls bc ph0 ph1 ph0_0 ph0_1 ph1_0 ph1_1 ph_or)
-
-/-- S0 is a compact part of S, and R is a continuous semialgebraic deformation of S into S0 inside S (it is not asked that the points of S0 stay fixed) -/
-structure Defo {n : ℕ} (S S0 : Set (Fin n → ℝ)) (R : I × S → Fin n → ℝ) : Prop where
-  sub : S0 ⊆ S
-  cpt : IsCompact S0
-  sa : ∀ i, (fun z => R z i) ∈ CsG S
-  mem : ∀ z, R z ∈ S
-  zero : ∀ y : S, R (0, y) = y
-  one : ∀ y : S, R (1, y) ∈ S0
-
-/-- THE CITED THEOREM (Bochnak, Coste, Roy, Real Algebraic Geometry, Corollary 9.3.7 with Proposition 5.2.3), in the form that the paper uses: for a closed semialgebraic set S there are a compact semialgebraic set S0 in S and a semialgebraic retraction by deformation of S to S0.
-The hypothesis is WEAKER than the citation: the points of S0 need not stay fixed. The book has any real closed field as the base; the coefficients here are the real algebraic numbers. The coefficients come from the book over the field of the real algebraic numbers, and Proposition 5.2.3 of the same book (p. 99) carries the result to the real numbers. -/
-def BCR937 : Prop := ∀ (n : ℕ) (S : Set (Fin n → ℝ)), IsClosed S → SAlg S → ∃ S0 R, SAlg S0 ∧ Defo S S0 R
 
 variable {S : Type} {k : ℕ} {G : Set (I × S → ℝ)} {W : Set (Fin k → ℝ)}
 
@@ -162,22 +150,22 @@ theorem core {n : ℕ} {S S0 : Set (Fin n → ℝ)} (hS : SAlg S) {R : I × S �
   exact ⟨_, ((s1.trans hG s2).trans hG s3).trans hG s4⟩
 
 /-- STEP st:sahom. "Let S be a closed semialgebraic set, W an open semialgebraic subset of some R^k, and f: S -> W a continuous semialgebraic map that is homotopic to one constant.
-HAND PROOF. Let R be the deformation of S to the compact part S0 (cited theorem), and r = R_1. The map f o R_t joins f to f o r. The homotopy H of the hypothesis is continuous on the compact set [0,1] x S0, so its values have a distance delta > 0 from the complement of W. By the theorem of
+HAND PROOF. Let R be the deformation of S to the compact part S0 (`closed_deformation`), and r = R_1. The map f o R_t joins f to f o r. The homotopy H of the hypothesis is continuous on the compact set [0,1] x S0, so its values have a distance delta > 0 from the complement of W. By the theorem of
 Stone and Weierstrass there is a polynomial map P with rational coefficients with |P - H| < delta on [0,1] x S0, in the maximum norm. Join f o r to P(0, r) by segments, go along P(t, r), and join P(1, r) by segments to a rational point near the constant H_1. All segments are in cubes of
 radius delta around values of H, so in W. All maps are compositions of semialgebraic maps. Put the four homotopies one after the other.
 FIDELITY. S is a closed semialgebraic set in R^n and W an open semialgebraic set in R^k, both with real algebraic coefficients. The given homotopy is continuous only; the new one has components in `CsG S`, so it is continuous with semialgebraic graph. The new constant can be another one, as in the paper.
-The hypothesis that W is semialgebraic is not used. ONE CITED THEOREM is a hypothesis: `BCR937` (Bochnak, Coste, Roy, Corollary 9.3.7 with Proposition 5.2.3). -/
-theorem sa_homotopy (B : BCR937) {n k : ℕ} {S : Set (Fin n → ℝ)} (cS : IsClosed S) (hS : SAlg S) {W : Set (Fin k → ℝ)} (oW : IsOpen W) (_ : SAlg W) {f : S → Fin k → ℝ} (hf : ∀ i, (fun y => f y i) ∈ CsF S) (fW : ∀ y, f y ∈ W)
+The hypothesis that W is semialgebraic is not used. No cited theorem is a hypothesis. -/
+theorem sa_homotopy {n k : ℕ} {S : Set (Fin n → ℝ)} (cS : IsClosed S) (hS : SAlg S) {W : Set (Fin k → ℝ)} (oW : IsOpen W) (_ : SAlg W) {f : S → Fin k → ℝ} (hf : ∀ i, (fun y => f y i) ∈ CsF S) (fW : ∀ y, f y ∈ W)
     (h : ∃ (H : I × S → Fin k → ℝ) (c : Fin k → ℝ), Continuous H ∧ (∀ z, H z ∈ W) ∧ (∀ y, H (0, y) = f y) ∧ ∀ y, H (1, y) = c) :
     ∃ (H : I × S → Fin k → ℝ) (c : Fin k → ℝ), (∀ i, (fun z => H z i) ∈ CsG S) ∧ (∀ z, H z ∈ W) ∧ (∀ y, H (0, y) = f y) ∧ ∀ y, H (1, y) = c := by
   obtain ⟨H, c, a1, a2, a3, a4⟩ := h
-  obtain ⟨S0, R, -, D⟩ := B n S cS hS
+  obtain ⟨S0, R, -, D⟩ := closed_deformation cS hS
   obtain ⟨c', H', b⟩ := core hS D oW hf fW a1 a2 a3 a4
   exact ⟨H', c', b⟩
 
-/-- STEP st:sahom for a COMPACT set S, with no cited theorem.
+/-- STEP st:sahom for a COMPACT set S.
 HAND PROOF. That of `sa_homotopy` with S0 = S and R_t the identity.
-FIDELITY. A special case of the step: S is compact. No hypothesis from the literature. -/
+FIDELITY. A special case of the step: S is compact. -/
 theorem sa_homotopy_compact {n k : ℕ} {S : Set (Fin n → ℝ)} (cS : IsCompact S) (hS : SAlg S) {W : Set (Fin k → ℝ)} (oW : IsOpen W) {f : S → Fin k → ℝ} (hf : ∀ i, (fun y => f y i) ∈ CsF S) (fW : ∀ y, f y ∈ W)
     (h : ∃ (H : I × S → Fin k → ℝ) (c : Fin k → ℝ), Continuous H ∧ (∀ z, H z ∈ W) ∧ (∀ y, H (0, y) = f y) ∧ ∀ y, H (1, y) = c) :
     ∃ (H : I × S → Fin k → ℝ) (c : Fin k → ℝ), (∀ i, (fun z => H z i) ∈ CsG S) ∧ (∀ z, H z ∈ W) ∧ (∀ y, H (0, y) = f y) ∧ ∀ y, H (1, y) = c := by

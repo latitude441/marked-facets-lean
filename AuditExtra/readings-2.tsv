@@ -1,0 +1,43 @@
+item	statement	kind	change	reader	reason of the reader
+Q01	PT4.PrintedJ.example_printed	altered	scope of m reduced: 3 ≤ m in place of 2 ≤ m	MISMATCH	the last clause has the hypothesis 3 ≤ m; the printed claim that the slack ideal is not radical is for m ≥ 2, so the case m = 2 is missing
+Q02	MarkedFacets.null_homotopic_changes_cited	original	-	MATCH	none
+Q03	MarkedFacets.Remarks.every_continuous_homotopy	original	-	MATCH	none
+Q04	MarkedFacets.Solution.theorem_G_a	altered	the clause "without a model" cut	MISMATCH	the clause "it can be realized without a model" (S' = S, θ = id) is missing; in its place there is only a statement for contractible S
+Q05	PT4.SlackRing.ap_of_coefficients	same meaning, other form	sides exchanged	MATCH	none
+Q06	MarkedFacets.null_homotopic_changes_cited	same meaning, other form	negation in another form	MATCH	none
+Q07	PT4.PrintedJ.theorem_J_four	same meaning, other form	order turned, sides exchanged	MATCH	none; note: "regular in both directions" is not a separate clause, it is carried by the compatibility of Θ with the isomorphism φ of localized rings over the rationals, and the points of M(P) are the normalized slack matrices
+Q08	PT4.PrintedJ.numbers	original	-	MATCH	none
+Q09	PT4.SlackRing.laurent	original	-	MATCH	none
+Q10	PL.M5.closed_deformation	same meaning, other form	conjuncts exchanged	MATCH	none
+Q11	MarkedFacets.Remarks.every_continuous_homotopy	altered	one direction of the equivalence	MISMATCH	only "realized implies homotopic to one constant"; the printed "if and only if" needs the converse, which is missing
+Q12	MarkedFacets.sa_homotopy	same meaning, other form	hypotheses exchanged	MATCH	none
+Q13	PT4.PrintedJ.r1	original	-	MATCH	none; note: the last constant equation is c5 + c4 = c1 + 1, printed is c5 + c5 = c2 + 1; with the other five equations both say 12 c1 = 1, so the solutions are the same
+Q14	MarkedFacets.VertexCounts.PrintedLock.printed_i	altered	density only, no open set	MISMATCH	"contains a non-empty open set of lists p" is missing; the formal text says only that p0 is in the closure of the set, that is, each neighbourhood contains one such p
+Q15	PT4.PrintedJ.theorem_J_four	original	-	MATCH	none; note: "regular in both directions" is not a separate clause, it is carried by the compatibility of Θ with the isomorphism φ of localized rings over the rationals, and the points of M(P) are the normalized slack matrices
+Q16	PT4.PrintedJ.r2	original	-	MATCH	none
+Q17	PT4.SlackRing.radical_reduced_laurent	original	-	MATCH	none
+Q18	MarkedFacets.sa_homotopy	altered	the end of the homotopy need not be constant	MISMATCH	the end of the homotopy is not one constant: the last clause is "for all y there is c with H(1,y) = c", which is always true
+Q19	PT4.PrintedJ.example_printed	same meaning, other form	negation written out, order turned	MATCH	none
+Q20	PT4.SlackRing.laurent	altered	polynomials in place of Laurent polynomials: exponents in ℕ	MISMATCH	the exponents are natural numbers (D10 and n use ℕ), so the ring is a polynomial ring and not a ring of Laurent polynomials
+Q21	MarkedFacets.Solution.theorem_G_a	original	-	MATCH	none
+Q22	MarkedFacets.VertexCounts.PrintedLock.printed_ii_image	original	-	MATCH	none; note: the hypothesis that the image (h', p') is a star is stated, but it follows from the other hypotheses because M is invertible and the factors are positive
+Q23	PL.M5.closed_deformation	altered	compact replaced by closed	MISMATCH	S0 is only closed (D2 has IsClosed S0); the printed set S0 is compact
+Q24	PT4.PrintedJ.r2	altered	size of the minors 5 in place of 6	MISMATCH	in the definition of a matrix over (R,Ω) (D117) the minors of size d+1 = 5 are 0; printed is size d+2 = 6
+Q25	MarkedFacets.VertexCounts.PrintedLock.printed_i	same meaning, other form	closure and interior written out	MATCH	none
+Q26	PL.M5.closed_deformation	original	-	MATCH	none
+Q27	MarkedFacets.VertexCounts.PrintedLock.printed_ii_near	same meaning, other form	neighbourhood written out	MATCH	none
+Q28	MarkedFacets.sa_homotopy	original	-	MATCH	none
+Q29	PT4.PrintedJ.theorem_J_four	altered	homeomorphism weakened to a bijection	MISMATCH	Θ is only a bijection (≃); the printed claim is a homeomorphism, and no continuity is stated
+Q30	PT4.PrintedJ.NatBij.iso	original	-	MATCH	none
+Q31	MarkedFacets.Remarks.continuous_iff_semialgebraic	same meaning, other form	sides of the equivalence exchanged	MATCH	none
+Q32	PT4.PrintedJ.printed_ring	original	-	MATCH	none
+Q33	MarkedFacets.Solution.theorem_G_a	same meaning, other form	bound of a natural number in another form	MATCH	none
+Q34	MarkedFacets.null_homotopic_changes_cited	altered	the slab only with continuous vertices, not explicit ones	MISMATCH	the slab is asked only with continuous vertices (the function class is Continuous); the printed slab has explicit vertices
+Q35	MarkedFacets.VertexCounts.PrintedLock.printed_i	original	-	MATCH	none
+Q36	MarkedFacets.VertexCounts.PrintedLock.printed_ii_near	original	-	MATCH	none
+Q37	PT4.SlackRing.ap_of_coefficients	original	-	MATCH	none
+Q38	PT4.PrintedJ.printed_ring	same meaning, other form	conjuncts exchanged	MATCH	none
+Q39	MarkedFacets.VertexCounts.PrintedLock.printed_ii_image	altered	at least n vertices in place of exactly n	MISMATCH	in the definition of hosts (D11) the number of vertices is at least n (n ≤ card U); printed is exactly n
+Q40	MarkedFacets.Remarks.continuous_iff_semialgebraic	original	-	MATCH	none
+Q41	PT4.PrintedJ.example_printed	original	-	MATCH	none
+Q42	PT4.SlackRing.radical_reduced_laurent	altered	hypothesis stronger: prime in place of radical	MISMATCH	the hypothesis is that the slack ideal is prime; printed is radical, so the hypothesis is stronger
