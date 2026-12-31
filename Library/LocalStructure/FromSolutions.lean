@@ -33,7 +33,7 @@ Take a good step system (ES.Ok of `Library/LocalStructure/Helpers.lean`; names w
 
 /-! # Local structure: from solutions
 
-An extract of a larger file: this file holds only declarations that the theorems of this paper or of the first paper of the series use. -/
+An extract of a larger file: this file holds only declarations that the theorems of this paper or of the author's paper on projectively unique polytopes use. -/
 
 open scoped Matrix
 open Module MvPolynomial PT4.Red PT4.Arith PT4.Cls PT4.Gf PT4.Topo PT4.Nil

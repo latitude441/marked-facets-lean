@@ -29,7 +29,7 @@ In a polytope of the engine the zero set of each valid cell is a facet (`cell_fa
 
 /-! # Local structure: incidences
 
-An extract of a larger file: this file holds only declarations that the theorems of this paper or of the first paper of the series use. -/
+An extract of a larger file: this file holds only declarations that the theorems of this paper or of the author's paper on projectively unique polytopes use. -/
 
 namespace PT4.LocSch
 

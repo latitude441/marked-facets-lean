@@ -31,7 +31,7 @@ Lifts over A of the columns and caps of a grid of `Library/LocalStructure/Helper
 
 /-! # Local structure: columns
 
-An extract of a larger file: this file holds only declarations that the theorems of this paper or of the first paper of the series use. -/
+An extract of a larger file: this file holds only declarations that the theorems of this paper or of the author's paper on projectively unique polytopes use. -/
 
 open Module Matrix PT4.Red PT4.Arith PT4.Cls PT4.Nil
 namespace PT4.LocSch

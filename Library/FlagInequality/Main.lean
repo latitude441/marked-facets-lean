@@ -48,7 +48,7 @@ Objects. A d-polytope is given by the list v of its vertices in R^d: the points 
   Reader verdict: FAITHFUL
 -/
 
-/-! An extract of a larger file: this file holds only declarations that the theorems of the first paper of the series use. -/
+/-! An extract of a larger file: this file holds only declarations that the theorems of the author's paper on projectively unique polytopes use. -/
 
 open Module MvPolynomial
 

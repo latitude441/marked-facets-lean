@@ -27,7 +27,7 @@ FIDELITY. A test ring is `Loc` of `Library/LocalStructure/TestRings.lean`. `BS g
 
 /-! # Local structure: equations
 
-An extract of a larger file: this file holds only declarations that the theorems of this paper or of the first paper of the series use. -/
+An extract of a larger file: this file holds only declarations that the theorems of this paper or of the author's paper on projectively unique polytopes use. -/
 
 open Module Matrix MvPolynomial
 set_option linter.unusedSectionVars false

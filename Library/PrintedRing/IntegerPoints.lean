@@ -15,7 +15,7 @@ set_option backward.privateInPublic.warn false
 # The integer points over a ring with points
 
 === SOURCE
-Section A.10, proof of (R2), "the integer points": the square caps, the cross caps and the caps with the levels 1, 2, 4 give the integer points (k, k^2) over the ring, as in the first paper; the number ρ is 2 because ρ + 1 and ρ + 2 are units.
+Section A.10, proof of (R2), "the integer points": the square caps, the cross caps and the caps with the levels 1, 2, 4 give the integer points (k, k^2) over the ring, as in the author's paper on projectively unique polytopes; the number ρ is 2 because ρ + 1 and ρ + 2 are units.
 
 === HAND PROOF
 Let points a(k) = (X k, Y k), 0 ≤ k ≤ N, and b(k) = (X' k, Y' k), 0 ≤ k ≤ M, over (A, Ω) be given with a(k) = b(k) = (k, k^2) at each point of Ω, and with a(k) = b(k) = (k, k^2) in A for k = 0, 1, 2. A cap is a pair of affine functions f, g with f(a(i)) + g(b(j)) = 0 on its rim; the coefficients of the squares in f and g are units.

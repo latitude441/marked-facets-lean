@@ -30,7 +30,7 @@ A 4-polytope v is given by the finite list of its vertices v_i in R^4: convex po
 
 /-! # Local structure: test rings
 
-An extract of a larger file: this file holds only declarations that the theorems of this paper or of the first paper of the series use. -/
+An extract of a larger file: this file holds only declarations that the theorems of this paper or of the author's paper on projectively unique polytopes use. -/
 
 open Module
 namespace PT4.LocSch

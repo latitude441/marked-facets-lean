@@ -71,7 +71,7 @@ The Lean statements decide. A comment before a declaration gives its words. The 
 
 /-! # Local structure: helpers
 
-An extract of a larger file: this file holds only declarations that the theorems of this paper or of the first paper of the series use. -/
+An extract of a larger file: this file holds only declarations that the theorems of this paper or of the author's paper on projectively unique polytopes use. -/
 
 section
 

@@ -34,7 +34,7 @@ FIDELITY. `Loc A` is a commutative ℝ-algebra with a homomorphism to ℝ (the r
 
 /-! # Local structure: local isomorphism
 
-An extract of a larger file: this file holds only declarations that the theorems of this paper or of the first paper of the series use. -/
+An extract of a larger file: this file holds only declarations that the theorems of this paper or of the author's paper on projectively unique polytopes use. -/
 
 open MvPolynomial PT4.LocSch
 namespace PT4.Ger

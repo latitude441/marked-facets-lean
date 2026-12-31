@@ -30,7 +30,7 @@ Note. The text is that of the whole argument. The file holds only the facts that
 
 /-! # Local structure: minors
 
-An extract of a larger file: this file holds only declarations that the theorems of this paper or of the first paper of the series use. -/
+An extract of a larger file: this file holds only declarations that the theorems of this paper or of the author's paper on projectively unique polytopes use. -/
 
 open Matrix
 namespace PT4.LocSco

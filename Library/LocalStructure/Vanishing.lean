@@ -28,7 +28,7 @@ Let P be a real polynomial that is 0 at all real solutions of a linear system in
 
 /-! # Local structure: vanishing
 
-An extract of a larger file: this file holds only declarations that the theorems of this paper or of the first paper of the series use. -/
+An extract of a larger file: this file holds only declarations that the theorems of this paper or of the author's paper on projectively unique polytopes use. -/
 
 open Module Matrix MvPolynomial
 namespace PT4.LocSch

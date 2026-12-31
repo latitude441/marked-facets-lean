@@ -23,7 +23,7 @@ FIDELITY. A test ring is `Loc` of `Library/LocalStructure/TestRings.lean`: a com
 
 /-! # Local structure: powers
 
-An extract of a larger file: this file holds only declarations that the theorems of this paper or of the first paper of the series use. -/
+An extract of a larger file: this file holds only declarations that the theorems of this paper or of the author's paper on projectively unique polytopes use. -/
 
 open PT4.LocSch PT4.LocSb PT4.Nil
 namespace PT4.LocSb

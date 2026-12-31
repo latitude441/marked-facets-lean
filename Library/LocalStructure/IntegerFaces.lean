@@ -31,7 +31,7 @@ Definitions only: planar data over A for an A-realization of the polytope of a s
 
 /-! # Local structure: integer faces
 
-An extract of a larger file: this file holds only declarations that the theorems of this paper or of the first paper of the series use. -/
+An extract of a larger file: this file holds only declarations that the theorems of this paper or of the author's paper on projectively unique polytopes use. -/
 
 open scoped Matrix
 open Module PT4.Red PT4.Arith PT4.Cls PT4.Gf PT4.Topo PT4.Nil

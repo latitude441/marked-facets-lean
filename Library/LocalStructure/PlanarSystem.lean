@@ -33,7 +33,7 @@ Take planar points over A for the columns of a good step system near the given n
 
 /-! # Local structure: planar system
 
-An extract of a larger file: this file holds only declarations that the theorems of this paper or of the first paper of the series use. -/
+An extract of a larger file: this file holds only declarations that the theorems of this paper or of the author's paper on projectively unique polytopes use. -/
 
 namespace PT4.LocSb
 

@@ -22,7 +22,7 @@ A homomorphism of ℝ-algebras respects sums, products and the rational constant
 
 /-! # Local structure: values of polynomials
 
-An extract of a larger file: this file holds only declarations that the theorems of this paper or of the first paper of the series use. -/
+An extract of a larger file: this file holds only declarations that the theorems of this paper or of the author's paper on projectively unique polytopes use. -/
 
 open MvPolynomial PT4.LocSch PT4.LocSb
 set_option linter.unusedSectionVars false

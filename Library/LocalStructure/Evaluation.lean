@@ -30,7 +30,7 @@ Let Y be a set of real points and f a function on Y that is a quotient p/q of re
 
 /-! # Local structure: evaluation
 
-An extract of a larger file: this file holds only declarations that the theorems of this paper or of the first paper of the series use. -/
+An extract of a larger file: this file holds only declarations that the theorems of this paper or of the author's paper on projectively unique polytopes use. -/
 
 open MvPolynomial PT4.Topo
 namespace PT4.LocSch
