@@ -2,15 +2,17 @@
 
 Lean 4 proofs of the theorems of the paper *Universality for projective realization spaces of polytopes and the joint position of marked facets* by W. J. Cahill. The statements are in `MarkedFacets/`. The proofs use `Library/`, which holds only the 890 files that this paper needs.
 
-**To judge the claims, read one file first:** `MarkedFacets/Challenge.lean` (575 lines). It states Theorems A to H and Corollaries 1.1 to 1.4, from Mathlib definitions only. `AuditExtra/Challenge.lean` adds Theorems I, J and K and Corollaries 1.6 and 1.7. The next section says where the other results are stated.
+**To judge the claims, read one file first:** `MarkedFacets/Challenge.lean` (581 lines). It states Theorems A to H and Corollaries 1.1 to 1.4, from Mathlib definitions only. `AuditExtra/Challenge.lean` adds Theorems I, J and K and Corollaries 1.6 and 1.7. The next section says where the other results are stated.
 
 **Where the files come from.** The files here are an extract of a private working repository. The first release, `marked-facets-v1`, was published on 28 December 2026 (UTC). The history of that repository, and the larger files from which many files of `Library/` were taken, are not public.
 
 **Paper.** W. J. Cahill, *Universality for projective realization spaces of polytopes and the joint position of marked facets*, December 2026, DOI [10.5281/zenodo.25703596](https://doi.org/10.5281/zenodo.25703596). It is the second of three papers on prescribed realizations of polytopes. This release belongs to **version 2** of the paper. The DOI always leads to the newest version that is posted. If the page still shows version 1, version 2 is not posted yet; version 1 does not have Theorems J and K and Corollary 1.7. Until then compare with the printed text that `VERIFY.md` and `MarkedFacets/CORRESPONDENCE.md` quote.
 
-**Release:** `marked-facets-v2.3`. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**Release:** `marked-facets-v2.4`. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
-What is new since `marked-facets-v2.2`:
+What is new since `marked-facets-v2.3`: no new theorem. All Lean files are now modules of the module system of Lean, with public imports and one public section; nothing else in the 1079 files of `marked-facets-v2.3` was changed. `Challenge.lean`, `Solution.lean`, `comparator.json` and `formalization.yaml` in the root folder are new, for the Palomar registry. On 31 December 2026 all 1081 files were compiled and `lake comparator` accepted the 14 theorems of `Solution.lean`. `check.sh`, `compare.sh` and `leanchecker` were not run on this release; `VERIFY.md`, Section 5, has the details.
+
+What `marked-facets-v2.3` added to `marked-facets-v2.2`:
 
 - **Theorem J for `d = 4` has the printed proof**, with the facts (R1) and (R2) of Section A.10 as theorems (`Library/PrintedRing/`, 16 new files). The example after Theorem J has the printed argument too, with the ring of Laurent polynomials. The earlier proof stays as a second one.
 - **No hypothesis on closed semialgebraic sets is left.** Steps 8.d and 9.f and the sentence after Theorem F assumed a theorem of Bochnak, Coste and Roy when `S` is not compact. What they need of it is now proved: `closed_deformation` in `Library/MarkedFacetSteps/BoundedDeformation.lean`.
@@ -73,10 +75,10 @@ curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y
 
 git clone https://github.com/latitude441/marked-facets-lean
 cd marked-facets-lean
-git checkout marked-facets-v2.3
+git checkout marked-facets-v2.4
 
-# the files are those that this page and VERIFY.md describe: the output must be the seven lines below
-for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library MarkedFacets AuditExtra; do echo "$(git rev-parse "marked-facets-v2.3:$f")  $f"; done
+# the files are those that this page and VERIFY.md describe: the output must be the eleven lines below
+for f in check.sh lakefile.toml lake-manifest.json lean-toolchain comparator.json formalization.yaml Challenge.lean Solution.lean Library MarkedFacets AuditExtra; do echo "$(git rev-parse "marked-facets-v2.4:$f")  $f"; done
 
 lake exe cache get                                # compiled Mathlib, for the commit in lake-manifest.json
 LEAN_NUM_THREADS=8 bash check.sh MarkedFacets     # 8 build threads; without the variable Lean uses all processors
@@ -84,13 +86,17 @@ LEAN_NUM_THREADS=8 bash check.sh AuditExtra       # the statements of AuditExtra
 ```
 
 ```text
-4d585ab1977fb6ee4328f34941da1d6e61a34cf6  check.sh
-8351d1ca3a3ed4f307d4f2e334be25581767e1ef  lakefile.toml
+35372bce5323ba0aa9f024584ae19bec12c9972f  check.sh
+aaaf11d707bc55fcf6b76a369e939fe70b3dc4bf  lakefile.toml
 786b7235f99e858fe8ef77a0d9dc716a89a4b708  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
-135af518b845c75b272039f4eae576a25c31bcbb  Library
-afb10602660d3124d1185a07d5ec099f608aec58  MarkedFacets
-e7dd6473b0fa7cfa00f5c37d585708c902d65be6  AuditExtra
+1782909c7c9b22273003fbb95e79b3c220b92066  comparator.json
+c7212bfe5614dc95bf76defd1632537052d7f6ae  formalization.yaml
+a86c349e7fb01cb16e22001e16246a286ffed421  Challenge.lean
+9c69263f640f98e8cc0e844aed26be2fd0fa116d  Solution.lean
+e880adf935b5164d528541f5fe3f437df2bea965  Library
+ec6bf7827065173804310b48b23f9de9607baec3  MarkedFacets
+391c861e157c0510f602fbe775d2e1a79a3b7275  AuditExtra
 ```
 
 `check.sh` stops at the first failure and ends with the line `CHECK PASS: MarkedFacets`. It does three things:
@@ -136,7 +142,7 @@ Status words in `CLAIMS.tsv`: `proved` (a Lean theorem without `sorry`), `proved
 
 - Lean: `lean-toolchain`
 - Mathlib and its dependencies: `lake-manifest.json` (exact commits)
-- This repository: the tag `marked-facets-v2.3`. `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit.
+- This repository: the tag `marked-facets-v2.4`. `git rev-parse 'marked-facets-v2.4^{commit}'` prints its commit.
 
 ## Citation
 

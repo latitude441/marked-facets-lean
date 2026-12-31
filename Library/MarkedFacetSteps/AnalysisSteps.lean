@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Universal.Imp
-import Library.TwoPolygonsJointAll.SmallSteps
-import Library.TwoPolygonsJointAll.SmallFunctions
+module
+
+public import Library.Universal.Imp
+public import Library.TwoPolygonsJointAll.SmallSteps
+public import Library.TwoPolygonsJointAll.SmallFunctions
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

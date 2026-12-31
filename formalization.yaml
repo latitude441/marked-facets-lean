@@ -1,0 +1,46 @@
+version: "v0.4"
+
+project:
+  name: "Universality for projective realization spaces of polytopes and the joint position of marked facets"
+  description: "Lean 4 formalization of the paper of the same title. For convex polytopes of one labeled combinatorial type, the compared statements describe how the projective shape of marked facets depends on that of the polytope: universality of the maps from shapes of a polytope to shapes of a facet from dimension five on, a polytope with one shape for every polytope with algebraic coordinates as a facet (against a conjecture of Below), universality of shape spaces from dimension four on, prescribed multiplicities, and the possible families of positions of disjoint facets, with consequences for a conjecture of Chen and Padrol."
+  authors:
+    - "W. J. Cahill"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "W. J. Cahill"
+
+classification:
+  arxiv: ["math.MG", "math.CO", "math.AG"]
+  msc2020: ["52B11", "52B05", "14P10"]
+
+sources:
+  - title: "Universality for projective realization spaces of polytopes and the joint position of marked facets"
+    authors:
+      - "W. J. Cahill"
+    id: "doi:10.5281/zenodo.25703596"
+    type: "article"
+    location: "https://doi.org/10.5281/zenodo.25703596"
+    relationship: "formalizes"
+    note: "The paper of which this is the formalization; same author. The DOI was reserved when the release was made."
+    author_endorsement: "participated"
+
+status:
+  scope: "Compared: the statements of MarkedFacets/Challenge.lean. Theorems I, J and K and Corollaries 1.6 and 1.7 are not in that file and are not part of the comparison."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)", "GPT models through Codex (OpenAI)"]
+      framework: "Claude Code and Codex"
+      tool_setup: "AI agents wrote the Lean statements and proofs; Lean 4 and Mathlib check the proofs"
+  notes: "AI systems wrote the formal statements, the formal proofs and the proofs in words, under the direction of the author. The author chose the questions and directed the work. No person has compared the formal statements with the printed text."
+
+fidelity:
+  divergences: "Two AI readers found the same meaning in 17 of 18 statements of the introduction; on Theorem C one of them did not, because Lean says more in part (ii)."
+
+review:
+  status: "agent-reviewed"
+  notes: "No person has compared the formal statements with the printed text. AI readers who did not see the proofs compared statements with the print; see AuditExtra/READERS.md and VERIFY.md."

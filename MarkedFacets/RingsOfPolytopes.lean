@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.SlackRing.AllIdeals
-import Library.SlackRing.TruncatedRing
-import Library.SlackRing.EveryDimension
-import Library.SlackRing.SlackIdealNotRadical
-import Library.PrintedRing.TheoremJ
-import Library.PrintedRing.Example
-import Library.PrintedRing.BaseHost
+module
+
+public import Library.SlackRing.AllIdeals
+public import Library.SlackRing.TruncatedRing
+public import Library.SlackRing.EveryDimension
+public import Library.SlackRing.SlackIdealNotRadical
+public import Library.PrintedRing.TheoremJ
+public import Library.PrintedRing.Example
+public import Library.PrintedRing.BaseHost
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The ring of a polytope: Theorem J

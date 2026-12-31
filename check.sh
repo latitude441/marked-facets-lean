@@ -43,7 +43,7 @@ list() { # list "MODULES" NAMES [FILE]: one line `name: axioms` for each name
 apart=""; top=Solution; [ -f "$paper/Solution.lean" ] || top=Statements
 separate="$paper.Separate"
 if [ -f "$paper/Separate.lean" ]; then
-  own=$(sed -n "s/^import \($paper\.[A-Za-z0-9_]*\)$/\1/p" "$paper/Separate.lean")
+  own=$(sed -n "s/^\(public \)\{0,1\}import \($paper\.[A-Za-z0-9_]*\)$/\2/p" "$paper/Separate.lean")
   apart=$( { sed -n 's/^theorem \([A-Za-z0-9_]*\).*/\1/p' "$paper/Separate.lean" | sed "s/^/$paper./"
              for m in $own; do space=$(sed -n 's/^namespace //p' "$paper/${m#"$paper".}.lean" | head -1); printf '%s\n' "$names" | grep -F "$space." || true; done; } | awk '!seen[$0]++')
   separate=$(printf '%s\n' "$separate" $own)

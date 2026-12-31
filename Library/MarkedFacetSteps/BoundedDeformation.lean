@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.RingTheory.NoetherNormalization
-import Library.MarkedFacetSteps.RootFunctions
-import Library.TwoFacetsJoint.FrameMapDefs
+module
+
+public import Mathlib.RingTheory.NoetherNormalization
+public import Library.MarkedFacetSteps.RootFunctions
+public import Library.TwoFacetsJoint.FrameMapDefs
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -2,50 +2,56 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.TwoFacetsJointAnyDim.Definitions
-import Library.TwoPolygonsJointAll.CompactSteps
-import Library.TwoFacetsJointAnyDim.OnlyIf
-import Library.TwoFacetsJoint.NullToSteps
-import Library.TwoFacetsJoint.If
-import Library.TwoFacetsJoint.Rigid
-import Library.TwoPolygonsJointAll.SmallSteps
-import Library.TwoPolygonsJointAll.Approximation
-import Library.TwoPolygonsJointAll.Models
-import Library.TwoFacetsJoint.FrameMapDefs
-import Library.FacesAnyDim.FamilySum
-import Library.FacesAnyDim.Block
-import Library.FacesAnyDim.Glue
-import Library.TwoPolygonsJointAll.OnlyIf
-import Library.FacetsJointOnlyIf.Defs
-import Library.FacetsJointOnlyIf.FrameNull
-import Library.FacetsJointOnlyIf.Tokens
-import Library.FacetsJointOnlyIf.WhichLists
-import Library.TwoFacetsJoint.CornerChange
-import Library.TwoFacetsJoint.FullTurn
-import Library.FacetsJointOnlyIf.Sphere
-import Library.FacetsJointCompact.AllChoices
-import Library.TwoPolygonsJoint.RegularVertices
-import Library.FacetsJointCompact.Exact
-import Library.FacetsJointOnlyIf.Pairs
-import Library.MarkedMixCompact.TwoPolygons
-import Library.CutLemma.ConstantTables
-import Library.FacetsJointCompact.Gauge
-import Library.FacetsJointCompact.GrowStep
-import Library.FacetsJointCompact.ClosedSet
-import Library.FacetsJointCompact.Approximation
-import Library.FacetsJointCompact.ExactFromWeld
-import Library.TwoFacetsJoint.OnePoint
-import Library.FacetsJointCompact.StartChartOver
-import Library.TwoFacetsJoint.OnlyIf
-import Library.TwoPolygonsJointAll.StepNumber
-import Library.MarkedFacetsExact.Approximation
-import Library.FacetsJointCompact.CaseTwo
-import Library.FacetsJointBounded.Exact
-import Library.FacetsJointBounded.Definition
-import Library.Restrict.Core
-import Library.Restrict.Lin
-import Library.TwoFacetsJoint.FacetNull
-import Library.FacetsJointBounded.TextForm
+module
+
+public import Library.TwoFacetsJointAnyDim.Definitions
+public import Library.TwoPolygonsJointAll.CompactSteps
+public import Library.TwoFacetsJointAnyDim.OnlyIf
+public import Library.TwoFacetsJoint.NullToSteps
+public import Library.TwoFacetsJoint.If
+public import Library.TwoFacetsJoint.Rigid
+public import Library.TwoPolygonsJointAll.SmallSteps
+public import Library.TwoPolygonsJointAll.Approximation
+public import Library.TwoPolygonsJointAll.Models
+public import Library.TwoFacetsJoint.FrameMapDefs
+public import Library.FacesAnyDim.FamilySum
+public import Library.FacesAnyDim.Block
+public import Library.FacesAnyDim.Glue
+public import Library.TwoPolygonsJointAll.OnlyIf
+public import Library.FacetsJointOnlyIf.Defs
+public import Library.FacetsJointOnlyIf.FrameNull
+public import Library.FacetsJointOnlyIf.Tokens
+public import Library.FacetsJointOnlyIf.WhichLists
+public import Library.TwoFacetsJoint.CornerChange
+public import Library.TwoFacetsJoint.FullTurn
+public import Library.FacetsJointOnlyIf.Sphere
+public import Library.FacetsJointCompact.AllChoices
+public import Library.TwoPolygonsJoint.RegularVertices
+public import Library.FacetsJointCompact.Exact
+public import Library.FacetsJointOnlyIf.Pairs
+public import Library.MarkedMixCompact.TwoPolygons
+public import Library.CutLemma.ConstantTables
+public import Library.FacetsJointCompact.Gauge
+public import Library.FacetsJointCompact.GrowStep
+public import Library.FacetsJointCompact.ClosedSet
+public import Library.FacetsJointCompact.Approximation
+public import Library.FacetsJointCompact.ExactFromWeld
+public import Library.TwoFacetsJoint.OnePoint
+public import Library.FacetsJointCompact.StartChartOver
+public import Library.TwoFacetsJoint.OnlyIf
+public import Library.TwoPolygonsJointAll.StepNumber
+public import Library.MarkedFacetsExact.Approximation
+public import Library.FacetsJointCompact.CaseTwo
+public import Library.FacetsJointBounded.Exact
+public import Library.FacetsJointBounded.Definition
+public import Library.Restrict.Core
+public import Library.Restrict.Lin
+public import Library.TwoFacetsJoint.FacetNull
+public import Library.FacetsJointBounded.TextForm
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

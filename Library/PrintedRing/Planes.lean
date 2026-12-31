@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.SlackRing.CyclicIdentity
-import Library.LocalStructure.IntegerFaces
+module
+
+public import Library.SlackRing.CyclicIdentity
+public import Library.LocalStructure.IntegerFaces
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The planes over a ring with points

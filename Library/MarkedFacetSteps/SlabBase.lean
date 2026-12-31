@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.TwoFacetsJoint.PairFamily
-import Library.TwoFacetsJointAnyDim.OnlyIf
-import Library.TwoFacetsJoint.NullToSteps
-import Library.TwoFacetsJoint.CornerExists
-import Library.DisjointFacesFree.Onecut
+module
+
+public import Library.TwoFacetsJoint.PairFamily
+public import Library.TwoFacetsJointAnyDim.OnlyIf
+public import Library.TwoFacetsJoint.NullToSteps
+public import Library.TwoFacetsJoint.CornerExists
+public import Library.DisjointFacesFree.Onecut
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MarkedFacets.BoxAndFamily
-import MarkedFacets.StarFans
+module
+
+public import MarkedFacets.BoxAndFamily
+public import MarkedFacets.StarFans
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Section 10, parts (2) and (3) of the proof of (∗) together: the filling of the boxes replaces the cones in the fans of (2)

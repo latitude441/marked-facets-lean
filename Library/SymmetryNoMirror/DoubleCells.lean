@@ -2,34 +2,40 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.LinkedCaps.Defs
-import Library.LinkedCaps.Planes
-import Library.LinkedCaps.Centre
-import Library.LinkedCaps.Levels
-import Library.LinkedCaps.Points
-import Library.Caps.Glue
-import Mathlib.Algebra.Polynomial.Roots
-import Library.Classes.Lattice
-import Library.PerClass.Core
-import Library.Joint.Exist
-import Library.Face.Pu
-import Library.Classes.Uniqueness
-import Library.Classes.Model
-import Library.Classes.Main
-import Library.Restriction.Defs
-import Library.Universal.Main
-import Mathlib
-import Library.DimSix.Main
-import Library.Universal.Col
-import Library.Faces.Defs
-import Library.PerClass.Copy
-import Library.PerClass.Lay
-import Library.Universal.Imp
-import Library.Restrict.Main
-import Library.RestrictNoNames.Wide
-import Library.RestrictNoNames.Same
-import Library.RestrictNoNames.Sym
-import Library.RestrictNoNames.Free
+module
+
+public import Library.LinkedCaps.Defs
+public import Library.LinkedCaps.Planes
+public import Library.LinkedCaps.Centre
+public import Library.LinkedCaps.Levels
+public import Library.LinkedCaps.Points
+public import Library.Caps.Glue
+public import Mathlib.Algebra.Polynomial.Roots
+public import Library.Classes.Lattice
+public import Library.PerClass.Core
+public import Library.Joint.Exist
+public import Library.Face.Pu
+public import Library.Classes.Uniqueness
+public import Library.Classes.Model
+public import Library.Classes.Main
+public import Library.Restriction.Defs
+public import Library.Universal.Main
+public import Mathlib
+public import Library.DimSix.Main
+public import Library.Universal.Col
+public import Library.Faces.Defs
+public import Library.PerClass.Copy
+public import Library.PerClass.Lay
+public import Library.Universal.Imp
+public import Library.Restrict.Main
+public import Library.RestrictNoNames.Wide
+public import Library.RestrictNoNames.Same
+public import Library.RestrictNoNames.Sym
+public import Library.RestrictNoNames.Free
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

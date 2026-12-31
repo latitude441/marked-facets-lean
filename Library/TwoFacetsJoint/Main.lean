@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.TwoFacetsJoint.Exact
-import Library.TwoFacetsJoint.Control
-import Library.TwoFacetsJoint.EveryChoice
+module
+
+public import Library.TwoFacetsJoint.Exact
+public import Library.TwoFacetsJoint.Control
+public import Library.TwoFacetsJoint.EveryChoice
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

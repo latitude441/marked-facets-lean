@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MarkedFacets.CollaredPolytope
-import MarkedFacets.ConesApart
+module
+
+public import MarkedFacets.CollaredPolytope
+public import MarkedFacets.ConesApart
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Section 10, parts (3) and (4) of the proof of (∗): the fans with the collars, and the straight family

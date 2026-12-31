@@ -2,215 +2,221 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Dual.Defs
-import Mathlib.LinearAlgebra.Quotient.Defs
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.GroupTheory.Coxeter.Inversion
-import Mathlib.LinearAlgebra.BilinearForm.Basic
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Data.Finset.NoncommProd
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Order.Lattice.Nat
-import Mathlib.Data.Finset.Sum
-import Mathlib.Order.Sum.Order
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Logic.Function.Iterate
-import Mathlib.SetTheory.Cardinal.Order
-import Mathlib.GroupTheory.Coxeter.Basic
-import Mathlib.Logic.Relation
-import Mathlib.GroupTheory.DoubleCoset
-import Mathlib.Combinatorics.SimpleGraph.Maps
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.Basic.Finite.Sigma
-import Mathlib.Data.List.Chain
-import Mathlib.Data.List.GetD
-import Mathlib.Tactic.Group
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.LinearAlgebra.Span.Defs
-import Mathlib.Algebra.Module.Submodule.Map
-import Mathlib.GroupTheory.Coxeter.Length
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.LinearAlgebra.Matrix.Symmetric
-import Mathlib.Data.Set.Card
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.Category.ModuleCat.Abelian
-import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
-import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
-import Mathlib.Algebra.QuadraticDiscriminant
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Module.RCLike.Real
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Topology.Order.Compact
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import Mathlib.GroupTheory.CosetCover
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.FreeModule.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.Order.Hom.Basic
-import Mathlib.Data.Finset.Preimage
-import Mathlib.Tactic.Abel
-import Mathlib.LinearAlgebra.Isomorphisms
-import Mathlib.Order.Sigma
-import Mathlib.Data.Finset.Sigma
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Algebra.Group.Subgroup.Map
-import Mathlib.Algebra.Group.End
-import Mathlib.Data.Finsupp.Basic
-import Mathlib.Algebra.BigOperators.Group.List.Defs
-import Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import Mathlib.LinearAlgebra.Finsupp.LSum
-import Mathlib.Algebra.Group.Conj
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.GroupTheory.NoncommPiCoprod
-import Mathlib.Data.Nat.Find
-import Mathlib.Data.ZMod.Basic
-import Mathlib.LinearAlgebra.Basis.Prod
-import Mathlib.Combinatorics.SimpleGraph.Metric
-import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.Algebra.Group.Subgroup.Lattice
-import Mathlib.Algebra.Group.Even
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.GroupTheory.Perm.List
-import Mathlib.GroupTheory.Perm.Cycle.Basic
-import Mathlib.GroupTheory.Perm.Sign
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Polynomial.Coeff
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.Algebra.Module.Projective
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.Dual.Basis
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
-import Mathlib.Algebra.Group.Int.Even
-import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
-import Mathlib.RingTheory.Polynomial.Chebyshev
-import Mathlib.Algebra.Polynomial.Taylor
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.Hermitian
-import Mathlib.GroupTheory.Perm.Cycle.Type
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Data.Int.Order.Units
-import Mathlib.Tactic.NormNum
-import Mathlib.Algebra.BigOperators.Finsupp.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.Complex.Norm
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Algebra.Ring.Periodic
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
-import Mathlib.Algebra.Ring.Commute
-import Mathlib.Basic.Sign.Basic
-import Mathlib.Topology.NhdsWithin
-import Mathlib.Topology.Order.Basic
-import Mathlib.Topology.Order.AtTopBotIxx
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Algebra.Monoid
-import Mathlib.Order.Filter.AtTopBot.Field
-import Mathlib.LinearAlgebra.Matrix.SchurComplement
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.Matrix.Order
-import Mathlib.Analysis.InnerProductSpace.JointEigenspace
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.Algebra.Module.Cardinality
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.Algebra.Polynomial.Splits
-import Mathlib.Data.Multiset.Fintype
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.LinearAlgebra.TensorProduct.Basic
-import Mathlib.Algebra.Module.Submodule.Union
-import Mathlib.FieldTheory.IsRealClosed.Real
-import Mathlib.LinearAlgebra.Eigenspace.Charpoly
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Analysis.Convex.Basic
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Tactic
-import Mathlib.LinearAlgebra.Basis.SMul
-import Mathlib.LinearAlgebra.BilinearMap
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.Algebra.CharZero.Infinite
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Fintype.Sets
-import Mathlib.Data.Set.Finite.Basic
-import Mathlib.LinearAlgebra.Basis.Basic
-import Mathlib.LinearAlgebra.LinearIndependent.Basic
-import Mathlib.Order.Filter.Finite
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.Tactic.Positivity
-import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
-import Mathlib.Algebra.Module.Submodule.Ker
-import Mathlib.Algebra.Module.Submodule.LinearMap
-import Mathlib.Algebra.Order.Archimedean.Defs
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Algebra.Polynomial.Basic
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Basic.SetLike.Basic
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.LinearAlgebra.Basis.Defs
-import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.SetTheory.Cardinal.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.Logic.Function.Basic
-import Mathlib.GroupTheory.Index
-import Mathlib.LinearAlgebra.Finsupp.VectorSpace
-import Mathlib.Algebra.Group.Finsupp
-import Mathlib.Data.Finset.BooleanAlgebra
-import Mathlib.Data.Finset.Card
-import Mathlib.LinearAlgebra.Finsupp.Supported
-import Mathlib.LinearAlgebra.BilinearForm.Hom
-import Mathlib.Analysis.InnerProductSpace.LinearMap
-import Mathlib.Algebra.Ring.Parity
-import Mathlib.LinearAlgebra.Charpoly.Basic
-import Mathlib.Combinatorics.SimpleGraph.Bipartite
-import Mathlib.LinearAlgebra.BilinearForm.Properties
-import Mathlib.LinearAlgebra.Matrix.Nonsingular
-import Mathlib.Tactic.FinCases
-import Mathlib.Analysis.InnerProductSpace.Defs
-import Mathlib.Algebra.Polynomial.Laurent
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Mathlib
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.Dual.Defs
+public import Mathlib.LinearAlgebra.Quotient.Defs
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.GroupTheory.Coxeter.Inversion
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Data.Finset.NoncommProd
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.LinearAlgebra.LinearIndependent.Defs
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Data.Finset.Sum
+public import Mathlib.Order.Sum.Order
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Logic.Function.Iterate
+public import Mathlib.SetTheory.Cardinal.Order
+public import Mathlib.GroupTheory.Coxeter.Basic
+public import Mathlib.Logic.Relation
+public import Mathlib.GroupTheory.DoubleCoset
+public import Mathlib.Combinatorics.SimpleGraph.Maps
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.GroupTheory.Coset.Card
+public import Mathlib.Basic.Finite.Sigma
+public import Mathlib.Data.List.Chain
+public import Mathlib.Data.List.GetD
+public import Mathlib.Tactic.Group
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.LinearAlgebra.Span.Defs
+public import Mathlib.Algebra.Module.Submodule.Map
+public import Mathlib.GroupTheory.Coxeter.Length
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Algebra.BigOperators.Pi
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+public import Mathlib.Data.Set.Card
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
+public import Mathlib.Algebra.QuadraticDiscriminant
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+public import Mathlib.GroupTheory.CosetCover
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.FreeModule.Basic
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.RingTheory.Finiteness.Defs
+public import Mathlib.Order.Hom.Basic
+public import Mathlib.Data.Finset.Preimage
+public import Mathlib.Tactic.Abel
+public import Mathlib.LinearAlgebra.Isomorphisms
+public import Mathlib.Order.Sigma
+public import Mathlib.Data.Finset.Sigma
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Algebra.Group.Subgroup.Map
+public import Mathlib.Algebra.Group.End
+public import Mathlib.Data.Finsupp.Basic
+public import Mathlib.Algebra.BigOperators.Group.List.Defs
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.LinearAlgebra.Finsupp.LSum
+public import Mathlib.Algebra.Group.Conj
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.GroupTheory.NoncommPiCoprod
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.LinearAlgebra.Basis.Prod
+public import Mathlib.Combinatorics.SimpleGraph.Metric
+public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.Algebra.Group.Subgroup.Lattice
+public import Mathlib.Algebra.Group.Even
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.GroupTheory.Perm.List
+public import Mathlib.GroupTheory.Perm.Cycle.Basic
+public import Mathlib.GroupTheory.Perm.Sign
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Polynomial.Coeff
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.Algebra.Module.Projective
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.Dual.Basis
+public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+public import Mathlib.Algebra.Group.Int.Even
+public import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
+public import Mathlib.RingTheory.Polynomial.Chebyshev
+public import Mathlib.Algebra.Polynomial.Taylor
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Matrix.Hermitian
+public import Mathlib.GroupTheory.Perm.Cycle.Type
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Data.Int.Order.Units
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Algebra.BigOperators.Finsupp.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Algebra.Ring.Periodic
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+public import Mathlib.Algebra.Ring.Commute
+public import Mathlib.Basic.Sign.Basic
+public import Mathlib.Topology.NhdsWithin
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Topology.Order.AtTopBotIxx
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Algebra.Monoid
+public import Mathlib.Order.Filter.AtTopBot.Field
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.Analysis.Matrix.Order
+public import Mathlib.Analysis.InnerProductSpace.JointEigenspace
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.Algebra.Module.Cardinality
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import Mathlib.Algebra.Polynomial.Splits
+public import Mathlib.Data.Multiset.Fintype
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.LinearAlgebra.TensorProduct.Basic
+public import Mathlib.Algebra.Module.Submodule.Union
+public import Mathlib.FieldTheory.IsRealClosed.Real
+public import Mathlib.LinearAlgebra.Eigenspace.Charpoly
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Tactic
+public import Mathlib.LinearAlgebra.Basis.SMul
+public import Mathlib.LinearAlgebra.BilinearMap
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.Algebra.CharZero.Infinite
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Fintype.Sets
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.LinearAlgebra.Basis.Basic
+public import Mathlib.LinearAlgebra.LinearIndependent.Basic
+public import Mathlib.Order.Filter.Finite
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
+public import Mathlib.Algebra.Module.Submodule.Ker
+public import Mathlib.Algebra.Module.Submodule.LinearMap
+public import Mathlib.Algebra.Order.Archimedean.Defs
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.Polynomial.Basic
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Basic.SetLike.Basic
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.Pigeonhole
+public import Mathlib.LinearAlgebra.Basis.Defs
+public import Mathlib.LinearAlgebra.Dimension.Finite
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.SetTheory.Cardinal.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.Logic.Function.Basic
+public import Mathlib.GroupTheory.Index
+public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
+public import Mathlib.Algebra.Group.Finsupp
+public import Mathlib.Data.Finset.BooleanAlgebra
+public import Mathlib.Data.Finset.Card
+public import Mathlib.LinearAlgebra.Finsupp.Supported
+public import Mathlib.LinearAlgebra.BilinearForm.Hom
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+public import Mathlib.Algebra.Ring.Parity
+public import Mathlib.LinearAlgebra.Charpoly.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Bipartite
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.Algebra.Polynomial.Laurent
+public import Batteries.Tactic.OpenPrivate
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -1,7 +1,8 @@
 # Verification guide: *Universality for projective realization spaces of polytopes and the joint position of marked facets*
 
-This guide says, for each theorem of the paper that this release has, what Lean has proved and how you can check it yourself. It is for release `marked-facets-v2.3`.
+This guide says, for each theorem of the paper that this release has, what Lean has proved and how you can check it yourself. It is for release `marked-facets-v2.4`.
 The statements and the axiom lists below were printed by Lean from the compiled files. `CORRESPONDENCE.md` compares each statement with the printed text.
+Release `marked-facets-v2.4` has the same theorems as `marked-facets-v2.3`. Its Lean files are converted to the module system of Lean, and four files for a registry are new in the root folder. Section 5 says what was run on the converted files.
 
 What you must trust, and what you need not:
 
@@ -84,7 +85,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.4` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.4^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -155,7 +156,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.4` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.4^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -227,7 +228,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.4` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.4^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -303,7 +304,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.4` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.4^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -402,7 +403,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.4` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.4^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -484,7 +485,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.4` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.4^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -571,7 +572,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.4` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.4^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -680,7 +681,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.4` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.4^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -788,7 +789,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.4` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.4^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -888,7 +889,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.4` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.4^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -997,7 +998,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.4` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.4^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1112,7 +1113,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.4` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.4^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1245,7 +1246,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.4` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.4^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1331,7 +1332,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the statement assumes no published result.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.4` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.4^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1416,7 +1417,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.4` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.4^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1521,7 +1522,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.4` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.4^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1619,7 +1620,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.4` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.4^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1725,7 +1726,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.4` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.4^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1806,7 +1807,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.4` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.4^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1886,7 +1887,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.4` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.4^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1975,7 +1976,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.4` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.4^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -2055,7 +2056,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `marked-facets-v2.3` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `marked-facets-v2.4` of <https://github.com/latitude441/marked-facets-lean>; `git rev-parse 'marked-facets-v2.4^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh MarkedFacets` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -2083,7 +2084,7 @@ Each definition of the project that a statement above uses, directly or through 
 ### File `MarkedFacets/Challenge.lean`
 
 <a id="def-markedfacets-challenge-ispolytope"></a>
-**`MarkedFacets.Challenge.IsPolytope`** (line 63). `v` lists the vertices of a `d`-polytope in `ℝ^d`, each of them once: the points are in convex position, and they span `ℝ^d` affinely.
+**`MarkedFacets.Challenge.IsPolytope`** (line 69). `v` lists the vertices of a `d`-polytope in `ℝ^d`, each of them once: the points are in convex position, and they span `ℝ^d` affinely.
 
 ```lean
 def MarkedFacets.Challenge.IsPolytope : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop :=
@@ -2091,7 +2092,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ affineSpan ℝ (Set.range
 ```
 
 <a id="def-markedfacets-challenge-isface"></a>
-**`MarkedFacets.Challenge.IsFace`** (line 67). `Z` is the set of the vertices of a face: an affine function `b + ∑ a_k y_k` is `≥ 0` at all vertices, and `Z` is the set where it is `0`.
+**`MarkedFacets.Challenge.IsFace`** (line 73). `Z` is the set of the vertices of a face: an affine function `b + ∑ a_k y_k` is `≥ 0` at all vertices, and `Z` is the set where it is `0`.
 
 ```lean
 def MarkedFacets.Challenge.IsFace : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop :=
@@ -2101,7 +2102,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) ↦
 ```
 
 <a id="def-markedfacets-challenge-isfacet"></a>
-**`MarkedFacets.Challenge.IsFacet`** (line 72). `Z` is the set of the vertices of a facet: a maximal proper face.
+**`MarkedFacets.Challenge.IsFacet`** (line 78). `Z` is the set of the vertices of a facet: a maximal proper face.
 
 ```lean
 def MarkedFacets.Challenge.IsFacet : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop :=
@@ -2112,7 +2113,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) ↦
 Uses: [`MarkedFacets.Challenge.IsFace`](#def-markedfacets-challenge-isface).
 
 <a id="def-markedfacets-challenge-iscombiso"></a>
-**`MarkedFacets.Challenge.IsCombIso`** (line 76). The bijection `σ` of the vertices is an isomorphism of the face lattices.
+**`MarkedFacets.Challenge.IsCombIso`** (line 82). The bijection `σ` of the vertices is an isomorphism of the face lattices.
 
 ```lean
 def MarkedFacets.Challenge.IsCombIso : {V W : Type} → {d : ℕ} → (V → Fin d → ℝ) → (W → Fin d → ℝ) → V ≃ W → Prop :=
@@ -2123,7 +2124,7 @@ fun {V W : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : W → Fin d → ℝ) (
 Uses: [`MarkedFacets.Challenge.IsFace`](#def-markedfacets-challenge-isface).
 
 <a id="def-markedfacets-challenge-isprojiso"></a>
-**`MarkedFacets.Challenge.IsProjIso`** (line 80). `σ` is induced by a projective map: a linear bijection of `ℝ × ℝ^d` carries each vector `(1, v i)` to a positive multiple of `(1, w (σ i))`.
+**`MarkedFacets.Challenge.IsProjIso`** (line 86). `σ` is induced by a projective map: a linear bijection of `ℝ × ℝ^d` carries each vector `(1, v i)` to a positive multiple of `(1, w (σ i))`.
 
 ```lean
 def MarkedFacets.Challenge.IsProjIso : {V W : Type} → {d : ℕ} → (V → Fin d → ℝ) → (W → Fin d → ℝ) → V ≃ W → Prop :=
@@ -2132,7 +2133,7 @@ fun {V W : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : W → Fin d → ℝ) (
 ```
 
 <a id="def-markedfacets-challenge-projectivelyunique"></a>
-**`MarkedFacets.Challenge.ProjectivelyUnique`** (line 86). `v` is projectively unique: each isomorphism from its face lattice to the face lattice of a polytope is induced by a projective map.
+**`MarkedFacets.Challenge.ProjectivelyUnique`** (line 92). `v` is projectively unique: each isomorphism from its face lattice to the face lattice of a polytope is induced by a projective map.
 
 ```lean
 def MarkedFacets.Challenge.ProjectivelyUnique : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop :=
@@ -2143,7 +2144,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`MarkedFacets.Challenge.IsPolytope`](#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsCombIso`](#def-markedfacets-challenge-iscombiso), [`MarkedFacets.Challenge.IsProjIso`](#def-markedfacets-challenge-isprojiso).
 
 <a id="def-markedfacets-challenge-realization"></a>
-**`MarkedFacets.Challenge.Realization`** (line 92). The realizations of `v`: the `d`-polytopes with the same names and the same faces.
+**`MarkedFacets.Challenge.Realization`** (line 98). The realizations of `v`: the `d`-polytopes with the same names and the same faces.
 
 ```lean
 def MarkedFacets.Challenge.Realization : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
@@ -2153,7 +2154,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ { w : V → Fin d → ℝ
 Uses: [`MarkedFacets.Challenge.IsPolytope`](#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsCombIso`](#def-markedfacets-challenge-iscombiso).
 
 <a id="def-markedfacets-challenge-insttopologicalspacerealization"></a>
-**`MarkedFacets.Challenge.instTopologicalSpaceRealization`** (line 95). The topology of the space of realizations: the one from the coordinates of the vertices.
+**`MarkedFacets.Challenge.instTopologicalSpaceRealization`** (line 101). The topology of the space of realizations: the one from the coordinates of the vertices.
 
 ```lean
 @[instance_reducible] def MarkedFacets.Challenge.instTopologicalSpaceRealization : {V : Type} →
@@ -2167,7 +2168,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`MarkedFacets.Challenge.Realization`](#def-markedfacets-challenge-realization).
 
 <a id="def-markedfacets-challenge-shapespace"></a>
-**`MarkedFacets.Challenge.ShapeSpace`** (line 98). The shape space `M(v)`: the realizations of `v` up to projective maps that keep the names, with the quotient topology.
+**`MarkedFacets.Challenge.ShapeSpace`** (line 104). The shape space `M(v)`: the realizations of `v` up to projective maps that keep the names, with the quotient topology.
 
 ```lean
 def MarkedFacets.Challenge.ShapeSpace : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
@@ -2177,7 +2178,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ Quot fun (w w' : Realizat
 Uses: [`MarkedFacets.Challenge.IsPolytope`](#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsCombIso`](#def-markedfacets-challenge-iscombiso), [`MarkedFacets.Challenge.Realization`](#def-markedfacets-challenge-realization), [`MarkedFacets.Challenge.IsProjIso`](#def-markedfacets-challenge-isprojiso).
 
 <a id="def-markedfacets-challenge-insttopologicalspaceshapespace"></a>
-**`MarkedFacets.Challenge.instTopologicalSpaceShapeSpace`** (line 102). The topology of the shape space: the quotient topology.
+**`MarkedFacets.Challenge.instTopologicalSpaceShapeSpace`** (line 108). The topology of the shape space: the quotient topology.
 
 ```lean
 @[instance_reducible] def MarkedFacets.Challenge.instTopologicalSpaceShapeSpace : {V : Type} →
@@ -2191,7 +2192,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`MarkedFacets.Challenge.ShapeSpace`](#def-markedfacets-challenge-shapespace).
 
 <a id="def-markedfacets-challenge-classof"></a>
-**`MarkedFacets.Challenge.classOf`** (line 105). The class of a realization.
+**`MarkedFacets.Challenge.classOf`** (line 111). The class of a realization.
 
 ```lean
 def MarkedFacets.Challenge.classOf : {V : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → Realization v → ShapeSpace v :=
@@ -2202,7 +2203,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : Realization v) ↦
 Uses: [`MarkedFacets.Challenge.IsPolytope`](#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsCombIso`](#def-markedfacets-challenge-iscombiso), [`MarkedFacets.Challenge.Realization`](#def-markedfacets-challenge-realization), [`MarkedFacets.Challenge.IsProjIso`](#def-markedfacets-challenge-isprojiso), [`MarkedFacets.Challenge.ShapeSpace`](#def-markedfacets-challenge-shapespace).
 
 <a id="def-markedfacets-challenge-isover"></a>
-**`MarkedFacets.Challenge.IsOver`** (line 108). The class `c` is over the subfield `L` of `ℝ`: some realization in the class has all its coordinates in `L`.
+**`MarkedFacets.Challenge.IsOver`** (line 114). The class `c` is over the subfield `L` of `ℝ`: some realization in the class has all its coordinates in `L`.
 
 ```lean
 def MarkedFacets.Challenge.IsOver : {V : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → ShapeSpace v → Subfield ℝ → Prop :=
@@ -2213,7 +2214,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (c : ShapeSpace v) (L : Subfi
 Uses: [`MarkedFacets.Challenge.IsPolytope`](#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsCombIso`](#def-markedfacets-challenge-iscombiso), [`MarkedFacets.Challenge.Realization`](#def-markedfacets-challenge-realization), [`MarkedFacets.Challenge.classOf`](#def-markedfacets-challenge-classof), [`MarkedFacets.Challenge.ShapeSpace`](#def-markedfacets-challenge-shapespace).
 
 <a id="def-markedfacets-challenge-isfacewithshape"></a>
-**`MarkedFacets.Challenge.IsFaceWithShape`** (line 111). `e` lists the vertices of a face of `w`, each of them once, and a projective map takes `G` to this face, vertex by vertex: an injective linear map carries `(1, G i)` to a positive multiple of `(1, w (e i))`.
+**`MarkedFacets.Challenge.IsFaceWithShape`** (line 117). `e` lists the vertices of a face of `w`, each of them once, and a projective map takes `G` to this face, vertex by vertex: an injective linear map carries `(1, G i)` to a positive multiple of `(1, w (e i))`.
 
 ```lean
 def MarkedFacets.Challenge.IsFaceWithShape : {I V : Type} →
@@ -2228,7 +2229,7 @@ fun {I V : Type} {r d : ℕ} (G : I → Fin r → ℝ) (w : V → Fin d → ℝ)
 Uses: [`MarkedFacets.Challenge.IsFace`](#def-markedfacets-challenge-isface).
 
 <a id="def-markedfacets-challenge-pairwisedisjoint"></a>
-**`MarkedFacets.Challenge.PairwiseDisjoint`** (line 118). Lists of vertices are pairwise disjoint.
+**`MarkedFacets.Challenge.PairwiseDisjoint`** (line 124). Lists of vertices are pairwise disjoint.
 
 ```lean
 def MarkedFacets.Challenge.PairwiseDisjoint : {V J : Type} → {I : J → Type} → ((j : J) → I j → V) → Prop :=
@@ -2237,7 +2238,7 @@ fun {V J : Type} {I : J → Type} (e : (j : J) → I j → V) ↦
 ```
 
 <a id="def-markedfacets-challenge-isrestrictionmap"></a>
-**`MarkedFacets.Challenge.IsRestrictionMap`** (line 121). `ρ` is the restriction map of `v` to the marked face `e` of the type of `G`: in every realization `w` of `v` the list `e` is a face with the shape of a realization of `G`, and `ρ` takes the class of `w` to the class of this realization.
+**`MarkedFacets.Challenge.IsRestrictionMap`** (line 127). `ρ` is the restriction map of `v` to the marked face `e` of the type of `G`: in every realization `w` of `v` the list `e` is a face with the shape of a realization of `G`, and `ρ` takes the class of `w` to the class of this realization.
 
 ```lean
 def MarkedFacets.Challenge.IsRestrictionMap : {I V : Type} →
@@ -2251,7 +2252,7 @@ fun {I V : Type} {r d : ℕ} (G : I → Fin r → ℝ) (v : V → Fin d → ℝ)
 Uses: [`MarkedFacets.Challenge.IsPolytope`](#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsCombIso`](#def-markedfacets-challenge-iscombiso), [`MarkedFacets.Challenge.Realization`](#def-markedfacets-challenge-realization), [`MarkedFacets.Challenge.classOf`](#def-markedfacets-challenge-classof), [`MarkedFacets.Challenge.ShapeSpace`](#def-markedfacets-challenge-shapespace), [`MarkedFacets.Challenge.IsFaceWithShape`](#def-markedfacets-challenge-isfacewithshape).
 
 <a id="def-markedfacets-challenge-isbasic"></a>
-**`MarkedFacets.Challenge.IsBasic`** (line 128). `S` is a basic set: the solutions of finitely many equations `f = 0` and finitely many inequalities `f > 0`, where the `f` are polynomials with rational coefficients.
+**`MarkedFacets.Challenge.IsBasic`** (line 134). `S` is a basic set: the solutions of finitely many equations `f = 0` and finitely many inequalities `f > 0`, where the `f` are polynomials with rational coefficients.
 
 ```lean
 def MarkedFacets.Challenge.IsBasic : {ν : Type} → Set (ν → ℝ) → Prop :=
@@ -2261,7 +2262,7 @@ fun {ν : Type} (S : Set (ν → ℝ)) ↦
 ```
 
 <a id="def-markedfacets-challenge-isregular"></a>
-**`MarkedFacets.Challenge.IsRegular`** (line 133). The function `f` on `X` is regular in the coordinates `co`: it is one quotient of two polynomials with rational coefficients, and the denominator has no zero on `X`.
+**`MarkedFacets.Challenge.IsRegular`** (line 139). The function `f` on `X` is regular in the coordinates `co`: it is one quotient of two polynomials with rational coefficients, and the denominator has no zero on `X`.
 
 ```lean
 def MarkedFacets.Challenge.IsRegular : {X ν : Type} → (X → ν → ℝ) → (X → ℝ) → Prop :=
@@ -2271,7 +2272,7 @@ fun {X ν : Type} (co : X → ν → ℝ) (f : X → ℝ) ↦
 ```
 
 <a id="def-markedfacets-challenge-isregularon"></a>
-**`MarkedFacets.Challenge.IsRegularOn`** (line 137). A function on a set `S` of points of `ℝ^ν` is regular.
+**`MarkedFacets.Challenge.IsRegularOn`** (line 143). A function on a set `S` of points of `ℝ^ν` is regular.
 
 ```lean
 def MarkedFacets.Challenge.IsRegularOn : {ν : Type} → (S : Set (ν → ℝ)) → (↑S → ℝ) → Prop :=
@@ -2281,7 +2282,7 @@ fun {ν : Type} (S : Set (ν → ℝ)) (f : ↑S → ℝ) ↦ MarkedFacets.Chall
 Uses: [`MarkedFacets.Challenge.IsRegular`](#def-markedfacets-challenge-isregular).
 
 <a id="def-markedfacets-challenge-isregularmap"></a>
-**`MarkedFacets.Challenge.IsRegularMap`** (line 140). A map between two sets of points is regular: each coordinate is a regular function.
+**`MarkedFacets.Challenge.IsRegularMap`** (line 146). A map between two sets of points is regular: each coordinate is a regular function.
 
 ```lean
 def MarkedFacets.Challenge.IsRegularMap : {ν μ : Type} → {S : Set (ν → ℝ)} → {T : Set (μ → ℝ)} → (↑S → ↑T) → Prop :=
@@ -2291,7 +2292,7 @@ fun {ν μ : Type} {S : Set (ν → ℝ)} {T : Set (μ → ℝ)} (f : ↑S → �
 Uses: [`MarkedFacets.Challenge.IsRegularOn`](#def-markedfacets-challenge-isregularon).
 
 <a id="def-markedfacets-challenge-isbiregular"></a>
-**`MarkedFacets.Challenge.IsBiregular`** (line 143). The homeomorphism `Θ` from the shape space to `S` is regular in both directions: the point `Θ [w]` is regular in the coordinates of the realization `w`, and some choice `W` of one realization in each class is regular in the point of `S`.
+**`MarkedFacets.Challenge.IsBiregular`** (line 149). The homeomorphism `Θ` from the shape space to `S` is regular in both directions: the point `Θ [w]` is regular in the coordinates of the realization `w`, and some choice `W` of one realization in each class is regular in the point of `S`.
 
 ```lean
 def MarkedFacets.Challenge.IsBiregular : {V ν : Type} →
@@ -2307,7 +2308,7 @@ fun {V ν : Type} {d : ℕ} {v : V → Fin d → ℝ} {S : Set (ν → ℝ)} (Θ
 Uses: [`MarkedFacets.Challenge.IsPolytope`](#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsRegularOn`](#def-markedfacets-challenge-isregularon), [`MarkedFacets.Challenge.IsRegular`](#def-markedfacets-challenge-isregular), [`MarkedFacets.Challenge.IsCombIso`](#def-markedfacets-challenge-iscombiso), [`MarkedFacets.Challenge.instTopologicalSpaceShapeSpace`](#def-markedfacets-challenge-insttopologicalspaceshapespace), [`MarkedFacets.Challenge.Realization`](#def-markedfacets-challenge-realization), [`MarkedFacets.Challenge.classOf`](#def-markedfacets-challenge-classof), [`MarkedFacets.Challenge.ShapeSpace`](#def-markedfacets-challenge-shapespace).
 
 <a id="def-markedfacets-challenge-issemialgebraic"></a>
-**`MarkedFacets.Challenge.IsSemialgebraic`** (line 149). `S` is semialgebraic: a finite union of sets, each given by finitely many equations `p = 0` and finitely many inequalities `p > 0`, where the `p` are polynomials with real algebraic coefficients.
+**`MarkedFacets.Challenge.IsSemialgebraic`** (line 155). `S` is semialgebraic: a finite union of sets, each given by finitely many equations `p = 0` and finitely many inequalities `p > 0`, where the `p` are polynomials with real algebraic coefficients.
 
 ```lean
 def MarkedFacets.Challenge.IsSemialgebraic : {ν : Type} → Set (ν → ℝ) → Prop :=
@@ -2318,7 +2319,7 @@ fun {ν : Type} (S : Set (ν → ℝ)) ↦
 ```
 
 <a id="def-markedfacets-challenge-prescribesface"></a>
-**`MarkedFacets.Challenge.PrescribesFace`** (line 156). `Θ` is a homeomorphism, regular in both directions, from the shape space of `v` onto `S`; a class is over a subfield `L` of `ℝ` if and only if its point has all coordinates in `L`; and in every realization `w` of `v` the list `e` is a face with the shape `F y`, `y = Θ [w]`.
+**`MarkedFacets.Challenge.PrescribesFace`** (line 162). `Θ` is a homeomorphism, regular in both directions, from the shape space of `v` onto `S`; a class is over a subfield `L` of `ℝ` if and only if its point has all coordinates in `L`; and in every realization `w` of `v` the list `e` is a face with the shape `F y`, `y = Θ [w]`.
 
 ```lean
 def MarkedFacets.Challenge.PrescribesFace : {j d : ℕ} →
@@ -2335,7 +2336,7 @@ fun {j d : ℕ} {ν I V : Type} {S : Set (ν → ℝ)} {G : I → Fin j → ℝ}
 Uses: [`MarkedFacets.Challenge.IsPolytope`](#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsCombIso`](#def-markedfacets-challenge-iscombiso), [`MarkedFacets.Challenge.instTopologicalSpaceShapeSpace`](#def-markedfacets-challenge-insttopologicalspaceshapespace), [`MarkedFacets.Challenge.Realization`](#def-markedfacets-challenge-realization), [`MarkedFacets.Challenge.IsOver`](#def-markedfacets-challenge-isover), [`MarkedFacets.Challenge.IsBiregular`](#def-markedfacets-challenge-isbiregular), [`MarkedFacets.Challenge.classOf`](#def-markedfacets-challenge-classof), [`MarkedFacets.Challenge.ShapeSpace`](#def-markedfacets-challenge-shapespace), [`MarkedFacets.Challenge.IsFaceWithShape`](#def-markedfacets-challenge-isfacewithshape).
 
 <a id="def-markedfacets-challenge-everyfamilyoccurs"></a>
-**`MarkedFacets.Challenge.EveryFamilyOccurs`** (line 162). Theorem A (i) for the `j`-polytope `G` and the dimension `d`: each regular family of realizations of `G` over a non-empty basic set occurs, with more than `N` vertices.
+**`MarkedFacets.Challenge.EveryFamilyOccurs`** (line 168). Theorem A (i) for the `j`-polytope `G` and the dimension `d`: each regular family of realizations of `G` over a non-empty basic set occurs, with more than `N` vertices.
 
 ```lean
 def MarkedFacets.Challenge.EveryFamilyOccurs : {j : ℕ} → ℕ → {I : Type} → (I → Fin j → ℝ) → Prop :=
@@ -2352,7 +2353,7 @@ fun {j : ℕ} (d : ℕ) {I : Type} (G : I → Fin j → ℝ) ↦
 Uses: [`MarkedFacets.Challenge.IsPolytope`](#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsRegularOn`](#def-markedfacets-challenge-isregularon), [`MarkedFacets.Challenge.IsCombIso`](#def-markedfacets-challenge-iscombiso), [`MarkedFacets.Challenge.IsBasic`](#def-markedfacets-challenge-isbasic), [`MarkedFacets.Challenge.instTopologicalSpaceShapeSpace`](#def-markedfacets-challenge-insttopologicalspaceshapespace), [`MarkedFacets.Challenge.Realization`](#def-markedfacets-challenge-realization), [`MarkedFacets.Challenge.PrescribesFace`](#def-markedfacets-challenge-prescribesface), [`MarkedFacets.Challenge.ShapeSpace`](#def-markedfacets-challenge-shapespace).
 
 <a id="def-markedfacets-challenge-nothingelseoccurs"></a>
-**`MarkedFacets.Challenge.NothingElseOccurs`** (line 168). Theorem A (ii) for the `j`-polytope `G` and the dimension `d`: for a `d`-polytope with a marked face that is projectively equivalent to a realization of `G` the shapes are such a family.
+**`MarkedFacets.Challenge.NothingElseOccurs`** (line 174). Theorem A (ii) for the `j`-polytope `G` and the dimension `d`: for a `d`-polytope with a marked face that is projectively equivalent to a realization of `G` the shapes are such a family.
 
 ```lean
 def MarkedFacets.Challenge.NothingElseOccurs : {j : ℕ} → ℕ → {I : Type} → (I → Fin j → ℝ) → Prop :=
@@ -2368,7 +2369,7 @@ fun {j : ℕ} (d : ℕ) {I : Type} (G : I → Fin j → ℝ) ↦
 Uses: [`MarkedFacets.Challenge.IsPolytope`](#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsRegularOn`](#def-markedfacets-challenge-isregularon), [`MarkedFacets.Challenge.IsCombIso`](#def-markedfacets-challenge-iscombiso), [`MarkedFacets.Challenge.IsBasic`](#def-markedfacets-challenge-isbasic), [`MarkedFacets.Challenge.instTopologicalSpaceShapeSpace`](#def-markedfacets-challenge-insttopologicalspaceshapespace), [`MarkedFacets.Challenge.Realization`](#def-markedfacets-challenge-realization), [`MarkedFacets.Challenge.PrescribesFace`](#def-markedfacets-challenge-prescribesface), [`MarkedFacets.Challenge.ShapeSpace`](#def-markedfacets-challenge-shapespace), [`MarkedFacets.Challenge.IsFaceWithShape`](#def-markedfacets-challenge-isfacewithshape).
 
 <a id="def-markedfacets-challenge-everymapisarestriction"></a>
-**`MarkedFacets.Challenge.EveryMapIsARestriction`** (line 181). The statement of Theorem B for the dimension `d`: every regular map `f : S → T` between non-empty basic sets is, in suitable coordinates, the restriction map of a `d`-polytope `P` to a marked facet `e` of the type of a polytope `G`.
+**`MarkedFacets.Challenge.EveryMapIsARestriction`** (line 187). The statement of Theorem B for the dimension `d`: every regular map `f : S → T` between non-empty basic sets is, in suitable coordinates, the restriction map of a `d`-polytope `P` to a marked facet `e` of the type of a polytope `G`.
 
 ```lean
 def MarkedFacets.Challenge.EveryMapIsARestriction : ℕ → Prop :=
@@ -2392,7 +2393,7 @@ fun (d : ℕ) ↦
 Uses: [`MarkedFacets.Challenge.IsPolytope`](#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsRegularMap`](#def-markedfacets-challenge-isregularmap), [`MarkedFacets.Challenge.IsRestrictionMap`](#def-markedfacets-challenge-isrestrictionmap), [`MarkedFacets.Challenge.IsBasic`](#def-markedfacets-challenge-isbasic), [`MarkedFacets.Challenge.instTopologicalSpaceShapeSpace`](#def-markedfacets-challenge-insttopologicalspaceshapespace), [`MarkedFacets.Challenge.IsFacet`](#def-markedfacets-challenge-isfacet), [`MarkedFacets.Challenge.IsBiregular`](#def-markedfacets-challenge-isbiregular), [`MarkedFacets.Challenge.ShapeSpace`](#def-markedfacets-challenge-shapespace).
 
 <a id="def-markedfacets-challenge-familiesoccurtogether"></a>
-**`MarkedFacets.Challenge.FamiliesOccurTogether`** (line 203). Theorem C (i) for the dimension `d`: regular families `F j` of realizations of polytopes `G j` of dimensions less than `d`, over one non-empty basic set, occur together at pairwise disjoint marked faces.
+**`MarkedFacets.Challenge.FamiliesOccurTogether`** (line 209). Theorem C (i) for the dimension `d`: regular families `F j` of realizations of polytopes `G j` of dimensions less than `d`, over one non-empty basic set, occur together at pairwise disjoint marked faces.
 
 ```lean
 def MarkedFacets.Challenge.FamiliesOccurTogether : ℕ → Prop :=
@@ -2418,7 +2419,7 @@ fun (d : ℕ) ↦
 Uses: [`MarkedFacets.Challenge.PairwiseDisjoint`](#def-markedfacets-challenge-pairwisedisjoint), [`MarkedFacets.Challenge.IsPolytope`](#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsRegularOn`](#def-markedfacets-challenge-isregularon), [`MarkedFacets.Challenge.IsCombIso`](#def-markedfacets-challenge-iscombiso), [`MarkedFacets.Challenge.IsBasic`](#def-markedfacets-challenge-isbasic), [`MarkedFacets.Challenge.instTopologicalSpaceShapeSpace`](#def-markedfacets-challenge-insttopologicalspaceshapespace), [`MarkedFacets.Challenge.Realization`](#def-markedfacets-challenge-realization), [`MarkedFacets.Challenge.IsBiregular`](#def-markedfacets-challenge-isbiregular), [`MarkedFacets.Challenge.classOf`](#def-markedfacets-challenge-classof), [`MarkedFacets.Challenge.ShapeSpace`](#def-markedfacets-challenge-shapespace), [`MarkedFacets.Challenge.IsFaceWithShape`](#def-markedfacets-challenge-isfacewithshape).
 
 <a id="def-markedfacets-challenge-onlyfamiliesoccur"></a>
-**`MarkedFacets.Challenge.OnlyFamiliesOccur`** (line 211). Theorem C (ii) for the dimension `d`: the shapes of marked faces of a `d`-polytope, with common vertices or not, are such families.
+**`MarkedFacets.Challenge.OnlyFamiliesOccur`** (line 217). Theorem C (ii) for the dimension `d`: the shapes of marked faces of a `d`-polytope, with common vertices or not, are such families.
 
 ```lean
 def MarkedFacets.Challenge.OnlyFamiliesOccur : ℕ → Prop :=
@@ -2439,7 +2440,7 @@ fun (d : ℕ) ↦
 Uses: [`MarkedFacets.Challenge.IsPolytope`](#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsRegularOn`](#def-markedfacets-challenge-isregularon), [`MarkedFacets.Challenge.IsCombIso`](#def-markedfacets-challenge-iscombiso), [`MarkedFacets.Challenge.IsBasic`](#def-markedfacets-challenge-isbasic), [`MarkedFacets.Challenge.instTopologicalSpaceShapeSpace`](#def-markedfacets-challenge-insttopologicalspaceshapespace), [`MarkedFacets.Challenge.Realization`](#def-markedfacets-challenge-realization), [`MarkedFacets.Challenge.IsBiregular`](#def-markedfacets-challenge-isbiregular), [`MarkedFacets.Challenge.classOf`](#def-markedfacets-challenge-classof), [`MarkedFacets.Challenge.ShapeSpace`](#def-markedfacets-challenge-shapespace), [`MarkedFacets.Challenge.IsFaceWithShape`](#def-markedfacets-challenge-isfacewithshape).
 
 <a id="def-markedfacets-challenge-isthreepolytope"></a>
-**`MarkedFacets.Challenge.IsThreePolytope`** (line 279). The list `g` of vectors of `ℝ^5` has the vertices of a `3`-polytope with the face list `L`, up to positive factors: it spans a hyperplane; the empty set and each single vector are faces; and `L` is the set of all faces.
+**`MarkedFacets.Challenge.IsThreePolytope`** (line 285). The list `g` of vectors of `ℝ^5` has the vertices of a `3`-polytope with the face list `L`, up to positive factors: it spans a hyperplane; the empty set and each single vector are faces; and `L` is the set of all faces.
 
 ```lean
 structure MarkedFacets.Challenge.IsThreePolytope {A : Type} (L : Set (Set A)) (g : A → Fin 5 → ℝ) : Prop
@@ -2458,7 +2459,7 @@ constructor:
 ```
 
 <a id="def-markedfacets-challenge-arepositionforms"></a>
-**`MarkedFacets.Challenge.ArePositionForms`** (line 287). The linear forms `l j` satisfy (1.3): `l j = 0` on the facet `j`, and `l j > 0` on each other facet.
+**`MarkedFacets.Challenge.ArePositionForms`** (line 293). The linear forms `l j` satisfy (1.3): `l j = 0` on the facet `j`, and `l j > 0` on each other facet.
 
 ```lean
 def MarkedFacets.Challenge.ArePositionForms : {J : Type} →
@@ -2468,7 +2469,7 @@ fun {J : Type} {V : J → Type} (F : (j : J) → V j → Fin 5 → ℝ) (l : J �
 ```
 
 <a id="def-markedfacets-challenge-issystem"></a>
-**`MarkedFacets.Challenge.IsSystem`** (line 291). `F` is a system of facets with the face lists `L j`.
+**`MarkedFacets.Challenge.IsSystem`** (line 297). `F` is a system of facets with the face lists `L j`.
 
 ```lean
 def MarkedFacets.Challenge.IsSystem : {J : Type} →
@@ -2480,7 +2481,7 @@ fun {J : Type} {V : J → Type} (L : (j : J) → Set (Set (V j))) (F : (j : J) �
 Uses: [`MarkedFacets.Challenge.IsThreePolytope`](#def-markedfacets-challenge-isthreepolytope), [`MarkedFacets.Challenge.ArePositionForms`](#def-markedfacets-challenge-arepositionforms).
 
 <a id="def-markedfacets-challenge-isregularfamily"></a>
-**`MarkedFacets.Challenge.IsRegularFamily`** (line 294). `F` is a regular family of systems on `S`, with the fixed face lists `L j`.
+**`MarkedFacets.Challenge.IsRegularFamily`** (line 300). `F` is a regular family of systems on `S`, with the fixed face lists `L j`.
 
 ```lean
 def MarkedFacets.Challenge.IsRegularFamily : {ν J : Type} →
@@ -2492,7 +2493,7 @@ fun {ν J : Type} {V : J → Type} {S : Set (ν → ℝ)} (L : (j : J) → Set (
 Uses: [`MarkedFacets.Challenge.IsRegularOn`](#def-markedfacets-challenge-isregularon), [`MarkedFacets.Challenge.IsSystem`](#def-markedfacets-challenge-issystem).
 
 <a id="def-markedfacets-challenge-isrealized"></a>
-**`MarkedFacets.Challenge.IsRealized`** (line 298). **Definition 1.5.** The family `F` is realized: there are a `4`-polytope `P`, pairwise disjoint marked facets `e j` of `P`, a model of `S`, that is, a basic set `S'` with a homeomorphism `θ : S' → S` whose coordinates are regular on `S'`, and a homeomorphism `Θ'` from the shape space of `P` onto `S'`, regular in both directions.
+**`MarkedFacets.Challenge.IsRealized`** (line 304). **Definition 1.5.** The family `F` is realized: there are a `4`-polytope `P`, pairwise disjoint marked facets `e j` of `P`, a model of `S`, that is, a basic set `S'` with a homeomorphism `θ : S' → S` whose coordinates are regular on `S'`, and a homeomorphism `Θ'` from the shape space of `P` onto `S'`, regular in both directions.
 
 ```lean
 def MarkedFacets.Challenge.IsRealized : {ν J : Type} →
@@ -2515,7 +2516,7 @@ fun {ν J : Type} {V : J → Type} {S : Set (ν → ℝ)} (F : ↑S → (j : J) 
 Uses: [`MarkedFacets.Challenge.IsPolytope`](#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsRegularMap`](#def-markedfacets-challenge-isregularmap), [`MarkedFacets.Challenge.IsCombIso`](#def-markedfacets-challenge-iscombiso), [`MarkedFacets.Challenge.IsBasic`](#def-markedfacets-challenge-isbasic), [`MarkedFacets.Challenge.instTopologicalSpaceShapeSpace`](#def-markedfacets-challenge-insttopologicalspaceshapespace), [`MarkedFacets.Challenge.Realization`](#def-markedfacets-challenge-realization), [`MarkedFacets.Challenge.IsFacet`](#def-markedfacets-challenge-isfacet), [`MarkedFacets.Challenge.IsBiregular`](#def-markedfacets-challenge-isbiregular), [`MarkedFacets.Challenge.classOf`](#def-markedfacets-challenge-classof), [`MarkedFacets.Challenge.ShapeSpace`](#def-markedfacets-challenge-shapespace).
 
 <a id="def-markedfacets-challenge-istwoface"></a>
-**`MarkedFacets.Challenge.IsTwoFace`** (line 310). `A` is a `2`-face in the face list `L` of a `3`-polytope: a maximal proper face.
+**`MarkedFacets.Challenge.IsTwoFace`** (line 316). `A` is a `2`-face in the face list `L` of a `3`-polytope: a maximal proper face.
 
 ```lean
 def MarkedFacets.Challenge.IsTwoFace : {A : Type} → Set (Set A) → Set A → Prop :=
@@ -2523,7 +2524,7 @@ fun {A : Type} (L : Set (Set A)) (Z : Set A) ↦ Z ∈ L ∧ Z ≠ Set.univ ∧ 
 ```
 
 <a id="def-markedfacets-challenge-isedge"></a>
-**`MarkedFacets.Challenge.IsEdge`** (line 313). `uv` is an edge: `u ≠ v`, and `u` and `v` are the only vertices on all `2`-faces that contain both.
+**`MarkedFacets.Challenge.IsEdge`** (line 319). `uv` is an edge: `u ≠ v`, and `u` and `v` are the only vertices on all `2`-faces that contain both.
 
 ```lean
 def MarkedFacets.Challenge.IsEdge : {A : Type} → Set (Set A) → A → A → Prop :=
@@ -2534,7 +2535,7 @@ fun {A : Type} (L : Set (Set A)) (u v : A) ↦
 Uses: [`MarkedFacets.Challenge.IsTwoFace`](#def-markedfacets-challenge-istwoface).
 
 <a id="def-markedfacets-challenge-iscorner"></a>
-**`MarkedFacets.Challenge.IsCorner`** (line 316). `(a; b, c, d)` is a corner of the `3`-polytope with the face list `L`: `ab`, `ac` and `ad` are edges, `ab` is the common edge of two `2`-faces `Z₁` and `Z₂`, `ac` is the other edge of `Z₁` at `a`, and `ad` is the other edge of `Z₂` at `a`.
+**`MarkedFacets.Challenge.IsCorner`** (line 322). `(a; b, c, d)` is a corner of the `3`-polytope with the face list `L`: `ab`, `ac` and `ad` are edges, `ab` is the common edge of two `2`-faces `Z₁` and `Z₂`, `ac` is the other edge of `Z₁` at `a`, and `ad` is the other edge of `Z₂` at `a`.
 
 ```lean
 def MarkedFacets.Challenge.IsCorner : {A : Type} → Set (Set A) → A → A → A → A → Prop :=
@@ -2558,7 +2559,7 @@ fun {A : Type} (L : Set (Set A)) (a b c d : A) ↦
 Uses: [`MarkedFacets.Challenge.IsEdge`](#def-markedfacets-challenge-isedge), [`MarkedFacets.Challenge.IsTwoFace`](#def-markedfacets-challenge-istwoface).
 
 <a id="def-markedfacets-challenge-scale"></a>
-**`MarkedFacets.Challenge.scale`** (line 324). The vector `x`, scaled to the value `1` of the form `s`.
+**`MarkedFacets.Challenge.scale`** (line 330). The vector `x`, scaled to the value `1` of the form `s`.
 
 ```lean
 def MarkedFacets.Challenge.scale : (Fin 5 → ℝ) → (Fin 5 → ℝ) → Fin 5 → ℝ :=
@@ -2566,7 +2567,7 @@ fun (s x : Fin 5 → ℝ) ↦ (s ⬝ᵥ x)⁻¹ • x
 ```
 
 <a id="def-markedfacets-challenge-cornerframe"></a>
-**`MarkedFacets.Challenge.cornerFrame`** (line 327). The three vectors `b - a`, `c - a`, `d - a` of a corner of the list `g`, where the vectors of `g` are scaled to `s = 1`.
+**`MarkedFacets.Challenge.cornerFrame`** (line 333). The three vectors `b - a`, `c - a`, `d - a` of a corner of the list `g`, where the vectors of `g` are scaled to `s = 1`.
 
 ```lean
 def MarkedFacets.Challenge.cornerFrame : {A : Type} →
@@ -2578,7 +2579,7 @@ fun {A : Type} (s : Fin 5 → ℝ) (g : A → Fin 5 → ℝ) (a b c d : A) ↦
 Uses: [`MarkedFacets.Challenge.scale`](#def-markedfacets-challenge-scale).
 
 <a id="def-markedfacets-challenge-ischoice"></a>
-**`MarkedFacets.Challenge.IsChoice`** (line 331). A choice in the definition of the frame map: forms `l j` with (1.3), whose coefficients are in the class `C` of functions on `S`, and one corner of each facet.
+**`MarkedFacets.Challenge.IsChoice`** (line 337). A choice in the definition of the frame map: forms `l j` with (1.3), whose coefficients are in the class `C` of functions on `S`, and one corner of each facet.
 
 ```lean
 def MarkedFacets.Challenge.IsChoice : {J : Type} →
@@ -2598,7 +2599,7 @@ fun {J : Type} {V : J → Type} {S : Type} (C : Set (S → ℝ)) (L : (j : J) �
 Uses: [`MarkedFacets.Challenge.IsCorner`](#def-markedfacets-challenge-iscorner), [`MarkedFacets.Challenge.ArePositionForms`](#def-markedfacets-challenge-arepositionforms).
 
 <a id="def-markedfacets-challenge-facetmean"></a>
-**`MarkedFacets.Challenge.facetMean`** (line 337). The point `c j`: the mean of the vectors of the facet `j`, scaled to `σ = 1`, where `σ` is the sum of the forms.
+**`MarkedFacets.Challenge.facetMean`** (line 343). The point `c j`: the mean of the vectors of the facet `j`, scaled to `σ = 1`, where `σ` is the sum of the forms.
 
 ```lean
 def MarkedFacets.Challenge.facetMean : {J : Type} →
@@ -2612,7 +2613,7 @@ fun {J : Type} {V : J → Type} [Fintype J] [(j : J) → Fintype (V j)] (l : J �
 Uses: [`MarkedFacets.Challenge.scale`](#def-markedfacets-challenge-scale).
 
 <a id="def-markedfacets-challenge-centre"></a>
-**`MarkedFacets.Challenge.centre`** (line 340). The point `p`: the mean of the points `c j`.
+**`MarkedFacets.Challenge.centre`** (line 346). The point `p`: the mean of the points `c j`.
 
 ```lean
 def MarkedFacets.Challenge.centre : {J : Type} →
@@ -2626,7 +2627,7 @@ fun {J : Type} {V : J → Type} [Fintype J] [(j : J) → Fintype (V j)] (l : J �
 Uses: [`MarkedFacets.Challenge.facetMean`](#def-markedfacets-challenge-facetmean).
 
 <a id="def-markedfacets-challenge-frame"></a>
-**`MarkedFacets.Challenge.frame`** (line 343). The four vectors `M_j = (c_j - p, b_j - a_j, c'_j - a_j, d_j - a_j)` of (8.1).
+**`MarkedFacets.Challenge.frame`** (line 349). The four vectors `M_j = (c_j - p, b_j - a_j, c'_j - a_j, d_j - a_j)` of (8.1).
 
 ```lean
 def MarkedFacets.Challenge.frame : {J : Type} →
@@ -2644,7 +2645,7 @@ fun {J : Type} {V : J → Type} [Fintype J] [(j : J) → Fintype (V j)] (l : J �
 Uses: [`MarkedFacets.Challenge.cornerFrame`](#def-markedfacets-challenge-cornerframe), [`MarkedFacets.Challenge.centre`](#def-markedfacets-challenge-centre), [`MarkedFacets.Challenge.facetMean`](#def-markedfacets-challenge-facetmean).
 
 <a id="def-markedfacets-challenge-isjointframemap"></a>
-**`MarkedFacets.Challenge.IsJointFrameMap`** (line 347). **Definition 8.1.** `A = (A j)` is the joint frame map of the family `F`, for some choice with forms in the class `C`: `M_j = M_{j0} A_j` at each point.
+**`MarkedFacets.Challenge.IsJointFrameMap`** (line 353). **Definition 8.1.** `A = (A j)` is the joint frame map of the family `F`, for some choice with forms in the class `C`: `M_j = M_{j0} A_j` at each point.
 
 ```lean
 def MarkedFacets.Challenge.IsJointFrameMap : {J : Type} →
@@ -2668,7 +2669,7 @@ fun {J : Type} {V : J → Type} [Fintype J] [(j : J) → Fintype (V j)] {S : Typ
 Uses: [`MarkedFacets.Challenge.IsChoice`](#def-markedfacets-challenge-ischoice), [`MarkedFacets.Challenge.frame`](#def-markedfacets-challenge-frame).
 
 <a id="def-markedfacets-challenge-homotopictooneconstant"></a>
-**`MarkedFacets.Challenge.HomotopicToOneConstant`** (line 354). The map `A = (A j)` is homotopic to one constant, by a homotopy `H` with entries in the class `C`.
+**`MarkedFacets.Challenge.HomotopicToOneConstant`** (line 360). The map `A = (A j)` is homotopic to one constant, by a homotopy `H` with entries in the class `C`.
 
 ```lean
 def MarkedFacets.Challenge.HomotopicToOneConstant : {J S : Type} →
@@ -2684,7 +2685,7 @@ fun {J S : Type} (j0 : J) (C : Set (↑unitInterval × S → ℝ)) (A : J → S 
 ```
 
 <a id="def-markedfacets-challenge-continuousfunctions"></a>
-**`MarkedFacets.Challenge.ContinuousFunctions`** (line 365). The continuous functions.
+**`MarkedFacets.Challenge.ContinuousFunctions`** (line 371). The continuous functions.
 
 ```lean
 def MarkedFacets.Challenge.ContinuousFunctions : (X : Type) → [TopologicalSpace X] → Set (X → ℝ) :=
@@ -2692,7 +2693,7 @@ fun (X : Type) [TopologicalSpace X] ↦ {f : X → ℝ | Continuous f}
 ```
 
 <a id="def-markedfacets-challenge-semialgebraicfunctions"></a>
-**`MarkedFacets.Challenge.SemialgebraicFunctions`** (line 368). The continuous functions on `S` with a semialgebraic graph.
+**`MarkedFacets.Challenge.SemialgebraicFunctions`** (line 374). The continuous functions on `S` with a semialgebraic graph.
 
 ```lean
 def MarkedFacets.Challenge.SemialgebraicFunctions : {ν : Type} → (S : Set (ν → ℝ)) → Set (↑S → ℝ) :=
@@ -2703,7 +2704,7 @@ fun {ν : Type} (S : Set (ν → ℝ)) ↦
 Uses: [`MarkedFacets.Challenge.IsSemialgebraic`](#def-markedfacets-challenge-issemialgebraic).
 
 <a id="def-markedfacets-challenge-semialgebraichomotopies"></a>
-**`MarkedFacets.Challenge.SemialgebraicHomotopies`** (line 372). The continuous functions on `[0,1] × S` with a semialgebraic graph.
+**`MarkedFacets.Challenge.SemialgebraicHomotopies`** (line 378). The continuous functions on `[0,1] × S` with a semialgebraic graph.
 
 ```lean
 def MarkedFacets.Challenge.SemialgebraicHomotopies : {ν : Type} → (S : Set (ν → ℝ)) → Set (↑unitInterval × ↑S → ℝ) :=
@@ -2718,7 +2719,7 @@ fun {ν : Type} (S : Set (ν → ℝ)) ↦
 Uses: [`MarkedFacets.Challenge.IsSemialgebraic`](#def-markedfacets-challenge-issemialgebraic).
 
 <a id="def-markedfacets-challenge-isexplicit"></a>
-**`MarkedFacets.Challenge.IsExplicit`** (line 376). The explicit functions on `S`: they come from the regular functions and the real algebraic constants by sums, products, inverses of functions without zeros, and square roots of positive functions.
+**`MarkedFacets.Challenge.IsExplicit`** (line 382). The explicit functions on `S`: they come from the regular functions and the real algebraic constants by sums, products, inverses of functions without zeros, and square roots of positive functions.
 
 ```lean
 inductive MarkedFacets.Challenge.IsExplicit : {ν : Type} → (S : Set (ν → ℝ)) → (↑S → ℝ) → Prop
@@ -2741,7 +2742,7 @@ MarkedFacets.Challenge.IsExplicit.sqrt : ∀ {ν : Type} {S : Set (ν → ℝ)} 
 Uses: [`MarkedFacets.Challenge.IsRegularOn`](#def-markedfacets-challenge-isregularon).
 
 <a id="def-markedfacets-challenge-isbounded"></a>
-**`MarkedFacets.Challenge.IsBounded`** (line 386). **Definition 11.1.** The family `F` is bounded: there are matrices `U y ∈ GL_5(ℝ)` and numbers `k y j v > 0`, all explicit functions of `y ∈ S`, and a compact set `K` of systems with the face lists `L j`, such that for each `y` the system of the vectors `k y j v • U y (F y j v)` is in `K`.
+**`MarkedFacets.Challenge.IsBounded`** (line 392). **Definition 11.1.** The family `F` is bounded: there are matrices `U y ∈ GL_5(ℝ)` and numbers `k y j v > 0`, all explicit functions of `y ∈ S`, and a compact set `K` of systems with the face lists `L j`, such that for each `y` the system of the vectors `k y j v • U y (F y j v)` is in `K`.
 
 ```lean
 def MarkedFacets.Challenge.IsBounded : {ν J : Type} →
@@ -2759,7 +2760,7 @@ fun {ν J : Type} {V : J → Type} {S : Set (ν → ℝ)} (L : (j : J) → Set (
 Uses: [`MarkedFacets.Challenge.IsExplicit`](#def-markedfacets-challenge-isexplicit), [`MarkedFacets.Challenge.IsSystem`](#def-markedfacets-challenge-issystem).
 
 <a id="def-markedfacets-challenge-ispairframemap"></a>
-**`MarkedFacets.Challenge.IsPairFrameMap`** (line 403). The frame map `M : S → GL_3(ℝ)` of a pair of facets, for some choice with forms in the class `C`: the three vectors of the corner of the second facet, scaled to `σ = 1`, are the three vectors of the corner of the first facet times `M`.
+**`MarkedFacets.Challenge.IsPairFrameMap`** (line 409). The frame map `M : S → GL_3(ℝ)` of a pair of facets, for some choice with forms in the class `C`: the three vectors of the corner of the second facet, scaled to `σ = 1`, are the three vectors of the corner of the first facet times `M`.
 
 ```lean
 def MarkedFacets.Challenge.IsPairFrameMap : {S : Type} →
@@ -2779,7 +2780,7 @@ fun {S : Type} {V : Fin 2 → Type} (C : Set (S → ℝ)) (L : (j : Fin 2) → S
 Uses: [`MarkedFacets.Challenge.IsChoice`](#def-markedfacets-challenge-ischoice), [`MarkedFacets.Challenge.cornerFrame`](#def-markedfacets-challenge-cornerframe).
 
 <a id="def-markedfacets-challenge-matrixhomotopictooneconstant"></a>
-**`MarkedFacets.Challenge.MatrixHomotopicToOneConstant`** (line 409). The map `M` is homotopic to one constant in `GL_3(ℝ)`, by a homotopy with entries in the class `C`.
+**`MarkedFacets.Challenge.MatrixHomotopicToOneConstant`** (line 415). The map `M` is homotopic to one constant in `GL_3(ℝ)`, by a homotopy with entries in the class `C`.
 
 ```lean
 def MarkedFacets.Challenge.MatrixHomotopicToOneConstant : {S : Type} →
@@ -2791,7 +2792,7 @@ fun {S : Type} (C : Set (↑unitInterval × S → ℝ)) (M : S → Matrix (Fin 3
 ```
 
 <a id="def-markedfacets-challenge-isrealizedwithoutmodel"></a>
-**`MarkedFacets.Challenge.IsRealizedWithoutModel`** (line 430). `F` is realized without a model: Definition 1.5 with `S' = S` and `θ = id`.
+**`MarkedFacets.Challenge.IsRealizedWithoutModel`** (line 436). `F` is realized without a model: Definition 1.5 with `S' = S` and `θ = id`.
 
 ```lean
 def MarkedFacets.Challenge.IsRealizedWithoutModel : {ν J : Type} →
@@ -2811,7 +2812,7 @@ fun {ν J : Type} {V : J → Type} {S : Set (ν → ℝ)} (F : ↑S → (j : J) 
 Uses: [`MarkedFacets.Challenge.IsPolytope`](#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsCombIso`](#def-markedfacets-challenge-iscombiso), [`MarkedFacets.Challenge.instTopologicalSpaceShapeSpace`](#def-markedfacets-challenge-insttopologicalspaceshapespace), [`MarkedFacets.Challenge.Realization`](#def-markedfacets-challenge-realization), [`MarkedFacets.Challenge.IsFacet`](#def-markedfacets-challenge-isfacet), [`MarkedFacets.Challenge.IsBiregular`](#def-markedfacets-challenge-isbiregular), [`MarkedFacets.Challenge.classOf`](#def-markedfacets-challenge-classof), [`MarkedFacets.Challenge.ShapeSpace`](#def-markedfacets-challenge-shapespace).
 
 <a id="def-markedfacets-marked-everydimension-isfacetlist"></a>
-**`MarkedFacets.Marked.EveryDimension.IsFacetList`** (line 471). The list `g` of vectors of `ℝ^(d+1)` has the vertices of a `(d-1)`-polytope with the face list `L`, up to positive factors: it spans a space of dimension `d`; the empty set and each single vector are faces; and `L` is the set of all faces.
+**`MarkedFacets.Marked.EveryDimension.IsFacetList`** (line 477). The list `g` of vectors of `ℝ^(d+1)` has the vertices of a `(d-1)`-polytope with the face list `L`, up to positive factors: it spans a space of dimension `d`; the empty set and each single vector are faces; and `L` is the set of all faces.
 
 ```lean
 structure MarkedFacets.Marked.EveryDimension.IsFacetList (d : ℕ) {A : Type} (L : Set (Set A))
@@ -2831,7 +2832,7 @@ constructor:
 ```
 
 <a id="def-markedfacets-marked-everydimension-arepositionforms"></a>
-**`MarkedFacets.Marked.EveryDimension.ArePositionForms`** (line 479). The linear forms `l j`: `l j = 0` on the facet `j`, and `l j > 0` on each other facet.
+**`MarkedFacets.Marked.EveryDimension.ArePositionForms`** (line 485). The linear forms `l j`: `l j = 0` on the facet `j`, and `l j > 0` on each other facet.
 
 ```lean
 def MarkedFacets.Marked.EveryDimension.ArePositionForms : {J : Type} →
@@ -2841,7 +2842,7 @@ fun {J : Type} {V : J → Type} {d : ℕ} (F : (j : J) → V j → Fin (d + 1) �
 ```
 
 <a id="def-markedfacets-marked-everydimension-issystem"></a>
-**`MarkedFacets.Marked.EveryDimension.IsSystem`** (line 483). `F` is a system of facets of `d`-polytopes with the face lists `L j`.
+**`MarkedFacets.Marked.EveryDimension.IsSystem`** (line 489). `F` is a system of facets of `d`-polytopes with the face lists `L j`.
 
 ```lean
 def MarkedFacets.Marked.EveryDimension.IsSystem : {J : Type} →
@@ -2854,7 +2855,7 @@ fun {J : Type} {V : J → Type} (d : ℕ) (L : (j : J) → Set (Set (V j))) (F :
 Uses: [`MarkedFacets.Marked.EveryDimension.ArePositionForms`](#def-markedfacets-marked-everydimension-arepositionforms), [`MarkedFacets.Marked.EveryDimension.IsFacetList`](#def-markedfacets-marked-everydimension-isfacetlist).
 
 <a id="def-markedfacets-marked-everydimension-isregularfamily"></a>
-**`MarkedFacets.Marked.EveryDimension.IsRegularFamily`** (line 486). `F` is a regular family of systems on `S`, with the fixed face lists `L j`.
+**`MarkedFacets.Marked.EveryDimension.IsRegularFamily`** (line 492). `F` is a regular family of systems on `S`, with the fixed face lists `L j`.
 
 ```lean
 def MarkedFacets.Marked.EveryDimension.IsRegularFamily : {ν J : Type} →
@@ -2869,7 +2870,7 @@ fun {ν J : Type} {V : J → Type} (d : ℕ) {S : Set (ν → ℝ)} (L : (j : J)
 Uses: [`MarkedFacets.Challenge.IsRegularOn`](#def-markedfacets-challenge-isregularon), [`MarkedFacets.Marked.EveryDimension.IsSystem`](#def-markedfacets-marked-everydimension-issystem).
 
 <a id="def-markedfacets-marked-everydimension-isrealized"></a>
-**`MarkedFacets.Marked.EveryDimension.IsRealized`** (line 490). The family `F` is realized: there are a `d`-polytope `P`, pairwise disjoint marked facets `e j` of `P`, a model of `S`, that is, a basic set `S'` with a homeomorphism `θ : S' → S` whose coordinates are regular on `S'`, and a homeomorphism `Θ'` from the shape space of `P` onto `S'`, regular in both directions.
+**`MarkedFacets.Marked.EveryDimension.IsRealized`** (line 496). The family `F` is realized: there are a `d`-polytope `P`, pairwise disjoint marked facets `e j` of `P`, a model of `S`, that is, a basic set `S'` with a homeomorphism `θ : S' → S` whose coordinates are regular on `S'`, and a homeomorphism `Θ'` from the shape space of `P` onto `S'`, regular in both directions.
 
 ```lean
 def MarkedFacets.Marked.EveryDimension.IsRealized : {ν J : Type} →
@@ -2892,7 +2893,7 @@ fun {ν J : Type} {V : J → Type} (d : ℕ) {S : Set (ν → ℝ)} (F : ↑S �
 Uses: [`MarkedFacets.Challenge.IsPolytope`](#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsRegularMap`](#def-markedfacets-challenge-isregularmap), [`MarkedFacets.Challenge.IsCombIso`](#def-markedfacets-challenge-iscombiso), [`MarkedFacets.Challenge.IsBasic`](#def-markedfacets-challenge-isbasic), [`MarkedFacets.Challenge.instTopologicalSpaceShapeSpace`](#def-markedfacets-challenge-insttopologicalspaceshapespace), [`MarkedFacets.Challenge.Realization`](#def-markedfacets-challenge-realization), [`MarkedFacets.Challenge.IsFacet`](#def-markedfacets-challenge-isfacet), [`MarkedFacets.Challenge.IsBiregular`](#def-markedfacets-challenge-isbiregular), [`MarkedFacets.Challenge.classOf`](#def-markedfacets-challenge-classof), [`MarkedFacets.Challenge.ShapeSpace`](#def-markedfacets-challenge-shapespace).
 
 <a id="def-markedfacets-marked-everydimension-isvertexflag"></a>
-**`MarkedFacets.Marked.EveryDimension.IsVertexFlag`** (line 500). `(v 0, …, v (d-1))` is a vertex flag of the facet with the face list `L`: there are faces `φ 0 ⊂ … ⊂ φ (d-1)`, the last one is the whole facet, `v i` is a vertex of `φ i`, and `v i` is not in `φ (i-1)`.
+**`MarkedFacets.Marked.EveryDimension.IsVertexFlag`** (line 506). `(v 0, …, v (d-1))` is a vertex flag of the facet with the face list `L`: there are faces `φ 0 ⊂ … ⊂ φ (d-1)`, the last one is the whole facet, `v i` is a vertex of `φ i`, and `v i` is not in `φ (i-1)`.
 
 ```lean
 def MarkedFacets.Marked.EveryDimension.IsVertexFlag : {d : ℕ} → {A : Type} → Set (Set A) → (Fin d → A) → Prop :=
@@ -2905,7 +2906,7 @@ fun {d : ℕ} {A : Type} (L : Set (Set A)) (v : Fin d → A) ↦
 ```
 
 <a id="def-markedfacets-marked-everydimension-scale"></a>
-**`MarkedFacets.Marked.EveryDimension.scale`** (line 505). The vector `x`, scaled to the value `1` of the form `s`.
+**`MarkedFacets.Marked.EveryDimension.scale`** (line 511). The vector `x`, scaled to the value `1` of the form `s`.
 
 ```lean
 def MarkedFacets.Marked.EveryDimension.scale : {n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → Fin n → ℝ :=
@@ -2913,7 +2914,7 @@ fun {n : ℕ} (s x : Fin n → ℝ) ↦ (s ⬝ᵥ x)⁻¹ • x
 ```
 
 <a id="def-markedfacets-marked-everydimension-ischoice"></a>
-**`MarkedFacets.Marked.EveryDimension.IsChoice`** (line 508). A choice in the definition of the joint frame map: forms `l j`, whose coefficients are in the class `C` of functions on `S`, and one vertex flag of each facet.
+**`MarkedFacets.Marked.EveryDimension.IsChoice`** (line 514). A choice in the definition of the joint frame map: forms `l j`, whose coefficients are in the class `C` of functions on `S`, and one vertex flag of each facet.
 
 ```lean
 def MarkedFacets.Marked.EveryDimension.IsChoice : {J : Type} →
@@ -2933,7 +2934,7 @@ fun {J : Type} {V : J → Type} {d : ℕ} {S : Type} (C : Set (S → ℝ)) (L : 
 Uses: [`MarkedFacets.Marked.EveryDimension.ArePositionForms`](#def-markedfacets-marked-everydimension-arepositionforms), [`MarkedFacets.Marked.EveryDimension.IsVertexFlag`](#def-markedfacets-marked-everydimension-isvertexflag).
 
 <a id="def-markedfacets-marked-everydimension-inw"></a>
-**`MarkedFacets.Marked.EveryDimension.InW`** (line 512). The list `B` of `d × d` matrices is in the space `W_m`: the matrices are invertible, the matrix of the first facet `j0` is `1`, and for `i ≠ j` the first column of `B i` is not a positive multiple of the first column of `B j`.
+**`MarkedFacets.Marked.EveryDimension.InW`** (line 518). The list `B` of `d × d` matrices is in the space `W_m`: the matrices are invertible, the matrix of the first facet `j0` is `1`, and for `i ≠ j` the first column of `B i` is not a positive multiple of the first column of `B j`.
 
 ```lean
 def MarkedFacets.Marked.EveryDimension.InW : {J : Type} →
@@ -2944,7 +2945,7 @@ fun {J : Type} {d : ℕ} [NeZero d] (j0 : J) (B : J → Matrix (Fin d) (Fin d) �
 ```
 
 <a id="def-markedfacets-marked-everydimension-homotopictooneconstant"></a>
-**`MarkedFacets.Marked.EveryDimension.HomotopicToOneConstant`** (line 517). The map `A = (A j)` is homotopic to one constant in the space `W_m`, by a homotopy `H` with entries in the class `C`.
+**`MarkedFacets.Marked.EveryDimension.HomotopicToOneConstant`** (line 523). The map `A = (A j)` is homotopic to one constant in the space `W_m`, by a homotopy `H` with entries in the class `C`.
 
 ```lean
 def MarkedFacets.Marked.EveryDimension.HomotopicToOneConstant : {J : Type} →
@@ -2960,7 +2961,7 @@ fun {J : Type} {d : ℕ} [NeZero d] {S : Type} (j0 : J) (C : Set (↑unitInterva
 Uses: [`MarkedFacets.Marked.EveryDimension.InW`](#def-markedfacets-marked-everydimension-inw).
 
 <a id="def-markedfacets-marked-everydimension-facetmean"></a>
-**`MarkedFacets.Marked.EveryDimension.facetMean`** (line 524). The point `c j`: the mean of the vectors of the facet `j`, scaled to `σ = 1`, where `σ` is the sum of the forms.
+**`MarkedFacets.Marked.EveryDimension.facetMean`** (line 530). The point `c j`: the mean of the vectors of the facet `j`, scaled to `σ = 1`, where `σ` is the sum of the forms.
 
 ```lean
 def MarkedFacets.Marked.EveryDimension.facetMean : {J : Type} →
@@ -2976,7 +2977,7 @@ fun {J : Type} {V : J → Type} [Fintype J] [(j : J) → Fintype (V j)] {d : ℕ
 Uses: [`MarkedFacets.Marked.EveryDimension.scale`](#def-markedfacets-marked-everydimension-scale).
 
 <a id="def-markedfacets-marked-everydimension-centre"></a>
-**`MarkedFacets.Marked.EveryDimension.centre`** (line 527). The point `p`: the mean of the points `c j`.
+**`MarkedFacets.Marked.EveryDimension.centre`** (line 533). The point `p`: the mean of the points `c j`.
 
 ```lean
 def MarkedFacets.Marked.EveryDimension.centre : {J : Type} →
@@ -2992,7 +2993,7 @@ fun {J : Type} {V : J → Type} [Fintype J] [(j : J) → Fintype (V j)] {d : ℕ
 Uses: [`MarkedFacets.Marked.EveryDimension.facetMean`](#def-markedfacets-marked-everydimension-facetmean).
 
 <a id="def-markedfacets-marked-everydimension-frame"></a>
-**`MarkedFacets.Marked.EveryDimension.frame`** (line 530). The `d` vectors `M_j = (c_j - p, v_1 - v_0, …, v_(d-1) - v_0)`, where the vectors of the facet are scaled to `σ = 1`.
+**`MarkedFacets.Marked.EveryDimension.frame`** (line 536). The `d` vectors `M_j = (c_j - p, v_1 - v_0, …, v_(d-1) - v_0)`, where the vectors of the facet are scaled to `σ = 1`.
 
 ```lean
 def MarkedFacets.Marked.EveryDimension.frame : {J : Type} →
@@ -3014,7 +3015,7 @@ fun {J : Type} {V : J → Type} [Fintype J] [(j : J) → Fintype (V j)] {d : ℕ
 Uses: [`MarkedFacets.Marked.EveryDimension.scale`](#def-markedfacets-marked-everydimension-scale), [`MarkedFacets.Marked.EveryDimension.facetMean`](#def-markedfacets-marked-everydimension-facetmean), [`MarkedFacets.Marked.EveryDimension.centre`](#def-markedfacets-marked-everydimension-centre).
 
 <a id="def-markedfacets-marked-everydimension-isframemap"></a>
-**`MarkedFacets.Marked.EveryDimension.IsFrameMap`** (line 534). `A = (A j)` is the joint frame map of the family `F` for the forms `l` and the vertex flags `v`: `M_j = M_{j0} A_j` at each point.
+**`MarkedFacets.Marked.EveryDimension.IsFrameMap`** (line 540). `A = (A j)` is the joint frame map of the family `F` for the forms `l` and the vertex flags `v`: `M_j = M_{j0} A_j` at each point.
 
 ```lean
 def MarkedFacets.Marked.EveryDimension.IsFrameMap : {J : Type} →
@@ -3037,7 +3038,7 @@ fun {J : Type} {V : J → Type} [Fintype J] [(j : J) → Fintype (V j)] {d : ℕ
 Uses: [`MarkedFacets.Marked.EveryDimension.frame`](#def-markedfacets-marked-everydimension-frame).
 
 <a id="def-markedfacets-marked-compacteverydimension-isexactlyrealized"></a>
-**`MarkedFacets.Marked.CompactEveryDimension.IsExactlyRealized`** (line 547). `F` is realized without a model: Definition 1.5 with `S' = S` and `θ = id`, for `d`-polytopes.
+**`MarkedFacets.Marked.CompactEveryDimension.IsExactlyRealized`** (line 553). `F` is realized without a model: Definition 1.5 with `S' = S` and `θ = id`, for `d`-polytopes.
 
 ```lean
 def MarkedFacets.Marked.CompactEveryDimension.IsExactlyRealized : (d : ℕ) →
@@ -3059,7 +3060,7 @@ Uses: [`MarkedFacets.Challenge.IsPolytope`](#def-markedfacets-challenge-ispolyto
 ### File `Library/DimSix/Main.lean`
 
 <a id="def-pu6-ispolytope"></a>
-**`PU6.IsPolytope`** (line 54). `v` lists, without repetition, the vertices of a `d`-dimensional convex polytope in `ℝ^d`.
+**`PU6.IsPolytope`** (line 60). `v` lists, without repetition, the vertices of a `d`-dimensional convex polytope in `ℝ^d`.
 
 ```lean
 def PU6.IsPolytope : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop :=
@@ -3067,7 +3068,7 @@ fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) ↦ affineSpan ℝ (Set.ran
 ```
 
 <a id="def-pu6-isface"></a>
-**`PU6.IsFace`** (line 58). `Z` is the vertex set of a face of the polytope with vertices `v`: the set where a valid affine inequality is tight.
+**`PU6.IsFace`** (line 64). `Z` is the vertex set of a face of the polytope with vertices `v`: the set where a valid affine inequality is tight.
 
 ```lean
 def PU6.IsFace : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop :=
@@ -3077,7 +3078,7 @@ fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) (Z : Set ι) ↦
 ```
 
 <a id="def-pu6-iscombiso"></a>
-**`PU6.IsCombIso`** (line 62). The bijection `σ` of the vertices is an isomorphism of the face lattices: it carries faces to faces, in both directions.
+**`PU6.IsCombIso`** (line 68). The bijection `σ` of the vertices is an isomorphism of the face lattices: it carries faces to faces, in both directions.
 
 ```lean
 def PU6.IsCombIso : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop :=
@@ -3088,7 +3089,7 @@ fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → �
 Uses: [`PU6.IsFace`](#def-pu6-isface).
 
 <a id="def-pu6-isprojiso"></a>
-**`PU6.IsProjIso`** (line 70). A projective transformation carries each vertex `v i` to the vertex `w (σ i)`: an invertible linear map of `ℝ × ℝ^d` carries the homogenized vertex `(1, v i)` to a positive multiple of the homogenized vertex `(1, w (σ i))`, for each `i`.
+**`PU6.IsProjIso`** (line 76). A projective transformation carries each vertex `v i` to the vertex `w (σ i)`: an invertible linear map of `ℝ × ℝ^d` carries the homogenized vertex `(1, v i)` to a positive multiple of the homogenized vertex `(1, w (σ i))`, for each `i`.
 
 ```lean
 def PU6.IsProjIso : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → ι ≃ κ → Prop :=
@@ -3099,7 +3100,7 @@ fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → �
 ### File `Library/FinitelyManyFacets/Main.lean`
 
 <a id="def-pt4fin-eh"></a>
-**`PT4Fin.Eh`** (line 85). The space `ℝ × ℝ^d`, in which the point `x` of `ℝ^d` is the vector `(1, x)`.
+**`PT4Fin.Eh`** (line 91). The space `ℝ × ℝ^d`, in which the point `x` of `ℝ^d` is the vector `(1, x)`.
 
 ```lean
 @[reducible] def PT4Fin.Eh : ℕ → Type :=
@@ -3107,7 +3108,7 @@ fun (d : ℕ) ↦ ℝ × (Fin d → ℝ)
 ```
 
 <a id="def-pt4fin-isfacet"></a>
-**`PT4Fin.IsFacet`** (line 409). `Z` is the vertex set of a facet: a maximal proper face.
+**`PT4Fin.IsFacet`** (line 415). `Z` is the vertex set of a facet: a maximal proper face.
 
 ```lean
 def PT4Fin.IsFacet : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Set ι → Prop :=
@@ -3120,7 +3121,7 @@ Uses: [`PU6.IsFace`](#def-pu6-isface).
 ### File `Library/Restrict/Lin.lean`
 
 <a id="def-pt4-gconv-spanforest"></a>
-**`PT4.GConv.SpanForest`** (line 99). T is a spanning forest of G.
+**`PT4.GConv.SpanForest`** (line 105). T is a spanning forest of G.
 
 ```lean
 def PT4.GConv.SpanForest : {W : Type} → SimpleGraph W → SimpleGraph W → Prop :=
@@ -3130,7 +3131,7 @@ fun {W : Type} (T G : SimpleGraph W) ↦ T ≤ G ∧ T.IsAcyclic ∧ T.Reachable
 ### File `Library/Restrict/Slack.lean`
 
 <a id="def-pt4-gconv-fac"></a>
-**`PT4.GConv.Fac`** (line 47). The facets of the polytope v (maximal proper faces).
+**`PT4.GConv.Fac`** (line 53). The facets of the polytope v (maximal proper faces).
 
 ```lean
 def PT4.GConv.Fac : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
@@ -3140,7 +3141,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ { Z : Set V // PT4Fin.IsF
 Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet).
 
 <a id="def-pt4-gconv-instfintypefacoffinite"></a>
-**`PT4.GConv.instFintypeFacOfFinite`** (line 52). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
+**`PT4.GConv.instFintypeFacOfFinite`** (line 58). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
 
 ```lean
 @[instance_reducible] def PT4.GConv.instFintypeFacOfFinite : {V : Type} →
@@ -3151,7 +3152,7 @@ fun {V : Type} [Finite V] {d : ℕ} (v : V → Fin d → ℝ) ↦ Fintype.ofFini
 Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac).
 
 <a id="def-pt4-gconv-pos"></a>
-**`PT4.GConv.Pos`** (line 102). The pattern: 0 at the incidences, positive elsewhere.
+**`PT4.GConv.Pos`** (line 108). The pattern: 0 at the incidences, positive elsewhere.
 
 ```lean
 structure PT4.GConv.Pos {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (M : V × PT4.GConv.Fac v → ℝ) : Prop
@@ -3168,7 +3169,7 @@ constructor:
 Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.GConv.Fac`](#def-pt4-gconv-fac).
 
 <a id="def-pt4-gconv-graph"></a>
-**`PT4.GConv.graph`** (line 149). The graph of the places that are not 0: vertex i and facet Z are joined when i is not on Z.
+**`PT4.GConv.graph`** (line 155). The graph of the places that are not 0: vertex i and facet Z are joined when i is not on Z.
 
 ```lean
 def PT4.GConv.graph : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → SimpleGraph (V ⊕ PT4.GConv.Fac v) :=
@@ -3180,7 +3181,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.GConv.Fac`](#def-pt4-gconv-fac).
 
 <a id="def-pt4-gconv-nf"></a>
-**`PT4.GConv.NF`** (line 159). The set of the normal forms: the zero pattern, positive elsewhere, rank at most d + 1, and 1 on the forest T.
+**`PT4.GConv.NF`** (line 165). The set of the normal forms: the zero pattern, positive elsewhere, rank at most d + 1, and 1 on the forest T.
 
 ```lean
 def PT4.GConv.NF : {V : Type} →
@@ -3195,7 +3196,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) [Finite V] (T : SimpleGraph (
 Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.GConv.instFintypeFacOfFinite`](#def-pt4-gconv-instfintypefacoffinite), [`PT4.GConv.Pos`](#def-pt4-gconv-pos).
 
 <a id="def-pt4-gconv-isslack"></a>
-**`PT4.GConv.IsSlack`** (line 198). M is a slack matrix of w: the row i is a positive multiple of the values of affine forms a Z (one for each facet) at the vertex w i.
+**`PT4.GConv.IsSlack`** (line 204). M is a slack matrix of w: the row i is a positive multiple of the values of affine forms a Z (one for each facet) at the vertex w i.
 
 ```lean
 def PT4.GConv.IsSlack : {V : Type} →
@@ -3210,7 +3211,7 @@ Uses: [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4Fin.Eh`](#def-pt4fin-eh).
 ### File `Library/Restriction/Defs.lean`
 
 <a id="def-pt4-g-real"></a>
-**`PT4.G.Real`** (line 79). The realizations, with the names V, of the type of v.
+**`PT4.G.Real`** (line 85). The realizations, with the names V, of the type of v.
 
 ```lean
 def PT4.G.Real : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
@@ -3221,7 +3222,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PU6.IsPolytope`](#def-pu6-ispolytope).
 
 <a id="def-pt4-g-insttopologicalspacereal"></a>
-**`PT4.G.instTopologicalSpaceReal`** (line 82). The topology of the space of the realizations: the subspace topology of the lists of points.
+**`PT4.G.instTopologicalSpaceReal`** (line 88). The topology of the space of the realizations: the subspace topology of the lists of points.
 
 ```lean
 @[instance_reducible] def PT4.G.instTopologicalSpaceReal : {V : Type} →
@@ -3235,7 +3236,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`PT4.G.Real`](#def-pt4-g-real).
 
 <a id="def-pt4-g-setoid"></a>
-**`PT4.G.setoid`** (line 121). Projectively equivalent with names.
+**`PT4.G.setoid`** (line 127). Projectively equivalent with names.
 
 ```lean
 def PT4.G.setoid : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → Setoid (PT4.G.Real v) :=
@@ -3246,7 +3247,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PU6.IsProjIso`](#def-pu6-isprojiso), [`PU6.IsPolytope`](#def-pu6-ispolytope).
 
 <a id="def-pt4-g-cls"></a>
-**`PT4.G.Cls`** (line 126). M(v): the space of the projective classes with names, with the quotient topology.
+**`PT4.G.Cls`** (line 132). M(v): the space of the projective classes with names, with the quotient topology.
 
 ```lean
 def PT4.G.Cls : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
@@ -3256,7 +3257,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ Quotient (PT4.G.setoid v)
 Uses: [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.setoid`](#def-pt4-g-setoid).
 
 <a id="def-pt4-g-insttopologicalspacecls"></a>
-**`PT4.G.instTopologicalSpaceCls`** (line 129). The topology of the space of the classes with names: the quotient topology.
+**`PT4.G.instTopologicalSpaceCls`** (line 135). The topology of the space of the classes with names: the quotient topology.
 
 ```lean
 @[instance_reducible] def PT4.G.instTopologicalSpaceCls : {V : Type} →
@@ -3270,7 +3271,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`PT4.G.Cls`](#def-pt4-g-cls).
 
 <a id="def-pt4-g-cl"></a>
-**`PT4.G.cl`** (line 131). The class of a realization.
+**`PT4.G.cl`** (line 137). The class of a realization.
 
 ```lean
 def PT4.G.cl : {V : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → PT4.G.Real v → PT4.G.Cls v :=
@@ -3280,7 +3281,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : PT4.G.Real v) ↦ ⟦w�
 Uses: [`PT4.G.Real`](#def-pt4-g-real), [`PT4.G.setoid`](#def-pt4-g-setoid), [`PT4.G.Cls`](#def-pt4-g-cls).
 
 <a id="def-pt4-g-reg"></a>
-**`PT4.G.Reg`** (line 245). f is one quotient of two polynomials over ℚ in the coordinates co, and the denominator has no zero.
+**`PT4.G.Reg`** (line 251). f is one quotient of two polynomials over ℚ in the coordinates co, and the denominator has no zero.
 
 ```lean
 def PT4.G.Reg : {X ν : Type} → (X → ν → ℝ) → (X → ℝ) → Prop :=
@@ -3290,7 +3291,7 @@ fun {X ν : Type} (co : X → ν → ℝ) (f : X → ℝ) ↦
 ```
 
 <a id="def-pt4-g-coord"></a>
-**`PT4.G.coord`** (line 248). The coordinates of a realization in one list.
+**`PT4.G.coord`** (line 254). The coordinates of a realization in one list.
 
 ```lean
 def PT4.G.coord : {V : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → PT4.G.Real v → V × Fin d → ℝ :=
@@ -3300,7 +3301,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (w : PT4.G.Real v) (p : V × 
 Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`PU6.IsPolytope`](#def-pu6-ispolytope).
 
 <a id="def-pt4-g-biregular"></a>
-**`PT4.G.Biregular`** (line 267). The bijection is regular over ℚ in both directions: the point Θ(class of w) is regular in the coordinates of w, and there is a section y ↦ W y (a realization in the class of y) whose coordinates are regular on S.
+**`PT4.G.Biregular`** (line 273). The bijection is regular over ℚ in both directions: the point Θ(class of w) is regular in the coordinates of w, and there is a section y ↦ W y (a realization in the class of y) whose coordinates are regular on S.
 
 ```lean
 def PT4.G.Biregular : {V ν : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → {S : Set (ν → ℝ)} → PT4.G.Cls v ≃ ↑S → Prop :=
@@ -3316,7 +3317,7 @@ Uses: [`PU6.IsCombIso`](#def-pu6-iscombiso), [`PT4.G.Real`](#def-pt4-g-real), [`
 ### File `Library/SlackRing/Definitions.lean`
 
 <a id="def-pt4-slackring-nozero"></a>
-**`PT4.SlackRing.NoZero`** (line 38). The elements without a zero on S.
+**`PT4.SlackRing.NoZero`** (line 44). The elements without a zero on S.
 
 ```lean
 def PT4.SlackRing.NoZero : {C : Type} → [inst : CommRing C] → [inst_1 : Algebra ℚ C] → Set (C →ₐ[ℚ] ℝ) → Submonoid C :=
@@ -3326,7 +3327,7 @@ fun {C : Type} [inst : CommRing C] [inst_1 : Algebra ℚ C] (S : Set (C →ₐ[�
 ```
 
 <a id="def-pt4-slackring-at"></a>
-**`PT4.SlackRing.At`** (line 46). C with all elements inverted that have no zero on S.
+**`PT4.SlackRing.At`** (line 52). C with all elements inverted that have no zero on S.
 
 ```lean
 @[reducible] def PT4.SlackRing.At : {C : Type} →
@@ -3337,7 +3338,7 @@ fun {C : Type} [CommRing C] [Algebra ℚ C] (S : Set (C →ₐ[ℚ] ℝ)) ↦ Lo
 Uses: [`PT4.SlackRing.NoZero`](#def-pt4-slackring-nozero).
 
 <a id="def-pt4-slackring-atpt"></a>
-**`PT4.SlackRing.atPt`** (line 49). The point p of S as a homomorphism of the localized ring.
+**`PT4.SlackRing.atPt`** (line 55). The point p of S as a homomorphism of the localized ring.
 
 ```lean
 def PT4.SlackRing.atPt : {C : Type} →
@@ -3350,7 +3351,7 @@ fun {C : Type} [CommRing C] [Algebra ℚ C] (S : Set (C →ₐ[ℚ] ℝ)) (p : C
 Uses: [`PT4.SlackRing.At`](#def-pt4-slackring-at), [`PT4.SlackRing.NoZero`](#def-pt4-slackring-nozero).
 
 <a id="def-pt4-slackring-bi"></a>
-**`PT4.SlackRing.BI`** (line 72). The ring B_I of Theorem J for an ideal I: the polynomials modulo I, with all elements inverted that have no zero on the real zeros of I.
+**`PT4.SlackRing.BI`** (line 78). The ring B_I of Theorem J for an ideal I: the polynomials modulo I, with all elements inverted that have no zero on the real zeros of I.
 
 ```lean
 @[reducible] def PT4.SlackRing.BI : {σ : Type} → Ideal (MvPolynomial σ ℚ) → Type :=
@@ -3360,7 +3361,7 @@ fun {σ : Type} (I : Ideal (MvPolynomial σ ℚ)) ↦ PT4.SlackRing.At Set.univ
 Uses: [`PT4.SlackRing.At`](#def-pt4-slackring-at).
 
 <a id="def-pt4-slackring-slackeqs"></a>
-**`PT4.SlackRing.slackEqs`** (line 79). The equations of the normalized slack matrices: 0 at the incidences, 1 on the forest, all minors of size d + 2.
+**`PT4.SlackRing.slackEqs`** (line 85). The equations of the normalized slack matrices: 0 at the incidences, 1 on the forest, all minors of size d + 2.
 
 ```lean
 def PT4.SlackRing.slackEqs : {V : Type} →
@@ -3377,7 +3378,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ PT4.G
 Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.GConv.Fac`](#def-pt4-gconv-fac).
 
 <a id="def-pt4-slackring-cp"></a>
-**`PT4.SlackRing.CP`** (line 84). C_P.
+**`PT4.SlackRing.CP`** (line 90). C_P.
 
 ```lean
 @[reducible] def PT4.SlackRing.CP : {V : Type} →
@@ -3389,7 +3390,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ PT4.G
 Uses: [`PT4.SlackRing.slackEqs`](#def-pt4-slackring-slackeqs), [`PT4.GConv.Fac`](#def-pt4-gconv-fac).
 
 <a id="def-pt4-slackring-mk"></a>
-**`PT4.SlackRing.mk`** (line 87). The class of a polynomial in C_P.
+**`PT4.SlackRing.mk`** (line 93). The class of a polynomial in C_P.
 
 ```lean
 def PT4.SlackRing.mk : {V : Type} →
@@ -3403,7 +3404,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ PT4.G
 Uses: [`PT4.SlackRing.slackEqs`](#def-pt4-slackring-slackeqs), [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.SlackRing.CP`](#def-pt4-slackring-cp).
 
 <a id="def-pt4-slackring-mp"></a>
-**`PT4.SlackRing.MP`** (line 90). M(P): the real points of C_P with all entries off the incidences positive.
+**`PT4.SlackRing.MP`** (line 96). M(P): the real points of C_P with all entries off the incidences positive.
 
 ```lean
 def PT4.SlackRing.MP : {V : Type} →
@@ -3416,7 +3417,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ PT4.G
 Uses: [`PT4Fin.IsFacet`](#def-pt4fin-isfacet), [`PT4.SlackRing.slackEqs`](#def-pt4-slackring-slackeqs), [`PT4.GConv.Fac`](#def-pt4-gconv-fac), [`PT4.SlackRing.CP`](#def-pt4-slackring-cp), [`PT4.SlackRing.mk`](#def-pt4-slackring-mk).
 
 <a id="def-pt4-slackring-ap"></a>
-**`PT4.SlackRing.AP`** (line 93). A_P: C_P with all elements inverted that have no zero on M(P).
+**`PT4.SlackRing.AP`** (line 99). A_P: C_P with all elements inverted that have no zero on M(P).
 
 ```lean
 @[reducible] def PT4.SlackRing.AP : {V : Type} →
@@ -3430,7 +3431,7 @@ Uses: [`PT4.SlackRing.slackEqs`](#def-pt4-slackring-slackeqs), [`PT4.GConv.Fac`]
 ### File `MarkedFacets/CompactExact.lean`
 
 <a id="def-markedfacets-marked-isexactlyrealized"></a>
-**`MarkedFacets.Marked.IsExactlyRealized`** (line 193). The family `F` is realized with the shape space `S` itself: one `4`-polytope `P` with shape space `S`, by a homeomorphism that is regular in both directions, has pairwise disjoint marked facets that are in the joint position `F y` in the realizations of the class with the parameter `y`.
+**`MarkedFacets.Marked.IsExactlyRealized`** (line 199). The family `F` is realized with the shape space `S` itself: one `4`-polytope `P` with shape space `S`, by a homeomorphism that is regular in both directions, has pairwise disjoint marked facets that are in the joint position `F y` in the realizations of the class with the parameter `y`.
 
 ```lean
 def MarkedFacets.Marked.IsExactlyRealized : {ν J : Type} →
@@ -3454,7 +3455,7 @@ Uses: [`MarkedFacets.Challenge.IsPolytope`](#def-markedfacets-challenge-ispolyto
 ### File `MarkedFacets/JointFaces.lean`
 
 <a id="def-markedfacets-marked-faceseverydimension-isfacelist"></a>
-**`MarkedFacets.Marked.FacesEveryDimension.IsFaceList`** (line 63). The list `g` of vectors of `ℝ^n` has one vector on each edge of the cone over an `a`-polytope that it spans, and `L` is its face list: `g` spans a space of dimension `a + 1`; the empty set and each single vector are faces; and `L` is the set of all faces.
+**`MarkedFacets.Marked.FacesEveryDimension.IsFaceList`** (line 69). The list `g` of vectors of `ℝ^n` has one vector on each edge of the cone over an `a`-polytope that it spans, and `L` is its face list: `g` spans a space of dimension `a + 1`; the empty set and each single vector are faces; and `L` is the set of all faces.
 
 ```lean
 structure MarkedFacets.Marked.FacesEveryDimension.IsFaceList {n : ℕ} (a : ℕ) {A : Type} (L : Set (Set A))
@@ -3475,7 +3476,7 @@ constructor:
 ```
 
 <a id="def-markedfacets-marked-faceseverydimension-issystemoffaces"></a>
-**`MarkedFacets.Marked.FacesEveryDimension.IsSystemOfFaces`** (line 71). `F` is a system of faces of `d`-polytopes; the face `j` has the dimension `a j` and the face list `L j`.
+**`MarkedFacets.Marked.FacesEveryDimension.IsSystemOfFaces`** (line 77). `F` is a system of faces of `d`-polytopes; the face `j` has the dimension `a j` and the face list `L j`.
 
 ```lean
 def MarkedFacets.Marked.FacesEveryDimension.IsSystemOfFaces : {J : Type} →
@@ -3489,7 +3490,7 @@ fun {J : Type} {V : J → Type} (d : ℕ) (a : J → ℕ) (L : (j : J) → Set (
 Uses: [`MarkedFacets.Marked.EveryDimension.ArePositionForms`](#def-markedfacets-marked-everydimension-arepositionforms), [`MarkedFacets.Marked.FacesEveryDimension.IsFaceList`](#def-markedfacets-marked-faceseverydimension-isfacelist).
 
 <a id="def-markedfacets-marked-faceseverydimension-isregularfamilyoffaces"></a>
-**`MarkedFacets.Marked.FacesEveryDimension.IsRegularFamilyOfFaces`** (line 74). `F` is a regular family of systems of faces on `S`, with the fixed face lists `L j`.
+**`MarkedFacets.Marked.FacesEveryDimension.IsRegularFamilyOfFaces`** (line 80). `F` is a regular family of systems of faces on `S`, with the fixed face lists `L j`.
 
 ```lean
 def MarkedFacets.Marked.FacesEveryDimension.IsRegularFamilyOfFaces : {ν J : Type} →
@@ -3505,7 +3506,7 @@ fun {ν J : Type} {V : J → Type} (d : ℕ) (a : J → ℕ) {S : Set (ν → �
 Uses: [`MarkedFacets.Marked.FacesEveryDimension.IsSystemOfFaces`](#def-markedfacets-marked-faceseverydimension-issystemoffaces), [`MarkedFacets.Challenge.IsRegularOn`](#def-markedfacets-challenge-isregularon).
 
 <a id="def-markedfacets-marked-faceseverydimension-isrealized"></a>
-**`MarkedFacets.Marked.FacesEveryDimension.IsRealized`** (line 78). The family `F` is realized: there are a `d`-polytope `P`, pairwise disjoint marked faces `e j` of `P` of the dimensions `a j`, a model of `S`, that is, a basic set `S'` with a homeomorphism `θ : S' → S` whose coordinates are regular on `S'`, and a homeomorphism `Θ'` from the shape space of `P` onto `S'`, regular in both directions.
+**`MarkedFacets.Marked.FacesEveryDimension.IsRealized`** (line 84). The family `F` is realized: there are a `d`-polytope `P`, pairwise disjoint marked faces `e j` of `P` of the dimensions `a j`, a model of `S`, that is, a basic set `S'` with a homeomorphism `θ : S' → S` whose coordinates are regular on `S'`, and a homeomorphism `Θ'` from the shape space of `P` onto `S'`, regular in both directions.
 
 ```lean
 def MarkedFacets.Marked.FacesEveryDimension.IsRealized : {ν J : Type} →
@@ -3531,7 +3532,7 @@ fun {ν J : Type} {V : J → Type} (d : ℕ) (a : J → ℕ) {S : Set (ν → �
 Uses: [`MarkedFacets.Challenge.IsPolytope`](#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsRegularMap`](#def-markedfacets-challenge-isregularmap), [`MarkedFacets.Challenge.IsFace`](#def-markedfacets-challenge-isface), [`MarkedFacets.Challenge.IsCombIso`](#def-markedfacets-challenge-iscombiso), [`MarkedFacets.Challenge.IsBasic`](#def-markedfacets-challenge-isbasic), [`MarkedFacets.Challenge.instTopologicalSpaceShapeSpace`](#def-markedfacets-challenge-insttopologicalspaceshapespace), [`MarkedFacets.Challenge.Realization`](#def-markedfacets-challenge-realization), [`MarkedFacets.Challenge.IsBiregular`](#def-markedfacets-challenge-isbiregular), [`MarkedFacets.Challenge.classOf`](#def-markedfacets-challenge-classof), [`MarkedFacets.Challenge.ShapeSpace`](#def-markedfacets-challenge-shapespace).
 
 <a id="def-markedfacets-marked-faceseverydimension-samejointclass"></a>
-**`MarkedFacets.Marked.FacesEveryDimension.SameJointClass`** (line 89). `F` and `G` have the same joint class: one linear bijection takes the vectors of `F` to positive multiples of those of `G`.
+**`MarkedFacets.Marked.FacesEveryDimension.SameJointClass`** (line 95). `F` and `G` have the same joint class: one linear bijection takes the vectors of `F` to positive multiples of those of `G`.
 
 ```lean
 def MarkedFacets.Marked.FacesEveryDimension.SameJointClass : {J : Type} →
@@ -3542,7 +3543,7 @@ fun {J : Type} {V : J → Type} {d : ℕ} (F G : (j : J) → V j → Fin (d + 1)
 ```
 
 <a id="def-markedfacets-marked-faceseverydimension-inw"></a>
-**`MarkedFacets.Marked.FacesEveryDimension.InW`** (line 93). The list `B` of `d × (a j + 1)` matrices is in the space `W(a)`: the columns of each matrix are independent, and for `i ≠ j` the first column of `B i` is not a positive multiple of the first column of `B j`.
+**`MarkedFacets.Marked.FacesEveryDimension.InW`** (line 99). The list `B` of `d × (a j + 1)` matrices is in the space `W(a)`: the columns of each matrix are independent, and for `i ≠ j` the first column of `B i` is not a positive multiple of the first column of `B j`.
 
 ```lean
 def MarkedFacets.Marked.FacesEveryDimension.InW : {J : Type} →
@@ -3553,7 +3554,7 @@ fun {J : Type} {d : ℕ} {a : J → ℕ} (B : (j : J) → Matrix (Fin d) (Fin (a
 ```
 
 <a id="def-markedfacets-marked-faceseverydimension-frame"></a>
-**`MarkedFacets.Marked.FacesEveryDimension.frame`** (line 99). The `a j + 1` vectors `M_j = (c_j - p, v_1 - v_0, …, v_(a j) - v_0)`, where the vectors of the face `j` are scaled to `σ = 1`; `σ` is the sum of the forms `l j`, `c_j` is the mean of the face `j`, and `p` is the mean of the points `c_j`.
+**`MarkedFacets.Marked.FacesEveryDimension.frame`** (line 105). The `a j + 1` vectors `M_j = (c_j - p, v_1 - v_0, …, v_(a j) - v_0)`, where the vectors of the face `j` are scaled to `σ = 1`; `σ` is the sum of the forms `l j`, `c_j` is the mean of the face `j`, and `p` is the mean of the points `c_j`.
 
 ```lean
 def MarkedFacets.Marked.FacesEveryDimension.frame : {J : Type} →
@@ -3576,7 +3577,7 @@ fun {J : Type} {V : J → Type} [Fintype J] [(j : J) → Fintype (V j)] {d : ℕ
 Uses: [`MarkedFacets.Marked.EveryDimension.scale`](#def-markedfacets-marked-everydimension-scale), [`MarkedFacets.Marked.EveryDimension.facetMean`](#def-markedfacets-marked-everydimension-facetmean), [`MarkedFacets.Marked.EveryDimension.centre`](#def-markedfacets-marked-everydimension-centre).
 
 <a id="def-markedfacets-marked-faceseverydimension-iscontractible"></a>
-**`MarkedFacets.Marked.FacesEveryDimension.IsContractible`** (line 104). The family `F` is contractible: there are semialgebraic forms `l j`, one vertex flag `v j` of each face, and a continuous semialgebraic basis `R` of `ker σ`, such that the map `B = (B j)` with `M_j = R B_j` is homotopic to one constant in the space `W(a)`, by a semialgebraic homotopy `H`.
+**`MarkedFacets.Marked.FacesEveryDimension.IsContractible`** (line 110). The family `F` is contractible: there are semialgebraic forms `l j`, one vertex flag `v j` of each face, and a continuous semialgebraic basis `R` of `ker σ`, such that the map `B = (B j)` with `M_j = R B_j` is homotopic to one constant in the space `W(a)`, by a semialgebraic homotopy `H`.
 
 ```lean
 def MarkedFacets.Marked.FacesEveryDimension.IsContractible : {ν J : Type} →
@@ -3611,7 +3612,7 @@ Uses: [`MarkedFacets.Challenge.SemialgebraicHomotopies`](#def-markedfacets-chall
 ### File `MarkedFacets/JointPositionSets.lean`
 
 <a id="def-markedfacets-marked-jointpositions-hasmarkedfaces"></a>
-**`MarkedFacets.Marked.JointPositions.HasMarkedFaces`** (line 58). `P` is a `d`-polytope with pairwise disjoint marked faces of the types of the polytopes `G j`.
+**`MarkedFacets.Marked.JointPositions.HasMarkedFaces`** (line 64). `P` is a `d`-polytope with pairwise disjoint marked faces of the types of the polytopes `G j`.
 
 ```lean
 def MarkedFacets.Marked.JointPositions.HasMarkedFaces : {J : Type} →
@@ -3632,7 +3633,7 @@ fun {J : Type} {V : J → Type} {d : ℕ} {r : J → ℕ} (G : (j : J) → V j �
 Uses: [`MarkedFacets.Challenge.IsPolytope`](#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsFace`](#def-markedfacets-challenge-isface).
 
 <a id="def-markedfacets-marked-jointpositions-inposition"></a>
-**`MarkedFacets.Marked.JointPositions.InPosition`** (line 65). The marked faces `e j` of `w` are in the position `F`: one linear bijection takes the vectors `(1, w (e j v))` of all marked faces to positive multiples of the vectors `F j v`.
+**`MarkedFacets.Marked.JointPositions.InPosition`** (line 71). The marked faces `e j` of `w` are in the position `F`: one linear bijection takes the vectors `(1, w (e j v))` of all marked faces to positive multiples of the vectors `F j v`.
 
 ```lean
 def MarkedFacets.Marked.JointPositions.InPosition : {J : Type} →
@@ -3645,7 +3646,7 @@ fun {J : Type} {V : J → Type} {d : ℕ} (F : (j : J) → V j → Fin (d + 1) �
 ```
 
 <a id="def-markedfacets-marked-jointpositions-issetofpositions"></a>
-**`MarkedFacets.Marked.JointPositions.IsSetOfPositions`** (line 69). There is a `d`-polytope `P` with pairwise disjoint marked faces of the types of the `G j` such that `Z` is exactly the set of the positions of the marked faces in all realizations of `P`.
+**`MarkedFacets.Marked.JointPositions.IsSetOfPositions`** (line 75). There is a `d`-polytope `P` with pairwise disjoint marked faces of the types of the `G j` such that `Z` is exactly the set of the positions of the marked faces in all realizations of `P`.
 
 ```lean
 def MarkedFacets.Marked.JointPositions.IsSetOfPositions : {J : Type} →
@@ -3663,7 +3664,7 @@ fun {J : Type} {V : J → Type} {d : ℕ} {r : J → ℕ} (G : (j : J) → V j �
 Uses: [`MarkedFacets.Challenge.IsPolytope`](#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Marked.JointPositions.InPosition`](#def-markedfacets-marked-jointpositions-inposition), [`MarkedFacets.Challenge.IsCombIso`](#def-markedfacets-challenge-iscombiso), [`MarkedFacets.Marked.JointPositions.HasMarkedFaces`](#def-markedfacets-marked-jointpositions-hasmarkedfaces), [`MarkedFacets.Challenge.Realization`](#def-markedfacets-challenge-realization).
 
 <a id="def-markedfacets-marked-jointpositions-issemialgebraicoverrat"></a>
-**`MarkedFacets.Marked.JointPositions.IsSemialgebraicOverRat`** (line 73). `S` is a finite union of sets, each given by finitely many equations `p = 0` and finitely many strict inequalities `p > 0`, where the `p` are polynomials with rational coefficients.
+**`MarkedFacets.Marked.JointPositions.IsSemialgebraicOverRat`** (line 79). `S` is a finite union of sets, each given by finitely many equations `p = 0` and finitely many strict inequalities `p > 0`, where the `p` are polynomials with rational coefficients.
 
 ```lean
 def MarkedFacets.Marked.JointPositions.IsSemialgebraicOverRat : {ν : Type} → Set (ν → ℝ) → Prop :=
@@ -3673,7 +3674,7 @@ fun {ν : Type} (S : Set (ν → ℝ)) ↦
 ```
 
 <a id="def-markedfacets-marked-jointpositions-relativeorientation"></a>
-**`MarkedFacets.Marked.JointPositions.relativeOrientation`** (line 77). The relative orientation of the marked facets `i` and `j` in the position `F`, for the vertex flags `v` and `v'`: the sign of `det (F j (v' 0), F i (v 0), …, F i (v (d-1))) * det (F i (v 0), F j (v' 0), …, F j (v' (d-1)))`.
+**`MarkedFacets.Marked.JointPositions.relativeOrientation`** (line 83). The relative orientation of the marked facets `i` and `j` in the position `F`, for the vertex flags `v` and `v'`: the sign of `det (F j (v' 0), F i (v 0), …, F i (v (d-1))) * det (F i (v 0), F j (v' 0), …, F j (v' (d-1)))`.
 
 ```lean
 def MarkedFacets.Marked.JointPositions.relativeOrientation : {J : Type} →
@@ -3687,7 +3688,7 @@ fun {J : Type} {V : J → Type} {d : ℕ} [NeZero d] (F : (j : J) → V j → Fi
 ```
 
 <a id="def-markedfacets-marked-jointpositions-isclosedunderbijections"></a>
-**`MarkedFacets.Marked.JointPositions.IsClosedUnderBijections`** (line 83). (1) `Z` is not empty, and with `F` it contains each list to which one linear bijection takes `F`, up to positive factors.
+**`MarkedFacets.Marked.JointPositions.IsClosedUnderBijections`** (line 89). (1) `Z` is not empty, and with `F` it contains each list to which one linear bijection takes `F`, up to positive factors.
 
 ```lean
 def MarkedFacets.Marked.JointPositions.IsClosedUnderBijections : {J : Type} →
@@ -3701,7 +3702,7 @@ fun {J : Type} {V : J → Type} {d : ℕ} (Z : Set ((j : J) → V j → Fin (d +
 Uses: [`MarkedFacets.Marked.FacesEveryDimension.SameJointClass`](#def-markedfacets-marked-faceseverydimension-samejointclass).
 
 <a id="def-markedfacets-marked-jointpositions-eachisaposition"></a>
-**`MarkedFacets.Marked.JointPositions.EachIsAPosition`** (line 86). (2) Each `F` in `Z` is the position of marked faces of the types of the `G j` in some `d`-polytope, which can depend on `F`.
+**`MarkedFacets.Marked.JointPositions.EachIsAPosition`** (line 92). (2) Each `F` in `Z` is the position of marked faces of the types of the `G j` in some `d`-polytope, which can depend on `F`.
 
 ```lean
 def MarkedFacets.Marked.JointPositions.EachIsAPosition : {J : Type} →
@@ -3717,7 +3718,7 @@ fun {J : Type} {V : J → Type} {d : ℕ} {r : J → ℕ} (G : (j : J) → V j �
 Uses: [`MarkedFacets.Marked.JointPositions.InPosition`](#def-markedfacets-marked-jointpositions-inposition), [`MarkedFacets.Marked.JointPositions.HasMarkedFaces`](#def-markedfacets-marked-jointpositions-hasmarkedfaces).
 
 <a id="def-markedfacets-marked-jointpositions-isrationallysemialgebraic"></a>
-**`MarkedFacets.Marked.JointPositions.IsRationallySemialgebraic`** (line 90). (3) `Z` is semialgebraic over the rational numbers.
+**`MarkedFacets.Marked.JointPositions.IsRationallySemialgebraic`** (line 96). (3) `Z` is semialgebraic over the rational numbers.
 
 ```lean
 def MarkedFacets.Marked.JointPositions.IsRationallySemialgebraic : {J : Type} →
@@ -3730,7 +3731,7 @@ fun {J : Type} {V : J → Type} {d : ℕ} (Z : Set ((j : J) → V j → Fin (d +
 Uses: [`MarkedFacets.Marked.JointPositions.IsSemialgebraicOverRat`](#def-markedfacets-marked-jointpositions-issemialgebraicoverrat).
 
 <a id="def-markedfacets-marked-jointpositions-hasoneorientation"></a>
-**`MarkedFacets.Marked.JointPositions.HasOneOrientation`** (line 94). (4) Any two marked facets have, for the same vertex flags, the same relative orientation in all members of `Z`.
+**`MarkedFacets.Marked.JointPositions.HasOneOrientation`** (line 100). (4) Any two marked facets have, for the same vertex flags, the same relative orientation in all members of `Z`.
 
 ```lean
 def MarkedFacets.Marked.JointPositions.HasOneOrientation : {J : Type} →
@@ -3760,7 +3761,7 @@ Uses: [`MarkedFacets.Challenge.IsFace`](#def-markedfacets-challenge-isface), [`M
 
 | What | Value |
 |---|---|
-| Release tag | `marked-facets-v2.3` |
+| Release tag | `marked-facets-v2.4` |
 | Lean toolchain | `leanprover/lean4:v4.36.0-rc1` |
 | Mathlib | `957aaac3eedba59f06dde6e25469a7a0c556097c` |
 | Address | <https://github.com/latitude441/marked-facets-lean> |
@@ -3784,27 +3785,31 @@ All packages, from `lake-manifest.json`:
 1. Ask git for the commit of the tag. If you have the hash from another source, for example from the author or from an archive copy, compare the two:
 
 ```bash
-git rev-parse 'marked-facets-v2.3^{commit}'
+git rev-parse 'marked-facets-v2.4^{commit}'
 ```
 
 2. Compare the files with this guide. This guide lies outside the three folders of Lean files, so it can hold their hashes. The command must print exactly the lines below:
 
 ```bash
-for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library MarkedFacets AuditExtra; do echo "$(git rev-parse "marked-facets-v2.3:$f")  $f"; done
+for f in check.sh lakefile.toml lake-manifest.json lean-toolchain comparator.json formalization.yaml Challenge.lean Solution.lean Library MarkedFacets AuditExtra; do echo "$(git rev-parse "marked-facets-v2.4:$f")  $f"; done
 ```
 
 ```text
-4d585ab1977fb6ee4328f34941da1d6e61a34cf6  check.sh
-8351d1ca3a3ed4f307d4f2e334be25581767e1ef  lakefile.toml
+35372bce5323ba0aa9f024584ae19bec12c9972f  check.sh
+aaaf11d707bc55fcf6b76a369e939fe70b3dc4bf  lakefile.toml
 786b7235f99e858fe8ef77a0d9dc716a89a4b708  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
-135af518b845c75b272039f4eae576a25c31bcbb  Library
-afb10602660d3124d1185a07d5ec099f608aec58  MarkedFacets
-e7dd6473b0fa7cfa00f5c37d585708c902d65be6  AuditExtra
+1782909c7c9b22273003fbb95e79b3c220b92066  comparator.json
+c7212bfe5614dc95bf76defd1632537052d7f6ae  formalization.yaml
+a86c349e7fb01cb16e22001e16246a286ffed421  Challenge.lean
+9c69263f640f98e8cc0e844aed26be2fd0fa116d  Solution.lean
+e880adf935b5164d528541f5fe3f437df2bea965  Library
+ec6bf7827065173804310b48b23f9de9607baec3  MarkedFacets
+391c861e157c0510f602fbe775d2e1a79a3b7275  AuditExtra
 ```
 
 If step 2 agrees, the Lean files, the settings and the check script are the ones that this guide describes, whatever the commit is. Run it before you build. Only the commit hash covers this guide, `README.md` and the licences.
-If only step 1 fails, the tag was moved or a different revision was cited; `git log --oneline marked-facets-v2.3` and the changes of this file show what is new. A later revision gets a new tag, as this one did after `marked-facets-v2.2`; a published tag is not moved.
+If only step 1 fails, the tag was moved or a different revision was cited; `git log --oneline marked-facets-v2.4` and the changes of this file show what is new. A later revision gets a new tag, as this one did after `marked-facets-v2.3`; a published tag is not moved.
 
 ## 5. How to repeat the check
 
@@ -3815,7 +3820,7 @@ curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y   # only if you 
 . "$HOME/.elan/env"                                                # puts lake on the PATH of this shell
 git clone https://github.com/latitude441/marked-facets-lean
 cd marked-facets-lean
-git checkout marked-facets-v2.3
+git checkout marked-facets-v2.4
 # now compare the hashes of Section 4
 lake exe cache get                          # compiled Mathlib
 bash check.sh MarkedFacets
@@ -3825,6 +3830,31 @@ bash check.sh AuditExtra                     # the second statements of the main
 The last lines must be `CHECK PASS: MarkedFacets` and `CHECK PASS: AuditExtra`. The script builds the paper and its library, lists the axioms of 600 theorems, and compares the list with `MarkedFacets/AXIOMS.txt`. For `AuditExtra` there are 38 theorems.
 
 The first step prints nothing until the build ends; its progress is in `.lake/build-MarkedFacets.log`. The warnings in that file are about style and old names, not about the proofs. `LEAN_NUM_THREADS=10 bash check.sh MarkedFacets` limits the number of build threads to 10; without it Lean starts one for each processor.
+
+**What was run for `marked-facets-v2.4`, and what was not.** All runs in this table were on 31 December 2026, on a rented Linux machine, on the Lean files of this release with the toolchain and the packages of Section 4 and the compiled Mathlib. A comparison of the hashes of all Lean files showed that the files on that machine and the files of this release are the same.
+
+| Run | Result |
+|---|---|
+| `lake build` of `Library/` and `MarkedFacets/` (1071 files) | completed, no error (20303 jobs) |
+| `lake build` of `AuditExtra/` (8 files) | completed, no error (18548 jobs) |
+| `lake build Challenge Solution` | completed, no error (19605 jobs) |
+| `lake comparator --config` with the challenge, the solution, the theorem names and the axioms of `comparator.json`, and with the two checkers `con-ron` and `nanoda` of the toolchain named in the configuration | exit code 0: the 14 theorems of `Solution.lean` have the statements of `Challenge.lean` and use no axioms other than the three permitted ones; `con-ron`, `nanoda` and the kernel of Lean accept the proofs; last line `Your solution is okay!` |
+
+In that comparison the sandbox was on, but the machine does not let `bwrap` make a new `/proc` and a new process space. A small script stood in for `bwrap`: it makes a private process space first and then starts `bwrap` with a read-only view of its `/proc`. We did not repeat the test with a wrong statement for this release.
+
+**Not run for this release:** `check.sh`, `AuditExtra/compare.sh`, and `leanchecker`. So no run has compared `AXIOMS.txt` with the converted files; it is the list of `marked-facets-v2.3`. The results of these programs that this section gives are for the earlier releases that it names. The statements and definitions in this guide were printed from the compiled files of `marked-facets-v2.3`. Apart from the module header and the word `public` before the imports, the text of the 1079 Lean files of that release is not changed.
+
+`check.sh` has one change: its pattern for the import lines of `Separate.lean` now also accepts the word `public`. Without it the script would not find the modules that cannot be imported together with the others.
+
+**Line numbers.** The conversion moved the lines of the Lean files, and the line numbers in this guide were computed again for this release. 
+
+**The two files `Challenge.lean` and `Solution.lean` in the root folder.** They are new in `marked-facets-v2.4`, with `comparator.json` and `formalization.yaml`, for the Palomar registry of formal proofs. `Challenge.lean` imports Mathlib only. It repeats the definitions and propositions of `MarkedFacets/Challenge.lean` and states 14 theorems (Theorems A to H and Corollaries 1.1 to 1.4, with Theorem G in two parts and the existence of frame maps) with `sorry` in the place of the proof. `Solution.lean` proves them from `MarkedFacets/Solution.lean`. This command compares the two; it needs `bwrap`, as below:
+
+```bash
+lake exe cache get
+lake build Challenge Solution
+lake comparator --config comparator.json
+```
 
 **What it costs.** These figures are for `marked-facets-v2.1`; this release has 27 more files. We built the Lean files of that release from an empty build folder, with 16 build threads on a shared Linux machine with 32 processors that also ran other jobs (load 85 to 130), with the compiled Mathlib in place. It took 23 minutes and 47 seconds of wall time, 134 minutes of user time and 86 minutes of system time, for 1052 Lean files. The build folder has 6.7 GB. Then `check.sh` ran in the same folder with the files of that release and passed. The resident memory of one Lean process was at most 6.0 GB (`Library/Classes/Host.lean`), and that of all Lean processes together at most 6.6 GB, with shared pages counted once; we read these figures every few seconds, so a short peak can be higher. Most files need less than 4 GB. On top of the build folder: 7.3 GB for the compiled Mathlib and its packages, 3.1 GB for the Lean toolchain and 0.5 GB for the download cache, about 18 GB in all; with the exports of the comparison below 19 GB. The same test of `marked-facets-v2` (1048 files), from a clone of the public repository and with 8 threads, took 25 minutes and 47 seconds for the whole of `check.sh`.
 
@@ -3850,9 +3880,9 @@ bash AuditExtra/compare.sh
 
 The script does this twice, because the proof of Theorem K cannot be imported together with the others: for the 14 theorems of `MarkedFacets/Solution.lean` with 17 theorems of `AuditExtra/Solution.lean`, and for Theorem K (`AuditExtra/SolutionK.lean`). It first writes a file that states the theorems again, from the two `Challenge.lean` files only. The `sorry` in that file is the place of the proof that the solution must give. The files are in `.lake/compare-main` and `.lake/compare-K`. The last line must be `COMPARE PASS`.
 
-Our run, `bash AuditExtra/compare.sh --paranoid`, was on the Lean files of this release, with the sandbox. With the option `--paranoid` the program also runs the other checkers that come with this Lean version: `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche` and `con-ron`. Each of these five and the kernel of Lean accepted the proofs of the 31 theorems (80,480 declarations) and of Theorem K (46,621 declarations), and both runs ended with `Your solution is okay!`. This is the best answer here to the doubt that the kernel of Lean itself has a fault. As a test we put a wrong statement in the place of a right one, in each of the two runs: that of Theorem I for Theorem J, and that of Theorem A for Theorem K. The program refused both. The exported files need 2 GB of disk.
+Our run, `bash AuditExtra/compare.sh --paranoid`, was on the Lean files of `marked-facets-v2.3`, with the sandbox. With the option `--paranoid` the program also runs the other checkers that come with this Lean version: `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche` and `con-ron`. Each of these five and the kernel of Lean accepted the proofs of the 31 theorems (80,480 declarations) and of Theorem K (46,621 declarations), and both runs ended with `Your solution is okay!`. This is the best answer here to the doubt that the kernel of Lean itself has a fault. As a test we put a wrong statement in the place of a right one, in each of the two runs: that of Theorem I for Theorem J, and that of Theorem A for Theorem K. The program refused both. The exported files need 2 GB of disk.
 
-**The statements that are new in this release.** `compare.sh` does not have them. We compared 14 of them in the same way in three more runs, each with a file that states them again on top of the files that they use: (R1), the theorem for `d = 4` with its two forms, the example after Theorem J and the two theorems on the ring of Laurent polynomials; `closed_deformation`, Steps 8.d and 9.f and the two theorems of the sentence after Theorem F; and the three theorems of `VertexCountsPrintedLock.lean`. All six programs accepted them (44,680, 56,734 and 44,574 declarations). A changed statement in each of the three runs was refused. The definition `r2` is not a theorem, so the program does not compare it.
+**The statements that are new in `marked-facets-v2.3`.** `compare.sh` does not have them. We compared 14 of them in the same way in three more runs, each with a file that states them again on top of the files that they use: (R1), the theorem for `d = 4` with its two forms, the example after Theorem J and the two theorems on the ring of Laurent polynomials; `closed_deformation`, Steps 8.d and 9.f and the two theorems of the sentence after Theorem F; and the three theorems of `VertexCountsPrintedLock.lean`. All six programs accepted them (44,680, 56,734 and 44,574 declarations). A changed statement in each of the three runs was refused. The definition `r2` is not a theorem, so the program does not compare it.
 
 **The sandbox, and containers.** In this Lean version `lake comparator` runs on Linux only and needs the program `bwrap` (package `bubblewrap`; on a new Ubuntu image run `apt-get update` first). In most containers (Docker, rented machines) `bwrap` is there but cannot start: "No permissions to create new namespace", and then the last line of the program is `Lean default kernel rejected the solution`, although no kernel has looked at the proof. Then use a real or virtual machine that allows unprivileged user namespaces, or add the option `--inadvisably-no-sandbox`; Lean then prints that the run is not trustworthy, because the sandbox protects the verdict against hostile files. Our run was on a rented machine on which `bwrap` starts, but cannot make a new `/proc`. So we set the variable `COMPARATOR_BWRAP` to a small wrapper that changes one option of the command: in place of a new `/proc` the sandbox gets a read-only view of a fresh private one. All other options are those of Lean. A run with `bwrap` as Lean calls it is still missing.
 
@@ -3872,7 +3902,7 @@ LEAN_PATH="$PWD/.lake/one:$(for p in .lake/packages/*/; do printf '%s:' "$PWD/${
 
 Reckon with more than one hour for the first command with `-P 4`. In a test on a shared machine, with 4 to 12 processes, it took 42 minutes. You can raise the number after `-P`. The command prints nothing before the line `END:`, unless a module fails.
 
-We ran this program on all modules of this release, in the build folder of the check above: it accepted each of the 1078 modules of the list and the one module that the list leaves out. A new build does not give the same compiled files byte for byte, so hashes of compiled files are no test. As a test, for an earlier release, we gave the program a file with a false theorem that was added without the kernel; it refused that file. The line `END:` must name 1078 modules, no line may start with `FAIL`, and the last line must be `OK Library/ThirdParty/Analysis/Normed/Module/Ball`. The list leaves this module out, because `leanchecker` takes with a name also the modules in the folder of the same name (here `Ball/Homeomorph.lean`), and for the two together the program ended with a segmentation fault on our machine. Each of the two alone passes.
+We ran this program on all modules of `marked-facets-v2.3`, in the build folder of the check of that release: it accepted each of the 1078 modules of the list and the one module that the list leaves out. A new build does not give the same compiled files byte for byte, so hashes of compiled files are no test. As a test, for an earlier release, we gave the program a file with a false theorem that was added without the kernel; it refused that file. The line `END:` must name 1078 modules, no line may start with `FAIL`, and the last line must be `OK Library/ThirdParty/Analysis/Normed/Module/Ball`. The list leaves this module out, because `leanchecker` takes with a name also the modules in the folder of the same name (here `Ball/Homeomorph.lean`), and for the two together the program ended with a segmentation fault on our machine. Each of the two alone passes.
 
 This is the same kernel, not an independent one. It finds a file in which something other than the kernel put a theorem.
 
@@ -3882,7 +3912,7 @@ This is the same kernel, not an independent one. It finds a file in which someth
 
 **Who wrote and who compared.** AI systems wrote the formal statements, the formal proofs and the hand proofs in the comments. "Reader verdict" in the Lean files, and "Reader" in `CORRESPONDENCE.md`, mean that another AI system, which had not written the statement, read the Lean statement, and that this reading was compared with the sentence in the file or with the printed text. This is not a check by a person. For the main theorems, please compare Section 1 with the paper yourself.
 
-**What the files record.** For each main theorem `CORRESPONDENCE.md` has the verdict of such a reader. It is "the same statement" for all but these: Theorem E, and the clause of Theorem H on a compact `S`, say more in Lean than the print; `Theorem_H` as one statement was read only for `AuditExtra/READERS.md`, and before that its two parts; and `theorem_G_a` was first read when it did not have the last sentence of part (a). Theorem K was read before the paper printed it: "the same statement" as the question that it answers, with the properties of Theorem A (i). A second AI reader, who knew that result, compared it with the printed theorem. Theorem J for every `d ≥ 4` (`theorem_J` and `theorem_J_shape`) was read against the printed theorem, without the proofs: "faithful", and Lean says more, because it has each spanning forest. Before this release Proposition A.3 was read only for the first claim of (ii), with one more clause in the lock, and the example after Theorem J with the scope that `CORRESPONDENCE.md` gives. One more AI reader read 19 statements for this release without the proofs, among altered ones: the new ones for Theorem J and its example, those without the hypothesis on closed semialgebraic sets, Proposition A.3 with the lock (H3) as printed, and `theorem_G_a` in its present form. It found the same meaning in all 19 and refused all 12 altered statements; `closed_deformation`, which the paper does not print, it compared with a sentence in words (`AuditExtra/READERS.md`). Many lemmas of `Library/` have no sentence of their own and no verdict.
+**What the files record.** For each main theorem `CORRESPONDENCE.md` has the verdict of such a reader. It is "the same statement" for all but these: Theorem E, and the clause of Theorem H on a compact `S`, say more in Lean than the print; `Theorem_H` as one statement was read only for `AuditExtra/READERS.md`, and before that its two parts; and `theorem_G_a` was first read when it did not have the last sentence of part (a). Theorem K was read before the paper printed it: "the same statement" as the question that it answers, with the properties of Theorem A (i). A second AI reader, who knew that result, compared it with the printed theorem. Theorem J for every `d ≥ 4` (`theorem_J` and `theorem_J_shape`) was read against the printed theorem, without the proofs: "faithful", and Lean says more, because it has each spanning forest. Before `marked-facets-v2.3` Proposition A.3 was read only for the first claim of (ii), with one more clause in the lock, and the example after Theorem J with the scope that `CORRESPONDENCE.md` gives. One more AI reader read 19 statements for `marked-facets-v2.3` without the proofs, among altered ones: the new ones for Theorem J and its example, those without the hypothesis on closed semialgebraic sets, Proposition A.3 with the lock (H3) as printed, and `theorem_G_a` in its present form. It found the same meaning in all 19 and refused all 12 altered statements; `closed_deformation`, which the paper does not print, it compared with a sentence in words (`AuditExtra/READERS.md`). Many lemmas of `Library/` have no sentence of their own and no verdict.
 
 **A second reading, by two AI readers of different families.** They got the 18 statements of `AuditExtra/Challenge.lean`, mixed with copies in another form and with altered ones, and the printed text, but no proof. Both say that 17 of the 18 are the same as the print. On Theorem C one of them says "not the same", because Lean says more in part (ii). `AuditExtra/READERS.md` has the method, all answers, the faults on the way, and what is still missing: a second formalization by somebody who has not seen this one, a review by a person, and a repetition by another group.
 

@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetsJointBounded.EnoughFromWeld
-import Library.FacetsJointBounded.Definition
-import Library.FacetsJointBounded.Examples
+module
+
+public import Library.FacetsJointBounded.EnoughFromWeld
+public import Library.FacetsJointBounded.Definition
+public import Library.FacetsJointBounded.Examples
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MarkedFacesEveryDim.UnmarkedConnected
-import Library.TwoFacesMeeting.Tops
-import Library.FacesAnyDim.FamilySum
-import Library.TwoFacetsJointAnyDim.Definitions
-import Library.TwoPolygonsJointAll.CompactSteps
-import Library.FacesAnyDim.Block
-import Library.TwoFacetsJointAnyDim.OnlyIf
-import Library.FacesAnyDim.Glue
+module
+
+public import Library.MarkedFacesEveryDim.UnmarkedConnected
+public import Library.TwoFacesMeeting.Tops
+public import Library.FacesAnyDim.FamilySum
+public import Library.TwoFacetsJointAnyDim.Definitions
+public import Library.TwoPolygonsJointAll.CompactSteps
+public import Library.FacesAnyDim.Block
+public import Library.TwoFacetsJointAnyDim.OnlyIf
+public import Library.FacesAnyDim.Glue
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

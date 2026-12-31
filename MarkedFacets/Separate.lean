@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MarkedFacetSteps.LockSteps
-import MarkedFacets.LargeLayout
-import MarkedFacets.VertexCounts
-import MarkedFacets.VertexCountsNearStars
-import MarkedFacets.VertexCountsPrintedLock
+module
+
+public import Library.MarkedFacetSteps.LockSteps
+public import MarkedFacets.LargeLayout
+public import MarkedFacets.VertexCounts
+public import MarkedFacets.VertexCountsNearStars
+public import MarkedFacets.VertexCountsPrintedLock
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

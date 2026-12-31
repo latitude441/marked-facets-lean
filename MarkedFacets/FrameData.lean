@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MarkedFacets.FrameSmallerFaces
-import Library.FacetEveryDimension.PrismFlag
-import Library.Mirror.FinFold
-import Library.Caps.Glue
-import Library.Caps.Levels
-import Library.Caps.Centre
-import Library.LinkedCaps.Points
-import Library.FacetEveryDimension.Prism
+module
+
+public import MarkedFacets.FrameSmallerFaces
+public import Library.FacetEveryDimension.PrismFlag
+public import Library.Mirror.FinFold
+public import Library.Caps.Glue
+public import Library.Caps.Levels
+public import Library.Caps.Centre
+public import Library.LinkedCaps.Points
+public import Library.FacetEveryDimension.Prism
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

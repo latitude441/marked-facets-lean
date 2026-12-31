@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MarkedFacets.JointFaces
-import Library.FacetFamilyDim.Forms
-import Library.FacetEveryType.Alg
-import Library.FacetEveryDimension.Prism
-import Library.FacetFamilyEveryType.Depth
-import Library.Restrict.Slack
+module
+
+public import MarkedFacets.JointFaces
+public import Library.FacetFamilyDim.Forms
+public import Library.FacetEveryType.Alg
+public import Library.FacetEveryDimension.Prism
+public import Library.FacetFamilyEveryType.Depth
+public import Library.Restrict.Slack
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

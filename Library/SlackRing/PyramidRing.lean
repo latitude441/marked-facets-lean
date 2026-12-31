@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.SlackRing.AllIdeals
-import Library.SlackRing.TruncatedRing
-import Library.AllDims.Base
-import Library.DimThree.Few
+module
+
+public import Library.SlackRing.AllIdeals
+public import Library.SlackRing.TruncatedRing
+public import Library.AllDims.Base
+public import Library.DimThree.Few
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The ring of a pyramid is the ring of its base

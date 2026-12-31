@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import AuditExtra.Challenge
-import MarkedFacets.VertexCounts
+module
+
+public import AuditExtra.Challenge
+public import MarkedFacets.VertexCounts
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem K of `AuditExtra/Challenge.lean`, derived from `MarkedFacets.VertexCounts.every_large_number`

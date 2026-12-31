@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MarkedFacets.Solution
-import MarkedFacets.StarBoxes
-import MarkedFacets.NewFanTable
-import MarkedFacets.CollarSecant
+module
+
+public import MarkedFacets.Solution
+public import MarkedFacets.StarBoxes
+public import MarkedFacets.NewFanTable
+public import MarkedFacets.CollarSecant
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Part (2) of the proof of (*) in Section 10: a first family of fans

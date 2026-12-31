@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetsJointBounded.Contraction
-import Library.FacetsJointCompact.Circle
+module
+
+public import Library.FacetsJointBounded.Contraction
+public import Library.FacetsJointCompact.Circle
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

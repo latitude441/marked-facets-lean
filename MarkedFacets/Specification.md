@@ -19,7 +19,7 @@ def IsPolytope {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Prop :=
 
 **2. Face and facet** (Section 2.1). A face is a set of names on which some affine function is 0, while it is positive at all other vertices; a facet is a maximal proper face. The empty set and the whole polytope are faces.
 
-`MarkedFacets/Challenge.lean`, lines 69, 73
+`MarkedFacets/Challenge.lean`, lines 75, 79
 
 ```lean
 def IsFace {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) : Prop :=
@@ -30,7 +30,7 @@ def IsFacet {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) : Prop :=
 
 **3. Same faces, and projective equivalence, vertex by vertex** (Section 2.1). For `σ` the identity these are "the same names and the same faces" and "a linear bijection takes each vertex vector to a positive multiple of the other one". The paper writes the vector `(x, 1)`; Lean writes `(1, x)`.
 
-`MarkedFacets/Challenge.lean`, lines 77, 82
+`MarkedFacets/Challenge.lean`, lines 83, 88
 
 ```lean
 def IsCombIso {V W : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : W → Fin d → ℝ) (σ : V ≃ W) : Prop :=
@@ -42,7 +42,7 @@ def IsProjIso {V W : Type} {d : ℕ} (v : V → Fin d → ℝ) (w : W → Fin d 
 
 **4. Realizations and the shape space `M(P)`, with their topology** (Section 2.1). A realization has the same `d`, the same names and the same faces. Its topology is that of the vertex coordinates. The shape space is the set of classes with the quotient topology, as printed.
 
-`MarkedFacets/Challenge.lean`, lines 93, 95, 100, 102, 106
+`MarkedFacets/Challenge.lean`, lines 99, 101, 106, 108, 112
 
 ```lean
 def Realization {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Type := {w : V → Fin d → ℝ // IsPolytope w ∧ IsCombIso v w (Equiv.refl V)}
@@ -93,7 +93,7 @@ def IsBasic {ν : Type} (S : Set (ν → ℝ)) : Prop :=
 
 **9. Regular function and regular map** (Section 1.3). One quotient of two rational polynomials serves on the whole set, and its denominator has no zero there.
 
-`MarkedFacets/Challenge.lean`, lines 135, 138, 141
+`MarkedFacets/Challenge.lean`, lines 141, 144, 147
 
 ```lean
 def IsRegular {X ν : Type} (co : X → ν → ℝ) (f : X → ℝ) : Prop := ∃ p q : MvPolynomial ν ℚ, ∀ x, aeval (co x) q ≠ 0 ∧ f x = aeval (co x) p / aeval (co x) q
@@ -122,7 +122,7 @@ def IsSemialgebraic {ν : Type} (S : Set (ν → ℝ)) : Prop :=
 
 **12. Systems of facets and regular families** (Section 1.5, formula (1.3)). Each list has one vector on each edge of the cone over a 3-polytope; the form `l j` is 0 on the facet `j` and positive on the others; in a family the face lists `L j` are fixed and the coordinates are regular.
 
-`MarkedFacets/Challenge.lean`, lines 281, 288, 292, 295
+`MarkedFacets/Challenge.lean`, lines 287, 294, 298, 301
 
 ```lean
 structure IsThreePolytope {A : Type} (L : Set (Set A)) (g : A → Fin 5 → ℝ) : Prop where
@@ -150,7 +150,7 @@ def IsRealized {S : Set (ν → ℝ)} (F : S → ∀ j, V j → Fin 5 → ℝ) :
       ∀ j v, 0 < k j v ∧ T (1, w.1 (e j v)) = k j v • F (θ (Θ' (classOf w))) j v
 ```
 
-**14. Joint frame map** (Definition 8.1). The four vectors `M_j` of each facet are written in the four vectors of the first facet: `M_j = M_{j0} A_j`. The auxiliary definitions `IsCorner`, `IsChoice`, `facetMean`, `centre` and `frame` are in lines 309 to 344 of the same file.
+**14. Joint frame map** (Definition 8.1). The four vectors `M_j` of each facet are written in the four vectors of the first facet: `M_j = M_{j0} A_j`. The auxiliary definitions `IsCorner`, `IsChoice`, `facetMean`, `centre` and `frame` are in lines 315 to 350 of the same file.
 
 `MarkedFacets/Challenge.lean`, line 349
 
@@ -176,7 +176,7 @@ For Theorems A to H the statement is a proposition in `Challenge.lean`, and `Mar
 
 **Theorem A.** (i) is `EveryFamilyOccurs`, (ii) is `NothingElseOccurs`, and the equivalence contains (iii).
 
-`MarkedFacets/Challenge.lean`, lines 158, 164, 170, 177
+`MarkedFacets/Challenge.lean`, lines 164, 170, 176, 183
 
 ```lean
 def PrescribesFace {j d : ℕ} {ν I V : Type} {S : Set (ν → ℝ)} {G : I → Fin j → ℝ} (F : S → Realization G) (v : V → Fin d → ℝ) (e : I → V)
@@ -196,7 +196,7 @@ def Theorem_A : Prop :=
 
 **Theorem B.**
 
-`MarkedFacets/Challenge.lean`, lines 183, 191
+`MarkedFacets/Challenge.lean`, lines 189, 197
 
 ```lean
 def EveryMapIsARestriction (d : ℕ) : Prop :=
@@ -209,7 +209,7 @@ def Theorem_B : Prop := (∀ d, 5 ≤ d → EveryMapIsARestriction d) ∧ ∀ d,
 
 **Theorem C.** (i) is `FamiliesOccurTogether`, (ii) is `OnlyFamiliesOccur`. The paper asks in both parts that the dimensions of the `G j` are less than `d`; (ii) does not have this condition here, so it says more than the print.
 
-`MarkedFacets/Challenge.lean`, lines 205, 213, 220
+`MarkedFacets/Challenge.lean`, lines 211, 219, 226
 
 ```lean
 def FamiliesOccurTogether (d : ℕ) : Prop :=
@@ -243,7 +243,7 @@ def Theorem_D : Prop :=
 
 **Theorems E, F and G.** `IsPairFrameMap` is the 3 × 3 frame map of two facets, and `IsBounded` is Definition 11.1. The second part of `Theorem_G_a` (contractible `S`) is not printed. `IsRealizedWithoutModel` is `IsRealized` with `S' = S` and `θ` the identity; the proof of the words "without a model" is `compact_exact` in `MarkedFacets/CompactExact.lean`.
 
-`MarkedFacets/Challenge.lean`, lines 397, 416, 431, 439, 450
+`MarkedFacets/Challenge.lean`, lines 403, 422, 437, 445, 456
 
 ```lean
 def Theorem_E : Prop :=
@@ -275,7 +275,7 @@ def Theorem_G_b : Prop :=
       ((∃ (c : unitInterval × S → S) (y0 : S), (∀ i, (fun x => (c x).1 i) ∈ SemialgebraicHomotopies S) ∧ (∀ y, c (0, y) = y0) ∧ ∀ y, c (1, y) = y) → IsRealized F)
 ```
 
-**Theorem H.** The definitions of Section 1, numbers 12 to 15, are repeated for each `d` in lines 473 to 553 of the same file, with a vertex flag (`IsVertexFlag`) in place of a corner. For `d = 4` the notions "regular family" and "realized" are proved to be those above (`family_four` and `realized_four` in `MarkedFacets/JointEveryDimension.lean`). The first two clauses are the first two sentences after the hypotheses. The last clause is the sentence on a compact `S`; there `IsExactlyRealized` is "realized without a model", that is, `IsRealized` with `S' = S` and `θ` the identity. `NeZero d` says that `d` is not 0.
+**Theorem H.** The definitions of Section 1, numbers 12 to 15, are repeated for each `d` in lines 479 to 559 of the same file, with a vertex flag (`IsVertexFlag`) in place of a corner. For `d = 4` the notions "regular family" and "realized" are proved to be those above (`family_four` and `realized_four` in `MarkedFacets/JointEveryDimension.lean`). The first two clauses are the first two sentences after the hypotheses. The last clause is the sentence on a compact `S`; there `IsExactlyRealized` is "realized without a model", that is, `IsRealized` with `S' = S` and `θ` the identity. `NeZero d` says that `d` is not 0.
 
 `MarkedFacets/Challenge.lean`, line 564
 
@@ -292,7 +292,7 @@ def Theorem_H : Prop :=
         (EveryDimension.HomotopicToOneConstant j0 (ContinuousFunctions (unitInterval × S)) A → CompactEveryDimension.IsExactlyRealized d F))
 ```
 
-**Theorem I.** The definitions for marked faces of any dimension, among them `IsContractible`, are in lines 63 to 112 of the same file.
+**Theorem I.** The definitions for marked faces of any dimension, among them `IsContractible`, are in lines 69 to 118 of the same file.
 
 `MarkedFacets/JointFaces.lean`, line 200
 
@@ -304,7 +304,7 @@ theorem joint_faces_every_dimension (d : ℕ) (hd : 4 ≤ d) (hS : IsBasic S) (n
 
 **Theorem J.** The set `NF v T` is the set of the normalized slack matrices for the spanning forest `T`, and `Fac v` is the type of the facets.
 
-`Library/Restrict/Slack.lean`, lines 48, 103, 150, 160
+`Library/Restrict/Slack.lean`, lines 54, 109, 156, 166
 
 ```lean
 def Fac {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Type := {Z : Set V // PT4Fin.IsFacet v Z}
@@ -324,7 +324,7 @@ def SpanForest {W : Type} (T G : SimpleGraph W) : Prop := T ≤ G ∧ T.IsAcycli
 
 `NoZero S` is the set of the elements without a zero on the set `S` of real points, `At S` is the localization at it, and `atPt S p hp` is the value at the point `p`. `BI I` is the ring `B_I`, and `AP v T` is the ring `A_P`.
 
-`Library/SlackRing/Definitions.lean`, lines 39, 47, 50, 73, 80, 85, 88, 91, 94
+`Library/SlackRing/Definitions.lean`, lines 45, 53, 56, 79, 86, 91, 94, 97, 100
 
 ```lean
 def NoZero (S : Set (C →ₐ[ℚ] ℝ)) : Submonoid C where
@@ -378,7 +378,7 @@ theorem every_large_number {j d : ℕ} (hj : j < d) (hd : 4 ≤ d) {I : Type} [F
     ∃ n₀ : ℕ, ∀ n, n₀ ≤ n → ∃ (V : Type) (_ : Fintype V) (P : V → Fin d → ℝ) (e : I → V) (Θ : ShapeSpace P ≃ₜ S), Fintype.card V = n ∧ IsPolytope P ∧ PrescribesFace F P e Θ
 ```
 
-**Corollaries.** 1.1 to 1.4 are `Corollary_1_1` to `Corollary_1_4` in `Challenge.lean` (lines 195, 225, 236 and 246). Corollary 1.6 is `independent_faces` in `MarkedFacets/IndependentFaces.lean`. Corollary 1.7 is `sets_of_joint_positions`, and its last sentence `orientation_needed`, in `MarkedFacets/JointPositionSets.lean`.
+**Corollaries.** 1.1 to 1.4 are `Corollary_1_1` to `Corollary_1_4` in `Challenge.lean` (lines 201, 231, 242 and 252). Corollary 1.6 is `independent_faces` in `MarkedFacets/IndependentFaces.lean`. Corollary 1.7 is `sets_of_joint_positions`, and its last sentence `orientation_needed`, in `MarkedFacets/JointPositionSets.lean`.
 
 ## 3. The axioms
 

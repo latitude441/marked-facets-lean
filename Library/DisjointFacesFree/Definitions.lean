@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.TwoFacetsEverySpace.NearMatrices
-import Library.TwoFacetsJointAnyDim.IfCompact
-import Library.FacetsJointCompact.Exact
-import Library.FacetsJointOnlyIf.Pairs
-import Library.MarkedMixCompact.RealizedLists
+module
+
+public import Library.TwoFacetsEverySpace.NearMatrices
+public import Library.TwoFacetsJointAnyDim.IfCompact
+public import Library.FacetsJointCompact.Exact
+public import Library.FacetsJointOnlyIf.Pairs
+public import Library.MarkedMixCompact.RealizedLists
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

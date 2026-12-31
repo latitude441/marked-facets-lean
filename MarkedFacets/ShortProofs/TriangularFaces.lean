@@ -2,52 +2,58 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FaceExactDim.Main
-import Library.FacetAllDim.Main
-import Library.FacetsJointCompact.Approximation
-import Library.FacetsJointCompact.ExtensionReal
-import Library.Family.Host
-import Library.MarkedFaces.NumberFields
-import Library.MarkedFacetSteps.AnalysisSteps
-import Library.MarkedFacetSteps.BaseHost
-import Library.MarkedFacetSteps.BasicSquare
-import Library.MarkedFacetSteps.CapLattice
-import Library.MarkedFacetSteps.CarrierPolytope
-import Library.MarkedFacetSteps.CarrierSum
-import Library.MarkedFacetSteps.CompactDeformation
-import Library.MarkedFacetSteps.ConstantPattern
-import Library.MarkedFacetSteps.ConvexRefinement
-import Library.MarkedFacetSteps.CornerStar
-import Library.MarkedFacetSteps.CutShape
-import Library.MarkedFacetSteps.FacetChange
-import Library.MarkedFacetSteps.FacetForms
-import Library.MarkedFacetSteps.FlagFrames
-import Library.MarkedFacetSteps.FrameCaps
-import Library.MarkedFacetSteps.GluedFamily
-import Library.MarkedFacetSteps.GluedLattice
-import Library.MarkedFacetSteps.JointChoices
-import Library.MarkedFacetSteps.JointFacets
-import Library.MarkedFacetSteps.MarkedFaces
-import Library.MarkedFacetSteps.Motions
-import Library.MarkedFacetSteps.NullHomotopic
-import Library.MarkedFacetSteps.OneLattice
-import Library.MarkedFacetSteps.PointsFrames
-import Library.MarkedFacetSteps.Preparation
-import Library.MarkedFacetSteps.Prism
-import Library.MarkedFacetSteps.SaHomotopy
-import Library.MarkedFacetSteps.SecantMaps
-import Library.MarkedFacetSteps.ShapeSets
-import Library.MarkedFacetSteps.SlabCuts
-import Library.MarkedFacetSteps.SlabMatrices
-import Library.MarkedFacetSteps.SlabRules
-import Library.MarkedFacetSteps.SlackFlag
-import Library.MarkedFacetSteps.StarFrame
-import Library.MarkedFacetSteps.StarWindow
-import Library.MarkedFacetSteps.SteepCaps
-import Library.MarkedFacetSteps.StraightFamily
-import Library.MarkedFacetSteps.Triangles
-import Library.MarkedFacetSteps.Truncation
-import Library.MarkedFacetsExact.Approximation
+module
+
+public import Library.FaceExactDim.Main
+public import Library.FacetAllDim.Main
+public import Library.FacetsJointCompact.Approximation
+public import Library.FacetsJointCompact.ExtensionReal
+public import Library.Family.Host
+public import Library.MarkedFaces.NumberFields
+public import Library.MarkedFacetSteps.AnalysisSteps
+public import Library.MarkedFacetSteps.BaseHost
+public import Library.MarkedFacetSteps.BasicSquare
+public import Library.MarkedFacetSteps.CapLattice
+public import Library.MarkedFacetSteps.CarrierPolytope
+public import Library.MarkedFacetSteps.CarrierSum
+public import Library.MarkedFacetSteps.CompactDeformation
+public import Library.MarkedFacetSteps.ConstantPattern
+public import Library.MarkedFacetSteps.ConvexRefinement
+public import Library.MarkedFacetSteps.CornerStar
+public import Library.MarkedFacetSteps.CutShape
+public import Library.MarkedFacetSteps.FacetChange
+public import Library.MarkedFacetSteps.FacetForms
+public import Library.MarkedFacetSteps.FlagFrames
+public import Library.MarkedFacetSteps.FrameCaps
+public import Library.MarkedFacetSteps.GluedFamily
+public import Library.MarkedFacetSteps.GluedLattice
+public import Library.MarkedFacetSteps.JointChoices
+public import Library.MarkedFacetSteps.JointFacets
+public import Library.MarkedFacetSteps.MarkedFaces
+public import Library.MarkedFacetSteps.Motions
+public import Library.MarkedFacetSteps.NullHomotopic
+public import Library.MarkedFacetSteps.OneLattice
+public import Library.MarkedFacetSteps.PointsFrames
+public import Library.MarkedFacetSteps.Preparation
+public import Library.MarkedFacetSteps.Prism
+public import Library.MarkedFacetSteps.SaHomotopy
+public import Library.MarkedFacetSteps.SecantMaps
+public import Library.MarkedFacetSteps.ShapeSets
+public import Library.MarkedFacetSteps.SlabCuts
+public import Library.MarkedFacetSteps.SlabMatrices
+public import Library.MarkedFacetSteps.SlabRules
+public import Library.MarkedFacetSteps.SlackFlag
+public import Library.MarkedFacetSteps.StarFrame
+public import Library.MarkedFacetSteps.StarWindow
+public import Library.MarkedFacetSteps.SteepCaps
+public import Library.MarkedFacetSteps.StraightFamily
+public import Library.MarkedFacetSteps.Triangles
+public import Library.MarkedFacetSteps.Truncation
+public import Library.MarkedFacetsExact.Approximation
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

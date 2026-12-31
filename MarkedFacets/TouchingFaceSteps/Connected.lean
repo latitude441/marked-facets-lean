@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MarkedFacets.TouchingFaceSteps.Definitions
-import MarkedFacets.TouchingFaceSteps.StarSteps
+module
+
+public import MarkedFacets.TouchingFaceSteps.Definitions
+public import MarkedFacets.TouchingFaceSteps.StarSteps
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

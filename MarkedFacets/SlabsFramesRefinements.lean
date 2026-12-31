@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MarkedFacesEveryDim.FlagChange
-import Library.MarkedFacesEveryDim.FlagAndSlab
-import Library.MarkedFacetsExact.EnlargeSlab
+module
+
+public import Library.MarkedFacesEveryDim.FlagChange
+public import Library.MarkedFacesEveryDim.FlagAndSlab
+public import Library.MarkedFacetsExact.EnlargeSlab
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Steps 12.h and 12.i of the proof of Theorem H: slabs from frames, and slabs from refinements

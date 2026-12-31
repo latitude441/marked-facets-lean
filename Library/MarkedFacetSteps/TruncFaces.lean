@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MarkedFacetSteps.Triangles
-import Library.TwoPolygonsJoint.Defs
-import Library.TwoFacesMeeting.Tops
-import Library.FacetEveryDimension.Triang
-import Library.MarkedFacesEveryDim.FirstSegment
-import Library.MarkedFacesEveryDim.UnmarkedConnected
-import Library.CutLemma.ConstantTables
-import Library.TwoFacesMeeting.Forms
-import Library.TwoFacesMeeting.Quotient
+module
+
+public import Library.MarkedFacetSteps.Triangles
+public import Library.TwoPolygonsJoint.Defs
+public import Library.TwoFacesMeeting.Tops
+public import Library.FacetEveryDimension.Triang
+public import Library.MarkedFacesEveryDim.FirstSegment
+public import Library.MarkedFacesEveryDim.UnmarkedConnected
+public import Library.CutLemma.ConstantTables
+public import Library.TwoFacesMeeting.Forms
+public import Library.TwoFacesMeeting.Quotient
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import AuditExtra.Challenge
-import MarkedFacets.Solution
-import MarkedFacets.JointFaces
-import MarkedFacets.IndependentFaces
-import MarkedFacets.JointPositionSets
-import Library.SlackRing.EveryDimension
+module
+
+public import AuditExtra.Challenge
+public import MarkedFacets.Solution
+public import MarkedFacets.JointFaces
+public import MarkedFacets.IndependentFaces
+public import MarkedFacets.JointPositionSets
+public import Library.SlackRing.EveryDimension
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The statements of `AuditExtra/Challenge.lean`, derived from the theorems of this repository

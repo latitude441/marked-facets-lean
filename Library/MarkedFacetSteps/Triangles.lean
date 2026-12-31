@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MarkedFacetSteps.StraightFamily
-import Library.FacetsJointBounded.EnoughFromWeld
-import Library.FacetsJointCompact.AllChoices
-import Library.FacetsJointBounded.Contraction
-import Library.FacetsJointBounded.Meaning
-import Library.MarkedMixCompact.TwoPolygons
-import Library.FacetEveryDimension.Real
+module
+
+public import Library.MarkedFacetSteps.StraightFamily
+public import Library.FacetsJointBounded.EnoughFromWeld
+public import Library.FacetsJointCompact.AllChoices
+public import Library.FacetsJointBounded.Contraction
+public import Library.FacetsJointBounded.Meaning
+public import Library.MarkedMixCompact.TwoPolygons
+public import Library.FacetEveryDimension.Real
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

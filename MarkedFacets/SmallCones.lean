@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MarkedFacets.OuterFrusta
-import Library.MarkedFacetSteps.SecantMaps
+module
+
+public import MarkedFacets.OuterFrusta
+public import Library.MarkedFacetSteps.SecantMaps
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Section 10, the last sentence of "Collars": the linear part, and one ϑ for the small cones

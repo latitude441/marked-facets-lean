@@ -2,7 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.SlackRing.SlackIdealNotRadical
+module
+
+public import Library.SlackRing.SlackIdealNotRadical
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The ring of Laurent polynomials after Theorem J

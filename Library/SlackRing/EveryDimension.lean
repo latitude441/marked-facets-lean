@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.SlackRing.PyramidRing
-import Library.PrintedRing.TheoremJ
-import Library.AllDims.Main
+module
+
+public import Library.SlackRing.PyramidRing
+public import Library.PrintedRing.TheoremJ
+public import Library.AllDims.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem J for every d ≥ 4, and the example with the ideal (y^m)

@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MarkedFacetsExact.Approximation
-import Library.Restrict.Slack
+module
+
+public import Library.MarkedFacetsExact.Approximation
+public import Library.Restrict.Slack
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Step 7.c (b) for each number of marked facets

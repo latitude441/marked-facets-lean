@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetFamilyDim.Hosts
-import Library.MarkedFacetSteps.StarFrame
-import Library.MarkedFacetSteps.StarsTable
-import Library.MarkedFacetSteps.Prism
-import Library.MarkedFacetSteps.CornerStar
+module
+
+public import Library.FacetFamilyDim.Hosts
+public import Library.MarkedFacetSteps.StarFrame
+public import Library.MarkedFacetSteps.StarsTable
+public import Library.MarkedFacetSteps.Prism
+public import Library.MarkedFacetSteps.CornerStar
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

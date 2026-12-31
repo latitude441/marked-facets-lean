@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MarkedFacets.WindowConditions
-import Library.MarkedFacetSteps.WindowStarB
-import Library.MarkedFacetSteps.WindowStarC
+module
+
+public import MarkedFacets.WindowConditions
+public import Library.MarkedFacetSteps.WindowStarB
+public import Library.MarkedFacetSteps.WindowStarC
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

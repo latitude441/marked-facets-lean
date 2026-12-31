@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.PrintedRing.Reverse
-import Library.PrintedRing.RingMaps
-import Library.SlackRing.AllIdeals
+module
+
+public import Library.PrintedRing.Reverse
+public import Library.PrintedRing.RingMaps
+public import Library.SlackRing.AllIdeals
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # (R2): the solutions over a ring with points are the matrices over it

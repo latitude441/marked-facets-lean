@@ -2,26 +2,32 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.NamelessSpaces.StepPoly
-import Library.MarkedSym.Dih
-import Library.Mirror.FinFold
-import Library.Caps.Glue
-import Library.Caps.Levels
-import Library.Caps.Centre
-import Library.LinkedCaps.Points
-import Library.TwoPolygonsJoint.GlueTheorem
-import Library.LinkedCaps.Planes
-import Library.LinkedCaps.Centre
-import Library.LinkedCaps.Levels
-import Mathlib.Algebra.Polynomial.Roots
-import Library.DimThree.Few
-import Library.DimThree.Count
-import Library.FaceShapes.Face
-import Library.RestrictNoNames.Wide
-import Library.RestrictNoNames.Same
-import Library.RestrictNoNames.Sym
-import Library.RestrictNoNames.Free
-import Library.SymmetryNoMirror.DoubleCells
+module
+
+public import Library.NamelessSpaces.StepPoly
+public import Library.MarkedSym.Dih
+public import Library.Mirror.FinFold
+public import Library.Caps.Glue
+public import Library.Caps.Levels
+public import Library.Caps.Centre
+public import Library.LinkedCaps.Points
+public import Library.TwoPolygonsJoint.GlueTheorem
+public import Library.LinkedCaps.Planes
+public import Library.LinkedCaps.Centre
+public import Library.LinkedCaps.Levels
+public import Mathlib.Algebra.Polynomial.Roots
+public import Library.DimThree.Few
+public import Library.DimThree.Count
+public import Library.FaceShapes.Face
+public import Library.RestrictNoNames.Wide
+public import Library.RestrictNoNames.Same
+public import Library.RestrictNoNames.Sym
+public import Library.RestrictNoNames.Free
+public import Library.SymmetryNoMirror.DoubleCells
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -2,32 +2,38 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MarkedFacets.Statements
-import MarkedFacets.ShortProofs.BaseFacts
-import MarkedFacets.ShortProofs.BasicNormalForm
-import MarkedFacets.ShortProofs.CapLattice
-import MarkedFacets.ShortProofs.ChangeOfFacets
-import MarkedFacets.ShortProofs.ConeMotions
-import MarkedFacets.ShortProofs.CornerChoices
-import MarkedFacets.ShortProofs.CornerCuts
-import MarkedFacets.ShortProofs.CrossFrame
-import MarkedFacets.ShortProofs.FrameCaps
-import MarkedFacets.ShortProofs.FrameNecessity
-import MarkedFacets.ShortProofs.GluedSum
-import MarkedFacets.ShortProofs.NullHomotopicSlabs
-import MarkedFacets.ShortProofs.PointNecessity
-import MarkedFacets.ShortProofs.PreparedBoundary
-import MarkedFacets.ShortProofs.RealModels
-import MarkedFacets.ShortProofs.RealizationSets
-import MarkedFacets.ShortProofs.SectionPolytope
-import MarkedFacets.ShortProofs.SlabMatrices
-import MarkedFacets.ShortProofs.SlabRules
-import MarkedFacets.ShortProofs.SlackRealization
-import MarkedFacets.ShortProofs.StablePattern
-import MarkedFacets.ShortProofs.SteepRims
-import MarkedFacets.ShortProofs.TriangularFaces
-import MarkedFacets.ShortProofs.Truncation
-import MarkedFacets.ShortProofs.UnionOneLattice
+module
+
+public import MarkedFacets.Statements
+public import MarkedFacets.ShortProofs.BaseFacts
+public import MarkedFacets.ShortProofs.BasicNormalForm
+public import MarkedFacets.ShortProofs.CapLattice
+public import MarkedFacets.ShortProofs.ChangeOfFacets
+public import MarkedFacets.ShortProofs.ConeMotions
+public import MarkedFacets.ShortProofs.CornerChoices
+public import MarkedFacets.ShortProofs.CornerCuts
+public import MarkedFacets.ShortProofs.CrossFrame
+public import MarkedFacets.ShortProofs.FrameCaps
+public import MarkedFacets.ShortProofs.FrameNecessity
+public import MarkedFacets.ShortProofs.GluedSum
+public import MarkedFacets.ShortProofs.NullHomotopicSlabs
+public import MarkedFacets.ShortProofs.PointNecessity
+public import MarkedFacets.ShortProofs.PreparedBoundary
+public import MarkedFacets.ShortProofs.RealModels
+public import MarkedFacets.ShortProofs.RealizationSets
+public import MarkedFacets.ShortProofs.SectionPolytope
+public import MarkedFacets.ShortProofs.SlabMatrices
+public import MarkedFacets.ShortProofs.SlabRules
+public import MarkedFacets.ShortProofs.SlackRealization
+public import MarkedFacets.ShortProofs.StablePattern
+public import MarkedFacets.ShortProofs.SteepRims
+public import MarkedFacets.ShortProofs.TriangularFaces
+public import MarkedFacets.ShortProofs.Truncation
+public import MarkedFacets.ShortProofs.UnionOneLattice
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The statements of the second proofs are the statements of the paper

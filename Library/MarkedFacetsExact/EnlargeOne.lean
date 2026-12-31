@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MarkedFacetsExact.EnlargeSlab
-import Library.MarkedFacetsExact.EnlargeSizes
+module
+
+public import Library.MarkedFacetsExact.EnlargeSlab
+public import Library.MarkedFacetsExact.EnlargeSizes
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

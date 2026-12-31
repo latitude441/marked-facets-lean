@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.SemialgProj.Main
-import MarkedFacets.JointPositionSteps.MatrixListPaths
+module
+
+public import Library.SemialgProj.Main
+public import MarkedFacets.JointPositionSteps.MatrixListPaths
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

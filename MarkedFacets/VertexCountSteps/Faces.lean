@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FaceExactDim.Main
-import MarkedFacets.VertexCountSteps.Gluing
+module
+
+public import Library.FaceExactDim.Main
+public import MarkedFacets.VertexCountSteps.Gluing
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # One marked face, with every large number of vertices

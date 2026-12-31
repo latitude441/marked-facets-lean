@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetsJointBounded.Main
-import Library.FacetsJointCompact.Main
-import Library.FacetsJointOnlyIf.Main
-import Library.TwoFacetsJoint.Main
-import Library.Polytopes.EveryRegularMapIsAFacetMap
+module
+
+public import Library.FacetsJointBounded.Main
+public import Library.FacetsJointCompact.Main
+public import Library.FacetsJointOnlyIf.Main
+public import Library.TwoFacetsJoint.Main
+public import Library.Polytopes.EveryRegularMapIsAFacetMap
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MarkedFacets.SmallSimplices
-import Library.LinkedCaps.Main
+module
+
+public import MarkedFacets.SmallSimplices
+public import Library.LinkedCaps.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Step 7.d, the whole statement: small simplices at given points

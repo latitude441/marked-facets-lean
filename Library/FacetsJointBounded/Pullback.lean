@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetsJointCompact.Approximation
-import Library.FacetsJointCompact.GrowStep
-import Library.FacetsJointCompact.ClosedSet
-import Library.TwoFacetsJoint.If
-import Library.TwoPolygonsJointAll.Approximation
-import Library.TwoPolygonsJointAll.Models
-import Library.TwoPolygonsJointAll.CompactSteps
-import Library.TwoPolygonsJointAll.StepNumber
-import Library.FacetsJointCompact.StartChartOver
+module
+
+public import Library.FacetsJointCompact.Approximation
+public import Library.FacetsJointCompact.GrowStep
+public import Library.FacetsJointCompact.ClosedSet
+public import Library.TwoFacetsJoint.If
+public import Library.TwoPolygonsJointAll.Approximation
+public import Library.TwoPolygonsJointAll.Models
+public import Library.TwoPolygonsJointAll.CompactSteps
+public import Library.TwoPolygonsJointAll.StepNumber
+public import Library.FacetsJointCompact.StartChartOver
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetAllDim.Parts
-import Library.FacetAllDim.Flower
-import Library.FacetAllDim.Lay
-import Library.FacetAllDim.Put
+module
+
+public import Library.FacetAllDim.Parts
+public import Library.FacetAllDim.Flower
+public import Library.FacetAllDim.Lay
+public import Library.FacetAllDim.Put
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -2,7 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MarkedFacetSteps.SteepCaps
+module
+
+public import Library.MarkedFacetSteps.SteepCaps
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 The caption of Figure 17 (the window for d = 5, r = 1): words that `cap_disc`, `drawn_discs`, `rim_columns`, `drawn_columns` (WindowDrawn.lean) do not state.

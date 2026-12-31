@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetsJointBounded.TextForm
-import Library.FacetsJointBounded.Contraction
-import Library.FacetsJointBounded.NoGrowth
-import Library.FacetsJointOnlyIf.WhichLists
+module
+
+public import Library.FacetsJointBounded.TextForm
+public import Library.FacetsJointBounded.Contraction
+public import Library.FacetsJointBounded.NoGrowth
+public import Library.FacetsJointOnlyIf.WhichLists
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

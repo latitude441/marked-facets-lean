@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MarkedFacetsExact.Statements
-import Library.FacetsJointCompact.SpanAndForms
+module
+
+public import Library.MarkedFacetsExact.Statements
+public import Library.FacetsJointCompact.SpanAndForms
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

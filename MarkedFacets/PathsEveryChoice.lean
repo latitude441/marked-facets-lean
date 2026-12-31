@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MarkedFacets.GradedDiagrams
-import MarkedFacets.Levels
+module
+
+public import MarkedFacets.GradedDiagrams
+public import MarkedFacets.Levels
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The text on paths after Corollary 6.3, for every choice of the polytopes

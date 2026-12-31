@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.PrintedRing.SumsAndSquares
-import Library.PrintedRing.Matrices
-import Library.Universal.Bridge
+module
+
+public import Library.PrintedRing.SumsAndSquares
+public import Library.PrintedRing.Matrices
+public import Library.Universal.Bridge
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # (R1): the zeros of the polynomials over a ring with points are the solutions of the system

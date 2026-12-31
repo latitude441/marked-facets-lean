@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.CutLemma.Weights
-import Library.CutLemma.MeanLemma
-import MarkedFacets.TameFrameMap
+module
+
+public import Library.CutLemma.Weights
+public import Library.CutLemma.MeanLemma
+public import MarkedFacets.TameFrameMap
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Section 12.2, Step 12.e: an average of absolute values

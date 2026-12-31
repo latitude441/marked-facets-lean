@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MarkedFacesEveryDim.Enlarge
-import Library.MarkedFacesEveryDim.Leaf
+module
+
+public import Library.MarkedFacesEveryDim.Enlarge
+public import Library.MarkedFacesEveryDim.Leaf
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Steps 12.g, 12.j and 12.k: prescribed heights, enlargement, a body cone in a cell

@@ -2,17 +2,23 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.DisjointFacesFree.Definitions
-import Library.MarkedFacetsExact.FanToPolytopes
-import Library.MarkedFacetsExact.GoodSystem
-import Library.MarkedFacetsExact.StartData
-import Library.MarkedFacetsExact.StepProduct
-import Library.MarkedFacetsExact.Heights
-import Library.MarkedFacetsExact.LeafOneCell
-import Library.MarkedFacetsExact.FreeSystem
-import Library.MarkedFacetsExact.Approximation
-import Library.MarkedFacetsExact.Enlarge
-import Library.FacetsJointBounded.Exact
+module
+
+public import Library.DisjointFacesFree.Definitions
+public import Library.MarkedFacetsExact.FanToPolytopes
+public import Library.MarkedFacetsExact.GoodSystem
+public import Library.MarkedFacetsExact.StartData
+public import Library.MarkedFacetsExact.StepProduct
+public import Library.MarkedFacetsExact.Heights
+public import Library.MarkedFacetsExact.LeafOneCell
+public import Library.MarkedFacetsExact.FreeSystem
+public import Library.MarkedFacetsExact.Approximation
+public import Library.MarkedFacetsExact.Enlarge
+public import Library.FacetsJointBounded.Exact
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

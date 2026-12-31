@@ -2,17 +2,23 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.NamelessSpaces.ShapeHost
-import Library.SymmetryExactAnyDim.GoodStar
-import Library.SymmetryExactAnyDim.RigidClause
-import Library.FacesNoSymmetry.GoodTables
-import Library.FacesNoSymmetry.Hosts
-import Library.SymmetryExactAnyDim.EveryDimension
-import Library.TwoPolygonsJointAll.SmallFunctions
-import Library.TwoPolygonsJointAll.Definable
-import Library.GlueBlocksToChambers.AffineCones
-import Library.CutLemma.ConstantTables
-import Library.NamelessSpaces.HostOwn
+module
+
+public import Library.NamelessSpaces.ShapeHost
+public import Library.SymmetryExactAnyDim.GoodStar
+public import Library.SymmetryExactAnyDim.RigidClause
+public import Library.FacesNoSymmetry.GoodTables
+public import Library.FacesNoSymmetry.Hosts
+public import Library.SymmetryExactAnyDim.EveryDimension
+public import Library.TwoPolygonsJointAll.SmallFunctions
+public import Library.TwoPolygonsJointAll.Definable
+public import Library.GlueBlocksToChambers.AffineCones
+public import Library.CutLemma.ConstantTables
+public import Library.NamelessSpaces.HostOwn
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! # Nameless spaces: large host
 
