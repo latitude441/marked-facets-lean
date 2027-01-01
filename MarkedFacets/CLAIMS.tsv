@@ -16,6 +16,7 @@ I	thm:jointfaces	theorem	MarkedFacets.Marked.FacesEveryDimension.joint_faces_eve
 J	thm:ring	theorem	PT4.SlackRing.theorem_J PT4.SlackRing.theorem_J_shape PT4.SlackRing.question_all PT4.SlackRing.forest_ex PT4.PrintedJ.theorem_J_four	AuditExtra.Solution.theorem_J	proved	none	-
 K	thm:count	theorem	MarkedFacets.VertexCounts.every_large_number	AuditExtra.SolutionK.theorem_K	proved	none	-
 1.6	cor:independent	corollary	MarkedFacets.Marked.FacesEveryDimension.independent_faces	AuditExtra.Solution.theorem_1_6	proved	none	-
+1.6	cor:independent	text after the corollary: the spans of the marked faces are independent in every realization	MarkedFacets.Marked.FacesEveryDimension.independent_faces_spans MarkedFacets.Marked.FacesEveryDimension.spans_independent	AuditExtra.Solution.theorem_1_6_spans	proved	none	-
 1.7	cor:positions	corollary	MarkedFacets.Marked.JointPositions.sets_of_joint_positions MarkedFacets.Marked.JointPositions.orientation_needed	AuditExtra.Solution.theorem_1_7	proved	none	-
 2.a	st:auto	step	MarkedFacets.fields_and_topology_automatic	-	proved	none	-
 2.b	st:model	step	MarkedFacets.closed_model_and_bounded_coordinates	-	proved	none	-

@@ -3,7 +3,7 @@
 #   bash AuditExtra/compare.sh                                          the kernel of Lean, in a sandbox (Linux, needs bwrap)
 #   bash AuditExtra/compare.sh --paranoid --inadvisably-no-sandbox      all checkers of the toolchain, without the sandbox
 # Run it after `lake build MarkedFacets AuditExtra`, from any folder. OPTIONS go to `lake comparator`.
-# Run 1: the 14 statements of MarkedFacets/Challenge.lean and 17 statements of AuditExtra/Challenge.lean, against AuditExtra/Solution.lean and the files that it imports.
+# Run 1: the 14 statements of MarkedFacets/Challenge.lean and 18 statements of AuditExtra/Challenge.lean, against AuditExtra/Solution.lean and the files that it imports.
 # Run 2: Theorem K, against AuditExtra/SolutionK.lean, which cannot be imported together with the others.
 # For each run: a file that states the theorems again, from the two Challenge files only and with `sorry` in the place of the proof; its export; the export of the proofs; the comparison.
 # The program accepts if each theorem has exactly the stated type, uses only the three standard axioms, and passes the kernel again from the export.
@@ -29,6 +29,6 @@ run() { # run NAME SOLUTION_MODULE, with the lines `THEOREM : STATEMENT` on stan
 }
 { for x in Theorem_A Theorem_B Corollary_1_1 Theorem_C Corollary_1_2 Corollary_1_3 Corollary_1_4 Theorem_D Theorem_E Theorem_F Theorem_G_a Theorem_G_b Theorem_H FrameMapsExist; do
     echo "MarkedFacets.Solution.$(printf '%s' "${x:0:1}" | tr 'TCF' 'tcf')${x:1} : MarkedFacets.Challenge.$x"; done
-  for x in A B 1_1 C 1_2 1_3 1_4 D E F G_a G_b H I J 1_6 1_7; do echo "AuditExtra.Solution.theorem_$x : AuditExtra.Challenge.Theorem_$x"; done; } | run main AuditExtra.Solution "$@"
+  for x in A B 1_1 C 1_2 1_3 1_4 D E F G_a G_b H I J 1_6 1_6_spans 1_7; do echo "AuditExtra.Solution.theorem_$x : AuditExtra.Challenge.Theorem_$x"; done; } | run main AuditExtra.Solution "$@"
 echo "AuditExtra.SolutionK.theorem_K : AuditExtra.Challenge.Theorem_K" | run K AuditExtra.SolutionK "$@"
 echo "COMPARE PASS"

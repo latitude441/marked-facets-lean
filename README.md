@@ -1,6 +1,6 @@
 # Lean proofs for "Realization spaces of four-dimensional polytopes"
 
-Lean 4 proofs of the theorems of the paper *Realization spaces of four-dimensional polytopes* by W. J. Cahill, December 2026. The paper is version 2 of the record [10.5281/zenodo.25703596](https://doi.org/10.5281/zenodo.25703596). Version 1, posted on 28 December 2026, is longer and has another title. This is the release `marked-facets-v2.7`.
+Lean 4 proofs of the theorems of the paper *Realization spaces of four-dimensional polytopes* by W. J. Cahill, December 2026. The paper is version 2 of the record [10.5281/zenodo.25703596](https://doi.org/10.5281/zenodo.25703596). Version 1, posted on 28 December 2026, is longer and has another title. This is the release `marked-facets-v2.8`.
 
 **To judge the claims, read one file:** `Challenge.lean`. It states Theorems 1 and 2 and Corollary 3 from Mathlib definitions only. `Solution.lean` proves the same statements. The `lake comparator` tool checks that the statements agree, that the proofs use only the three standard axioms of Lean, and that the kernels accept the proofs.
 
@@ -49,6 +49,17 @@ N. E. Mnëv (1988) and J. Richter-Gebert (1996, for 4-polytopes) proved universa
 | Lemma 9.1 | `MarkedFacets.ShortPaper.readoff_printed` | no |  |
 | Section 10, (R1), (R2), (L) | `PT4.PrintedJ.numbers`, `PT4.PrintedJ.r1`, `PT4.PrintedJ.r2`, `PT4.PrintedJ.printed_ring`, `PT4.PrintedJ.theorem_J_four`, `PT4.SlackRing.ker_eq`, `PT4.SlackRing.ker_inj` | no | ker_eq and ker_inj are (L); the other names are in `RingPrintedSizes/`, with the printed sizes; never import this folder together with Library/PrintedRing, which has the same names |
 | Section 10, another spanning forest | `MarkedFacets.ShortPaper.forest_formula`, `MarkedFacets.ShortPaper.forest_ring` | no | forest_formula: the matrix for the other forest by the formula of Section 4, with uniqueness; forest_ring: the rings are isomorphic |
+
+## New in `marked-facets-v2.8`: one statement of the longer text
+
+Corollary 1.6 of the longer text on marked faces and facets (the section "The other files" says which text this is) realizes each regular family of systems of at least two faces of `d`-polytopes, `d ≥ 4`, whose linear spans are independent at each point. The text adds after it "that the spans of the marked faces are independent in every realization of P". This addition now has a proof. `Challenge.lean` does not state it, and `lake comparator` with `comparator.json` does not compare it.
+
+| Printed statement of the longer text | Lean name | Note |
+|---|---|---|
+| Section 1.5, the sentence on Theorem C (i) after Corollary 1.6 | `MarkedFacets.Marked.FacesEveryDimension.spans_independent` | for each polytope that realizes the family |
+| Corollary 1.6 with this sentence | `MarkedFacets.Marked.FacesEveryDimension.independent_faces_spans`<br>`AuditExtra.Solution.theorem_1_6_spans` | the second name proves the statement `Theorem_1_6_spans` of `AuditExtra/Challenge.lean`, which states it again with the definitions of that file |
+
+No published result is assumed. The words "in comparison with Theorem C (i)" compare two texts and have no formal content. An AI reader, who had only Lean statements with their definitions, `spans_independent` and `independent_faces_spans` among them, with neutral names for the theorems and without comments, proofs or the paper, wrote down in words what they say. A second AI agent compared these words with the printed text in `MarkedFacets/CORRESPONDENCE.md` and found no difference in content. The reader did not have `Theorem_1_6_spans`.
 
 ## The proofs
 

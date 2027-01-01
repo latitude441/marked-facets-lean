@@ -31,6 +31,8 @@ PT4.SlackRing.question_all: Classical.choice, Quot.sound, propext
 PT4.SlackRing.forest_ex: Classical.choice, Quot.sound, propext
 PT4.PrintedJ.theorem_J_four: Classical.choice, Quot.sound, propext
 MarkedFacets.Marked.FacesEveryDimension.independent_faces: Classical.choice, Quot.sound, propext
+MarkedFacets.Marked.FacesEveryDimension.independent_faces_spans: Classical.choice, Quot.sound, propext
+MarkedFacets.Marked.FacesEveryDimension.spans_independent: Classical.choice, Quot.sound, propext
 MarkedFacets.Marked.JointPositions.sets_of_joint_positions: Classical.choice, Quot.sound, propext
 MarkedFacets.Marked.JointPositions.orientation_needed: Classical.choice, Quot.sound, propext
 MarkedFacets.fields_and_topology_automatic: Classical.choice, Quot.sound, propext

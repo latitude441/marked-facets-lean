@@ -15,6 +15,7 @@ AuditExtra.Solution.theorem_H: Classical.choice, Quot.sound, propext
 AuditExtra.Solution.theorem_I: Classical.choice, Quot.sound, propext
 AuditExtra.Solution.theorem_J: Classical.choice, Quot.sound, propext
 AuditExtra.Solution.theorem_1_6: Classical.choice, Quot.sound, propext
+AuditExtra.Solution.theorem_1_6_spans: Classical.choice, Quot.sound, propext
 AuditExtra.Solution.theorem_1_7: Classical.choice, Quot.sound, propext
 AuditExtra.Solution.coneOver_iff: Classical.choice, Quot.sound, propext
 AuditExtra.Solution.family_iff: Classical.choice, Quot.sound, propext

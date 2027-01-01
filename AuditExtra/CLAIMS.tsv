@@ -16,4 +16,5 @@ I	thm:jointfaces	theorem	AuditExtra.Solution.theorem_I	AuditExtra.Solution.theor
 J	thm:ring	theorem	AuditExtra.Solution.theorem_J	AuditExtra.Solution.theorem_J	proved	none	-
 K	thm:count	theorem	AuditExtra.SolutionK.theorem_K	AuditExtra.SolutionK.theorem_K	proved	none	-
 1.6	cor:independent	corollary	AuditExtra.Solution.theorem_1_6	AuditExtra.Solution.theorem_1_6	proved	none	-
+1.6	cor:independent	text after the corollary: the spans of the marked faces are independent in every realization	AuditExtra.Solution.theorem_1_6_spans	AuditExtra.Solution.theorem_1_6_spans	proved	none	-
 1.7	cor:positions	corollary	AuditExtra.Solution.theorem_1_7	AuditExtra.Solution.theorem_1_7	proved	none	-

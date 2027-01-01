@@ -8,6 +8,7 @@ public import AuditExtra.Challenge
 public import MarkedFacets.Solution
 public import MarkedFacets.JointFaces
 public import MarkedFacets.IndependentFaces
+public import MarkedFacets.IndependentSpans
 public import MarkedFacets.JointPositionSets
 public import Library.SlackRing.EveryDimension
 
@@ -98,6 +99,10 @@ theorem theorem_I : Theorem_I := fun d hd ν _ S hS ne J _ J2 V _ a _ L F hF =>
 
 theorem theorem_1_6 : Theorem_1_6 := fun d hd ν _ S hS ne J _ J2 V _ a _ L F hF ind =>
   (realizedByFaces_iff hF).2 (FacesEveryDimension.independent_faces d hd hS ne J2 (family_iff.1 hF) ind)
+
+theorem theorem_1_6_spans : Theorem_1_6_spans := fun d hd ν _ S hS ne J _ J2 V _ a ha L F hF ind => by
+  obtain ⟨U, fU, P, e, ν', fν, S', θ, Θ', h1, h2, h3, h4, h5, h6, h7, h8⟩ := theorem_1_6 d hd ν S hS ne J J2 V a ha L F hF ind
+  exact ⟨U, fU, P, e, ν', fν, S', θ, Θ', ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩, FacesEveryDimension.spans_independent ind h8⟩
 
 /-! ## Theorem J -/
 

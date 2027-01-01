@@ -1326,8 +1326,45 @@ Differences and notes:
 - Reader: SAME.
 - The definitions are those of the entry of Theorem I. "Independent" is `iSupIndep`: each span meets the sum of the others only in 0.
 - The dimensions `a_j` are not restricted; the bounds follow from the hypotheses.
-- The sentences after the corollary, on the joint class, on Theorem C(i) and on the example for `d = 4`, have no theorem here.
+- The sentence after the corollary on Theorem C(i) has the next entry. The sentences on the joint class and on the example for `d = 4` have no theorem here.
 - The proof is the printed one, with one difference: the paper sums the forms over all vertex flags, and the file over one flag for each vertex.
+
+## Text after Corollary 1.6: the spans in every realization
+
+Printed text:
+
+> In comparison with Theorem C(i) the corollary adds that the spans of the marked faces are independent in every realization of $P$.
+
+Status: proved. Lean: `MarkedFacets.Marked.FacesEveryDimension.independent_faces_spans`, `MarkedFacets.Marked.FacesEveryDimension.spans_independent` (file `IndependentSpans.lean`, new in `marked-facets-v2.8`); in `AuditExtra/Challenge.lean`: `Theorem_1_6_spans`, with the proof `AuditExtra.Solution.theorem_1_6_spans`.
+
+Formal text:
+
+```lean
+variable {ν J : Type} {V : J → Type} {S : Set (ν → ℝ)}
+theorem spans_independent {d : ℕ} {U ν' : Type} {P : U → Fin d → ℝ} {e : ∀ j, V j → U} {S' : Set (ν' → ℝ)} {θ : S' ≃ₜ S} {Θ' : ShapeSpace P ≃ₜ S'} {F : S → ∀ j, V j → Fin (d + 1) → ℝ}
+    (ind : ∀ y, iSupIndep fun j => Submodule.span ℝ (Set.range (F y j)))
+    (H : ∀ w : Realization P, ∃ (T : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (Fin (d + 1) → ℝ)) (k : ∀ j, V j → ℝ), ∀ j v, 0 < k j v ∧ T (1, w.1 (e j v)) = k j v • F (θ (Θ' (classOf w))) j v)
+    (w : Realization P) : iSupIndep fun j => Submodule.span ℝ (Set.range fun v => ((1 : ℝ), w.1 (e j v)))
+
+variable [Fintype ν] [Fintype J] [∀ j, Fintype (V j)] {L : ∀ j, Set (Set (V j))}
+theorem independent_faces_spans (d : ℕ) (hd : 4 ≤ d) (hS : IsBasic S) (ne : S.Nonempty) (J2 : 2 ≤ Fintype.card J) {a : J → ℕ} {F : S → ∀ j, V j → Fin (d + 1) → ℝ} (hF : IsRegularFamilyOfFaces d a L F)
+    (ind : ∀ y, iSupIndep fun j => Submodule.span ℝ (Set.range (F y j))) :
+    ∃ (U : Type) (_ : Fintype U) (P : U → Fin d → ℝ) (e : ∀ j, V j → U) (ν' : Type) (_ : Fintype ν') (S' : Set (ν' → ℝ)) (θ : S' ≃ₜ S) (Θ' : ShapeSpace P ≃ₜ S'),
+      (IsPolytope P ∧ (∀ j, Function.Injective (e j)) ∧ (∀ i j, i ≠ j → ∀ v v', e i v ≠ e j v') ∧
+        (∀ j, IsFace P (Set.range (e j)) ∧ finrank ℝ (Submodule.span ℝ (Set.range fun v => ((1 : ℝ), P (e j v)))) = a j + 1) ∧
+        IsBasic S' ∧ IsRegularMap θ ∧ IsBiregular Θ' ∧
+        ∀ w : Realization P, ∃ (T : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (Fin (d + 1) → ℝ)) (k : ∀ j, V j → ℝ),
+          ∀ j v, 0 < k j v ∧ T (1, w.1 (e j v)) = k j v • F (θ (Θ' (classOf w))) j v) ∧
+      ∀ w : Realization P, iSupIndep fun j => Submodule.span ℝ (Set.range fun v => ((1 : ℝ), w.1 (e j v)))
+```
+
+Differences and notes:
+
+- `spans_independent` is the sentence for each polytope that realizes the family. Its hypothesis on `P` is the last clause of the definition of "realized".
+- `independent_faces_spans` is Corollary 1.6 with the sentence. Its conclusion is `IsRealized d a F`, written out, with one more clause.
+- The span of a marked face in the realization `w` is the linear span of the vectors `(1, w(e_j(v)))`, as in the paper. "Independent" is `iSupIndep`.
+- "In comparison with Theorem C(i)" is a remark on the two texts. It has no formal content.
+- The readers of the other entries did not see these two theorems. `README.md` says who has read them.
 
 ## Corollary 1.7 (sets of positions)
 

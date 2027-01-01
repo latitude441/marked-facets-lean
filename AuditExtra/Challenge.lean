@@ -20,6 +20,7 @@ no proof but the two side conditions of `evalAt`.
   `TheoremCPrinted.lean` has the printed form.
 * `Theorem_G_a`: the printed theorem with its clause "it can be realized without a model". `MarkedFacets/Challenge.lean` has the same clauses since release `marked-facets-v2.2`, and one more, on a contractible `S`.
 * `Theorem_I`, `Theorem_J`, `Theorem_K`, `Theorem_1_6`, `Theorem_1_7`: new.
+* `Theorem_1_6_spans`: Corollary 1.6 with the addition of the text after it. It came in with the release `marked-facets-v2.8`, after the theorem in `MarkedFacets/IndependentSpans.lean`.
 -/
 
 namespace AuditExtra.Challenge
@@ -140,6 +141,18 @@ def Theorem_1_6 : Prop :=
   ∀ d : ℕ, 4 ≤ d → ∀ (ν : Type) [Fintype ν] (S : Set (ν → ℝ)), IsBasic S → S.Nonempty → ∀ (J : Type) [Fintype J], 2 ≤ Fintype.card J → ∀ (V : J → Type) [∀ j, Fintype (V j)]
     (a : J → ℕ), (∀ j, a j < d) → ∀ (L : ∀ j, Set (Set (V j))) (F : S → ∀ j, V j → Fin (d + 1) → ℝ), IsRegularFaceFamily d a L F →
       (∀ y, iSupIndep fun j => Submodule.span ℝ (Set.range (F y j))) → IsRealizedByFaces d F
+
+/-- **Corollary 1.6 with the text after it.** The corollary adds to Theorem C (i) "that the spans of the marked faces are independent in every realization of `P`". The hypotheses are those of `Theorem_1_6`. The
+conclusion is `IsRealizedByFaces d F`, written out, with one more clause: in every realization `w` of `P` the linear spans of the lists of the vectors `(1, w (e j v))`, one list for each marked face `j`, are independent. -/
+def Theorem_1_6_spans : Prop :=
+  ∀ d : ℕ, 4 ≤ d → ∀ (ν : Type) [Fintype ν] (S : Set (ν → ℝ)), IsBasic S → S.Nonempty → ∀ (J : Type) [Fintype J], 2 ≤ Fintype.card J → ∀ (V : J → Type) [∀ j, Fintype (V j)]
+    (a : J → ℕ), (∀ j, a j < d) → ∀ (L : ∀ j, Set (Set (V j))) (F : S → ∀ j, V j → Fin (d + 1) → ℝ), IsRegularFaceFamily d a L F →
+      (∀ y, iSupIndep fun j => Submodule.span ℝ (Set.range (F y j))) →
+        ∃ (U : Type) (_ : Fintype U) (P : U → Fin d → ℝ) (e : ∀ j, V j → U) (ν' : Type) (_ : Fintype ν') (S' : Set (ν' → ℝ)) (θ : S' ≃ₜ S) (Θ' : ShapeSpace P ≃ₜ S'),
+          (IsPolytope P ∧ (∀ j, Function.Injective (e j)) ∧ PairwiseDisjoint e ∧ (∀ j, IsFace P (Set.range (e j))) ∧ IsBasic S' ∧ IsRegularMap θ ∧ IsBiregular Θ' ∧
+            ∀ w : Realization P, ∃ (T : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (Fin (d + 1) → ℝ)) (k : ∀ j, V j → ℝ),
+              ∀ j v, 0 < k j v ∧ T (1, w.1 (e j v)) = k j v • F (θ (Θ' (classOf w))) j v) ∧
+          ∀ w : Realization P, iSupIndep fun j => Submodule.span ℝ (Set.range fun v => ((1 : ℝ), w.1 (e j v)))
 
 /-! ## The ring of a polytope: Theorem J -/
 

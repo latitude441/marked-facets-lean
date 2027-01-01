@@ -3,7 +3,7 @@
 #   bash check.sh            all four steps
 #   bash check.sh files      file hashes and the form of the files; needs no Lean
 #   bash check.sh build      lake build
-#   bash check.sh axioms     the axioms of 54 theorems and definitions, among them all that the table of README.md names
+#   bash check.sh axioms     the axioms of 57 theorems and definitions, among them all that the two tables of README.md name
 #   bash check.sh compare    lake comparator: Challenge.lean against Solution.lean
 # The script cannot show that a statement says what the paper says. Read Challenge.lean for that.
 # Needs: Linux, bash, git, elan, and for `compare` also bwrap (package bubblewrap). Run `lake exe cache get` before the first build.
@@ -93,6 +93,11 @@ axioms() {
   axioms_of check-axioms-2 "
     MarkedFacets.ShortPaper.RingPrintedSizes.TheoremJ" "
     PT4.PrintedJ.numbers PT4.PrintedJ.r1 PT4.PrintedJ.r2 PT4.PrintedJ.printed_ring PT4.PrintedJ.theorem_J_four"
+  # A third file: the theorems of the longer text that are new in marked-facets-v2.8.
+  axioms_of check-axioms-3 "
+    MarkedFacets.IndependentSpans AuditExtra.Solution" "
+    MarkedFacets.Marked.FacesEveryDimension.spans_independent MarkedFacets.Marked.FacesEveryDimension.independent_faces_spans
+    AuditExtra.Solution.theorem_1_6_spans"
 }
 
 compare() {

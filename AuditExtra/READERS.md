@@ -66,6 +66,7 @@ What this reading does not say:
 
 ## Limits
 
+- None of these readers saw `Theorem_1_6_spans`, which came in with `marked-facets-v2.8`. `README.md` of the release says who has read it.
 - The two readers did not read the new `Theorem_G_a` of `MarkedFacets/Challenge.lean`, with the words "without a model". They read `Theorem_G_a` of `Challenge.lean` in this folder, and `Solution.lean` proves it from the other one. The one reader of the reading for `marked-facets-v2.3` read the new one.
 - The two readers did not judge the other statements of the paper (lettered steps, propositions, lemmas, examples). `MarkedFacets/CORRESPONDENCE.md` has their earlier readings.
 - A second formalization by somebody who has not seen this one, a review by a person, and a repetition by another group are still missing.
@@ -79,7 +80,7 @@ What this reading does not say:
 | `reading-clauses.md` | for each of these 18 items the table of the first reader: each clause of the print and the formal part that says it |
 | `readings-2.tsv` | one row for each of the 42 items of the reading for `marked-facets-v2.3` |
 | `reading-items-2.txt` | the 19 unchanged items of that reading, with all definitions |
-| `Challenge.lean` | the 18 statements |
+| `Challenge.lean` | the 18 statements, and `Theorem_1_6_spans` |
 | `Solution.lean`, `SolutionK.lean` | their proofs, from the theorems of `MarkedFacets/` and `Library/` |
 | `TheoremCPrinted.lean` | Theorem C with the printed condition in both parts |
 | `Sanity.lean` | for the definitions: examples that satisfy them and examples that do not |
