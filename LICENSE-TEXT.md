@@ -2,10 +2,10 @@
 
 Copyright 2026 W. J. Cahill.
 
-This file, `README.md`, `VERIFY.md`, `VERIFY-OTHER.md`, `CITATION.cff`, the files `CORRESPONDENCE.md`, `Specification.md`, `SpecificationAudit.md`, `CLAIMS.tsv` and `AXIOMS.txt` in `MarkedFacets/`, and the comments in the Lean files are
+This file, `README.md`, `VERIFY.md`, `STATEMENT-MAP.tsv`, `formalization.yaml`, `CITATION.cff`, the files `README.md`, `VERIFY.md` and `VERIFY-OTHER.md` in `longer-paper/`, the files `CORRESPONDENCE.md`, `Specification.md`, `SpecificationAudit.md`, `CLAIMS.tsv` and `AXIOMS.txt` in `MarkedFacets/`, and the comments in the Lean files are
 licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0).
 
-Exception: the 85 files that are changed copies of the work of others (`README.md`, "Licence", lists them) are under the Apache License 2.0 with their comments.
+Exception: the 85 files that are changed copies of the work of others (`longer-paper/README.md`, "Licence", lists them) are under the Apache License 2.0 with their comments.
 
 Licence text: https://creativecommons.org/licenses/by/4.0/legalcode
 

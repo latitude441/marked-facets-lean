@@ -37,9 +37,11 @@ open PU6 (IsPolytope IsFace ProjectivelyUnique)
 
 namespace PT4.SlackRing
 
+universe u
+
 section slackideal
 
-variable (K : Type) [Field K] {V : Type} {d : ℕ} (v : V → Fin d → ℝ)
+variable (K : Type u) [Field K] {V : Type} {d : ℕ} (v : V → Fin d → ℝ)
 
 /-- the places off the incidences -/
 abbrev Off : Type := {q : V × Fac v // q.1 ∉ q.2.1}
@@ -275,7 +277,7 @@ end slackideal
 theorem example_not_radical {d : ℕ} (hd : 4 ≤ d) (m : ℕ) (hm : 2 ≤ m) (N : ℕ) :
     ∃ (V : Type) (_ : Fintype V) (v : V → Fin d → ℝ), N < Fintype.card V ∧ IsPolytope v ∧ ProjectivelyUnique v ∧ (∀ i k, ∃ q : ℚ, v i k = q) ∧
       (∀ T : SimpleGraph (V ⊕ Fac v), SpanForest T (graph v) → Nonempty (AP v T ≃ₐ[ℚ] (Polynomial ℚ ⧸ Ideal.span {(Polynomial.X : Polynomial ℚ) ^ m}))) ∧
-      ∀ (K : Type) [Field K] [CharZero K], ¬ (slackIdeal K v).IsRadical := by
+      ∀ (K : Type u) [Field K] [CharZero K], ¬ (slackIdeal K v).IsRadical := by
   obtain ⟨V, fV, v, h1, h2, h3, h4, h5⟩ := example_pow hd m (by omega) N
   refine ⟨V, fV, v, h1, h2, h3, h4, fun T hT => (h5 T hT).2.1, fun K _ _ h => ?_⟩
   obtain ⟨T, hT⟩ := forest_ex v

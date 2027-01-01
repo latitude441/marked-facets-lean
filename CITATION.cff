@@ -1,16 +1,16 @@
 cff-version: 1.2.0
 message: "If you use these Lean proofs, please cite the paper and this release."
 type: software
-title: "Lean proofs for \"Universality for projective realization spaces of polytopes and the joint position of marked facets\""
-version: marked-facets-v2.4
+title: "Lean proofs for \"Realization spaces of four-dimensional polytopes\""
 license: Apache-2.0
+version: "marked-facets-v2.6"
 repository-code: "https://github.com/latitude441/marked-facets-lean"
 authors:
   - family-names: Cahill
     given-names: "W. J."
 preferred-citation:
   type: article
-  title: "Universality for projective realization spaces of polytopes and the joint position of marked facets"
+  title: "Realization spaces of four-dimensional polytopes"
   status: preprint
   year: 2026
   month: 12

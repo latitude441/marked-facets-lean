@@ -18668,7 +18668,7 @@ theorem PT4.PrintedJ.base_host {I K R Y : Type} [Fintype I] [Fintype K] [Fintype
 ### File `Library/AllDims/Base.lean`
 
 <a id="def-pt4-g-pyr"></a>
-**`PT4.G.pyr`** (line 78). THE PYRAMID over v: the names V and one more name `none`; the old points in the hyperplane x_last = 0, the apex (0, .., 0, 1).
+**`PT4.G.pyr`** (line 72). THE PYRAMID over v: the names V and one more name `none`; the old points in the hyperplane x_last = 0, the apex (0, .., 0, 1).
 
 ```lean
 def PT4.G.pyr : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Option V → Fin (d + 1) → ℝ :=
@@ -18681,7 +18681,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (x : Option V) ↦
 ### File `Library/BasicSys/Defs.lean`
 
 <a id="def-pt4-ari-ev"></a>
-**`PT4.Ari.ev`** (line 31). The value of a polynomial with rational coefficients at a real point.
+**`PT4.Ari.ev`** (line 25). The value of a polynomial with rational coefficients at a real point.
 
 ```lean
 def PT4.Ari.ev.{u_1} : {s : Type u_1} → (s → ℝ) → MvPolynomial s ℚ → ℝ :=
@@ -18689,7 +18689,7 @@ fun {s : Type u_1} (y : s → ℝ) (f : MvPolynomial s ℚ) ↦ (MvPolynomial.ae
 ```
 
 <a id="def-pt4-ari-basic"></a>
-**`PT4.Ari.Basic`** (line 34). The basic set of the equations f = 0, f in E, and the strict inequalities f > 0, f in H.
+**`PT4.Ari.Basic`** (line 28). The basic set of the equations f = 0, f in E, and the strict inequalities f > 0, f in H.
 
 ```lean
 def PT4.Ari.Basic.{u_1} : {s : Type u_1} → Finset (MvPolynomial s ℚ) → Finset (MvPolynomial s ℚ) → Set (s → ℝ) :=
@@ -18700,7 +18700,7 @@ fun {s : Type u_1} (E H : Finset (MvPolynomial s ℚ)) ↦
 Uses: [`PT4.Ari.ev`](#def-pt4-ari-ev).
 
 <a id="def-pt4-ari-sys"></a>
-**`PT4.Ari.Sys`** (line 37). A system of elementary steps on n names with values in (0,1).
+**`PT4.Ari.Sys`** (line 31). A system of elementary steps on n names with values in (0,1).
 
 ```lean
 structure PT4.Ari.Sys : Type
@@ -18714,7 +18714,7 @@ constructor:
 ```
 
 <a id="def-pt4-ari-sys-lin"></a>
-**`PT4.Ari.Sys.Lin`** (line 45). The values are in (0,1) and all sums hold.
+**`PT4.Ari.Sys.Lin`** (line 39). The values are in (0,1) and all sums hold.
 
 ```lean
 def PT4.Ari.Sys.Lin : (A : PT4.Ari.Sys) → (Fin A.n → ℝ) → Prop :=
@@ -18725,7 +18725,7 @@ fun (A : PT4.Ari.Sys) (v : Fin A.n → ℝ) ↦
 Uses: [`PT4.Ari.Sys`](#def-pt4-ari-sys).
 
 <a id="def-pt4-ari-sys-sol"></a>
-**`PT4.Ari.Sys.Sol`** (line 48). The solutions.
+**`PT4.Ari.Sys.Sol`** (line 42). The solutions.
 
 ```lean
 def PT4.Ari.Sys.Sol : (A : PT4.Ari.Sys) → Set (Fin A.n → ℝ) :=
@@ -18735,7 +18735,7 @@ fun (A : PT4.Ari.Sys) ↦ {v : Fin A.n → ℝ | A.Lin v ∧ ∀ r ∈ A.sq, 2 *
 Uses: [`PT4.Ari.Sys`](#def-pt4-ari-sys), [`PT4.Ari.Sys.Lin`](#def-pt4-ari-sys-lin).
 
 <a id="def-pt4-ari-sys-ok"></a>
-**`PT4.Ari.Sys.Ok`** (line 51). The facts on the lists that the polytope engine uses.
+**`PT4.Ari.Sys.Ok`** (line 45). The facts on the lists that the polytope engine uses.
 
 ```lean
 structure PT4.Ari.Sys.Ok (A : PT4.Ari.Sys) : Prop
@@ -18755,7 +18755,7 @@ Uses: [`PT4.Ari.Sys.Sol`](#def-pt4-ari-sys-sol), [`PT4.Ari.Sys`](#def-pt4-ari-sy
 ### File `Library/Classes/Code.lean`
 
 <a id="def-pt4-cls-vl"></a>
-**`PT4.Cls.vl`** (line 41). The column with the code y.
+**`PT4.Cls.vl`** (line 35). The column with the code y.
 
 ```lean
 def PT4.Cls.vl : (ℤ → ℝ) → ℤ → ℝ :=
@@ -18763,7 +18763,7 @@ fun (fr : ℤ → ℝ) (y : ℤ) ↦ ↑(y / 2) + ↑(y % 2) * fr (y / 2)
 ```
 
 <a id="def-pt4-cls-xs"></a>
-**`PT4.Cls.XS`** (line 78). The further columns.
+**`PT4.Cls.XS`** (line 72). The further columns.
 
 ```lean
 def PT4.Cls.XS : Finset ℕ → (ℤ → ℝ) → Finset ℝ :=
@@ -18775,7 +18775,7 @@ Uses: [`PT4.Cls.vl`](#def-pt4-cls-vl).
 ### File `Library/Classes/Lattice.lean`
 
 <a id="def-pt4-cls-gvec"></a>
-**`PT4.Cls.gvec`** (line 46). The vectors of the sides of A, the sides of B and the caps.
+**`PT4.Cls.gvec`** (line 40). The vectors of the sides of A, the sides of B and the caps.
 
 ```lean
 def PT4.Cls.gvec : {κ : Type} → (n m : ℕ) → (ℕ → ℝ) → (ℕ → ℝ) → (κ → PT4.Arith.Ell) → ZMod n ⊕ ZMod m ⊕ κ → Fin 5 → ℝ :=
@@ -18791,7 +18791,7 @@ Uses: [`PT4.Arith.side`](#def-pt4-arith-side), [`PT4.Arith.Ell.vec`](#def-pt4-ar
 ### File `Library/Classes/Model.lean`
 
 <a id="def-pt4-cls-vv"></a>
-**`PT4.Cls.VV`** (line 41). The common vertex set: numbers of columns, numbers of rows, caps.
+**`PT4.Cls.VV`** (line 35). The common vertex set: numbers of columns, numbers of rows, caps.
 
 ```lean
 @[reducible] def PT4.Cls.VV : Type → ℕ → ℕ → ℕ → Type :=
@@ -18802,7 +18802,7 @@ fun (ι : Type) (N1 M1 c : ℕ) ↦
 Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0).
 
 <a id="def-pt4-cls-ee"></a>
-**`PT4.Cls.EE`** (line 44). All caps of a system.
+**`PT4.Cls.EE`** (line 38). All caps of a system.
 
 ```lean
 def PT4.Cls.EE : {ι : Type} →
@@ -18818,7 +18818,7 @@ fun {ι : Type} (N1 M1 c : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell)
 Uses: [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PT4.Arith.cap0`](#def-pt4-arith-cap0), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-cls-qc"></a>
-**`PT4.Cls.Qc`** (line 49). The polytope of a system, on the common vertex set.
+**`PT4.Cls.Qc`** (line 43). The polytope of a system, on the common vertex set.
 
 ```lean
 def PT4.Cls.Qc : {ι : Type} →
@@ -18830,7 +18830,7 @@ fun {ι : Type} (N1 M1 c : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) (h :
 Uses: [`PT4.Cls.VV`](#def-pt4-cls-vv), [`PT4.Arith.pol`](#def-pt4-arith-pol), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-cls-gv"></a>
-**`PT4.Cls.gv`** (line 53). The vectors in R^5.
+**`PT4.Cls.gv`** (line 47). The vectors in R^5.
 
 ```lean
 @[reducible] def PT4.Cls.gv : {ι : Type} →
@@ -18842,7 +18842,7 @@ fun {ι : Type} (N1 M1 c : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) ↦
 Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Cls.gvec`](#def-pt4-cls-gvec), [`PT4.Cls.VV`](#def-pt4-cls-vv), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Cls.EE`](#def-pt4-cls-ee), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-cls-okc"></a>
-**`PT4.Cls.okc`** (line 57). Valid cells.
+**`PT4.Cls.okc`** (line 51). Valid cells.
 
 ```lean
 def PT4.Cls.okc : {ι : Type} →
@@ -18858,7 +18858,7 @@ Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-i
 ### File `Library/Classes/Sys.lean`
 
 <a id="def-pt4-cls-chord"></a>
-**`PT4.Cls.chord`** (line 124). The chord cap [x1, x2 | x3, .] with the centre row T.
+**`PT4.Cls.chord`** (line 118). The chord cap [x1, x2 | x3, .] with the centre row T.
 
 ```lean
 def PT4.Cls.chord : ℝ → ℝ → ℝ → ℝ → PT4.Arith.Ell :=
@@ -18870,7 +18870,7 @@ fun (x1 x2 x3 T : ℝ) ↦
 Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-cls-ch"></a>
-**`PT4.Cls.Ch`** (line 127). The conditions on the four numbers of a chord cap.
+**`PT4.Cls.Ch`** (line 121). The conditions on the four numbers of a chord cap.
 
 ```lean
 structure PT4.Cls.Ch (x1 x2 x3 x4 : ℝ) : Prop
@@ -18889,7 +18889,7 @@ constructor:
 ### File `Library/CutLemma/Definitions.lean`
 
 <a id="def-pt4-ca-ins"></a>
-**`PT4.Ca.InS`** (line 60). x is in the cone over the rays with the names in A.
+**`PT4.Ca.InS`** (line 54). x is in the cone over the rays with the names in A.
 
 ```lean
 def PT4.Ca.InS : {n : ℕ} → {W : Type} → [Fintype W] → (W → PT4.Dm.EV n) → Finset W → PT4.Dm.EV n → Prop :=
@@ -18900,7 +18900,7 @@ fun {n : ℕ} {W : Type} [Fintype W] (v : W → PT4.Dm.EV n) (A : Finset W) (x :
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-ca-len"></a>
-**`PT4.Ca.len`** (line 63). The length of a vector.
+**`PT4.Ca.len`** (line 57). The length of a vector.
 
 ```lean
 def PT4.Ca.len : {n : ℕ} → PT4.Dm.EV n → ℝ :=
@@ -18910,7 +18910,7 @@ fun {n : ℕ} (x : PT4.Dm.EV n) ↦ √(x ⬝ᵥ x)
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-ca-tfan"></a>
-**`PT4.Ca.TFan`** (line 72). A ONE-TABLE FAN over S: the rays `v y w`, the maximal cells `A ∈ C` (sets of names of rays), the same for all y.
+**`PT4.Ca.TFan`** (line 66). A ONE-TABLE FAN over S: the rays `v y w`, the maximal cells `A ∈ C` (sets of names of rays), the same for all y.
 
 ```lean
 structure PT4.Ca.TFan {S : Type} (F : Set (S → ℝ)) {n : ℕ} {W : Type} [Fintype W] [DecidableEq W]
@@ -18944,7 +18944,7 @@ constructor:
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Ca.InS`](#def-pt4-ca-ins), [`PT4.Jl.Fam`](#def-pt4-jl-fam).
 
 <a id="def-pt4-ca-plf"></a>
-**`PT4.Ca.PLf`** (line 79). A function in the class F that is linear on each cell: `p y A` is its linear form on the cell A.
+**`PT4.Ca.PLf`** (line 73). A function in the class F that is linear on each cell: `p y A` is its linear form on the cell A.
 
 ```lean
 structure PT4.Ca.PLf {S : Type} (F : Set (S → ℝ)) {n : ℕ} {W : Type} (v : S → W → PT4.Dm.EV n) (C : Finset (Finset W))
@@ -18962,7 +18962,7 @@ constructor:
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.CV`](#def-pt4-jl-cv).
 
 <a id="def-pt4-ca-wl"></a>
-**`PT4.Ca.Wl`** (line 84). A and A' are the two cells at a wall: two cells whose common rays span a hyperplane.
+**`PT4.Ca.Wl`** (line 78). A and A' are the two cells at a wall: two cells whose common rays span a hyperplane.
 
 ```lean
 def PT4.Ca.Wl : {n : ℕ} → {W : Type} → (W → PT4.Dm.EV n) → Finset (Finset W) → Finset W → Finset W → Prop :=
@@ -18973,7 +18973,7 @@ fun {n : ℕ} {W : Type} (v : W → PT4.Dm.EV n) (C : Finset (Finset W)) (A A' :
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-ca-jp"></a>
-**`PT4.Ca.Jp`** (line 88). THE BEND from the cell A to the cell A' at the vector x of A': the value of the form of A' less the value of the form of A.
+**`PT4.Ca.Jp`** (line 82). THE BEND from the cell A to the cell A' at the vector x of A': the value of the form of A' less the value of the form of A.
 
 ```lean
 def PT4.Ca.Jp : {n : ℕ} → {W : Type} → (Finset W → PT4.Dm.EV n) → Finset W → Finset W → PT4.Dm.EV n → ℝ :=
@@ -18983,7 +18983,7 @@ fun {n : ℕ} {W : Type} (p : Finset W → PT4.Dm.EV n) (A A' : Finset W) (x : P
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-ca-sc"></a>
-**`PT4.Ca.SC`** (line 91). Strictly convex on the fan: positive bend at each wall.
+**`PT4.Ca.SC`** (line 85). Strictly convex on the fan: positive bend at each wall.
 
 ```lean
 def PT4.Ca.SC : {S : Type} →
@@ -18995,7 +18995,7 @@ fun {S : Type} {n : ℕ} {W : Type} (v : S → W → PT4.Dm.EV n) (C : Finset (F
 Uses: [`PT4.Ca.Jp`](#def-pt4-ca-jp), [`PT4.Ca.Wl`](#def-pt4-ca-wl), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-ca-mrk"></a>
-**`PT4.Ca.Mrk`** (line 95). MARKED CELLS that meet pairwise only in 0.
+**`PT4.Ca.Mrk`** (line 89). MARKED CELLS that meet pairwise only in 0.
 
 ```lean
 def PT4.Ca.Mrk : {W J : Type} → Finset (Finset W) → (J → Finset W) → Prop :=
@@ -19004,7 +19004,7 @@ fun {W J : Type} (C : Finset (Finset W)) (c : J → Finset W) ↦
 ```
 
 <a id="def-pt4-ca-csi"></a>
-**`PT4.Ca.CSi`** (line 98). C-SIMPLICIAL: a cell has rays of at most one marked cell, and its unmarked rays are independent modulo its marked rays.
+**`PT4.Ca.CSi`** (line 92). C-SIMPLICIAL: a cell has rays of at most one marked cell, and its unmarked rays are independent modulo its marked rays.
 
 ```lean
 def PT4.Ca.CSi : {S : Type} →
@@ -19020,7 +19020,7 @@ fun {S : Type} {n : ℕ} {W : Type} [Fintype W] {J : Type} (v : S → W → PT4.
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-ca-rf"></a>
-**`PT4.Ca.Rf`** (line 103). The fan (v', C') refines (v, C): the cell A' is in the cell `π A'`.
+**`PT4.Ca.Rf`** (line 97). The fan (v', C') refines (v, C): the cell A' is in the cell `π A'`.
 
 ```lean
 def PT4.Ca.Rf : {S : Type} →
@@ -19038,7 +19038,7 @@ fun {S : Type} {n : ℕ} {W : Type} [Fintype W] {W' : Type} (v : S → W → PT4
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Ca.InS`](#def-pt4-ca-ins).
 
 <a id="def-pt4-ca-kp"></a>
-**`PT4.Ca.Kp`** (line 107). The marked cells are cells of the new fan, with the same rays; `ι` gives the new names.
+**`PT4.Ca.Kp`** (line 101). The marked cells are cells of the new fan, with the same rays; `ι` gives the new names.
 
 ```lean
 def PT4.Ca.Kp : {S : Type} →
@@ -19057,7 +19057,7 @@ fun {S : Type} {n : ℕ} {W W' : Type} [DecidableEq W'] {J : Type} (v : S → W 
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Ca.Mrk`](#def-pt4-ca-mrk).
 
 <a id="def-pt4-ca-kl"></a>
-**`PT4.Ca.Kl`** (line 111). THE CLASSES of the rays for the function with the values `lam y w`: `any` says nothing.
+**`PT4.Ca.Kl`** (line 105). THE CLASSES of the rays for the function with the values `lam y w`: `any` says nothing.
 
 ```lean
 def PT4.Ca.Kl : {S W : Type} → (W → PT4.Ca.Cl) → (S → W → ℝ) → Prop :=
@@ -19073,7 +19073,7 @@ fun {S W : Type} (τ : W → PT4.Ca.Cl) (lam : S → W → ℝ) ↦
 Uses: [`PT4.Ca.Cl`](#def-pt4-ca-cl).
 
 <a id="def-pt4-ca-mc"></a>
-**`PT4.Ca.Mc`** (line 118). The condition of Lemma 3.1 on the marked cells: no unsure ray, and not both signs in one cell.
+**`PT4.Ca.Mc`** (line 112). The condition of Lemma 3.1 on the marked cells: no unsure ray, and not both signs in one cell.
 
 ```lean
 def PT4.Ca.Mc : {W J : Type} → (W → PT4.Ca.Cl) → (J → Finset W) → Prop :=
@@ -19085,7 +19085,7 @@ fun {W J : Type} (τ : W → PT4.Ca.Cl) (c : J → Finset W) ↦
 Uses: [`PT4.Ca.Cl`](#def-pt4-ca-cl).
 
 <a id="def-pt4-ca-vl"></a>
-**`PT4.Ca.Vl`** (line 121). The value of a function at a ray, read in some cell.
+**`PT4.Ca.Vl`** (line 115). The value of a function at a ray, read in some cell.
 
 ```lean
 def PT4.Ca.Vl : {S : Type} →
@@ -19101,7 +19101,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/CutLemma/MeanAbsoluteValue.lean`
 
 <a id="def-pt4-ca-sg"></a>
-**`PT4.Ca.sg`** (line 50). The sign of a truth value: `true` is +1, `false` is -1.
+**`PT4.Ca.sg`** (line 44). The sign of a truth value: `true` is +1, `false` is -1.
 
 ```lean
 def PT4.Ca.sg : Bool → ℝ :=
@@ -19111,7 +19111,7 @@ fun (t : Bool) ↦ if t = true then 1 else -1
 ### File `Library/CutLemma/WallBend.lean`
 
 <a id="def-pt4-ca-cl"></a>
-**`PT4.Ca.Cl`** (line 51). The class of an unmarked ray: sure with lam > 0, sure with lam < 0, sure with lam = 0, unsure.
+**`PT4.Ca.Cl`** (line 45). The class of an unmarked ray: sure with lam > 0, sure with lam < 0, sure with lam = 0, unsure.
 
 ```lean
 inductive PT4.Ca.Cl : Type
@@ -19126,7 +19126,7 @@ PT4.Ca.Cl.any : PT4.Ca.Cl
 ### File `Library/DimSix/Main.lean`
 
 <a id="def-pu6-projequiv"></a>
-**`PU6.ProjEquiv`** (line 82). Projective equivalence: some bijection of the vertices is induced by a projective map.
+**`PU6.ProjEquiv`** (line 76). Projective equivalence: some bijection of the vertices is induced by a projective map.
 
 ```lean
 def PU6.ProjEquiv : {ι κ : Type} → {d : ℕ} → (ι → Fin d → ℝ) → (κ → Fin d → ℝ) → Prop :=
@@ -19136,7 +19136,7 @@ fun {ι κ : Type} {d : ℕ} (v : ι → Fin d → ℝ) (w : κ → Fin d → �
 Uses: [`PU6.IsProjIso`](VERIFY.md#def-pu6-isprojiso).
 
 <a id="def-pu6-projectivelyunique"></a>
-**`PU6.ProjectivelyUnique`** (line 86). A polytope is projectively unique when the projective transformations act transitively on its realizations with labelled vertices: for each polytope `w` and each isomorphism `σ` of the face lattices, a projective transformation carries `v i` to `w (σ i)` for all `i`.
+**`PU6.ProjectivelyUnique`** (line 80). A polytope is projectively unique when the projective transformations act transitively on its realizations with labelled vertices: for each polytope `w` and each isomorphism `σ` of the face lattices, a projective transformation carries `v i` to `w (σ i)` for all `i`.
 
 ```lean
 def PU6.ProjectivelyUnique : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → Prop :=
@@ -19148,7 +19148,7 @@ fun {ι : Type} {d : ℕ} (v : ι → Fin d → ℝ) ↦
 Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PU6.IsProjIso`](VERIFY.md#def-pu6-isprojiso), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pu6-hpoly"></a>
-**`PU6.HPoly`** (line 109). Homogeneous polytopes: the vectors span, lie in an open half-space, and each of them is an exposed ray.
+**`PU6.HPoly`** (line 103). Homogeneous polytopes: the vectors span, lie in an open half-space, and each of them is an exposed ray.
 
 ```lean
 structure PU6.HPoly {ι E : Type} [AddCommGroup E] [_root_.Module ℝ E] (x : ι → E) : Prop
@@ -19166,7 +19166,7 @@ constructor:
 ### File `Library/DisjointFacesFree/EdgeLemmas.lean`
 
 <a id="def-pt4-noce-ed"></a>
-**`PT4.NocE.Ed`** (line 45). An edge.
+**`PT4.NocE.Ed`** (line 39). An edge.
 
 ```lean
 def PT4.NocE.Ed : {W Φ : Type} → (Φ → W → Prop) → W → W → Prop :=
@@ -19176,7 +19176,7 @@ fun {W Φ : Type} (Z : Φ → W → Prop) (u v : W) ↦ u ≠ v ∧ ∀ (w : W),
 ### File `Library/FaceExactDim/Defs.lean`
 
 <a id="def-pt4-hd-isfacemap"></a>
-**`PT4.Hd.IsFaceMap`** (line 52). The same clauses for a marked face of dimension j of a d-polytope.
+**`PT4.Hd.IsFaceMap`** (line 46). The same clauses for a marked face of dimension j of a d-polytope.
 
 ```lean
 def PT4.Hd.IsFaceMap : {j d : ℕ} →
@@ -19193,7 +19193,7 @@ fun {j d : ℕ} {ν I V : Type} {S : Set (ν → ℝ)} {g : I → Fin j → ℝ}
 Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](VERIFY.md#def-pt4-g-biregular), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PT4.G.Over`](#def-pt4-g-over), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-hd-faceoccurs"></a>
-**`PT4.Hd.FaceOccurs`** (line 56). (i) EVERY regular map from a non-empty basic set to the shapes of g is the restriction map of a d-polytope with more than N vertices to one marked face.
+**`PT4.Hd.FaceOccurs`** (line 50). (i) EVERY regular map from a non-empty basic set to the shapes of g is the restriction map of a d-polytope with more than N vertices to one marked face.
 
 ```lean
 def PT4.Hd.FaceOccurs : ℕ → ℕ → Prop :=
@@ -19212,7 +19212,7 @@ fun (j d : ℕ) ↦
 Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.Hd.IsFaceMap`](#def-pt4-hd-isfacemap), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.Reg`](VERIFY.md#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-hd-faceonly"></a>
-**`PT4.Hd.FaceOnly`** (line 61). (ii) NOTHING ELSE occurs.
+**`PT4.Hd.FaceOnly`** (line 55). (ii) NOTHING ELSE occurs.
 
 ```lean
 def PT4.Hd.FaceOnly : ℕ → ℕ → Prop :=
@@ -19232,7 +19232,7 @@ fun (j d : ℕ) ↦
 Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.Hd.IsFaceMap`](#def-pt4-hd-isfacemap), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.Reg`](VERIFY.md#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-hd-oneface"></a>
-**`PT4.Hd.OneFace`** (line 66). ONE MARKED FACE OF DIMENSION j IN DIMENSION d, EXACT.
+**`PT4.Hd.OneFace`** (line 60). ONE MARKED FACE OF DIMENSION j IN DIMENSION d, EXACT.
 
 ```lean
 def PT4.Hd.OneFace : ℕ → ℕ → Prop :=
@@ -19242,7 +19242,7 @@ fun (j d : ℕ) ↦ PT4.Hd.FaceOccurs j d ∧ PT4.Hd.FaceOnly j d
 Uses: [`PT4.Hd.FaceOnly`](#def-pt4-hd-faceonly), [`PT4.Hd.FaceOccurs`](#def-pt4-hd-faceoccurs).
 
 <a id="def-pt4-hd-facetheorem"></a>
-**`PT4.Hd.FaceTheorem`** (line 72). (2) and (3): the face theorem with its exact range: it holds for the dimensions j < d with d ≥ 4 (also for edges, j = 1, and vertices, j = 0) and for no other pair (j, d).
+**`PT4.Hd.FaceTheorem`** (line 66). (2) and (3): the face theorem with its exact range: it holds for the dimensions j < d with d ≥ 4 (also for edges, j = 1, and vertices, j = 0) and for no other pair (j, d).
 
 ```lean
 def PT4.Hd.FaceTheorem : Prop :=
@@ -19254,7 +19254,7 @@ Uses: [`PT4.Hd.OneFace`](#def-pt4-hd-oneface).
 ### File `Library/FacesAnyDim/Definitions.lean`
 
 <a id="def-pt4-dma-isfacesmap"></a>
-**`PT4.Dma.IsFacesMap`** (line 43). Th is regular over ℚ in both directions, it keeps the fields, and in EVERY realization w of v each list e j is a face of w that is projectively F j (Th (class of w)).
+**`PT4.Dma.IsFacesMap`** (line 37). Th is regular over ℚ in both directions, it keeps the fields, and in EVERY realization w of v each list e j is a face of w that is projectively F j (Th (class of w)).
 
 ```lean
 def PT4.Dma.IsFacesMap : {d : ℕ} →
@@ -19276,7 +19276,7 @@ fun {d : ℕ} {ν J : Type} {I : J → Type} {r : J → ℕ} {g : (j : J) → I 
 Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](VERIFY.md#def-pt4-g-biregular), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PT4.G.Over`](#def-pt4-g-over), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-dma-facesonly"></a>
-**`PT4.Dma.FacesOnly`** (line 55). (ii) NOTHING ELSE occurs; the marked faces can overlap.
+**`PT4.Dma.FacesOnly`** (line 49). (ii) NOTHING ELSE occurs; the marked faces can overlap.
 
 ```lean
 def PT4.Dma.FacesOnly : ℕ → Prop :=
@@ -19300,7 +19300,7 @@ Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#d
 ### File `Library/FacetAllDim/Def.lean`
 
 <a id="def-pt4-dim-algpoly"></a>
-**`PT4.Dim.AlgPoly`** (line 55). G is a polytope that is projectively equivalent, vertex by vertex, to one with real algebraic coordinates.
+**`PT4.Dim.AlgPoly`** (line 49). G is a polytope that is projectively equivalent, vertex by vertex, to one with real algebraic coordinates.
 
 ```lean
 def PT4.Dim.AlgPoly : {I : Type} → {d : ℕ} → (I → Fin d → ℝ) → Prop :=
@@ -19313,7 +19313,7 @@ fun {I : Type} {d : ℕ} (G : I → Fin d → ℝ) ↦
 Uses: [`PU6.IsProjIso`](VERIFY.md#def-pu6-isprojiso), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-dim-theorema"></a>
-**`PT4.Dim.TheoremA`** (line 59). THEOREM A for the dimension d (a statement).
+**`PT4.Dim.TheoremA`** (line 53). THEOREM A for the dimension d (a statement).
 
 ```lean
 def PT4.Dim.TheoremA : ℕ → Prop :=
@@ -19328,7 +19328,7 @@ fun (d : ℕ) ↦
 Uses: [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.Dim.AlgPoly`](#def-pt4-dim-algpoly), [`PU6.ProjectivelyUnique`](#def-pu6-projectivelyunique), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.Restr`](#def-pt4-g-restr), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-dim-theoremadim"></a>
-**`PT4.Dim.TheoremADim`** (line 65). THEOREM A (a statement): all dimensions d ≥ 4.
+**`PT4.Dim.TheoremADim`** (line 59). THEOREM A (a statement): all dimensions d ≥ 4.
 
 ```lean
 def PT4.Dim.TheoremADim : Prop :=
@@ -19338,7 +19338,7 @@ def PT4.Dim.TheoremADim : Prop :=
 Uses: [`PT4.Dim.TheoremA`](#def-pt4-dim-theorema).
 
 <a id="def-pt4-dim-f5"></a>
-**`PT4.Dim.F5`** (line 118). The functions a0 + a1 x + a2 X + a3 z + a4 Z, by their coefficients.
+**`PT4.Dim.F5`** (line 112). The functions a0 + a1 x + a2 X + a3 z + a4 Z, by their coefficients.
 
 ```lean
 @[reducible] def PT4.Dim.F5 : Type :=
@@ -19346,7 +19346,7 @@ Fin 5 → ℝ
 ```
 
 <a id="def-pt4-dim-ff"></a>
-**`PT4.Dim.FF`** (line 121). (1.1): the affine functions on ℝ^(4+r), by their coefficients.
+**`PT4.Dim.FF`** (line 115). (1.1): the affine functions on ℝ^(4+r), by their coefficients.
 
 ```lean
 @[reducible] def PT4.Dim.FF : ℕ → Type :=
@@ -19356,7 +19356,7 @@ fun (r : ℕ) ↦ PT4.Dim.F5 × (Fin r → ℝ)
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5).
 
 <a id="def-pt4-dim-one"></a>
-**`PT4.Dim.one`** (line 124). The constant function 1.
+**`PT4.Dim.one`** (line 118). The constant function 1.
 
 ```lean
 def PT4.Dim.one : PT4.Dim.F5 :=
@@ -19366,7 +19366,7 @@ def PT4.Dim.one : PT4.Dim.F5 :=
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5).
 
 <a id="def-pt4-dim-tl"></a>
-**`PT4.Dim.TL`** (line 127). The form T(sg,eps): A = T(sg), S = {j : eps_j = 1}.
+**`PT4.Dim.TL`** (line 121). The form T(sg,eps): A = T(sg), S = {j : eps_j = 1}.
 
 ```lean
 def PT4.Dim.TL : {r : ℕ} → Module.Dual ℝ PT4.Dim.F5 → Finset (Fin r) → Module.Dual ℝ (PT4.Dim.FF r) :=
@@ -19376,7 +19376,7 @@ fun {r : ℕ} (A : Module.Dual ℝ PT4.Dim.F5) (S : Finset (Fin r)) ↦ LinearMa
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.FF`](#def-pt4-dim-ff).
 
 <a id="def-pt4-dim-pp"></a>
-**`PT4.Dim.pp`** (line 133). p_j = s_j.
+**`PT4.Dim.pp`** (line 127). p_j = s_j.
 
 ```lean
 def PT4.Dim.pp : {r : ℕ} → Fin r → PT4.Dim.FF r :=
@@ -19386,7 +19386,7 @@ fun {r : ℕ} (j : Fin r) ↦ (0, Pi.single j 1)
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.FF`](#def-pt4-dim-ff).
 
 <a id="def-pt4-dim-qq"></a>
-**`PT4.Dim.qq`** (line 136). q_j = 1 - s_j.
+**`PT4.Dim.qq`** (line 130). q_j = 1 - s_j.
 
 ```lean
 def PT4.Dim.qq : {r : ℕ} → Fin r → PT4.Dim.FF r :=
@@ -19396,7 +19396,7 @@ fun {r : ℕ} (j : Fin r) ↦ (PT4.Dim.one, -Pi.single j 1)
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PT4.Dim.one`](#def-pt4-dim-one).
 
 <a id="def-pt4-dim-base"></a>
-**`PT4.Dim.Base`** (line 141). A base: the side functions v, u of two polygons with n and m vertices, the caps C_T, the forms A t c = T(t,c), and the set OK.
+**`PT4.Dim.Base`** (line 135). A base: the side functions v, u of two polygons with n and m vertices, the caps C_T, the forms A t c = T(t,c), and the set OK.
 
 ```lean
 structure PT4.Dim.Base (n m : ℕ) (κ : Type) : Type
@@ -19415,7 +19415,7 @@ constructor:
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5).
 
 <a id="def-pt4-dim-ix"></a>
-**`PT4.Dim.Ix`** (line 184). The names of the vectors LL.
+**`PT4.Dim.Ix`** (line 178). The names of the vectors LL.
 
 ```lean
 inductive PT4.Dim.Ix : ℕ → ℕ → Type → ℕ → Type → Type
@@ -19430,7 +19430,7 @@ PT4.Dim.Ix.l : {n m : ℕ} → {κ : Type} → {r : ℕ} → {Λ : Type} → Λ 
 ```
 
 <a id="def-pt4-dim-base-vec"></a>
-**`PT4.Dim.Base.vec`** (line 192). The vectors LL.
+**`PT4.Dim.Base.vec`** (line 186). The vectors LL.
 
 ```lean
 def PT4.Dim.Base.vec : {n m r : ℕ} →
@@ -19448,7 +19448,7 @@ fun {n m r : ℕ} {κ Λ : Type} (B : PT4.Dim.Base n m κ) (L : Λ → PT4.Dim.F
 Uses: [`PT4.Dim.Base`](#def-pt4-dim-base), [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PT4.Dim.Ix`](#def-pt4-dim-ix), [`PT4.Dim.qq`](#def-pt4-dim-qq), [`PT4.Dim.pp`](#def-pt4-dim-pp).
 
 <a id="def-pt4-dim-base-valid"></a>
-**`PT4.Dim.Base.valid`** (line 201). The cell (t,c) at the corner S is in Q(C): T(sg,eps) is ≥ 0 on LL.
+**`PT4.Dim.Base.valid`** (line 195). The cell (t,c) at the corner S is in Q(C): T(sg,eps) is ≥ 0 on LL.
 
 ```lean
 def PT4.Dim.Base.valid : {n m r : ℕ} →
@@ -19461,7 +19461,7 @@ fun {n m r : ℕ} {κ Λ : Type} (B : PT4.Dim.Base n m κ) (L : Λ → PT4.Dim.F
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.Base`](#def-pt4-dim-base), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PT4.Dim.TL`](#def-pt4-dim-tl), [`PT4.Dim.Ix`](#def-pt4-dim-ix), [`PT4.Dim.Base.vec`](#def-pt4-dim-base-vec).
 
 <a id="def-pt4-dim-base-gsys"></a>
-**`PT4.Dim.Base.GSys`** (line 204). A GG-system, GG = the valid cells at the corners only: a space of dimension d + 1 = 5 + r, a vector for each element of LL, a form for each valid (sg,eps).
+**`PT4.Dim.Base.GSys`** (line 198). A GG-system, GG = the valid cells at the corners only: a space of dimension d + 1 = 5 + r, a vector for each element of LL, a form for each valid (sg,eps).
 
 ```lean
 structure PT4.Dim.Base.GSys {n m r : ℕ} {κ Λ : Type} (B : PT4.Dim.Base n m κ) (L : Λ → PT4.Dim.FF r) {E : Type}
@@ -19489,7 +19489,7 @@ constructor:
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.Base`](#def-pt4-dim-base), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PT4.Dim.TL`](#def-pt4-dim-tl), [`PT4.Dim.Ix`](#def-pt4-dim-ix), [`PT4.Dim.Base.valid`](#def-pt4-dim-base-valid), [`PT4.Dim.Base.vec`](#def-pt4-dim-base-vec).
 
 <a id="def-pt4-dim-base-c1"></a>
-**`PT4.Dim.Base.C1`** (line 210). (C1).
+**`PT4.Dim.Base.C1`** (line 204). (C1).
 
 ```lean
 def PT4.Dim.Base.C1 : {n m r : ℕ} → {κ Λ : Type} → PT4.Dim.Base n m κ → (Λ → PT4.Dim.FF r) → Prop :=
@@ -19502,7 +19502,7 @@ Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.Base`](#def-pt4-dim-base), [`PT
 ### File `Library/FacetEveryDimension/CutDefs.lean`
 
 <a id="def-pt4-dm-ct-hcap"></a>
-**`PT4.Dm.Ct.hcap`** (line 39). The cap of a corner.
+**`PT4.Dm.Ct.hcap`** (line 33). The cap of a corner.
 
 ```lean
 def PT4.Dm.Ct.hcap : {D : ℕ} →
@@ -19517,7 +19517,7 @@ Uses: [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/FacetEveryDimension/CutLists.lean`
 
 <a id="def-pt4-dm-ct-md"></a>
-**`PT4.Dm.Ct.Md`** (line 50). The coordinates at a corner.
+**`PT4.Dm.Ct.Md`** (line 44). The coordinates at a corner.
 
 ```lean
 def PT4.Dm.Ct.Md : {D : ℕ} →
@@ -19534,7 +19534,7 @@ Uses: [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/FacetEveryDimension/Cutcone.lean`
 
 <a id="def-pt4-dm-ct-sm"></a>
-**`PT4.Dm.Ct.Sm`** (line 95). e is small.
+**`PT4.Dm.Ct.Sm`** (line 89). e is small.
 
 ```lean
 structure PT4.Dm.Ct.Sm {D : ℕ} {G N L B : Type} (C : PT4.Dm.Comb D G N L B) (H : N → PT4.Dm.EV (D + 2))
@@ -19586,7 +19586,7 @@ Uses: [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PT4.Dm.Ct.hcap`](#def-pt4-dm-ct-hcap)
 ### File `Library/FacetEveryDimension/Defs.lean`
 
 <a id="def-pt4-dm-ev"></a>
-**`PT4.Dm.EV`** (line 37). The space `ℝ^m` of the lists of `m` real numbers.
+**`PT4.Dm.EV`** (line 31). The space `ℝ^m` of the lists of `m` real numbers.
 
 ```lean
 @[reducible] def PT4.Dm.EV : ℕ → Type :=
@@ -19594,7 +19594,7 @@ fun (m : ℕ) ↦ Fin m → ℝ
 ```
 
 <a id="def-pt4-dm-pol"></a>
-**`PT4.Dm.Pol`** (line 40). x lists the extreme rays, h the facet forms of a pointed cone with inner points, each once.
+**`PT4.Dm.Pol`** (line 34). x lists the extreme rays, h the facet forms of a pointed cone with inner points, each once.
 
 ```lean
 structure PT4.Dm.Pol {m : ℕ} {ι φ : Type} [Fintype ι] [Fintype φ] (x : ι → PT4.Dm.EV m) (h : φ → PT4.Dm.EV m) : Prop
@@ -19624,7 +19624,7 @@ constructor:
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-dm-star"></a>
-**`PT4.Dm.Star`** (line 51). A star: h = 0, p_e >= 0 is the cone over a simple (m-2)-polytope with exactly the facets p_e, and the side h < 0 is open.
+**`PT4.Dm.Star`** (line 45). A star: h = 0, p_e >= 0 is the cone over a simple (m-2)-polytope with exactly the facets p_e, and the side h < 0 is open.
 
 ```lean
 structure PT4.Dm.Star {m : ℕ} {I : Type} [Fintype I] (h : PT4.Dm.EV m) (p : I → PT4.Dm.EV m) : Prop
@@ -19656,7 +19656,7 @@ constructor:
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-dm-fct"></a>
-**`PT4.Dm.fct`** (line 58). The facet forms of a host: -h, the second facets p, the hidden facets s.
+**`PT4.Dm.fct`** (line 52). The facet forms of a host: -h, the second facets p, the hidden facets s.
 
 ```lean
 def PT4.Dm.fct : {m : ℕ} →
@@ -19671,7 +19671,7 @@ fun {m : ℕ} {I S : Type} (h : PT4.Dm.EV m) (p : I → PT4.Dm.EV m) (s : S → 
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-dm-comb"></a>
-**`PT4.Dm.Comb`** (line 76). The names: forms N, corners G, edges L, bottom vertices B; a corner lies in D+1 forms, the edge ed v a in the D forms of v without Hv v a; the last form of a corner is in each of its edges.
+**`PT4.Dm.Comb`** (line 70). The names: forms N, corners G, edges L, bottom vertices B; a corner lies in D+1 forms, the edge ed v a in the D forms of v without Hv v a; the last form of a corner is in each of its edges.
 
 ```lean
 structure PT4.Dm.Comb (D : ℕ) (G N L B : Type) : Type
@@ -19719,7 +19719,7 @@ constructor:
 ```
 
 <a id="def-pt4-dm-rlz"></a>
-**`PT4.Dm.Rlz`** (line 100). Vectors and forms with the tables of C: H the forms, ph the marked facet, s = 1 on the vertices, u the corners, f the bottom vertices.
+**`PT4.Dm.Rlz`** (line 94). Vectors and forms with the tables of C: H the forms, ph the marked facet, s = 1 on the vertices, u the corners, f the bottom vertices.
 
 ```lean
 structure PT4.Dm.Rlz {D : ℕ} {G N L B : Type} [Fintype G] [Fintype B] (C : PT4.Dm.Comb D G N L B)
@@ -19764,7 +19764,7 @@ Uses: [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/FacetEveryDimension/Glue.lean`
 
 <a id="def-pt4-dm-hst"></a>
-**`PT4.Dm.Hst`** (line 152). A host at each corner, without the lock.
+**`PT4.Dm.Hst`** (line 146). A host at each corner, without the lock.
 
 ```lean
 structure PT4.Dm.Hst {D : ℕ} {K P G I : Type} [Fintype I] {U S : G → Type} [(v : G) → Fintype (U v)]
@@ -19801,7 +19801,7 @@ constructor:
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dm.Pol`](#def-pt4-dm-pol), [`PT4.Dm.fct`](#def-pt4-dm-fct).
 
 <a id="def-pt4-dm-xv"></a>
-**`PT4.Dm.XV`** (line 162). The vertices of the glued polytope.
+**`PT4.Dm.XV`** (line 156). The vertices of the glued polytope.
 
 ```lean
 def PT4.Dm.XV : {D : ℕ} →
@@ -19819,7 +19819,7 @@ fun {D : ℕ} {K G B : Type} {U : G → Type} (f : K → B → PT4.Dm.EV (D + 2)
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-dm-hf"></a>
-**`PT4.Dm.HF`** (line 167). Its facets.
+**`PT4.Dm.HF`** (line 161). Its facets.
 
 ```lean
 def PT4.Dm.HF : {D : ℕ} →
@@ -19839,7 +19839,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/FacetEveryDimension/LimitStar.lean`
 
 <a id="def-pt4-dm-ct-qp"></a>
-**`PT4.Dm.Ct.QP`** (line 46). The names of the other forms at each axis.
+**`PT4.Dm.Ct.QP`** (line 40). The names of the other forms at each axis.
 
 ```lean
 structure PT4.Dm.Ct.QP {D : ℕ} (q : Fin D → Fin D → Fin (D + 1)) : Prop
@@ -19855,7 +19855,7 @@ constructor:
 ### File `Library/FacetEveryDimension/PrismDefs.lean`
 
 <a id="def-pt4-dm-prm-em"></a>
-**`PT4.Dm.Prm.em`** (line 41). The vector (s, x, t) of R^(D+2).
+**`PT4.Dm.Prm.em`** (line 35). The vector (s, x, t) of R^(D+2).
 
 ```lean
 def PT4.Dm.Prm.em : {D : ℕ} → ℝ × (Fin D → ℝ) → ℝ → PT4.Dm.EV (D + 2) :=
@@ -19865,7 +19865,7 @@ fun {D : ℕ} (w : ℝ × (Fin D → ℝ)) (t : ℝ) ↦ Fin.cons w.1 (Fin.snoc 
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-dm-prm-pht"></a>
-**`PT4.Dm.Prm.pht`** (line 44). The bottom form t.
+**`PT4.Dm.Prm.pht`** (line 38). The bottom form t.
 
 ```lean
 def PT4.Dm.Prm.pht : (D : ℕ) → PT4.Dm.EV (D + 2) :=
@@ -19875,7 +19875,7 @@ fun (D : ℕ) ↦ Pi.single (Fin.last (D + 1)) 1
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-dm-prm-sht"></a>
-**`PT4.Dm.Prm.sht`** (line 47). The height form s.
+**`PT4.Dm.Prm.sht`** (line 41). The height form s.
 
 ```lean
 def PT4.Dm.Prm.sht : (D : ℕ) → PT4.Dm.EV (D + 2) :=
@@ -19887,7 +19887,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/FacetEveryDimension/PrismFlag.lean`
 
 <a id="def-pt4-dm-prm-ch"></a>
-**`PT4.Dm.Prm.Ch`** (line 58). A chain of faces of the ranks 0, .., n.
+**`PT4.Dm.Prm.Ch`** (line 52). A chain of faces of the ranks 0, .., n.
 
 ```lean
 def PT4.Dm.Prm.Ch : {V E : Type} → [inst : AddCommGroup E] → [_root_.Module ℝ E] → (V → E) → ℕ → (ℕ → Set V) → Prop :=
@@ -19898,7 +19898,7 @@ fun {V E : Type} [AddCommGroup E] [_root_.Module ℝ E] (x : V → E) (n : ℕ) 
 Uses: [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PT4.GConv.Vf`](#def-pt4-gconv-vf).
 
 <a id="def-pt4-dm-prm-flg"></a>
-**`PT4.Dm.Prm.Flg`** (line 164). The complete flags.
+**`PT4.Dm.Prm.Flg`** (line 158). The complete flags.
 
 ```lean
 @[reducible] def PT4.Dm.Prm.Flg : {V E : Type} → [inst : AddCommGroup E] → [_root_.Module ℝ E] → (V → E) → ℕ → Type :=
@@ -19909,7 +19909,7 @@ fun {V E : Type} [AddCommGroup E] [_root_.Module ℝ E] (x : V → E) (D : ℕ) 
 Uses: [`PT4.Dm.Prm.Ch`](#def-pt4-dm-prm-ch).
 
 <a id="def-pt4-dm-prm-fcs"></a>
-**`PT4.Dm.Prm.Fcs`** (line 168). The faces that are neither empty nor all.
+**`PT4.Dm.Prm.Fcs`** (line 162). The faces that are neither empty nor all.
 
 ```lean
 @[reducible] def PT4.Dm.Prm.Fcs : {V E : Type} → [inst : AddCommGroup E] → [_root_.Module ℝ E] → (V → E) → ℕ → Type :=
@@ -19922,7 +19922,7 @@ Uses: [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PT4.GConv.Vf`](#def-pt4-gconv-vf).
 ### File `Library/FacetEveryDimension/PrismGeo.lean`
 
 <a id="def-pt4-dm-prm-nv"></a>
-**`PT4.Dm.Prm.nv`** (line 50). The form Df(w) + a t.
+**`PT4.Dm.Prm.nv`** (line 44). The form Df(w) + a t.
 
 ```lean
 def PT4.Dm.Prm.nv : {D : ℕ} → Module.Dual ℝ (PT4Fin.Eh D) → ℝ → Fin (D + 2) → ℝ :=
@@ -19935,7 +19935,7 @@ Uses: [`PT4.Dm.Prm.em`](#def-pt4-dm-prm-em), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-
 ### File `Library/FacetEveryType/Alg.lean`
 
 <a id="def-pt4-pa-iv"></a>
-**`PT4.Pa.iv`** (line 60). The inverse, as a formula.
+**`PT4.Pa.iv`** (line 54). The inverse, as a formula.
 
 ```lean
 def PT4.Pa.iv : {n : Type} → [Fintype n] → [DecidableEq n] → Matrix n n ℝ → Matrix n n ℝ :=
@@ -19945,7 +19945,7 @@ fun {n : Type} [Fintype n] [DecidableEq n] (A : Matrix n n ℝ) ↦ A.det⁻¹ �
 ### File `Library/FacetEveryType/Glue.lean`
 
 <a id="def-pt4-pa-tb"></a>
-**`PT4.Pa.Tb`** (line 51). The table of zeros.
+**`PT4.Pa.Tb`** (line 45). The table of zeros.
 
 ```lean
 def PT4.Pa.Tb : {P G B I : Type} →
@@ -19964,7 +19964,7 @@ fun {P G B I : Type} {U S : G → Type} (r : G → I → P) (Zf : P → B → Pr
 ### File `Library/FacetFamilyDim/Defs.lean`
 
 <a id="def-pt4-fdm-fservedr"></a>
-**`PT4.Fdm.FServedR`** (line 51). A family of hosts over S with one table, regular vertices and a lock that gives the point of S.
+**`PT4.Fdm.FServedR`** (line 45). A family of hosts over S with one table, regular vertices and a lock that gives the point of S.
 
 ```lean
 def PT4.Fdm.FServedR : {m : ℕ} →
@@ -19999,7 +19999,7 @@ fun {m : ℕ} {s : Type} (E H : Finset (MvPolynomial s ℚ)) (N : ℕ) {I : Type
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dm.Pol`](#def-pt4-dm-pol), [`PT4.Dm.fct`](#def-pt4-dm-fct).
 
 <a id="def-pt4-fdm-fgoodstarr"></a>
-**`PT4.Fdm.FGoodStarR`** (line 62). One box for all S, N and all regular families.
+**`PT4.Fdm.FGoodStarR`** (line 56). One box for all S, N and all regular families.
 
 ```lean
 def PT4.Fdm.FGoodStarR : {m : ℕ} → {I : Type} → [Fintype I] → PT4.Dm.EV m → (I → PT4.Dm.EV m) → Prop :=
@@ -20020,7 +20020,7 @@ fun {m : ℕ} {I : Type} [Fintype I] (h0 : PT4.Dm.EV m) (p0 : I → PT4.Dm.EV m)
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dm.Star`](#def-pt4-dm-star), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4.Fdm.FServedR`](#def-pt4-fdm-fservedr), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-fdm-famhostr"></a>
-**`PT4.Fdm.FamHostR`** (line 67). THE HOST LEMMA FOR FAMILIES IN R^m.
+**`PT4.Fdm.FamHostR`** (line 61). THE HOST LEMMA FOR FAMILIES IN R^m.
 
 ```lean
 def PT4.Fdm.FamHostR : ℕ → Prop :=
@@ -20036,7 +20036,7 @@ Uses: [`PT4.Dm.Star`](#def-pt4-dm-star), [`PT4.Fdm.FGoodStarR`](#def-pt4-fdm-fgo
 ### File `Library/FacetFamilyDim/Depth.lean`
 
 <a id="def-pt4-fdm-dc"></a>
-**`PT4.Fdm.dc`** (line 57). The coordinates of a form at a corner.
+**`PT4.Fdm.dc`** (line 51). The coordinates of a form at a corner.
 
 ```lean
 def PT4.Fdm.dc : {D : ℕ} →
@@ -20052,7 +20052,7 @@ Uses: [`PT4.Dm.Ct.Md`](#def-pt4-dm-ct-md), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.
 ### File `Library/FacetFamilyDim/Forms.lean`
 
 <a id="def-pt4-fdm-regf"></a>
-**`PT4.Fdm.RegF`** (line 162). A family of forms that takes regular vectors to regular functions.
+**`PT4.Fdm.RegF`** (line 156). A family of forms that takes regular vectors to regular functions.
 
 ```lean
 def PT4.Fdm.RegF : {σ : Type} →
@@ -20069,7 +20069,7 @@ Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`
 ### File `Library/FacetFamilyDim/Geo.lean`
 
 <a id="def-pt4-fdm-rrr"></a>
-**`PT4.Fdm.rrR`** (line 49). The names of the forms of the capped cone at a corner: the four forms, and the cuts of the three edges.
+**`PT4.Fdm.rrR`** (line 43). The names of the forms of the capped cone at a corner: the four forms, and the cuts of the three edges.
 
 ```lean
 def PT4.Fdm.rrR : {μ : Type} →
@@ -20084,7 +20084,7 @@ fun {μ : Type} {D : ℕ} {G N L B : Type} (C : PT4.Dm.Comb D G N L B) (v : G) (
 Uses: [`PT4.Dm.Comb`](#def-pt4-dm-comb).
 
 <a id="def-pt4-fdm-zfr"></a>
-**`PT4.Fdm.zfR`** (line 60). The zeros at the bottom vertices.
+**`PT4.Fdm.zfR`** (line 54). The zeros at the bottom vertices.
 
 ```lean
 def PT4.Fdm.zfR : {μ : Type} →
@@ -20101,7 +20101,7 @@ Uses: [`PT4.Dm.Comb`](#def-pt4-dm-comb).
 ### File `Library/FacetFamilyDim/Star.lean`
 
 <a id="def-pt4-fdm-lsr"></a>
-**`PT4.Fdm.LSR`** (line 56). The forms of the limit star.
+**`PT4.Fdm.LSR`** (line 50). The forms of the limit star.
 
 ```lean
 def PT4.Fdm.LSR : {D : ℕ} →
@@ -20120,7 +20120,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/FacetFamilyDim/State.lean`
 
 <a id="def-pt4-fdm-br"></a>
-**`PT4.Fdm.br`** (line 64). The determinant of D + 2 vectors.
+**`PT4.Fdm.br`** (line 58). The determinant of D + 2 vectors.
 
 ```lean
 def PT4.Fdm.br : {D : ℕ} → (Fin (D + 2) → PT4.Dm.EV (D + 2)) → ℝ :=
@@ -20130,7 +20130,7 @@ fun {D : ℕ} (a : Fin (D + 2) → PT4.Dm.EV (D + 2)) ↦ Matrix.det fun (i j : 
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-fdm-bk"></a>
-**`PT4.Fdm.bk`** (line 178). D forms and two more.
+**`PT4.Fdm.bk`** (line 172). D forms and two more.
 
 ```lean
 def PT4.Fdm.bk : {D : ℕ} → {α : Type} → (Fin D → α) → α → α → Fin (D + 2) → α :=
@@ -20140,7 +20140,7 @@ fun {D : ℕ} {α : Type} (H : Fin D → α) (a b : α) ↦ Fin.snoc (Fin.snoc H
 ### File `Library/FacetFamilyEveryType/Frame.lean`
 
 <a id="def-pt4-fa-qr"></a>
-**`PT4.Fa.qr`** (line 41). The row numbers of a state.
+**`PT4.Fa.qr`** (line 35). The row numbers of a state.
 
 ```lean
 def PT4.Fa.qr : {μ : Type} → (μ → ℝ) → Fin 3 ⊕ μ → ℝ :=
@@ -20153,7 +20153,7 @@ fun {μ : Type} (q : μ → ℝ) (x : Fin 3 ⊕ μ) ↦
 ### File `Library/FacetFamilyEveryType/Good.lean`
 
 <a id="def-pt4-fa-rq"></a>
-**`PT4.Fa.RQ`** (line 137). The rational numbers in R.
+**`PT4.Fa.RQ`** (line 131). The rational numbers in R.
 
 ```lean
 def PT4.Fa.RQ : Subfield ℝ :=
@@ -20163,7 +20163,7 @@ def PT4.Fa.RQ : Subfield ℝ :=
 ### File `Library/FacetKAllDim/Host.lean`
 
 <a id="def-pt4-dim-k-mx"></a>
-**`PT4.Dim.K.Mx`** (line 170). The plane of the base in E: it depends on the vectors only.
+**`PT4.Dim.K.Mx`** (line 164). The plane of the base in E: it depends on the vectors only.
 
 ```lean
 @[reducible] def PT4.Dim.K.Mx : {n m r : ℕ} →
@@ -20179,7 +20179,7 @@ Uses: [`PT4.Dim.Ix`](#def-pt4-dim-ix).
 ### File `Library/FacetLists/Reg.lean`
 
 <a id="def-pt4-fp-reg"></a>
-**`PT4.Fp.Reg`** (line 37). A regular function on a basic set: one quotient of two polynomials with rational coefficients whose denominator has no zero on the set.
+**`PT4.Fp.Reg`** (line 31). A regular function on a basic set: one quotient of two polynomials with rational coefficients whose denominator has no zero on the set.
 
 ```lean
 def PT4.Fp.Reg : {s : Type} → (E H : Finset (MvPolynomial s ℚ)) → (↑(PT4.Ari.Basic E H) → ℝ) → Prop :=
@@ -20193,7 +20193,7 @@ Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Ari.ev`](#def-pt4-ari-ev).
 ### File `Library/FacetsJointBounded/SpreadPoints.lean`
 
 <a id="def-pt4-jrt-nn"></a>
-**`PT4.JrT.nn`** (line 39). The length.
+**`PT4.JrT.nn`** (line 33). The length.
 
 ```lean
 def PT4.JrT.nn : {n : Type} → [Fintype n] → (n → ℝ) → ℝ :=
@@ -20201,7 +20201,7 @@ fun {n : Type} [Fintype n] (u : n → ℝ) ↦ √(u ⬝ᵥ u)
 ```
 
 <a id="def-pt4-jrt-uv"></a>
-**`PT4.JrT.uv`** (line 42). The vector `u` divided by its length.
+**`PT4.JrT.uv`** (line 36). The vector `u` divided by its length.
 
 ```lean
 def PT4.JrT.uv : {n : Type} → [Fintype n] → (n → ℝ) → n → ℝ :=
@@ -20213,7 +20213,7 @@ Uses: [`PT4.JrT.nn`](#def-pt4-jrt-nn).
 ### File `Library/FacetsJointCompact/AllChoices.lean`
 
 <a id="def-pt4-jqe-rela"></a>
-**`PT4.JqE.RelA`** (line 58). The matrices of the joint frame map in the frame of the facet j0.
+**`PT4.JqE.RelA`** (line 52). The matrices of the joint frame map in the frame of the facet j0.
 
 ```lean
 def PT4.JqE.RelA : {S J : Type} →
@@ -20235,7 +20235,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Mf.M4`](#def-pt4-mf-m4), [`PT4.Mf.mM`
 ### File `Library/FacetsJointCompact/Approximation.lean`
 
 <a id="def-pt4-jp-extrealk"></a>
-**`PT4.Jp.ExtRealK`** (line 217). **LEMMA 5.4 FOR A COMPACT S**: a continuous extension of regular lists gives "realized".
+**`PT4.Jp.ExtRealK`** (line 211). **LEMMA 5.4 FOR A COMPACT S**: a continuous extension of regular lists gives "realized".
 
 ```lean
 def PT4.Jp.ExtRealK : Prop :=
@@ -20256,7 +20256,7 @@ Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`
 ### File `Library/FacetsJointCompact/ClosedSet.lean`
 
 <a id="def-pt4-jp-extrealc"></a>
-**`PT4.Jp.ExtRealC`** (line 41). LEMMA 5.4 (continuous is enough): S closed, g regular, an extension that is continuous and semialgebraic (class `CD`) gives "realized".
+**`PT4.Jp.ExtRealC`** (line 35). LEMMA 5.4 (continuous is enough): S closed, g regular, an extension that is continuous and semialgebraic (class `CD`) gives "realized".
 
 ```lean
 def PT4.Jp.ExtRealC : Prop :=
@@ -20277,7 +20277,7 @@ Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`
 ### File `Library/FacetsJointCompact/ExtensionDefs.lean`
 
 <a id="def-pt4-jp-extm"></a>
-**`PT4.Jp.ExtM`** (line 44). AN EXTENSION of the lists g in the hyperplanes l_j = 0, in the class F: one family of 4-polytopes (cones in R^5) with one table; the facet f j has the form l_j, and its vertices are the vectors g_j; the marked facets have no common vertex.
+**`PT4.Jp.ExtM`** (line 38). AN EXTENSION of the lists g in the hyperplanes l_j = 0, in the class F: one family of 4-polytopes (cones in R^5) with one table; the facet f j has the form l_j, and its vertices are the vectors g_j; the marked facets have no common vertex.
 
 ```lean
 def PT4.Jp.ExtM : {S : Type} →
@@ -20296,7 +20296,7 @@ fun {S : Type} (F : Set (S → ℝ)) {J : Type} {V : J → Type} (l : J → S �
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.Fam`](#def-pt4-jl-fam).
 
 <a id="def-pt4-jp-realmodel"></a>
-**`PT4.Jp.RealModel`** (line 68). "realized" over a model gives "realized".
+**`PT4.Jp.RealModel`** (line 62). "realized" over a model gives "realized".
 
 ```lean
 def PT4.Jp.RealModel : Prop :=
@@ -20313,7 +20313,7 @@ Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT
 ### File `Library/FacetsJointCompact/Fan.lean`
 
 <a id="def-pt4-jq-at"></a>
-**`PT4.Jq.At`** (line 124). The data at one point y.
+**`PT4.Jq.At`** (line 118). The data at one point y.
 
 ```lean
 structure PT4.Jq.At {J : Type} [Fintype J] {U Φ : J → Type} [(j : J) → Fintype (U j)] [(j : J) → Fintype (Φ j)]
@@ -20369,7 +20369,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dm.Pol`](#def-pt4-dm-pol), [`PT4.Jl.u
 ### File `Library/FacetsJointCompact/RoadDefs.lean`
 
 <a id="def-pt4-jq-cn"></a>
-**`PT4.Jq.Cn`** (line 53). The class of the continuous functions.
+**`PT4.Jq.Cn`** (line 47). The class of the continuous functions.
 
 ```lean
 @[reducible] def PT4.Jq.Cn : (S : Type) → [TopologicalSpace S] → Set (S → ℝ) :=
@@ -20377,7 +20377,7 @@ fun (S : Type) [TopologicalSpace S] ↦ {f : S → ℝ | Continuous f}
 ```
 
 <a id="def-pt4-jq-lf"></a>
-**`PT4.Jq.lf`** (line 59). The form of the hyperplane j in R^5; the forms are scaled so that their sum is the first coordinate.
+**`PT4.Jq.lf`** (line 53). The form of the hyperplane j in R^5; the forms are scaled so that their sum is the first coordinate.
 
 ```lean
 def PT4.Jq.lf : {S J : Type} → (J → S → PT4.Dm.EV 4) → (J → S → ℝ) → J → S → PT4.Dm.EV 5 :=
@@ -20387,7 +20387,7 @@ fun {S J : Type} (φ : J → S → PT4.Dm.EV 4) (a : J → S → ℝ) (j : J) (y
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.up`](#def-pt4-jl-up).
 
 <a id="def-pt4-jq-bx"></a>
-**`PT4.Jq.bx`** (line 65). The box of the matrix M = (c | frame): c + frame [-1,1]^3.
+**`PT4.Jq.bx`** (line 59). The box of the matrix M = (c | frame): c + frame [-1,1]^3.
 
 ```lean
 def PT4.Jq.bx : PT4.Mf.M4 → (Fin 3 → Bool) → PT4.Dm.EV 4 :=
@@ -20398,7 +20398,7 @@ fun (M : PT4.Mf.M4) (s : Fin 3 → Bool) ↦
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Mf.M4`](#def-pt4-mf-m4).
 
 <a id="def-pt4-jq-cfg"></a>
-**`PT4.Jq.Cfg`** (line 72). A CONFIGURATION: the body j has the vertices p_j on the hyperplane phi_j = 1 of R^4, the other bodies are on the side phi_j < 1; m, Z are the facet forms and the table of the cone over p_j (a 4-dimensional cone in R^4); each 2-face is a triangle; c_j is an inner point of the body j, and the sum of the c_j is 0; sum a_j phi_j = 0, sum a_j = 1.
+**`PT4.Jq.Cfg`** (line 66). A CONFIGURATION: the body j has the vertices p_j on the hyperplane phi_j = 1 of R^4, the other bodies are on the side phi_j < 1; m, Z are the facet forms and the table of the cone over p_j (a 4-dimensional cone in R^4); each 2-face is a triangle; c_j is an inner point of the body j, and the sum of the c_j is 0; sum a_j phi_j = 0, sum a_j = 1.
 
 ```lean
 structure PT4.Jq.Cfg {S : Type} [TopologicalSpace S] {J : Type} [Fintype J] {U Φ : J → Type} [(j : J) → Fintype (U j)]
@@ -20436,7 +20436,7 @@ constructor:
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.Fam`](#def-pt4-jl-fam), [`PT4.Jl.CV`](#def-pt4-jl-cv), [`PT4.Jq.Cn`](#def-pt4-jq-cn).
 
 <a id="def-pt4-jq-hom4"></a>
-**`PT4.Jq.Hom4`** (line 88). THE PATH: P_j(q, y) in GL_4, the first columns (the positions) never on one ray; it starts at the constant value P_j(1, y0) and ends at (c_j | frame), the frame in the directions of the hyperplane of the body j; there is a slab from the body j to the box of this frame.
+**`PT4.Jq.Hom4`** (line 82). THE PATH: P_j(q, y) in GL_4, the first columns (the positions) never on one ray; it starts at the constant value P_j(1, y0) and ends at (c_j | frame), the frame in the directions of the hyperplane of the body j; there is a slab from the body j to the box of this frame.
 
 ```lean
 structure PT4.Jq.Hom4 {S : Type} [TopologicalSpace S] {J : Type} {U : J → Type} (p : S → (j : J) → U j → PT4.Dm.EV 4)
@@ -20470,7 +20470,7 @@ Uses: [`PT4.Jq.bx`](#def-pt4-jq-bx), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.Sla
 ### File `Library/FacetsJointOnlyIf/Defs.lean`
 
 <a id="def-pt4-mf-m4"></a>
-**`PT4.Mf.M4`** (line 42). The real 4 × 4 matrices.
+**`PT4.Mf.M4`** (line 36). The real 4 × 4 matrices.
 
 ```lean
 @[reducible] def PT4.Mf.M4 : Type :=
@@ -20478,7 +20478,7 @@ Matrix (Fin 4) (Fin 4) ℝ
 ```
 
 <a id="def-pt4-mf-jointm"></a>
-**`PT4.Mf.JointM`** (line 48). The marked vertices of w are the vectors g up to ONE linear bijection and positive factors.
+**`PT4.Mf.JointM`** (line 42). The marked vertices of w are the vectors g up to ONE linear bijection and positive factors.
 
 ```lean
 def PT4.Mf.JointM : {J : Type} →
@@ -20491,7 +20491,7 @@ fun {J : Type} {V : J → Type} {U : Type} (g : (j : J) → V j → PT4.Dm.EV 5)
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh).
 
 <a id="def-pt4-mf-posm"></a>
-**`PT4.Mf.PosM`** (line 57). The position of the hyperplanes.
+**`PT4.Mf.PosM`** (line 51). The position of the hyperplanes.
 
 ```lean
 structure PT4.Mf.PosM {J : Type} {V : J → Type} (g : (j : J) → V j → PT4.Dm.EV 5) (l : J → PT4.Dm.EV 5) : Prop
@@ -20508,7 +20508,7 @@ constructor:
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-mf-realizedm"></a>
-**`PT4.Mf.RealizedM`** (line 62). The family is realized.
+**`PT4.Mf.RealizedM`** (line 56). The family is realized.
 
 ```lean
 def PT4.Mf.RealizedM : {J : Type} →
@@ -20541,7 +20541,7 @@ fun {J : Type} {V : J → Type} {s : Type} (E H : Finset (MvPolynomial s ℚ)) (
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PU6.IsFace`](VERIFY.md#def-pu6-isface), [`PT4.Mf.JointM`](#def-pt4-mf-jointm), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](VERIFY.md#def-pt4-g-biregular), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PT4.Jc.IsModel`](#def-pt4-jc-ismodel), [`PU6.IsProjIso`](VERIFY.md#def-pu6-isprojiso), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-mf-sgm"></a>
-**`PT4.Mf.sgm`** (line 74). sigma, the sum of the forms.
+**`PT4.Mf.sgm`** (line 68). sigma, the sum of the forms.
 
 ```lean
 def PT4.Mf.sgm : {J : Type} → [Fintype J] → (J → PT4.Dm.EV 5) → PT4.Dm.EV 5 :=
@@ -20551,7 +20551,7 @@ fun {J : Type} [Fintype J] (l : J → PT4.Dm.EV 5) ↦ ∑ j : J, l j
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-mf-ctr"></a>
-**`PT4.Mf.ctr`** (line 77). c_j: the mean of the vertices of the facet j on sigma = 1.
+**`PT4.Mf.ctr`** (line 71). c_j: the mean of the vertices of the facet j on sigma = 1.
 
 ```lean
 def PT4.Mf.ctr : {J : Type} →
@@ -20565,7 +20565,7 @@ fun {J : Type} {V : J → Type} [Fintype J] [(j : J) → Fintype (V j)] (l : J �
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.nr`](#def-pt4-jl-nr), [`PT4.Mf.sgm`](#def-pt4-mf-sgm).
 
 <a id="def-pt4-mf-pm"></a>
-**`PT4.Mf.pM`** (line 80). p^: the mean of the c_j, an inner point of the hull of the facets.
+**`PT4.Mf.pM`** (line 74). p^: the mean of the c_j, an inner point of the hull of the facets.
 
 ```lean
 def PT4.Mf.pM : {J : Type} →
@@ -20579,7 +20579,7 @@ fun {J : Type} {V : J → Type} [Fintype J] [(j : J) → Fintype (V j)] (l : J �
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Mf.ctr`](#def-pt4-mf-ctr).
 
 <a id="def-pt4-mf-mm"></a>
-**`PT4.Mf.mM`** (line 83). M_j: the direction of c_j from p^, and the frame of a corner of the facet j.
+**`PT4.Mf.mM`** (line 77). M_j: the direction of c_j from p^, and the frame of a corner of the facet j.
 
 ```lean
 def PT4.Mf.mM : {J : Type} →
@@ -20597,7 +20597,7 @@ fun {J : Type} {V : J → Type} [Fintype J] [(j : J) → Fintype (V j)] (l : J �
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Mf.pM`](#def-pt4-mf-pm), [`PT4.Jl.frm`](#def-pt4-jl-frm), [`PT4.Mf.ctr`](#def-pt4-mf-ctr), [`PT4.Mf.sgm`](#def-pt4-mf-sgm).
 
 <a id="def-pt4-mf-nullw"></a>
-**`PT4.Mf.NullW`** (line 86). A is joined to ONE constant list by a homotopy in W_m with entries in the class G.
+**`PT4.Mf.NullW`** (line 80). A is joined to ONE constant list by a homotopy in W_m with entries in the class G.
 
 ```lean
 def PT4.Mf.NullW : {J S : Type} → J → Set (↑unitInterval × S → ℝ) → (J → S → PT4.Mf.M4) → Prop :=
@@ -20614,7 +20614,7 @@ fun {J S : Type} (j0 : J) (G : Set (↑unitInterval × S → ℝ)) (A : J → S 
 Uses: [`PT4.Mf.M4`](#def-pt4-mf-m4).
 
 <a id="def-pt4-mf-nfrm"></a>
-**`PT4.Mf.NFrM`** (line 91). The joint frame map of the family is null-homotopic, in the classes F, G.
+**`PT4.Mf.NFrM`** (line 85). The joint frame map of the family is null-homotopic, in the classes F, G.
 
 ```lean
 def PT4.Mf.NFrM : {J : Type} →
@@ -20641,7 +20641,7 @@ fun {J : Type} {V : J → Type} [Fintype J] [(j : J) → Fintype (V j)] {S : Typ
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.Ft`](#def-pt4-jl-ft), [`PT4.Mf.M4`](#def-pt4-mf-m4), [`PT4.Jl.Cor`](#def-pt4-jl-cor), [`PT4.Mf.PosM`](#def-pt4-mf-posm), [`PT4.Mf.NullW`](#def-pt4-mf-nullw), [`PT4.Mf.mM`](#def-pt4-mf-mm).
 
 <a id="def-pt4-mf-nullfrmn"></a>
-**`PT4.Mf.NullFrMN`** (line 100). The condition of Theorem 2 with a continuous homotopy.
+**`PT4.Mf.NullFrMN`** (line 94). The condition of Theorem 2 with a continuous homotopy.
 
 ```lean
 def PT4.Mf.NullFrMN : {J : Type} →
@@ -20660,7 +20660,7 @@ Uses: [`PT4.Mf.NFrM`](#def-pt4-mf-nfrm), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/FinitelyManyFacets/Main.lean`
 
 <a id="def-pt4fin-hom"></a>
-**`PT4Fin.hom`** (line 420). The homogenized vertices.
+**`PT4Fin.hom`** (line 414). The homogenized vertices.
 
 ```lean
 @[reducible] def PT4Fin.hom : {ι : Type} → {d : ℕ} → (ι → Fin d → ℝ) → ι → PT4Fin.Eh d :=
@@ -20672,7 +20672,7 @@ Uses: [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh).
 ### File `Library/LargeLayout/Hosts.lean`
 
 <a id="def-markedfacets-largelayouts-facetforms"></a>
-**`MarkedFacets.LargeLayouts.facetForms`** (line 74). The facet forms of a host: the name `inl none` is for `-h`, the name `inl (some i)` for `p i`, the name `inr k` for the further form `q k`.
+**`MarkedFacets.LargeLayouts.facetForms`** (line 68). The facet forms of a host: the name `inl none` is for `-h`, the name `inl (some i)` for `p i`, the name `inr k` for the further form `q k`.
 
 ```lean
 def MarkedFacets.LargeLayouts.facetForms : {n : ℕ} →
@@ -20682,7 +20682,7 @@ fun {n : ℕ} {I K : Type} (h : Fin n → ℝ) (p : I → Fin n → ℝ) (q : K 
 ```
 
 <a id="def-markedfacets-largelayouts-ishostfamily"></a>
-**`MarkedFacets.LargeLayouts.IsHostFamily`** (line 78). **(H1), (H2), (H3).** The cones `R y`, `y ∈ S`, with the vertex vectors `x y a` and the facet forms `-h y`, `p y i`, `q y k`, are hosts of the family `(h y; p y)` of stars.
+**`MarkedFacets.LargeLayouts.IsHostFamily`** (line 72). **(H1), (H2), (H3).** The cones `R y`, `y ∈ S`, with the vertex vectors `x y a` and the facet forms `-h y`, `p y i`, `q y k`, are hosts of the family `(h y; p y)` of stars.
 
 ```lean
 structure MarkedFacets.LargeLayouts.IsHostFamily {ν I U K : Type} {S : Set (ν → ℝ)} (d : ℕ) (h : ↑S → Fin (d + 1) → ℝ)
@@ -20738,7 +20738,7 @@ constructor:
 Uses: [`MarkedFacets.LargeLayouts.Notions.IsRegularOn`](#def-markedfacets-largelayouts-notions-isregularon), [`MarkedFacets.LargeLayouts.IsConeOver`](#def-markedfacets-largelayouts-isconeover), [`MarkedFacets.LargeLayouts.form`](#def-markedfacets-largelayouts-form), [`MarkedFacets.LargeLayouts.facetForms`](#def-markedfacets-largelayouts-facetforms).
 
 <a id="def-markedfacets-largelayouts-containscorner"></a>
-**`MarkedFacets.LargeLayouts.ContainsCorner`** (line 99). The facet `φ` contains the sides `a (t - 1)`, `a t`, `b (c - 1)`, `b c`, all `s i` with `i ∉ J` and all `s' i` with `i ∈ J`.
+**`MarkedFacets.LargeLayouts.ContainsCorner`** (line 93). The facet `φ` contains the sides `a (t - 1)`, `a t`, `b (c - 1)`, `b c`, all `s i` with `i ∉ J` and all `s' i` with `i ∈ J`.
 
 ```lean
 def MarkedFacets.LargeLayouts.ContainsCorner : {Φ U : Type} →
@@ -20753,7 +20753,7 @@ fun {Φ U : Type} {r N f : ℕ} (Z : Φ → U → Prop) (a : Fin (N + 101 + f) �
 ```
 
 <a id="def-markedfacets-largelayouts-isvalid"></a>
-**`MarkedFacets.LargeLayouts.IsValid`** (line 103). `(t, c, J)` is valid: there is a facet `F(t, c, J)`.
+**`MarkedFacets.LargeLayouts.IsValid`** (line 97). `(t, c, J)` is valid: there is a facet `F(t, c, J)`.
 
 ```lean
 def MarkedFacets.LargeLayouts.IsValid : {Φ U : Type} →
@@ -20769,7 +20769,7 @@ fun {Φ U : Type} {r N f : ℕ} (Z : Φ → U → Prop) (a : Fin (N + 101 + f) �
 Uses: [`MarkedFacets.LargeLayouts.ContainsCorner`](#def-markedfacets-largelayouts-containscorner).
 
 <a id="def-markedfacets-largelayouts-isemptycell"></a>
-**`MarkedFacets.LargeLayouts.IsEmptyCell`** (line 107). The cell `(t, c)` is empty: `(t, c, J)` is valid for no `J`.
+**`MarkedFacets.LargeLayouts.IsEmptyCell`** (line 101). The cell `(t, c)` is empty: `(t, c, J)` is valid for no `J`.
 
 ```lean
 def MarkedFacets.LargeLayouts.IsEmptyCell : {Φ U : Type} →
@@ -20785,7 +20785,7 @@ fun {Φ U : Type} {r N f : ℕ} (Z : Φ → U → Prop) (a : Fin (N + 101 + f) �
 Uses: [`MarkedFacets.LargeLayouts.IsValid`](#def-markedfacets-largelayouts-isvalid).
 
 <a id="def-markedfacets-largelayouts-iscap"></a>
-**`MarkedFacets.LargeLayouts.IsCap`** (line 111). A cap: a vertex that is not a side and not a cube vertex.
+**`MarkedFacets.LargeLayouts.IsCap`** (line 105). A cap: a vertex that is not a side and not a cube vertex.
 
 ```lean
 def MarkedFacets.LargeLayouts.IsCap : {U : Type} →
@@ -20796,7 +20796,7 @@ fun {U : Type} {r N f : ℕ} (a : Fin (N + 101 + f) → U) (b : Fin (N + 101) �
 ```
 
 <a id="def-markedfacets-largelayouts-islargelayout"></a>
-**`MarkedFacets.LargeLayouts.IsLargeLayout`** (line 114). **Definition A.1.** The table `Z` of the vertices and facets of a host, of dimension `d = r + 4`, has a large layout with the numbers `(N, k, f)`; the printed `b` is `k` here, and the printed `N_*` is `N`.
+**`MarkedFacets.LargeLayouts.IsLargeLayout`** (line 108). **Definition A.1.** The table `Z` of the vertices and facets of a host, of dimension `d = r + 4`, has a large layout with the numbers `(N, k, f)`; the printed `b` is `k` here, and the printed `N_*` is `N`.
 
 ```lean
 structure MarkedFacets.LargeLayouts.IsLargeLayout {Φ U : Type} {r : ℕ} (own : Φ → Prop) (Z : Φ → U → Prop) (N k f : ℕ)
@@ -20911,7 +20911,7 @@ constructor:
 Uses: [`MarkedFacets.LargeLayouts.IsEmptyCell`](#def-markedfacets-largelayouts-isemptycell), [`MarkedFacets.LargeLayouts.IsCap`](#def-markedfacets-largelayouts-iscap), [`MarkedFacets.LargeLayouts.IsValid`](#def-markedfacets-largelayouts-isvalid), [`MarkedFacets.LargeLayouts.ContainsCorner`](#def-markedfacets-largelayouts-containscorner).
 
 <a id="def-markedfacets-largelayouts-isnearfamily"></a>
-**`MarkedFacets.LargeLayouts.IsNearFamily`** (line 153). The family `(h y; p y)` of stars over `S` is a regular family whose coefficients differ from those of `(h0; p0)` by less than `ε`.
+**`MarkedFacets.LargeLayouts.IsNearFamily`** (line 147). The family `(h y; p y)` of stars over `S` is a regular family whose coefficients differ from those of `(h0; p0)` by less than `ε`.
 
 ```lean
 def MarkedFacets.LargeLayouts.IsNearFamily : {ν I : Type} →
@@ -20932,7 +20932,7 @@ fun {ν I : Type} {S : Set (ν → ℝ)} (D : ℕ) (ε : ℝ) (h0 : Fin (D + 2) 
 Uses: [`MarkedFacets.LargeLayouts.Notions.IsRegularOn`](#def-markedfacets-largelayouts-notions-isregularon), [`MarkedFacets.LargeLayouts.IsStar`](#def-markedfacets-largelayouts-isstar), [`MarkedFacets.LargeLayouts.form`](#def-markedfacets-largelayouts-form).
 
 <a id="def-markedfacets-largelayouts-hashostsofeverylargesize"></a>
-**`MarkedFacets.LargeLayouts.HasHostsOfEveryLargeSize`** (line 158). The star `(h0; p0)` in `ℝ^(d+1)`, `d = r + 4`, has **hosts of every large size**.
+**`MarkedFacets.LargeLayouts.HasHostsOfEveryLargeSize`** (line 152). The star `(h0; p0)` in `ℝ^(d+1)`, `d = r + 4`, has **hosts of every large size**.
 
 ```lean
 def MarkedFacets.LargeLayouts.HasHostsOfEveryLargeSize : (r : ℕ) →
@@ -20963,7 +20963,7 @@ fun (r : ℕ) {I : Type} (h0 : Fin (r + 3 + 2) → ℝ) (p0 : I → Fin (r + 3 +
 Uses: [`MarkedFacets.LargeLayouts.IsHostFamily`](#def-markedfacets-largelayouts-ishostfamily), [`MarkedFacets.LargeLayouts.IsStar`](#def-markedfacets-largelayouts-isstar), [`MarkedFacets.LargeLayouts.IsLargeLayout`](#def-markedfacets-largelayouts-islargelayout), [`MarkedFacets.LargeLayouts.form`](#def-markedfacets-largelayouts-form), [`MarkedFacets.LargeLayouts.Notions.IsBasic`](#def-markedfacets-largelayouts-notions-isbasic), [`MarkedFacets.LargeLayouts.IsNearFamily`](#def-markedfacets-largelayouts-isnearfamily).
 
 <a id="def-markedfacets-largelayouts-isgood"></a>
-**`MarkedFacets.LargeLayouts.IsGood`** (line 165). The star `(h0; p0)` is **good**: near it each regular family of stars is served for every number `N`.
+**`MarkedFacets.LargeLayouts.IsGood`** (line 159). The star `(h0; p0)` is **good**: near it each regular family of stars is served for every number `N`.
 
 ```lean
 def MarkedFacets.LargeLayouts.IsGood : (r : ℕ) →
@@ -20987,7 +20987,7 @@ fun (r : ℕ) {I : Type} (h0 : Fin (r + 3 + 2) → ℝ) (p0 : I → Fin (r + 3 +
 Uses: [`MarkedFacets.LargeLayouts.IsHostFamily`](#def-markedfacets-largelayouts-ishostfamily), [`MarkedFacets.LargeLayouts.IsStar`](#def-markedfacets-largelayouts-isstar), [`MarkedFacets.LargeLayouts.form`](#def-markedfacets-largelayouts-form), [`MarkedFacets.LargeLayouts.Notions.IsBasic`](#def-markedfacets-largelayouts-notions-isbasic), [`MarkedFacets.LargeLayouts.IsNearFamily`](#def-markedfacets-largelayouts-isnearfamily).
 
 <a id="def-markedfacets-largelayouts-proposition-a-2-i"></a>
-**`MarkedFacets.LargeLayouts.Proposition_A_2_i`** (line 171). **Proposition A.2 (i)**, as a statement.
+**`MarkedFacets.LargeLayouts.Proposition_A_2_i`** (line 165). **Proposition A.2 (i)**, as a statement.
 
 ```lean
 def MarkedFacets.LargeLayouts.Proposition_A_2_i : Prop :=
@@ -21005,7 +21005,7 @@ def MarkedFacets.LargeLayouts.Proposition_A_2_i : Prop :=
 Uses: [`MarkedFacets.LargeLayouts.HasHostsOfEveryLargeSize`](#def-markedfacets-largelayouts-hashostsofeverylargesize), [`MarkedFacets.LargeLayouts.IsStar`](#def-markedfacets-largelayouts-isstar), [`MarkedFacets.LargeLayouts.form`](#def-markedfacets-largelayouts-form).
 
 <a id="def-markedfacets-largelayouts-proposition-a-2-ii"></a>
-**`MarkedFacets.LargeLayouts.Proposition_A_2_ii`** (line 176). **Proposition A.2 (ii)**, as a statement: each star near a star with hosts of every large size has them, and so has the image under a rational linear bijection `L`, also after the forms `p i` are multiplied by positive rational numbers `β i`.
+**`MarkedFacets.LargeLayouts.Proposition_A_2_ii`** (line 170). **Proposition A.2 (ii)**, as a statement: each star near a star with hosts of every large size has them, and so has the image under a rational linear bijection `L`, also after the forms `p i` are multiplied by positive rational numbers `β i`.
 
 ```lean
 def MarkedFacets.LargeLayouts.Proposition_A_2_ii : Prop :=
@@ -21033,7 +21033,7 @@ Uses: [`MarkedFacets.LargeLayouts.HasHostsOfEveryLargeSize`](#def-markedfacets-l
 ### File `Library/LargeLayout/Notions.lean`
 
 <a id="def-markedfacets-largelayouts-notions-ispolytope"></a>
-**`MarkedFacets.LargeLayouts.Notions.IsPolytope`** (line 30). `v` lists the vertices of a `d`-polytope in `ℝ^d`, each of them once: the points are in convex position, and they span `ℝ^d` affinely.
+**`MarkedFacets.LargeLayouts.Notions.IsPolytope`** (line 24). `v` lists the vertices of a `d`-polytope in `ℝ^d`, each of them once: the points are in convex position, and they span `ℝ^d` affinely.
 
 ```lean
 def MarkedFacets.LargeLayouts.Notions.IsPolytope : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop :=
@@ -21041,7 +21041,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ affineSpan ℝ (Set.range
 ```
 
 <a id="def-markedfacets-largelayouts-notions-isface"></a>
-**`MarkedFacets.LargeLayouts.Notions.IsFace`** (line 34). `Z` is the set of the vertices of a face: an affine function `b + ∑ a_k y_k` is `≥ 0` at all vertices, and `Z` is the set where it is `0`.
+**`MarkedFacets.LargeLayouts.Notions.IsFace`** (line 28). `Z` is the set of the vertices of a face: an affine function `b + ∑ a_k y_k` is `≥ 0` at all vertices, and `Z` is the set where it is `0`.
 
 ```lean
 def MarkedFacets.LargeLayouts.Notions.IsFace : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop :=
@@ -21051,7 +21051,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) ↦
 ```
 
 <a id="def-markedfacets-largelayouts-notions-isfacet"></a>
-**`MarkedFacets.LargeLayouts.Notions.IsFacet`** (line 39). `Z` is the set of the vertices of a facet: a maximal proper face.
+**`MarkedFacets.LargeLayouts.Notions.IsFacet`** (line 33). `Z` is the set of the vertices of a facet: a maximal proper face.
 
 ```lean
 def MarkedFacets.LargeLayouts.Notions.IsFacet : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Set V → Prop :=
@@ -21063,7 +21063,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) ↦
 Uses: [`MarkedFacets.LargeLayouts.Notions.IsFace`](#def-markedfacets-largelayouts-notions-isface).
 
 <a id="def-markedfacets-largelayouts-notions-isbasic"></a>
-**`MarkedFacets.LargeLayouts.Notions.IsBasic`** (line 43). `S` is a basic set: the solutions of finitely many equations `f = 0` and finitely many inequalities `f > 0`, where the `f` are polynomials with rational coefficients.
+**`MarkedFacets.LargeLayouts.Notions.IsBasic`** (line 37). `S` is a basic set: the solutions of finitely many equations `f = 0` and finitely many inequalities `f > 0`, where the `f` are polynomials with rational coefficients.
 
 ```lean
 def MarkedFacets.LargeLayouts.Notions.IsBasic : {ν : Type} → Set (ν → ℝ) → Prop :=
@@ -21073,7 +21073,7 @@ fun {ν : Type} (S : Set (ν → ℝ)) ↦
 ```
 
 <a id="def-markedfacets-largelayouts-notions-isregular"></a>
-**`MarkedFacets.LargeLayouts.Notions.IsRegular`** (line 48). The function `f` on `X` is regular in the coordinates `co`: it is one quotient of two polynomials with rational coefficients, and the denominator has no zero on `X`.
+**`MarkedFacets.LargeLayouts.Notions.IsRegular`** (line 42). The function `f` on `X` is regular in the coordinates `co`: it is one quotient of two polynomials with rational coefficients, and the denominator has no zero on `X`.
 
 ```lean
 def MarkedFacets.LargeLayouts.Notions.IsRegular : {X ν : Type} → (X → ν → ℝ) → (X → ℝ) → Prop :=
@@ -21083,7 +21083,7 @@ fun {X ν : Type} (co : X → ν → ℝ) (f : X → ℝ) ↦
 ```
 
 <a id="def-markedfacets-largelayouts-notions-isregularon"></a>
-**`MarkedFacets.LargeLayouts.Notions.IsRegularOn`** (line 52). A function on a set `S` of points of `ℝ^ν` is regular.
+**`MarkedFacets.LargeLayouts.Notions.IsRegularOn`** (line 46). A function on a set `S` of points of `ℝ^ν` is regular.
 
 ```lean
 def MarkedFacets.LargeLayouts.Notions.IsRegularOn : {ν : Type} → (S : Set (ν → ℝ)) → (↑S → ℝ) → Prop :=
@@ -21095,7 +21095,7 @@ Uses: [`MarkedFacets.LargeLayouts.Notions.IsRegular`](#def-markedfacets-largelay
 ### File `Library/LargeLayout/Stars.lean`
 
 <a id="def-markedfacets-largelayouts-form"></a>
-**`MarkedFacets.LargeLayouts.form`** (line 49). The form with the coefficients `z`.
+**`MarkedFacets.LargeLayouts.form`** (line 43). The form with the coefficients `z`.
 
 ```lean
 def MarkedFacets.LargeLayouts.form : {n : ℕ} → (Fin n → ℝ) → Module.Dual ℝ (Fin n → ℝ) :=
@@ -21103,7 +21103,7 @@ fun {n : ℕ} (z : Fin n → ℝ) ↦ (dotProductBilin ℝ ℝ) z
 ```
 
 <a id="def-markedfacets-largelayouts-isconeover"></a>
-**`MarkedFacets.LargeLayouts.IsConeOver`** (line 54). The cone generated by the vectors `x a` is the cone over a `D`-polytope `v`, in the hyperplane that is spanned by the vectors: a linear injection takes `(1, v a)` to a positive multiple of `x a`.
+**`MarkedFacets.LargeLayouts.IsConeOver`** (line 48). The cone generated by the vectors `x a` is the cone over a `D`-polytope `v`, in the hyperplane that is spanned by the vectors: a linear injection takes `(1, v a)` to a positive multiple of `x a`.
 
 ```lean
 def MarkedFacets.LargeLayouts.IsConeOver : {W V Φ : Type} →
@@ -21121,7 +21121,7 @@ fun {W V Φ : Type} [AddCommGroup W] [_root_.Module ℝ W] (D : ℕ) (x : V → 
 Uses: [`MarkedFacets.LargeLayouts.Notions.IsPolytope`](#def-markedfacets-largelayouts-notions-ispolytope), [`MarkedFacets.LargeLayouts.Notions.IsFacet`](#def-markedfacets-largelayouts-notions-isfacet).
 
 <a id="def-markedfacets-largelayouts-isstar"></a>
-**`MarkedFacets.LargeLayouts.IsStar`** (line 60). **Definition 4.1.** `W` is a real vector space of dimension `D + 2`.
+**`MarkedFacets.LargeLayouts.IsStar`** (line 54). **Definition 4.1.** `W` is a real vector space of dimension `D + 2`.
 
 ```lean
 def MarkedFacets.LargeLayouts.IsStar : {W I : Type} →
@@ -21140,7 +21140,7 @@ Uses: [`MarkedFacets.LargeLayouts.IsConeOver`](#def-markedfacets-largelayouts-is
 ### File `Library/LocalStructure/Engine.lean`
 
 <a id="def-pt4-locsch-sidea"></a>
-**`PT4.LocSch.sideA`** (line 51). The side vector over A.
+**`PT4.LocSch.sideA`** (line 45). The side vector over A.
 
 ```lean
 def PT4.LocSch.sideA : {A : Type} → [CommRing A] → ℕ → (ℕ → A) → ℕ → Fin 3 → A :=
@@ -21149,7 +21149,7 @@ fun {A : Type} [CommRing A] (n : ℕ) (f : ℕ → A) (t : ℕ) ↦
 ```
 
 <a id="def-pt4-locsch-gveca"></a>
-**`PT4.LocSch.gvecA`** (line 55). The vectors over A: columns f, rows g, caps E.
+**`PT4.LocSch.gvecA`** (line 49). The vectors over A: columns f, rows g, caps E.
 
 ```lean
 def PT4.LocSch.gvecA : {A : Type} →
@@ -21167,7 +21167,7 @@ Uses: [`PT4.LocSch.sideA`](#def-pt4-locsch-sidea).
 ### File `Library/LocalStructure/Helpers.lean`
 
 <a id="def-pt4-nil-lw"></a>
-**`PT4.Nil.Lw`** (line 626). Values in (0,1) that satisfy the sums.
+**`PT4.Nil.Lw`** (line 620). Values in (0,1) that satisfy the sums.
 
 ```lean
 def PT4.Nil.Lw : {I K R : Type} → PT4.Gf.ES I K R → Set (I → ℝ) :=
@@ -21180,7 +21180,7 @@ Uses: [`PT4.Gf.ES`](#def-pt4-gf-es).
 ### File `Library/MarkedFaces/NumberFields.lean`
 
 <a id="def-pt4-cor-fieldsprescribed"></a>
-**`PT4.Cor.FieldsPrescribed`** (line 58). PRESCRIBED FIELDS AND PRESCRIBED MARKED FACES.
+**`PT4.Cor.FieldsPrescribed`** (line 52). PRESCRIBED FIELDS AND PRESCRIBED MARKED FACES.
 
 ```lean
 def PT4.Cor.FieldsPrescribed : ℕ →
@@ -21202,7 +21202,7 @@ fun (d k : ℕ) (K : Fin k → Subfield ℝ) (J : Type) (I : J → Type) (r : J 
 Uses: [`PT4.G.NoSym`](#def-pt4-g-nosym), [`PT4.G.Apart`](#def-pt4-g-apart), [`PT4.G.Cls0`](#def-pt4-g-cls0), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PT4.G.Over`](#def-pt4-g-over), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-cor-fieldstheorem"></a>
-**`PT4.Cor.FieldsTheorem`** (line 63). COROLLARY C, first part.
+**`PT4.Cor.FieldsTheorem`** (line 57). COROLLARY C, first part.
 
 ```lean
 def PT4.Cor.FieldsTheorem : Prop :=
@@ -21225,7 +21225,7 @@ def PT4.Cor.FieldsTheorem : Prop :=
 Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.Cor.FieldsPrescribed`](#def-pt4-cor-fieldsprescribed), [`PU6.IsProjIso`](VERIFY.md#def-pu6-isprojiso), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-cor-leastfields"></a>
-**`PT4.Cor.LeastFields`** (line 69). COROLLARY C, second part: finitely many classes have least fields of finite degree.
+**`PT4.Cor.LeastFields`** (line 63). COROLLARY C, second part: finitely many classes have least fields of finite degree.
 
 ```lean
 def PT4.Cor.LeastFields : Prop :=
@@ -21240,7 +21240,7 @@ Uses: [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.Over`](#def-pt4-g-over), [
 ### File `Library/MarkedFacesEveryDim/Definitions.lean`
 
 <a id="def-pt4-dw-nullwd"></a>
-**`PT4.Dw.NullWD`** (line 146). A is joined to ONE constant list by a homotopy in W_m, the lists of invertible (D+1) x (D+1) matrices with B_j0 = 1 and first columns pairwise not positive multiples.
+**`PT4.Dw.NullWD`** (line 140). A is joined to ONE constant list by a homotopy in W_m, the lists of invertible (D+1) x (D+1) matrices with B_j0 = 1 and first columns pairwise not positive multiples.
 
 ```lean
 def PT4.Dw.NullWD : {D : ℕ} →
@@ -21258,7 +21258,7 @@ fun {D : ℕ} {J S : Type} (j0 : J) (G : Set (↑unitInterval × S → ℝ)) (A 
 ### File `Library/MarkedFacesEveryDim/FanStatements.lean`
 
 <a id="def-pt4-dg-fcs"></a>
-**`PT4.Dg.Fcs`** (line 66). The faces of a table: the common vertices of sets of facets.
+**`PT4.Dg.Fcs`** (line 60). The faces of a table: the common vertices of sets of facets.
 
 ```lean
 def PT4.Dg.Fcs : {V Φ : Type} → (Φ → V → Prop) → Set (Set V) :=
@@ -21266,7 +21266,7 @@ fun {V Φ : Type} (Z : Φ → V → Prop) ↦ {X : Set V | ∃ (T : Set Φ), ∀
 ```
 
 <a id="def-pt4-dg-jfd"></a>
-**`PT4.Dg.JFD`** (line 124). (8.1) THE DATA IN R^d, d = D + 1: the bodies q_j with the tables Z_j in the hyperplanes lam_j = 1; the other bodies are on the side lam_j < 1; the matrix A_j has the mean of the vertices of the body j as its first column and the frame of a vertex flag as the other columns; the family (A_j) is null-homotopic in W_m.
+**`PT4.Dg.JFD`** (line 118). (8.1) THE DATA IN R^d, d = D + 1: the bodies q_j with the tables Z_j in the hyperplanes lam_j = 1; the other bodies are on the side lam_j < 1; the matrix A_j has the mean of the vertices of the body j as its first column and the frame of a vertex flag as the other columns; the family (A_j) is null-homotopic in W_m.
 
 ```lean
 structure PT4.Dg.JFD {D : ℕ} {S : Type} (F : Set (S → ℝ)) (G : Set (↑unitInterval × S → ℝ)) {J : Type} (j0 : J)
@@ -21308,7 +21308,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dw.NullWD`](#def-pt4-dw-nullwd), [`PT
 ### File `Library/MarkedFacesEveryDim/MoveLemma.lean`
 
 <a id="def-pt4-dg-uo"></a>
-**`PT4.Dg.Uo`** (line 50). `Uo n U` is a family of index sets with one member more than `U`: the further member has the index set `{0, …, n-1}`, and the others are those of `U`.
+**`PT4.Dg.Uo`** (line 44). `Uo n U` is a family of index sets with one member more than `U`: the further member has the index set `{0, …, n-1}`, and the others are those of `U`.
 
 ```lean
 def PT4.Dg.Uo : ℕ → {J : Type} → (J → Type) → Option J → Type :=
@@ -21316,7 +21316,7 @@ fun (n : ℕ) {J : Type} (U : J → Type) (o : Option J) ↦ o.elim (Fin n) U
 ```
 
 <a id="def-pt4-dg-instfintypeuo"></a>
-**`PT4.Dg.instFintypeUo`** (line 52). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
+**`PT4.Dg.instFintypeUo`** (line 46). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
 
 ```lean
 @[instance_reducible] def PT4.Dg.instFintypeUo : {n : ℕ} →
@@ -21330,7 +21330,7 @@ fun {n : ℕ} {J : Type} {U : J → Type} [h : (j : J) → Fintype (U j)] (o : O
 Uses: [`PT4.Dg.Uo`](#def-pt4-dg-uo).
 
 <a id="def-pt4-dg-qo"></a>
-**`PT4.Dg.qo`** (line 56). `qo a d` is the family of lists of vectors on the index sets `Uo n U`: the further list is `d`, and the others are the lists `a i`.
+**`PT4.Dg.qo`** (line 50). `qo a d` is the family of lists of vectors on the index sets `Uo n U`: the further list is `d`, and the others are the lists `a i`.
 
 ```lean
 def PT4.Dg.qo : {n : ℕ} →
@@ -21348,7 +21348,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dg.Uo`](#def-pt4-dg-uo).
 ### File `Library/MarkedFacesJoint/OnePolytope.lean`
 
 <a id="def-pt4-jc-im"></a>
-**`PT4.Jc.iM`** (line 96). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
+**`PT4.Jc.iM`** (line 90). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
 
 ```lean
 @[instance_reducible] def PT4.Jc.iM : {Φ : Type} → [Fintype Φ] → {Mk : Set Φ} → Fintype { F : Φ // F ∈ Mk } :=
@@ -21358,7 +21358,7 @@ fun {Φ : Type} [Fintype Φ] {Mk : Set Φ} ↦ Fintype.ofFinite { F : Φ // F �
 ### File `Library/MarkedFacetSteps/AnalysisSteps.lean`
 
 <a id="def-paperm-sysset"></a>
-**`PaperM.sysSet`** (line 68). The set {g_a = 0, h_b > 0}.
+**`PaperM.sysSet`** (line 62). The set {g_a = 0, h_b > 0}.
 
 ```lean
 def PaperM.sysSet : {s α β : Type} → (α → MvPolynomial s ℚ) → (β → MvPolynomial s ℚ) → Set (s → ℝ) :=
@@ -21367,7 +21367,7 @@ fun {s α β : Type} (g : α → MvPolynomial s ℚ) (h : β → MvPolynomial s 
 ```
 
 <a id="def-paperm-modelset"></a>
-**`PaperM.modelSet`** (line 71). The set S₁ = {(y, z) : g_a(y) = 0, z_b h_b(y) = 1, z_b > 0}.
+**`PaperM.modelSet`** (line 65). The set S₁ = {(y, z) : g_a(y) = 0, z_b h_b(y) = 1, z_b > 0}.
 
 ```lean
 def PaperM.modelSet : {s α β : Type} → (α → MvPolynomial s ℚ) → (β → MvPolynomial s ℚ) → Set (s ⊕ β → ℝ) :=
@@ -21379,7 +21379,7 @@ fun {s α β : Type} (g : α → MvPolynomial s ℚ) (h : β → MvPolynomial s 
 ```
 
 <a id="def-paperm-tomodel"></a>
-**`PaperM.toModel`** (line 75). The map y ↦ (y, 1/h_b(y)) from S to S₁.
+**`PaperM.toModel`** (line 69). The map y ↦ (y, 1/h_b(y)) from S to S₁.
 
 ```lean
 def PaperM.toModel : {s α β : Type} →
@@ -21395,7 +21395,7 @@ fun {s α β : Type} (g : α → MvPolynomial s ℚ) (h : β → MvPolynomial s 
 Uses: [`PaperM.modelSet`](#def-paperm-modelset), [`PaperM.sysSet`](#def-paperm-sysset).
 
 <a id="def-paperm-nrm1"></a>
-**`PaperM.nrm1`** (line 97). The number 1 + |y|².
+**`PaperM.nrm1`** (line 91). The number 1 + |y|².
 
 ```lean
 def PaperM.nrm1 : {n : ℕ} → (Fin n → ℝ) → ℝ :=
@@ -21403,7 +21403,7 @@ fun {n : ℕ} (y : Fin n → ℝ) ↦ 1 + ∑ i : Fin n, y i ^ 2
 ```
 
 <a id="def-paperm-ucoord"></a>
-**`PaperM.uCoord`** (line 104). The bounded coordinates u(y) = (y, 1)/(1 + |y|²).
+**`PaperM.uCoord`** (line 98). The bounded coordinates u(y) = (y, 1)/(1 + |y|²).
 
 ```lean
 def PaperM.uCoord : {n : ℕ} → (Fin n → ℝ) → Fin (n + 1) → ℝ :=
@@ -21413,7 +21413,7 @@ fun {n : ℕ} (y : Fin n → ℝ) (k : Fin (n + 1)) ↦ Fin.snoc y 1 k / PaperM.
 Uses: [`PaperM.nrm1`](#def-paperm-nrm1).
 
 <a id="def-paperm-graphst"></a>
-**`PaperM.graphST`** (line 201). The graph of the coordinate i of a map H : S × [0,1] → ℝᴺ.
+**`PaperM.graphST`** (line 195). The graph of the coordinate i of a map H : S × [0,1] → ℝᴺ.
 
 ```lean
 def PaperM.graphST : {k : Type} →
@@ -21426,7 +21426,7 @@ fun {k : Type} {S : Set (k → ℝ)} {N : ℕ} (H : ↑S × ↑unitInterval → 
 ### File `Library/MarkedFacetSteps/BaseHost.lean`
 
 <a id="def-pl-m1-base"></a>
-**`PL.M1.Base`** (line 70). THE INPUT OF THE BASE HOST: a system Sigma with nb names, m1 sum equations x_i + x_i' = x_l + g and m2 equations (square), numbered 1, .., m1 + m2 by `num`; for each point y of a set Y the values v y of the names; the finite set I with the functions theta, their names jI and the integers m; H, N; the numbering `rk` of the centre rows of the caps of the arithmetic.
+**`PL.M1.Base`** (line 64). THE INPUT OF THE BASE HOST: a system Sigma with nb names, m1 sum equations x_i + x_i' = x_l + g and m2 equations (square), numbered 1, .., m1 + m2 by `num`; for each point y of a set Y the values v y of the names; the finite set I with the functions theta, their names jI and the integers m; H, N; the numbering `rk` of the centre rows of the caps of the arithmetic.
 
 ```lean
 structure PL.M1.Base : Type 1
@@ -21466,7 +21466,7 @@ constructor:
 ```
 
 <a id="def-pl-m1-base-ok"></a>
-**`PL.M1.Base.Ok`** (line 104). The assumptions of the paper on the input.
+**`PL.M1.Base.Ok`** (line 98). The assumptions of the paper on the input.
 
 ```lean
 structure PL.M1.Base.Ok (B : PL.M1.Base) : Prop
@@ -21504,7 +21504,7 @@ constructor:
 Uses: [`PL.M1.Base`](#def-pl-m1-base).
 
 <a id="def-pl-m1-base-p"></a>
-**`PL.M1.Base.P`** (line 120). P_i = 12 i + 3, i = 1, .., nb.
+**`PL.M1.Base.P`** (line 114). P_i = 12 i + 3, i = 1, .., nb.
 
 ```lean
 def PL.M1.Base.P : (B : PL.M1.Base) → Fin B.nb → ℕ :=
@@ -21514,7 +21514,7 @@ fun (B : PL.M1.Base) (i : Fin B.nb) ↦ 12 * (↑i + 1) + 3
 Uses: [`PL.M1.Base`](#def-pl-m1-base).
 
 <a id="def-pl-m1-base-po"></a>
-**`PL.M1.Base.Po`** (line 123). P°_j = 12 nb + 24 j, for the equation with the number j = 1, .., m1 + m2.
+**`PL.M1.Base.Po`** (line 117). P°_j = 12 nb + 24 j, for the equation with the number j = 1, .., m1 + m2.
 
 ```lean
 def PL.M1.Base.Po : (B : PL.M1.Base) → Fin B.m1 ⊕ Fin B.m2 → ℕ :=
@@ -21524,7 +21524,7 @@ fun (B : PL.M1.Base) (e : Fin B.m1 ⊕ Fin B.m2) ↦ 12 * B.nb + 24 * (↑(B.num
 Uses: [`PL.M1.Base`](#def-pl-m1-base).
 
 <a id="def-pl-m1-base-k0"></a>
-**`PL.M1.Base.k0`** (line 126). k_0.
+**`PL.M1.Base.k0`** (line 120). k_0.
 
 ```lean
 def PL.M1.Base.k0 : PL.M1.Base → ℕ :=
@@ -21534,7 +21534,7 @@ fun (B : PL.M1.Base) ↦ 12 * (B.nb + 2 * (B.m1 + B.m2) + 2 * B.H) + 3
 Uses: [`PL.M1.Base`](#def-pl-m1-base).
 
 <a id="def-pl-m1-base-n1"></a>
-**`PL.M1.Base.N1`** (line 129). N_1.
+**`PL.M1.Base.N1`** (line 123). N_1.
 
 ```lean
 def PL.M1.Base.N1 : PL.M1.Base → ℕ :=
@@ -21544,7 +21544,7 @@ fun (B : PL.M1.Base) ↦ 2 * (B.k0 + B.H) + 10 + B.N
 Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.k0`](#def-pl-m1-base-k0).
 
 <a id="def-pl-m1-base-cb"></a>
-**`PL.M1.Base.cb`** (line 132). The number of the caps of the arithmetic.
+**`PL.M1.Base.cb`** (line 126). The number of the caps of the arithmetic.
 
 ```lean
 def PL.M1.Base.cb : PL.M1.Base → ℕ :=
@@ -21554,7 +21554,7 @@ fun (B : PL.M1.Base) ↦ 3 * B.nb + 7 * (B.m1 + B.m2) + 2 * Fintype.card B.I
 Uses: [`PL.M1.Base`](#def-pl-m1-base).
 
 <a id="def-pl-m1-base-m0"></a>
-**`PL.M1.Base.M0`** (line 135). The number `20 · cb + 20`, where `cb` is the number of the caps of the arithmetic.
+**`PL.M1.Base.M0`** (line 129). The number `20 · cb + 20`, where `cb` is the number of the caps of the arithmetic.
 
 ```lean
 def PL.M1.Base.M0 : PL.M1.Base → ℕ :=
@@ -21564,7 +21564,7 @@ fun (B : PL.M1.Base) ↦ 20 * B.cb + 20
 Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.cb`](#def-pl-m1-base-cb).
 
 <a id="def-pl-m1-base-b0"></a>
-**`PL.M1.Base.b0`** (line 137). The number `M0 + H`.
+**`PL.M1.Base.b0`** (line 131). The number `M0 + H`.
 
 ```lean
 def PL.M1.Base.b0 : PL.M1.Base → ℕ :=
@@ -21574,7 +21574,7 @@ fun (B : PL.M1.Base) ↦ B.M0 + B.H
 Uses: [`PL.M1.Base.M0`](#def-pl-m1-base-m0), [`PL.M1.Base`](#def-pl-m1-base).
 
 <a id="def-pl-m1-base-m1"></a>
-**`PL.M1.Base.M1`** (line 139). The number `b0 + H + 2`.
+**`PL.M1.Base.M1`** (line 133). The number `b0 + H + 2`.
 
 ```lean
 def PL.M1.Base.M1 : PL.M1.Base → ℕ :=
@@ -21584,7 +21584,7 @@ fun (B : PL.M1.Base) ↦ B.b0 + B.H + 2
 Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.b0`](#def-pl-m1-base-b0).
 
 <a id="def-pl-m1-base-l"></a>
-**`PL.M1.Base.L`** (line 141). The names of the columns that are not integers: (i, 0), (i, 1) = the home columns P_i + x_i, P_i + 4 + x_i; (e, 0), (e, 1), (e, 2) = the three columns of the equation e; the columns of I.
+**`PL.M1.Base.L`** (line 135). The names of the columns that are not integers: (i, 0), (i, 1) = the home columns P_i + x_i, P_i + 4 + x_i; (e, 0), (e, 1), (e, 2) = the three columns of the equation e; the columns of I.
 
 ```lean
 @[reducible] def PL.M1.Base.L : PL.M1.Base → Type :=
@@ -21594,7 +21594,7 @@ fun (B : PL.M1.Base) ↦ Fin B.nb × Fin 2 ⊕ (Fin B.m1 ⊕ Fin B.m2) × Fin 3 
 Uses: [`PL.M1.Base`](#def-pl-m1-base).
 
 <a id="def-pl-m1-base-off"></a>
-**`PL.M1.Base.off`** (line 144). The offsets of the columns of an equation from P°: 3, 15, 19 for a sum; -2, 2, 14 from e = P° + 5 for (square).
+**`PL.M1.Base.off`** (line 138). The offsets of the columns of an equation from P°: 3, 15, 19 for a sum; -2, 2, 14 from e = P° + 5 for (square).
 
 ```lean
 def PL.M1.Base.off : (B : PL.M1.Base) → Fin B.m1 ⊕ Fin B.m2 → Fin 3 → ℕ :=
@@ -21607,7 +21607,7 @@ fun (B : PL.M1.Base) (x : Fin B.m1 ⊕ Fin B.m2) ↦
 Uses: [`PL.M1.Base`](#def-pl-m1-base).
 
 <a id="def-pl-m1-base-nam"></a>
-**`PL.M1.Base.nam`** (line 149). The names in the columns of an equation: x_l, x_i, x_i' for a sum; varrho, varsigma, chi for (square).
+**`PL.M1.Base.nam`** (line 143). The names in the columns of an equation: x_l, x_i, x_i' for a sum; varrho, varsigma, chi for (square).
 
 ```lean
 def PL.M1.Base.nam : (B : PL.M1.Base) → Fin B.m1 ⊕ Fin B.m2 → Fin 3 → Fin B.nb :=
@@ -21620,7 +21620,7 @@ fun (B : PL.M1.Base) (x : Fin B.m1 ⊕ Fin B.m2) ↦
 Uses: [`PL.M1.Base`](#def-pl-m1-base).
 
 <a id="def-pl-m1-base-pl"></a>
-**`PL.M1.Base.pl`** (line 154). The place of a column.
+**`PL.M1.Base.pl`** (line 148). The place of a column.
 
 ```lean
 def PL.M1.Base.pl : (B : PL.M1.Base) → B.L → ℕ :=
@@ -21634,7 +21634,7 @@ fun (B : PL.M1.Base) (x : B.L) ↦
 Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.Po`](#def-pl-m1-base-po), [`PL.M1.Base.P`](#def-pl-m1-base-p), [`PL.M1.Base.off`](#def-pl-m1-base-off), [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PL.M1.Base.k0`](#def-pl-m1-base-k0).
 
 <a id="def-pl-m1-base-fr"></a>
-**`PL.M1.Base.fr`** (line 160). The column minus its place.
+**`PL.M1.Base.fr`** (line 154). The column minus its place.
 
 ```lean
 def PL.M1.Base.fr : (B : PL.M1.Base) → B.Y → B.L → ℝ :=
@@ -21648,7 +21648,7 @@ fun (B : PL.M1.Base) (y : B.Y) (x : B.L) ↦
 Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PL.M1.Base.nam`](#def-pl-m1-base-nam).
 
 <a id="def-pl-m1-base-2"></a>
-**`PL.M1.Base.ξ`** (line 166). THE COLUMNS that are not integers.
+**`PL.M1.Base.ξ`** (line 160). THE COLUMNS that are not integers.
 
 ```lean
 def PL.M1.Base.ξ : (B : PL.M1.Base) → B.Y → B.L → ℝ :=
@@ -21658,7 +21658,7 @@ fun (B : PL.M1.Base) (y : B.Y) (a : B.L) ↦ ↑(B.pl a) + B.fr y a
 Uses: [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.pl`](#def-pl-m1-base-pl), [`PL.M1.Base.fr`](#def-pl-m1-base-fr).
 
 <a id="def-pl-m1-base-k"></a>
-**`PL.M1.Base.K`** (line 169). The copies: the columns that are not integers and not home columns, `Sum.inr c` in `L`.
+**`PL.M1.Base.K`** (line 163). The copies: the columns that are not integers and not home columns, `Sum.inr c` in `L`.
 
 ```lean
 @[reducible] def PL.M1.Base.K : PL.M1.Base → Type :=
@@ -21668,7 +21668,7 @@ fun (B : PL.M1.Base) ↦ (Fin B.m1 ⊕ Fin B.m2) × Fin 3 ⊕ B.I
 Uses: [`PL.M1.Base`](#def-pl-m1-base).
 
 <a id="def-pl-m1-base-cn"></a>
-**`PL.M1.Base.cn`** (line 172). The name x_i of which c is a copy.
+**`PL.M1.Base.cn`** (line 166). The name x_i of which c is a copy.
 
 ```lean
 def PL.M1.Base.cn : (B : PL.M1.Base) → B.K → Fin B.nb :=
@@ -21681,7 +21681,7 @@ fun (B : PL.M1.Base) (x : B.K) ↦
 Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.nam`](#def-pl-m1-base-nam), [`PL.M1.Base.K`](#def-pl-m1-base-k).
 
 <a id="def-pl-m1-base-q"></a>
-**`PL.M1.Base.Q`** (line 177). The names of the chord caps: three home caps for each name, two copy caps for each copy, one sum cap for each sum equation.
+**`PL.M1.Base.Q`** (line 171). The names of the chord caps: three home caps for each name, two copy caps for each copy, one sum cap for each sum equation.
 
 ```lean
 @[reducible] def PL.M1.Base.Q : PL.M1.Base → Type :=
@@ -21691,7 +21691,7 @@ fun (B : PL.M1.Base) ↦ Fin B.nb × Fin 3 ⊕ B.K × Fin 2 ⊕ Fin B.m1
 Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.K`](#def-pl-m1-base-k).
 
 <a id="def-pl-m1-base-ac"></a>
-**`PL.M1.Base.AC`** (line 180). The names of the caps of the arithmetic.
+**`PL.M1.Base.AC`** (line 174). The names of the caps of the arithmetic.
 
 ```lean
 @[reducible] def PL.M1.Base.AC : PL.M1.Base → Type :=
@@ -21701,7 +21701,7 @@ fun (B : PL.M1.Base) ↦ B.Q ⊕ Fin B.m2
 Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.Q`](#def-pl-m1-base-q).
 
 <a id="def-pl-m1-base-3"></a>
-**`PL.M1.Base.Δ`** (line 183). Delta = p - P_i of a copy.
+**`PL.M1.Base.Δ`** (line 177). Delta = p - P_i of a copy.
 
 ```lean
 def PL.M1.Base.Δ : (B : PL.M1.Base) → B.K → ℕ :=
@@ -21711,7 +21711,7 @@ fun (B : PL.M1.Base) (c : B.K) ↦ B.pl (Sum.inr c) - B.P (B.cn c)
 Uses: [`PL.M1.Base.cn`](#def-pl-m1-base-cn), [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.P`](#def-pl-m1-base-p), [`PL.M1.Base.pl`](#def-pl-m1-base-pl), [`PL.M1.Base.K`](#def-pl-m1-base-k).
 
 <a id="def-pl-m1-base-pi"></a>
-**`PL.M1.Base.pi`** (line 186). Pi = P_i + floor(Delta / 3) + epsilon, epsilon = 2, 3.
+**`PL.M1.Base.pi`** (line 180). Pi = P_i + floor(Delta / 3) + epsilon, epsilon = 2, 3.
 
 ```lean
 def PL.M1.Base.pi : (B : PL.M1.Base) → B.K → Fin 2 → ℕ :=
@@ -21721,7 +21721,7 @@ fun (B : PL.M1.Base) (c : B.K) (ε : Fin 2) ↦ B.P (B.cn c) + B.Δ c / 3 + (2 +
 Uses: [`PL.M1.Base.cn`](#def-pl-m1-base-cn), [`PL.M1.Base.P`](#def-pl-m1-base-p), [`PL.M1.Base.Δ`](#def-pl-m1-base-3), [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.K`](#def-pl-m1-base-k).
 
 <a id="def-pl-m1-base-o"></a>
-**`PL.M1.Base.o`** (line 189). The four columns xi_1, xi_2, xi_3, xi_4 of the chord cap H[xi_1, xi_2 | xi_3, xi_4] (integers `inl`, further columns `inr`).
+**`PL.M1.Base.o`** (line 183). The four columns xi_1, xi_2, xi_3, xi_4 of the chord cap H[xi_1, xi_2 | xi_3, xi_4] (integers `inl`, further columns `inr`).
 
 ```lean
 def PL.M1.Base.o : (B : PL.M1.Base) → B.Q → Fin 4 → ℕ ⊕ B.L :=
@@ -21740,7 +21740,7 @@ fun (B : PL.M1.Base) (x : B.Q) ↦
 Uses: [`PL.M1.Base.cn`](#def-pl-m1-base-cn), [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.Po`](#def-pl-m1-base-po), [`PL.M1.Base.P`](#def-pl-m1-base-p), [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PL.M1.Base.Δ`](#def-pl-m1-base-3), [`PL.M1.Base.K`](#def-pl-m1-base-k), [`PL.M1.Base.Q`](#def-pl-m1-base-q), [`PL.M1.Base.pi`](#def-pl-m1-base-pi).
 
 <a id="def-pl-m1-base-ce"></a>
-**`PL.M1.Base.ce`** (line 197). The centre rows 10, 30, 50, ..
+**`PL.M1.Base.ce`** (line 191). The centre rows 10, 30, 50, ..
 
 ```lean
 def PL.M1.Base.ce : (B : PL.M1.Base) → B.AC → ℕ :=
@@ -21750,7 +21750,7 @@ fun (B : PL.M1.Base) (κ : B.AC) ↦ 10 + 20 * ↑(B.rk κ)
 Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.AC`](#def-pl-m1-base-ac).
 
 <a id="def-pl-m1-base-c"></a>
-**`PL.M1.Base.C`** (line 200). THE CAPS OF THE ARITHMETIC: `chord ξ1 ξ2 ξ3 c` is (x-ξ1)(x-ξ2)/((ξ3-ξ1)(ξ2-ξ3)) + (z-c)^2; `sqc e u w c` is (x-e)(x-e-14-w) + ((2+u)(12+w-u)/24) ((z-c)^2 - 25).
+**`PL.M1.Base.C`** (line 194). THE CAPS OF THE ARITHMETIC: `chord ξ1 ξ2 ξ3 c` is (x-ξ1)(x-ξ2)/((ξ3-ξ1)(ξ2-ξ3)) + (z-c)^2; `sqc e u w c` is (x-e)(x-e-14-w) + ((2+u)(12+w-u)/24) ((z-c)^2 - 25).
 
 ```lean
 def PL.M1.Base.C : (B : PL.M1.Base) → B.Y → B.AC → PT4.Arith.Ell :=
@@ -21765,7 +21765,7 @@ fun (B : PL.M1.Base) (y : B.Y) (x : B.AC) ↦
 Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PT4.Cls.chord`](#def-pt4-cls-chord), [`PL.M1.Base.Po`](#def-pl-m1-base-po), [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PT4.Gf.sqc`](#def-pt4-gf-sqc), [`PL.M1.Base.AC`](#def-pl-m1-base-ac), [`PL.M1.Base.ξ`](#def-pl-m1-base-2), [`PL.M1.Base.o`](#def-pl-m1-base-o), [`PL.M1.Base.Q`](#def-pl-m1-base-q), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.Per.cv`](#def-pt4-per-cv), [`PL.M1.Base.ce`](#def-pl-m1-base-ce).
 
 <a id="def-pl-m1-base-ee"></a>
-**`PL.M1.Base.ee`** (line 481). The integer e of an equation (square).
+**`PL.M1.Base.ee`** (line 475). The integer e of an equation (square).
 
 ```lean
 def PL.M1.Base.ee : {B : PL.M1.Base} → Fin B.m2 → ℕ :=
@@ -21775,7 +21775,7 @@ fun {B : PL.M1.Base} (j : Fin B.m2) ↦ B.Po (Sum.inr j) + 5
 Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.Po`](#def-pl-m1-base-po).
 
 <a id="def-pl-m1-base-cl"></a>
-**`PL.M1.Base.cL`** (line 707). The number of the columns that are not integers.
+**`PL.M1.Base.cL`** (line 701). The number of the columns that are not integers.
 
 ```lean
 def PL.M1.Base.cL : PL.M1.Base → ℕ :=
@@ -21785,7 +21785,7 @@ fun (B : PL.M1.Base) ↦ Fintype.card B.L
 Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.L`](#def-pl-m1-base-l).
 
 <a id="def-pl-m1-base-cp"></a>
-**`PL.M1.Base.Cp`** (line 894). The names of all caps of 𝓒: the caps of the arithmetic and the frame caps.
+**`PL.M1.Base.Cp`** (line 888). The names of all caps of 𝓒: the caps of the arithmetic and the frame caps.
 
 ```lean
 @[reducible] def PL.M1.Base.Cp : PL.M1.Base → Type :=
@@ -21795,7 +21795,7 @@ fun (B : PL.M1.Base) ↦ B.AC ⊕ { d : PT4.Arith.Ix0 // PT4.Arith.Ix0.Ok B.N1 B
 Uses: [`PL.M1.Base.AC`](#def-pl-m1-base-ac), [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.cL`](#def-pl-m1-base-cl), [`PL.M1.Base.N1`](#def-pl-m1-base-n1), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PL.M1.Base.M1`](#def-pl-m1-base-m1), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0).
 
 <a id="def-pl-m1-base-nc"></a>
-**`PL.M1.Base.nC`** (line 897). The number of the columns; the number of the rows is `mm B.M1` = M + 1, M = M_1 + 100.
+**`PL.M1.Base.nC`** (line 891). The number of the columns; the number of the rows is `mm B.M1` = M + 1, M = M_1 + 100.
 
 ```lean
 @[reducible] def PL.M1.Base.nC : PL.M1.Base → ℕ :=
@@ -21805,7 +21805,7 @@ fun (B : PL.M1.Base) ↦ PL.M1.nc B.N1 B.cL
 Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.cL`](#def-pl-m1-base-cl), [`PL.M1.nc`](#def-pl-m1-nc), [`PL.M1.Base.N1`](#def-pl-m1-base-n1).
 
 <a id="def-pl-m1-base-xc"></a>
-**`PL.M1.Base.xc`** (line 900). The columns x_0 < .. < x_l of y: the integers 0, .., l_0 = N_1 + 100 and the numbers `ξ y`, in their order.
+**`PL.M1.Base.xc`** (line 894). The columns x_0 < .. < x_l of y: the integers 0, .., l_0 = N_1 + 100 and the numbers `ξ y`, in their order.
 
 ```lean
 @[reducible] def PL.M1.Base.xc : (B : PL.M1.Base) → B.Y → Fin B.nC → ℝ :=
@@ -21815,7 +21815,7 @@ fun (B : PL.M1.Base) (y : B.Y) ↦ PL.M1.xs B.N1 (PT4.Per.XF (B.ξ y)) B.cL
 Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PL.M1.Base.nC`](#def-pl-m1-base-nc), [`PL.M1.Base.ξ`](#def-pl-m1-base-2), [`PL.M1.xs`](#def-pl-m1-xs), [`PL.M1.Base.cL`](#def-pl-m1-base-cl), [`PL.M1.Base.N1`](#def-pl-m1-base-n1), [`PT4.Per.XF`](#def-pt4-per-xf).
 
 <a id="def-pl-m1-base-zc"></a>
-**`PL.M1.Base.zc`** (line 903). The rows 0, .., M.
+**`PL.M1.Base.zc`** (line 897). The rows 0, .., M.
 
 ```lean
 @[reducible] def PL.M1.Base.zc : (B : PL.M1.Base) → Fin (PT4.Arith.mm B.M1) → ℝ :=
@@ -21825,7 +21825,7 @@ fun (B : PL.M1.Base) ↦ PL.M1.zs B.M1
 Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.zs`](#def-pl-m1-zs), [`PL.M1.Base.M1`](#def-pl-m1-base-m1).
 
 <a id="def-pl-m1-base-cap"></a>
-**`PL.M1.Base.cap`** (line 906). THE SET 𝓒(y) OF THE CAPS.
+**`PL.M1.Base.cap`** (line 900). THE SET 𝓒(y) OF THE CAPS.
 
 ```lean
 def PL.M1.Base.cap : (B : PL.M1.Base) → B.Y → B.Cp → PL.M1.E4 →ᵃ[ℝ] ℝ :=
@@ -21838,7 +21838,7 @@ fun (B : PL.M1.Base) (y : B.Y) (x : B.Cp) ↦
 Uses: [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.frameF`](#def-pl-m1-framef), [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.Base.L`](#def-pl-m1-base-l), [`PL.M1.Base.Cp`](#def-pl-m1-base-cp), [`PL.M1.Base.AC`](#def-pl-m1-base-ac), [`PL.M1.Base.ξ`](#def-pl-m1-base-2), [`PL.M1.Base.cL`](#def-pl-m1-base-cl), [`PL.M1.Base.C`](#def-pl-m1-base-c), [`PL.M1.E4`](#def-pl-m1-e4), [`PL.M1.Base.N1`](#def-pl-m1-base-n1), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PL.M1.capF`](#def-pl-m1-capf), [`PT4.Per.XF`](#def-pt4-per-xf), [`PL.M1.Base.M1`](#def-pl-m1-base-m1), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0).
 
 <a id="def-pl-m1-base-win"></a>
-**`PL.M1.Base.Win`** (line 911). The window.
+**`PL.M1.Base.Win`** (line 905). The window.
 
 ```lean
 def PL.M1.Base.Win : (B : PL.M1.Base) → B.Y → PL.M1.Cell B.nC (PT4.Arith.mm B.M1) → Prop :=
@@ -21849,7 +21849,7 @@ fun (B : PL.M1.Base) (y : B.Y) (σ : PL.M1.Cell B.nC (PT4.Arith.mm B.M1)) ↦
 Uses: [`PL.M1.Base.zc`](#def-pl-m1-base-zc), [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PL.M1.Base`](#def-pl-m1-base), [`PL.M1.Base.nC`](#def-pl-m1-base-nc), [`PL.M1.Cell`](#def-pl-m1-cell), [`PL.M1.Base.k0`](#def-pl-m1-base-k0), [`PL.M1.Base.b0`](#def-pl-m1-base-b0), [`PL.M1.Base.xc`](#def-pl-m1-base-xc), [`PL.M1.Base.M1`](#def-pl-m1-base-m1).
 
 <a id="def-pl-m1-base-out"></a>
-**`PL.M1.Base.Out`** (line 914). THE OUTER CELLS 𝓞: the cells outside of the window at which no cap of 𝓒 is negative.
+**`PL.M1.Base.Out`** (line 908). THE OUTER CELLS 𝓞: the cells outside of the window at which no cap of 𝓒 is negative.
 
 ```lean
 def PL.M1.Base.Out : (B : PL.M1.Base) → B.Y → Set (PL.M1.Cell B.nC (PT4.Arith.mm B.M1)) :=
@@ -21862,7 +21862,7 @@ Uses: [`PL.M1.cel`](#def-pl-m1-cel), [`PL.M1.Base.zc`](#def-pl-m1-base-zc), [`PT
 ### File `Library/MarkedFacetSteps/BasicSquare.lean`
 
 <a id="def-pl-m1-isreg"></a>
-**`PL.M1.IsReg`** (line 35). f is REGULAR on the set S: one quotient of two polynomials with rational coefficients whose denominator has no zero on S.
+**`PL.M1.IsReg`** (line 29). f is REGULAR on the set S: one quotient of two polynomials with rational coefficients whose denominator has no zero on S.
 
 ```lean
 def PL.M1.IsReg.{u_1} : {s : Type u_1} → Set (s → ℝ) → ((s → ℝ) → ℝ) → Prop :=
@@ -21873,7 +21873,7 @@ fun {s : Type u_1} (S : Set (s → ℝ)) (f : (s → ℝ) → ℝ) ↦
 Uses: [`PT4.Ari.ev`](#def-pt4-ari-ev).
 
 <a id="def-pl-m1-solutions"></a>
-**`PL.M1.Solutions`** (line 39). The set of ALL solutions x in (0,1)^n of the equations x_i + x_j = x_l + g, (i,j,l,g) in L, and 2 (x_j + 3) = (x_i + 2)^2, (i,j) in Q.
+**`PL.M1.Solutions`** (line 33). The set of ALL solutions x in (0,1)^n of the equations x_i + x_j = x_l + g, (i,j,l,g) in L, and 2 (x_j + 3) = (x_i + 2)^2, (i,j) in Q.
 
 ```lean
 def PL.M1.Solutions : {n : ℕ} → List (Fin n × Fin n × Fin n × ℕ) → List (Fin n × Fin n) → Set (Fin n → ℝ) :=
@@ -21886,7 +21886,7 @@ fun {n : ℕ} (L : List (Fin n × Fin n × Fin n × ℕ)) (Q : List (Fin n × Fi
 ### File `Library/MarkedFacetSteps/BoundedDeformation.lean`
 
 <a id="def-pl-m5-defo"></a>
-**`PL.M5.Defo`** (line 414). S0 is a compact part of S, and R is a continuous semialgebraic deformation of S into S0 inside S (it is not asked that the points of S0 stay fixed).
+**`PL.M5.Defo`** (line 408). S0 is a compact part of S, and R is a continuous semialgebraic deformation of S into S0 inside S (it is not asked that the points of S0 stay fixed).
 
 ```lean
 structure PL.M5.Defo {n : ℕ} (S S0 : Set (Fin n → ℝ)) (R : ↑unitInterval × ↑S → Fin n → ℝ) : Prop
@@ -21910,7 +21910,7 @@ Uses: [`PT4.Jf.CsG`](#def-pt4-jf-csg).
 ### File `Library/MarkedFacetSteps/CapLattice.lean`
 
 <a id="def-pl-m1-pla"></a>
-**`PL.M1.Pla`** (line 62). The points (x, X) of one plane.
+**`PL.M1.Pla`** (line 56). The points (x, X) of one plane.
 
 ```lean
 @[reducible] def PL.M1.Pla : Type :=
@@ -21918,7 +21918,7 @@ Uses: [`PT4.Jf.CsG`](#def-pt4-jf-csg).
 ```
 
 <a id="def-pl-m1-e4"></a>
-**`PL.M1.E4`** (line 65). The points (x, X, z, Z).
+**`PL.M1.E4`** (line 59). The points (x, X, z, Z).
 
 ```lean
 @[reducible] def PL.M1.E4 : Type :=
@@ -21928,7 +21928,7 @@ PL.M1.Pla × PL.M1.Pla
 Uses: [`PL.M1.Pla`](#def-pl-m1-pla).
 
 <a id="def-pl-m1-pt"></a>
-**`PL.M1.Pt`** (line 68). The points (x, X, z, Z; s), s in R^r, of R^d, d = r + 4.
+**`PL.M1.Pt`** (line 62). The points (x, X, z, Z; s), s in R^r, of R^d, d = r + 4.
 
 ```lean
 @[reducible] def PL.M1.Pt : ℕ → Type :=
@@ -21938,7 +21938,7 @@ fun (r : ℕ) ↦ PL.M1.E4 × (Fin r → ℝ)
 Uses: [`PL.M1.E4`](#def-pl-m1-e4).
 
 <a id="def-pl-m1-pt-2"></a>
-**`PL.M1.pt`** (line 71). The point (x, x^2) of the parabola.
+**`PL.M1.pt`** (line 65). The point (x, x^2) of the parabola.
 
 ```lean
 def PL.M1.pt : ℝ → PL.M1.Pla :=
@@ -21948,7 +21948,7 @@ fun (x : ℝ) ↦ (x, x ^ 2)
 Uses: [`PL.M1.Pla`](#def-pl-m1-pla).
 
 <a id="def-pl-m1-nxt"></a>
-**`PL.M1.nxt`** (line 74). The next number in the cyclic order of 0, .., n-1.
+**`PL.M1.nxt`** (line 68). The next number in the cyclic order of 0, .., n-1.
 
 ```lean
 def PL.M1.nxt : {n : ℕ} → Fin n → Fin n :=
@@ -21956,7 +21956,7 @@ fun {n : ℕ} (t : Fin n) ↦ ⟨if ↑t + 1 < n then ↑t + 1 else 0, PL.M1.nxt
 ```
 
 <a id="def-pl-m1-affp"></a>
-**`PL.M1.affP`** (line 77). The affine function c0 + c1 x + c2 X on the plane.
+**`PL.M1.affP`** (line 71). The affine function c0 + c1 x + c2 X on the plane.
 
 ```lean
 def PL.M1.affP : ℝ → ℝ → ℝ → PL.M1.Pla →ᵃ[ℝ] ℝ :=
@@ -21968,7 +21968,7 @@ fun (c0 c1 c2 : ℝ) ↦
 Uses: [`PL.M1.Pla`](#def-pl-m1-pla).
 
 <a id="def-pl-m1-side"></a>
-**`PL.M1.side`** (line 83). THE SIDE number t of the polygon with the vertices pt (x 0), .., pt (x (n-1)): 0 at the numbers t, t+1 (cyclic), positive at all others; for t < n - 1 it is X - (x_t + x_{t+1}) x + x_t x_{t+1}, for t = n - 1 it is -(X - (x_t + x_0) x + x_t x_0).
+**`PL.M1.side`** (line 77). THE SIDE number t of the polygon with the vertices pt (x 0), .., pt (x (n-1)): 0 at the numbers t, t+1 (cyclic), positive at all others; for t < n - 1 it is X - (x_t + x_{t+1}) x + x_t x_{t+1}, for t = n - 1 it is -(X - (x_t + x_0) x + x_t x_0).
 
 ```lean
 def PL.M1.side : {n : ℕ} → (Fin n → ℝ) → Fin n → PL.M1.Pla →ᵃ[ℝ] ℝ :=
@@ -21979,7 +21979,7 @@ fun {n : ℕ} (x : Fin n → ℝ) (t : Fin n) ↦
 Uses: [`PL.M1.nxt`](#def-pl-m1-nxt), [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.affP`](#def-pl-m1-affp).
 
 <a id="def-pl-m1-poly"></a>
-**`PL.M1.poly`** (line 88). The polygon A (or B) with the vertices pt (x t).
+**`PL.M1.poly`** (line 82). The polygon A (or B) with the vertices pt (x t).
 
 ```lean
 def PL.M1.poly : {n : ℕ} → (Fin n → ℝ) → Set PL.M1.Pla :=
@@ -21989,7 +21989,7 @@ fun {n : ℕ} (x : Fin n → ℝ) ↦ (convexHull ℝ) (Set.range fun (t : Fin n
 Uses: [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.pt`](#def-pl-m1-pt-2).
 
 <a id="def-pl-m1-cell"></a>
-**`PL.M1.Cell`** (line 91). A cell: a column number and a row number.
+**`PL.M1.Cell`** (line 85). A cell: a column number and a row number.
 
 ```lean
 @[reducible] def PL.M1.Cell : ℕ → ℕ → Type :=
@@ -21997,7 +21997,7 @@ fun (n m : ℕ) ↦ Fin n × Fin m
 ```
 
 <a id="def-pl-m1-cel"></a>
-**`PL.M1.cel`** (line 94). The point of a cell.
+**`PL.M1.cel`** (line 88). The point of a cell.
 
 ```lean
 def PL.M1.cel : {n m : ℕ} → (Fin n → ℝ) → (Fin m → ℝ) → PL.M1.Cell n m → PL.M1.E4 :=
@@ -22007,7 +22007,7 @@ fun {n m : ℕ} (x : Fin n → ℝ) (z : Fin m → ℝ) (σ : PL.M1.Cell n m) �
 Uses: [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.Cell`](#def-pl-m1-cell), [`PL.M1.E4`](#def-pl-m1-e4), [`PL.M1.pt`](#def-pl-m1-pt-2).
 
 <a id="def-pl-m1-nb"></a>
-**`PL.M1.Nb`** (line 97). neighbours: the same column and consecutive rows, or the same row and consecutive columns (cyclic order).
+**`PL.M1.Nb`** (line 91). neighbours: the same column and consecutive rows, or the same row and consecutive columns (cyclic order).
 
 ```lean
 def PL.M1.Nb : {n m : ℕ} → PL.M1.Cell n m → PL.M1.Cell n m → Prop :=
@@ -22019,7 +22019,7 @@ fun {n m : ℕ} (σ σ' : PL.M1.Cell n m) ↦
 Uses: [`PL.M1.nxt`](#def-pl-m1-nxt), [`PL.M1.Cell`](#def-pl-m1-cell).
 
 <a id="def-pl-m1-colside"></a>
-**`PL.M1.colSide`** (line 101). The sides of A as elements of the space 𝓕 of the affine functions of (x, X, z, Z).
+**`PL.M1.colSide`** (line 95). The sides of A as elements of the space 𝓕 of the affine functions of (x, X, z, Z).
 
 ```lean
 def PL.M1.colSide : {n : ℕ} → (Fin n → ℝ) → Fin n → PL.M1.E4 →ᵃ[ℝ] ℝ :=
@@ -22029,7 +22029,7 @@ fun {n : ℕ} (x : Fin n → ℝ) (t : Fin n) ↦ (PL.M1.side x t).comp AffineMa
 Uses: [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.side`](#def-pl-m1-side), [`PL.M1.E4`](#def-pl-m1-e4).
 
 <a id="def-pl-m1-rowside"></a>
-**`PL.M1.rowSide`** (line 104). The sides of B.
+**`PL.M1.rowSide`** (line 98). The sides of B.
 
 ```lean
 def PL.M1.rowSide : {m : ℕ} → (Fin m → ℝ) → Fin m → PL.M1.E4 →ᵃ[ℝ] ℝ :=
@@ -22039,7 +22039,7 @@ fun {m : ℕ} (z : Fin m → ℝ) (c : Fin m) ↦ (PL.M1.side z c).comp AffineMa
 Uses: [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.side`](#def-pl-m1-side), [`PL.M1.E4`](#def-pl-m1-e4).
 
 <a id="def-pl-m1-iscap"></a>
-**`PL.M1.IsCap`** (line 107). A CAP in 𝓕: positive coefficients at X and Z.
+**`PL.M1.IsCap`** (line 101). A CAP in 𝓕: positive coefficients at X and Z.
 
 ```lean
 def PL.M1.IsCap : (PL.M1.E4 →ᵃ[ℝ] ℝ) → Prop :=
@@ -22049,7 +22049,7 @@ fun (φ : PL.M1.E4 →ᵃ[ℝ] ℝ) ↦ 0 < φ.linear ((0, 1), 0, 0) ∧ 0 < φ.
 Uses: [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.E4`](#def-pl-m1-e4).
 
 <a id="def-pl-m1-sco"></a>
-**`PL.M1.sco`** (line 246). The coordinate s_i on R^d.
+**`PL.M1.sco`** (line 240). The coordinate s_i on R^d.
 
 ```lean
 def PL.M1.sco : {r : ℕ} → Fin r → PL.M1.Pt r →ᵃ[ℝ] ℝ :=
@@ -22059,7 +22059,7 @@ fun {r : ℕ} (i : Fin r) ↦ (LinearMap.proj i ∘ₗ LinearMap.snd ℝ PL.M1.E
 Uses: [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.E4`](#def-pl-m1-e4), [`PL.M1.Pt`](#def-pl-m1-pt).
 
 <a id="def-pl-m1-lift"></a>
-**`PL.M1.lift`** (line 249). An element of 𝓕 as an element of 𝓕_r.
+**`PL.M1.lift`** (line 243). An element of 𝓕 as an element of 𝓕_r.
 
 ```lean
 def PL.M1.lift : (r : ℕ) → (PL.M1.E4 →ᵃ[ℝ] ℝ) → PL.M1.Pt r →ᵃ[ℝ] ℝ :=
@@ -22069,7 +22069,7 @@ fun (r : ℕ) (φ : PL.M1.E4 →ᵃ[ℝ] ℝ) ↦ φ.comp AffineMap.fst
 Uses: [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.E4`](#def-pl-m1-e4), [`PL.M1.Pt`](#def-pl-m1-pt).
 
 <a id="def-pl-m1-coneof"></a>
-**`PL.M1.coneOf`** (line 428). The cone of a finite list of vectors: all combinations with coefficients >= 0.
+**`PL.M1.coneOf`** (line 422). The cone of a finite list of vectors: all combinations with coefficients >= 0.
 
 ```lean
 def PL.M1.coneOf.{u_1} : {E : Type u_1} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → Finset E → Set E :=
@@ -22078,7 +22078,7 @@ fun {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (L : Finset E) ↦
 ```
 
 <a id="def-pl-m1-isvertexform"></a>
-**`PL.M1.IsVertexForm`** (line 431). A VERTEX FORM of L: not 0, non-negative on L, and its zeros in L have rank d.
+**`PL.M1.IsVertexForm`** (line 425). A VERTEX FORM of L: not 0, non-negative on L, and its zeros in L have rank d.
 
 ```lean
 def PL.M1.IsVertexForm.{u_1} : {E : Type u_1} →
@@ -22088,7 +22088,7 @@ fun {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (d : ℕ) (L : Fin
 ```
 
 <a id="def-pl-m1-isextremeray"></a>
-**`PL.M1.IsExtremeRay`** (line 435). y spans an extreme ray of the set K: y is not 0, and in each sum y = u + w with u, w in K both terms are multiples of y.
+**`PL.M1.IsExtremeRay`** (line 429). y spans an extreme ray of the set K: y is not 0, and in each sum y = u + w with u, w in K both terms are multiples of y.
 
 ```lean
 def PL.M1.IsExtremeRay.{u_1} : {E : Type u_1} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → Set E → E → Prop :=
@@ -22097,7 +22097,7 @@ fun {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (K : Set E) (y : E
 ```
 
 <a id="def-pl-m1-isfacet"></a>
-**`PL.M1.IsFacet`** (line 438). A FACET of a cone K: a face {y in K : psi(y) = 0}, psi >= 0 on K, whose vectors have rank d.
+**`PL.M1.IsFacet`** (line 432). A FACET of a cone K: a face {y in K : psi(y) = 0}, psi >= 0 on K, whose vectors have rank d.
 
 ```lean
 def PL.M1.IsFacet.{u_1} : {E : Type u_1} →
@@ -22108,7 +22108,7 @@ fun {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (d : ℕ) (K F : S
 ```
 
 <a id="def-pl-m1-s0"></a>
-**`PL.M1.S0`** (line 618). (S0) at a cell in the hole of one cap all other caps are positive.
+**`PL.M1.S0`** (line 612). (S0) at a cell in the hole of one cap all other caps are positive.
 
 ```lean
 def PL.M1.S0.{u_1} : {n m : ℕ} → {κ : Type u_1} → (Fin n → ℝ) → (Fin m → ℝ) → (κ → PL.M1.E4 →ᵃ[ℝ] ℝ) → Prop :=
@@ -22119,7 +22119,7 @@ fun {n m : ℕ} {κ : Type u_1} (x : Fin n → ℝ) (z : Fin m → ℝ) (φ : κ
 Uses: [`PL.M1.cel`](#def-pl-m1-cel), [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.Cell`](#def-pl-m1-cell), [`PL.M1.E4`](#def-pl-m1-e4).
 
 <a id="def-pl-m1-s1"></a>
-**`PL.M1.S1`** (line 621). (S1) cells in the holes of two different caps are never neighbours.
+**`PL.M1.S1`** (line 615). (S1) cells in the holes of two different caps are never neighbours.
 
 ```lean
 def PL.M1.S1.{u_1} : {n m : ℕ} → {κ : Type u_1} → (Fin n → ℝ) → (Fin m → ℝ) → (κ → PL.M1.E4 →ᵃ[ℝ] ℝ) → Prop :=
@@ -22131,7 +22131,7 @@ fun {n m : ℕ} {κ : Type u_1} (x : Fin n → ℝ) (z : Fin m → ℝ) (φ : κ
 Uses: [`PL.M1.cel`](#def-pl-m1-cel), [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.Nb`](#def-pl-m1-nb), [`PL.M1.Cell`](#def-pl-m1-cell), [`PL.M1.E4`](#def-pl-m1-e4).
 
 <a id="def-pl-m1-qp"></a>
-**`PL.M1.Qp`** (line 624). The polytope Q: the points p of A x B with phi(p) >= 0 for all caps phi.
+**`PL.M1.Qp`** (line 618). The polytope Q: the points p of A x B with phi(p) >= 0 for all caps phi.
 
 ```lean
 def PL.M1.Qp.{u_1} : {n m : ℕ} → {κ : Type u_1} → (Fin n → ℝ) → (Fin m → ℝ) → (κ → PL.M1.E4 →ᵃ[ℝ] ℝ) → Set PL.M1.E4 :=
@@ -22142,7 +22142,7 @@ fun {n m : ℕ} {κ : Type u_1} (x : Fin n → ℝ) (z : Fin m → ℝ) (φ : κ
 Uses: [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.E4`](#def-pl-m1-e4), [`PL.M1.poly`](#def-pl-m1-poly).
 
 <a id="def-pl-m1-sgn"></a>
-**`PL.M1.sgn`** (line 627). The signs of the caps at the cells.
+**`PL.M1.sgn`** (line 621). The signs of the caps at the cells.
 
 ```lean
 def PL.M1.sgn.{u_1} : {n m : ℕ} →
@@ -22154,7 +22154,7 @@ fun {n m : ℕ} {κ : Type u_1} (x : Fin n → ℝ) (z : Fin m → ℝ) (φ : κ
 Uses: [`PL.M1.cel`](#def-pl-m1-cel), [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.Cell`](#def-pl-m1-cell), [`PL.M1.E4`](#def-pl-m1-e4).
 
 <a id="def-pl-m1-vn"></a>
-**`PL.M1.VN`** (line 630). NAMES of vertices: a cell, or a cap with a pair of cells.
+**`PL.M1.VN`** (line 624). NAMES of vertices: a cell, or a cap with a pair of cells.
 
 ```lean
 inductive PL.M1.VN.{u_2} : Type u_2 → ℕ → ℕ → Type u_2
@@ -22167,7 +22167,7 @@ PL.M1.VN.cut : {κ : Type u_2} → {n m : ℕ} → κ → PL.M1.Cell n m → PL.
 Uses: [`PL.M1.Cell`](#def-pl-m1-cell).
 
 <a id="def-pl-m1-vn-in"></a>
-**`PL.M1.VN.In`** (line 635). The names that occur, read from the table s of signs: (a) the cells at which no cap is negative; (b) a cap and a pair of neighbours at which it is negative and positive.
+**`PL.M1.VN.In`** (line 629). The names that occur, read from the table s of signs: (a) the cells at which no cap is negative; (b) a cap and a pair of neighbours at which it is negative and positive.
 
 ```lean
 def PL.M1.VN.In.{u_1} : {n m : ℕ} → {κ : Type u_1} → (κ → PL.M1.Cell n m → SignType) → PL.M1.VN κ n m → Prop :=
@@ -22180,7 +22180,7 @@ fun {n m : ℕ} {κ : Type u_1} (s : κ → PL.M1.Cell n m → SignType) (x : PL
 Uses: [`PL.M1.VN`](#def-pl-m1-vn), [`PL.M1.Nb`](#def-pl-m1-nb), [`PL.M1.Cell`](#def-pl-m1-cell).
 
 <a id="def-pl-m1-vn-zc"></a>
-**`PL.M1.VN.Zc`** (line 641). The caps that are 0 at the vertex with this name, read from the signs.
+**`PL.M1.VN.Zc`** (line 635). The caps that are 0 at the vertex with this name, read from the signs.
 
 ```lean
 def PL.M1.VN.Zc.{u_1} : {n m : ℕ} → {κ : Type u_1} → (κ → PL.M1.Cell n m → SignType) → PL.M1.VN κ n m → κ → Prop :=
@@ -22193,7 +22193,7 @@ fun {n m : ℕ} {κ : Type u_1} (s : κ → PL.M1.Cell n m → SignType) (x : PL
 Uses: [`PL.M1.VN`](#def-pl-m1-vn), [`PL.M1.Cell`](#def-pl-m1-cell).
 
 <a id="def-pl-m1-vn-zv"></a>
-**`PL.M1.VN.Zv`** (line 646). The sides of A that are 0 at the vertex with this name.
+**`PL.M1.VN.Zv`** (line 640). The sides of A that are 0 at the vertex with this name.
 
 ```lean
 def PL.M1.VN.Zv.{u_1} : {n m : ℕ} → {κ : Type u_1} → PL.M1.VN κ n m → Fin n → Prop :=
@@ -22206,7 +22206,7 @@ fun {n m : ℕ} {κ : Type u_1} (x : PL.M1.VN κ n m) (x_1 : Fin n) ↦
 Uses: [`PL.M1.nxt`](#def-pl-m1-nxt), [`PL.M1.VN`](#def-pl-m1-vn), [`PL.M1.Cell`](#def-pl-m1-cell).
 
 <a id="def-pl-m1-vn-zu"></a>
-**`PL.M1.VN.Zu`** (line 651). The sides of B that are 0 at the vertex with this name.
+**`PL.M1.VN.Zu`** (line 645). The sides of B that are 0 at the vertex with this name.
 
 ```lean
 def PL.M1.VN.Zu.{u_1} : {n m : ℕ} → {κ : Type u_1} → PL.M1.VN κ n m → Fin m → Prop :=
@@ -22219,7 +22219,7 @@ fun {n m : ℕ} {κ : Type u_1} (x : PL.M1.VN κ n m) (x_1 : Fin m) ↦
 Uses: [`PL.M1.nxt`](#def-pl-m1-nxt), [`PL.M1.VN`](#def-pl-m1-vn), [`PL.M1.Cell`](#def-pl-m1-cell).
 
 <a id="def-pl-m1-vn-pnt"></a>
-**`PL.M1.VN.pnt`** (line 656). The point with this name: the cell, or the zero of the cap on the segment between the two cells.
+**`PL.M1.VN.pnt`** (line 650). The point with this name: the cell, or the zero of the cap on the segment between the two cells.
 
 ```lean
 def PL.M1.VN.pnt.{u_1} : {n m : ℕ} →
@@ -22237,7 +22237,7 @@ Uses: [`PL.M1.cel`](#def-pl-m1-cel), [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.VN`]
 ### File `Library/MarkedFacetSteps/CarrierDefs.lean`
 
 <a id="def-paperm-car-isform"></a>
-**`PaperM.Car.IsForm`** (line 58). `h` is a form of the facet `F` of `x`: an affine function (coefficients: constant term first) that is non-negative on the vertices and zero exactly on the vertices in `F`.
+**`PaperM.Car.IsForm`** (line 52). `h` is a form of the facet `F` of `x`: an affine function (coefficients: constant term first) that is non-negative on the vertices and zero exactly on the vertices in `F`.
 
 ```lean
 def PaperM.Car.IsForm : {D : ℕ} → {W : Type} → (W → Fin (D + 1) → ℝ) → Set W → PT4.Dm.EV (D + 2) → Prop :=
@@ -22248,7 +22248,7 @@ fun {D : ℕ} {W : Type} (x : W → Fin (D + 1) → ℝ) (F : Set W) (h : PT4.Dm
 Uses: [`PT4.Dma.C1.ve`](#def-pt4-dma-c1-ve), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-paperm-car-eg"></a>
-**`PaperM.Car.Eg`** (line 61). The edges of the graph `Γ_0`: the edges of the polytope with both ends in `V0`.
+**`PaperM.Car.Eg`** (line 55). The edges of the graph `Γ_0`: the edges of the polytope with both ends in `V0`.
 
 ```lean
 def PaperM.Car.Eg : {D : ℕ} → {W : Type} → (W → Fin (D + 1) → ℝ) → Set W → W → W → Prop :=
@@ -22259,7 +22259,7 @@ fun {D : ℕ} {W : Type} (x : W → Fin (D + 1) → ℝ) (V0 : Set W) (v v' : W)
 Uses: [`PU6.IsFace`](VERIFY.md#def-pu6-isface).
 
 <a id="def-paperm-car-carrier"></a>
-**`PaperM.Car.Carrier`** (line 64). A CARRIER over the basic set `S = Basic E H`, of dimension `d = D + 1`: a family of `d`-polytopes with vertices regular in `y` and one face lattice, and a set `V0` of names with (P1), (P2), (P3).
+**`PaperM.Car.Carrier`** (line 58). A CARRIER over the basic set `S = Basic E H`, of dimension `d = D + 1`: a family of `d`-polytopes with vertices regular in `y` and one face lattice, and a set `V0` of names with (P1), (P2), (P3).
 
 ```lean
 structure PaperM.Car.Carrier {D : ℕ} {W s : Type} (E H : Finset (MvPolynomial s ℚ))
@@ -22308,7 +22308,7 @@ Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4Fin.IsFacet`](VERIFY.md#def-pt
 ### File `Library/MarkedFacetSteps/CarrierSum.lean`
 
 <a id="def-paperm-car-jn"></a>
-**`PaperM.Car.jn`** (line 53). The names in `A` except `u`, and the names in `A'` except `u'`.
+**`PaperM.Car.jn`** (line 47). The names in `A` except `u`, and the names in `A'` except `u'`.
 
 ```lean
 def PaperM.Car.jn : {W W' : Type} →
@@ -22320,7 +22320,7 @@ fun {W W' : Type} {u : W} {u' : W'} (A : Set W) (A' : Set W') ↦
 ### File `Library/MarkedFacetSteps/CompactDeformation.lean`
 
 <a id="def-pl-m6-deform-co"></a>
-**`PL.M6.Deform.Co`** (line 45). The coordinates of a list of points and matrices: 3 + 9 numbers for each name j.
+**`PL.M6.Deform.Co`** (line 39). The coordinates of a list of points and matrices: 3 + 9 numbers for each name j.
 
 ```lean
 @[reducible] def PL.M6.Deform.Co : Type → Type :=
@@ -22328,7 +22328,7 @@ fun (J : Type) ↦ J × (Fin 3 ⊕ Fin 3 × Fin 3)
 ```
 
 <a id="def-pl-m6-deform-zz"></a>
-**`PL.M6.Deform.zz`** (line 48). The point z_j.
+**`PL.M6.Deform.zz`** (line 42). The point z_j.
 
 ```lean
 def PL.M6.Deform.zz : {J : Type} → (PL.M6.Deform.Co J → ℝ) → J → Fin 3 → ℝ :=
@@ -22338,7 +22338,7 @@ fun {J : Type} (x : PL.M6.Deform.Co J → ℝ) (j : J) (i : Fin 3) ↦ x (j, Sum
 Uses: [`PL.M6.Deform.Co`](#def-pl-m6-deform-co).
 
 <a id="def-pl-m6-deform-gm"></a>
-**`PL.M6.Deform.gm`** (line 51). The matrix γ_j.
+**`PL.M6.Deform.gm`** (line 45). The matrix γ_j.
 
 ```lean
 def PL.M6.Deform.gm : {J : Type} → (PL.M6.Deform.Co J → ℝ) → J → Matrix (Fin 3) (Fin 3) ℝ :=
@@ -22348,7 +22348,7 @@ fun {J : Type} (x : PL.M6.Deform.Co J → ℝ) (j : J) ↦ Matrix.of fun (a b : 
 Uses: [`PL.M6.Deform.Co`](#def-pl-m6-deform-co).
 
 <a id="def-pl-m6-deform-qq"></a>
-**`PL.M6.Deform.QQ`** (line 54). The set 𝒬: different points and invertible matrices.
+**`PL.M6.Deform.QQ`** (line 48). The set 𝒬: different points and invertible matrices.
 
 ```lean
 def PL.M6.Deform.QQ : (J : Type) → Set (PL.M6.Deform.Co J → ℝ) :=
@@ -22360,7 +22360,7 @@ fun (J : Type) ↦
 Uses: [`PL.M6.Deform.gm`](#def-pl-m6-deform-gm), [`PL.M6.Deform.zz`](#def-pl-m6-deform-zz), [`PL.M6.Deform.Co`](#def-pl-m6-deform-co).
 
 <a id="def-pl-m6-deform-qc"></a>
-**`PL.M6.Deform.QC`** (line 57). The set 𝒬^c with m = |J| + 1: |z_j| ≤ m, |z_i - z_j| ≥ 2, γ_j orthogonal.
+**`PL.M6.Deform.QC`** (line 51). The set 𝒬^c with m = |J| + 1: |z_j| ≤ m, |z_i - z_j| ≥ 2, γ_j orthogonal.
 
 ```lean
 def PL.M6.Deform.QC : (J : Type) → [Fintype J] → Set (PL.M6.Deform.Co J → ℝ) :=
@@ -22374,7 +22374,7 @@ fun (J : Type) [Fintype J] ↦
 Uses: [`PL.M6.Deform.gm`](#def-pl-m6-deform-gm), [`PL.M6.Deform.zz`](#def-pl-m6-deform-zz), [`PT4.JrT.nn`](#def-pt4-jrt-nn), [`PL.M6.Deform.Co`](#def-pl-m6-deform-co).
 
 <a id="def-pl-m6-deform-g0"></a>
-**`PL.M6.Deform.g0`** (line 61). The three vectors of the process of Gram and Schmidt for the columns of γ.
+**`PL.M6.Deform.g0`** (line 55). The three vectors of the process of Gram and Schmidt for the columns of γ.
 
 ```lean
 def PL.M6.Deform.g0 : Matrix (Fin 3) (Fin 3) ℝ → Fin 3 → ℝ :=
@@ -22384,7 +22384,7 @@ fun (γ : Matrix (Fin 3) (Fin 3) ℝ) ↦ PT4.JrT.uv (γ.col 0)
 Uses: [`PT4.JrT.uv`](#def-pt4-jrt-uv).
 
 <a id="def-pl-m6-deform-g1"></a>
-**`PL.M6.Deform.g1`** (line 64). The second step of the Gram-Schmidt process for the columns of `γ`: the second column without its part along `g0 γ`, scaled to length 1.
+**`PL.M6.Deform.g1`** (line 58). The second step of the Gram-Schmidt process for the columns of `γ`: the second column without its part along `g0 γ`, scaled to length 1.
 
 ```lean
 def PL.M6.Deform.g1 : Matrix (Fin 3) (Fin 3) ℝ → Fin 3 → ℝ :=
@@ -22394,7 +22394,7 @@ fun (γ : Matrix (Fin 3) (Fin 3) ℝ) ↦ PT4.JrT.uv (γ.col 1 - (γ.col 1 ⬝�
 Uses: [`PL.M6.Deform.g0`](#def-pl-m6-deform-g0), [`PT4.JrT.uv`](#def-pt4-jrt-uv).
 
 <a id="def-pl-m6-deform-g2"></a>
-**`PL.M6.Deform.g2`** (line 66). The third step of the Gram-Schmidt process for the columns of `γ`: the third column without its parts along `g0 γ` and `g1 γ`, scaled to length 1.
+**`PL.M6.Deform.g2`** (line 60). The third step of the Gram-Schmidt process for the columns of `γ`: the third column without its parts along `g0 γ` and `g1 γ`, scaled to length 1.
 
 ```lean
 def PL.M6.Deform.g2 : Matrix (Fin 3) (Fin 3) ℝ → Fin 3 → ℝ :=
@@ -22406,7 +22406,7 @@ fun (γ : Matrix (Fin 3) (Fin 3) ℝ) ↦
 Uses: [`PL.M6.Deform.g0`](#def-pl-m6-deform-g0), [`PT4.JrT.uv`](#def-pt4-jrt-uv), [`PL.M6.Deform.g1`](#def-pl-m6-deform-g1).
 
 <a id="def-pl-m6-deform-gs"></a>
-**`PL.M6.Deform.GS`** (line 68). G(γ): the matrix with these columns.
+**`PL.M6.Deform.GS`** (line 62). G(γ): the matrix with these columns.
 
 ```lean
 def PL.M6.Deform.GS : Matrix (Fin 3) (Fin 3) ℝ → Matrix (Fin 3) (Fin 3) ℝ :=
@@ -22417,7 +22417,7 @@ fun (γ : Matrix (Fin 3) (Fin 3) ℝ) ↦
 Uses: [`PL.M6.Deform.g0`](#def-pl-m6-deform-g0), [`PL.M6.Deform.g2`](#def-pl-m6-deform-g2), [`PL.M6.Deform.g1`](#def-pl-m6-deform-g1).
 
 <a id="def-pl-m6-deform-ff"></a>
-**`PL.M6.Deform.ff`** (line 71). f_j(z) = ∑_k e(z_j - z_k).
+**`PL.M6.Deform.ff`** (line 65). f_j(z) = ∑_k e(z_j - z_k).
 
 ```lean
 def PL.M6.Deform.ff : {J : Type} → [Fintype J] → (J → Fin 3 → ℝ) → J → Fin 3 → ℝ :=
@@ -22427,7 +22427,7 @@ fun {J : Type} [Fintype J] (z : J → Fin 3 → ℝ) (j : J) ↦ ∑ k : J, PT4.
 Uses: [`PT4.JrT.uv`](#def-pt4-jrt-uv).
 
 <a id="def-pl-m6-deform-ht"></a>
-**`PL.M6.Deform.hT`** (line 74). The homotopy: z_j^q = (1-q) z_j + q f_j(z), γ_j^q = (1-q) γ_j + q G(γ_j).
+**`PL.M6.Deform.hT`** (line 68). The homotopy: z_j^q = (1-q) z_j + q f_j(z), γ_j^q = (1-q) γ_j + q G(γ_j).
 
 ```lean
 def PL.M6.Deform.hT : {J : Type} → [Fintype J] → ℝ → (PL.M6.Deform.Co J → ℝ) → PL.M6.Deform.Co J → ℝ :=
@@ -22442,7 +22442,7 @@ Uses: [`PL.M6.Deform.gm`](#def-pl-m6-deform-gm), [`PL.M6.Deform.zz`](#def-pl-m6-
 ### File `Library/MarkedFacetSteps/ConstantPattern.lean`
 
 <a id="def-paperm-isvf"></a>
-**`PaperM.IsVF`** (line 43). A form that is not 0, is non-negative on the list, and whose zeros in the list have rank dim E - 1.
+**`PaperM.IsVF`** (line 37). A form that is not 0, is non-negative on the list, and whose zeros in the list have rank dim E - 1.
 
 ```lean
 def PaperM.IsVF : {U E : Type} →
@@ -22454,7 +22454,7 @@ fun {U E : Type} [AddCommGroup E] [_root_.Module ℝ E] (x : U → E) (ψ : Modu
 ```
 
 <a id="def-paperm-samepat"></a>
-**`PaperM.SamePat`** (line 47). THE SAME PATTERN (paper): the zero sets of the vertex forms are the same sets of names.
+**`PaperM.SamePat`** (line 41). THE SAME PATTERN (paper): the zero sets of the vertex forms are the same sets of names.
 
 ```lean
 def PaperM.SamePat : {U E : Type} → [inst : AddCommGroup E] → [_root_.Module ℝ E] → (U → E) → (U → E) → Prop :=
@@ -22469,7 +22469,7 @@ Uses: [`PaperM.IsVF`](#def-paperm-isvf).
 ### File `Library/MarkedFacetSteps/ConvexRefinement.lean`
 
 <a id="def-pl-m6-refine-ismax"></a>
-**`PL.M6.Refine.IsMax`** (line 161). h is the maximum of the forms in T.
+**`PL.M6.Refine.IsMax`** (line 155). h is the maximum of the forms in T.
 
 ```lean
 def PL.M6.Refine.IsMax : Finset (PT4.Dm.EV 4) → (PT4.Dm.EV 4 → ℝ) → Prop :=
@@ -22482,7 +22482,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/MarkedFacetSteps/CornerStar.lean`
 
 <a id="def-plm3-simp"></a>
-**`PLM3.Simp`** (line 55). T(b) = {z ≥ 0, ⟨a^r, z⟩ ≥ b_r} is simple: at each of its points the linear parts of the tight inequalities are independent.
+**`PLM3.Simp`** (line 49). T(b) = {z ≥ 0, ⟨a^r, z⟩ ≥ b_r} is simple: at each of its points the linear parts of the tight inequalities are independent.
 
 ```lean
 def PLM3.Simp : {D : ℕ} → {μ : Type} → [Fintype μ] → (Fin 3 ⊕ μ → Fin D → ℝ) → (Fin 3 ⊕ μ → ℝ) → Prop :=
@@ -22498,7 +22498,7 @@ fun {D : ℕ} {μ : Type} [Fintype μ] (α : Fin 3 ⊕ μ → Fin D → ℝ) (b 
 ```
 
 <a id="def-plm3-tw"></a>
-**`PLM3.Tw`** (line 162). What the star at a vertex uses of the vectors of one edge: entries ≥ l, T simple, each a^r gives a facet.
+**`PLM3.Tw`** (line 156). What the star at a vertex uses of the vectors of one edge: entries ≥ l, T simple, each a^r gives a facet.
 
 ```lean
 structure PLM3.Tw {D : ℕ} {μ : Type} [Fintype μ] (l : ℝ) (α : Fin 3 ⊕ μ → Fin D → ℝ) : Prop
@@ -22524,7 +22524,7 @@ constructor:
 Uses: [`PLM3.Simp`](#def-plm3-simp).
 
 <a id="def-plm3-hw"></a>
-**`PLM3.hw`** (line 197). The form Σ z_H - ω.
+**`PLM3.hw`** (line 191). The form Σ z_H - ω.
 
 ```lean
 def PLM3.hw : (D : ℕ) → ℝ → PT4.Dm.EV (D + 2) :=
@@ -22536,7 +22536,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/MarkedFacetSteps/CutBounds.lean`
 
 <a id="def-plm3-kf"></a>
-**`PLM3.KF`** (line 54). All forms of K_y but the h_v: the bottom, the H_n, the cuts E^r_l of (eq:cuts).
+**`PLM3.KF`** (line 48). All forms of K_y but the h_v: the bottom, the H_n, the cuts E^r_l of (eq:cuts).
 
 ```lean
 def PLM3.KF : {μ : Type} →
@@ -22560,7 +22560,7 @@ fun {μ : Type} {D : ℕ} {G N L B : Type} (C : PT4.Dm.Comb D G N L B) (T : L �
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PLM3.cut`](#def-plm3-cut).
 
 <a id="def-plm3-cap"></a>
-**`PLM3.cap`** (line 60). h_v = Σ_(H in H(v)) H - ε ω, (eq:hv).
+**`PLM3.cap`** (line 54). h_v = Σ_(H in H(v)) H - ε ω, (eq:hv).
 
 ```lean
 def PLM3.cap : {D : ℕ} →
@@ -22574,7 +22574,7 @@ fun {D : ℕ} {G N L B : Type} (C : PT4.Dm.Comb D G N L B) (H : N → PT4.Dm.EV 
 Uses: [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-plm3-cutat"></a>
-**`PLM3.CutAt`** (line 87). The consequences of a small ε at one point y.
+**`PLM3.CutAt`** (line 81). The consequences of a small ε at one point y.
 
 ```lean
 structure PLM3.CutAt {μ : Type} {D : ℕ} {G N L B : Type} (C : PT4.Dm.Comb D G N L B) (T : L → Fin 3 ⊕ μ → Fin D → ℝ)
@@ -22628,7 +22628,7 @@ Uses: [`PT4.Dm.Ct.Sm`](#def-pt4-dm-ct-sm), [`PLM3.KF`](#def-plm3-kf), [`PT4.Dm.E
 ### File `Library/MarkedFacetSteps/CutShape.lean`
 
 <a id="def-plm3-thc"></a>
-**`PLM3.thc`** (line 58). The coordinates (z_H, 1) of the form θ_l at v: ε μ_H for z_H, and θ_l(v).
+**`PLM3.thc`** (line 52). The coordinates (z_H, 1) of the form θ_l at v: ε μ_H for z_H, and θ_l(v).
 
 ```lean
 def PLM3.thc : {D : ℕ} →
@@ -22644,7 +22644,7 @@ fun {D : ℕ} {G N L B : Type} (C : PT4.Dm.Comb D G N L B) (H : N → PT4.Dm.EV 
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Fdm.dc`](#def-pt4-fdm-dc), [`PT4.Dm.Comb`](#def-pt4-dm-comb).
 
 <a id="def-plm3-sg"></a>
-**`PLM3.sg`** (line 62). The list σ_v(y) of (eq:star) in the coordinates z_H = H/ε and 1.
+**`PLM3.sg`** (line 56). The list σ_v(y) of (eq:star) in the coordinates z_H = H/ε and 1.
 
 ```lean
 def PLM3.sg : {μ : Type} →
@@ -22668,7 +22668,7 @@ fun {μ : Type} {D : ℕ} {G N L B : Type} (C : PT4.Dm.Comb D G N L B) (T : L �
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PLM3.thc`](#def-plm3-thc), [`PLM3.eta`](#def-plm3-eta), [`PT4.Fdm.LSR`](#def-pt4-fdm-lsr).
 
 <a id="def-plm3-pv"></a>
-**`PLM3.PV`** (line 152). The names of the vertices of all P_v: a vertex v of Γ_0 and a set of D facets at a vertex of the polytope of σ_v^0.
+**`PLM3.PV`** (line 146). The names of the vertices of all P_v: a vertex v of Γ_0 and a set of D facets at a vertex of the polytope of σ_v^0.
 
 ```lean
 @[reducible] def PLM3.PV : {μ : Type} →
@@ -22682,7 +22682,7 @@ fun {μ : Type} {D : ℕ} {G N L B : Type} (C : PT4.Dm.Comb D G N L B) (T : L �
 Uses: [`PLM3.Vtx`](#def-plm3-vtx), [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PLM3.hw`](#def-plm3-hw), [`PT4.Fdm.LSR`](#def-pt4-fdm-lsr).
 
 <a id="def-plm3-ztab"></a>
-**`PLM3.Ztab`** (line 155). Which vertex of K_y lies on which facet: no y occurs.
+**`PLM3.Ztab`** (line 149). Which vertex of K_y lies on which facet: no y occurs.
 
 ```lean
 def PLM3.Ztab : {μ : Type} →
@@ -22702,7 +22702,7 @@ fun {μ : Type} {D : ℕ} {G N L B : Type} (C : PT4.Dm.Comb D G N L B) (T : L �
 Uses: [`PLM3.Vtx`](#def-plm3-vtx), [`PT4.Fdm.zfR`](#def-pt4-fdm-zfr), [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PLM3.hw`](#def-plm3-hw), [`PT4.Fdm.rrR`](#def-pt4-fdm-rrr), [`PLM3.PV`](#def-plm3-pv), [`PT4.Fdm.LSR`](#def-pt4-fdm-lsr).
 
 <a id="def-plm3-ka"></a>
-**`PLM3.KA`** (line 162). The forms of K_y: all facet forms of X_y, the E^r_l, the h_v.
+**`PLM3.KA`** (line 156). The forms of K_y: all facet forms of X_y, the E^r_l, the h_v.
 
 ```lean
 def PLM3.KA : {μ : Type} →
@@ -22722,7 +22722,7 @@ fun {μ : Type} {D : ℕ} {G N L B : Type} (C : PT4.Dm.Comb D G N L B) (T : L �
 Uses: [`PLM3.KF`](#def-plm3-kf), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PLM3.cap`](#def-plm3-cap), [`PT4.Dm.Comb`](#def-pt4-dm-comb).
 
 <a id="def-plm3-inu"></a>
-**`PLM3.InU`** (line 166). U_v.
+**`PLM3.InU`** (line 160). U_v.
 
 ```lean
 def PLM3.InU : {μ : Type} →
@@ -22743,7 +22743,7 @@ fun {μ : Type} {D : ℕ} {G N L B : Type} (C : PT4.Dm.Comb D G N L B) (T : L �
 Uses: [`PLM3.KF`](#def-plm3-kf), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PLM3.cap`](#def-plm3-cap), [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PT4.Fdm.rrR`](#def-pt4-fdm-rrr).
 
 <a id="def-plm3-shapeat"></a>
-**`PLM3.ShapeAt`** (line 170). The claims (a) - (d) of st:K at one point y.
+**`PLM3.ShapeAt`** (line 164). The claims (a) - (d) of st:K at one point y.
 
 ```lean
 structure PLM3.ShapeAt {μ : Type} [Fintype μ] {D : ℕ} {G N L B : Type} [Fintype G] [Fintype N] [Fintype L] [Fintype B]
@@ -22843,7 +22843,7 @@ constructor:
 Uses: [`PT4.Dm.Star`](#def-pt4-dm-star), [`PT4.Dm.Ct.Md`](#def-pt4-dm-ct-md), [`PLM3.KA`](#def-plm3-ka), [`PLM3.Vtx`](#def-plm3-vtx), [`PLM3.KF`](#def-plm3-kf), [`PLM3.InU`](#def-plm3-inu), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PLM3.cap`](#def-plm3-cap), [`PT4.Dm.Pol`](#def-pt4-dm-pol), [`PLM3.Ztab`](#def-plm3-ztab), [`PLM3.sg`](#def-plm3-sg), [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PLM3.hw`](#def-plm3-hw), [`PT4.Fdm.rrR`](#def-pt4-fdm-rrr), [`PLM3.PV`](#def-plm3-pv), [`PT4.Fdm.LSR`](#def-pt4-fdm-lsr).
 
 <a id="def-plm3-kapok"></a>
-**`PLM3.KapOK`** (line 340). The property of κ_0 that st:K uses: T(ϑ) is simple for ϑ near [1, 1 + 4κ_0]^R.
+**`PLM3.KapOK`** (line 334). The property of κ_0 that st:K uses: T(ϑ) is simple for ϑ near [1, 1 + 4κ_0]^R.
 
 ```lean
 def PLM3.KapOK : {μ : Type} → [Fintype μ] → {D : ℕ} → {L : Type} → (L → Fin 3 ⊕ μ → Fin D → ℝ) → ℝ → Prop :=
@@ -22857,7 +22857,7 @@ Uses: [`PLM3.Simp`](#def-plm3-simp).
 ### File `Library/MarkedFacetSteps/FacetChange.lean`
 
 <a id="def-pl-m6-change-core"></a>
-**`PL.M6.Change.Core`** (line 42). A family of 4-polytopes (as cones in R^5) with coordinates in the class F and one table; the marked facets are pairwise disjoint, the facet j has the vertices K_j and the form l_j; the form σ is positive on all polytopes.
+**`PL.M6.Change.Core`** (line 36). A family of 4-polytopes (as cones in R^5) with coordinates in the class F and one table; the marked facets are pairwise disjoint, the facet j has the vertices K_j and the form l_j; the form σ is positive on all polytopes.
 
 ```lean
 def PL.M6.Change.Core : {S : Type} →
@@ -22879,7 +22879,7 @@ fun {S : Type} (F : Set (S → ℝ)) (σ : S → PT4.Dm.EV 5) {J : Type} {V : J 
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.Fam`](#def-pt4-jl-fam).
 
 <a id="def-pl-m6-change-pt"></a>
-**`PL.M6.Change.pt`** (line 47). A point α p_0 + β p_1 + x of R p_0 + R p_1 + R^3.
+**`PL.M6.Change.pt`** (line 41). A point α p_0 + β p_1 + x of R p_0 + R p_1 + R^3.
 
 ```lean
 def PL.M6.Change.pt : ℝ → ℝ → PT4.Dm.EV 3 → PT4.Dm.EV 5 :=
@@ -22889,7 +22889,7 @@ fun (α β : ℝ) (x : PT4.Dm.EV 3) ↦ Matrix.vecCons α (Matrix.vecCons β x)
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pl-m6-change-slabgrow"></a>
-**`PL.M6.Change.SlabGrow`** (line 50). A SLAB from the body D to the body D' (paper, start of the section on two facets) with the condition eq:grow of st:change: a continuous family of 4-polytopes in R p_0 + R p_1 + R^3 with one table; β = 0 gives the facet p_0 + D and α = 0 gives the facet p_1 + D'; for each other facet form φ it is φ(p_1) > φ(p_0).
+**`PL.M6.Change.SlabGrow`** (line 44). A SLAB from the body D to the body D' (paper, start of the section on two facets) with the condition eq:grow of st:change: a continuous family of 4-polytopes in R p_0 + R p_1 + R^3 with one table; β = 0 gives the facet p_0 + D and α = 0 gives the facet p_1 + D'; for each other facet form φ it is φ(p_1) > φ(p_0).
 
 ```lean
 def PL.M6.Change.SlabGrow : {S : Type} →
@@ -22915,7 +22915,7 @@ Uses: [`PL.M6.Change.pt`](#def-pl-m6-change-pt), [`PT4.Dm.EV`](#def-pt4-dm-ev), 
 ### File `Library/MarkedFacetSteps/FacetForms.lean`
 
 <a id="def-paperm-dl"></a>
-**`PaperM.dl`** (line 50). `δ_c(x) = det(w_{b_1} - w_a, …, w_{b_{D-1}} - w_a, x - w_a)` for the list `c = (a; b_1, …, b_{D-1})`, `D = n + 1`.
+**`PaperM.dl`** (line 44). `δ_c(x) = det(w_{b_1} - w_a, …, w_{b_{D-1}} - w_a, x - w_a)` for the list `c = (a; b_1, …, b_{D-1})`, `D = n + 1`.
 
 ```lean
 def PaperM.dl : {n : ℕ} →
@@ -22925,7 +22925,7 @@ fun {n : ℕ} {V R : Type} [CommRing R] (w : V → Fin (n + 1) → R) (a : V) (b
 ```
 
 <a id="def-paperm-ng"></a>
-**`PaperM.ng`** (line 54). `n_g(x) = ∑_c δ_c(x) δ_c(w_k)`, where `c` runs over all lists `(a; b_1, …, b_{D-1})` of names in `g`.
+**`PaperM.ng`** (line 48). `n_g(x) = ∑_c δ_c(x) δ_c(w_k)`, where `c` runs over all lists `(a; b_1, …, b_{D-1})` of names in `g`.
 
 ```lean
 def PaperM.ng : {n : ℕ} →
@@ -22940,7 +22940,7 @@ Uses: [`PaperM.dl`](#def-paperm-dl), [`PT4.Jc.iM`](#def-pt4-jc-im).
 ### File `Library/MarkedFacetSteps/FlagFrames.lean`
 
 <a id="def-pl-m5-fam"></a>
-**`PL.M5.Fam`** (line 65). A family of 4-polytopes (cones in R^5) with one face lattice: there is a form that is positive on all vertices, each vertex is a face, the vertices span R^5, and the faces do not depend on y.
+**`PL.M5.Fam`** (line 59). A family of 4-polytopes (cones in R^5) with one face lattice: there is a form that is positive on all vertices, each vertex is a face, the vertices span R^5, and the faces do not depend on y.
 
 ```lean
 structure PL.M5.Fam {S U : Type} (F : Set (S → ℝ)) (x : S → U → PT4.Dm.EV 5) : Prop
@@ -22961,7 +22961,7 @@ constructor:
 Uses: [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pl-m5-fct"></a>
-**`PL.M5.Fct`** (line 73). A facet with the vertex names e v.
+**`PL.M5.Fct`** (line 67). A facet with the vertex names e v.
 
 ```lean
 structure PL.M5.Fct {U V : Type} (x : U → PT4.Dm.EV 5) (e : V → U) : Prop
@@ -22977,7 +22977,7 @@ constructor:
 Uses: [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pl-m5-flg"></a>
-**`PL.M5.Flg`** (line 78). A complete flag: ∅ = f 0 < f 1 < ... < f 5 = all vertices.
+**`PL.M5.Flg`** (line 72). A complete flag: ∅ = f 0 < f 1 < ... < f 5 = all vertices.
 
 ```lean
 structure PL.M5.Flg {U : Type} (x : U → PT4.Dm.EV 5) (f : ℕ → Set U) : Prop
@@ -22995,7 +22995,7 @@ Uses: [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/MarkedFacetSteps/FrameCaps.lean`
 
 <a id="def-pl-m1-capf"></a>
-**`PL.M1.capF`** (line 45). The element la (x - c)^2 + mu (z - d)^2 - rho of 𝓕, written in 1, x, X, z, Z.
+**`PL.M1.capF`** (line 39). The element la (x - c)^2 + mu (z - d)^2 - rho of 𝓕, written in 1, x, X, z, Z.
 
 ```lean
 def PL.M1.capF : PT4.Arith.Ell → PL.M1.E4 →ᵃ[ℝ] ℝ :=
@@ -23015,7 +23015,7 @@ fun (w : PT4.Arith.Ell) ↦
 Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.E4`](#def-pl-m1-e4).
 
 <a id="def-pl-m1-framecols"></a>
-**`PL.M1.FrameCols`** (line 58). The columns 0, .., N1 + 100 and X, X without integers, below N1 - 5, and all integer parts are 3 or 7 mod 12.
+**`PL.M1.FrameCols`** (line 52). The columns 0, .., N1 + 100 and X, X without integers, below N1 - 5, and all integer parts are 3 or 7 mod 12.
 
 ```lean
 structure PL.M1.FrameCols (N1 : ℕ) (X : Finset ℝ) : Prop
@@ -23029,7 +23029,7 @@ constructor:
 ```
 
 <a id="def-pl-m1-nc"></a>
-**`PL.M1.nc`** (line 213). Number of columns.
+**`PL.M1.nc`** (line 207). Number of columns.
 
 ```lean
 @[reducible] def PL.M1.nc : ℕ → ℕ → ℕ :=
@@ -23037,7 +23037,7 @@ fun (N1 c : ℕ) ↦ N1 + c + 100 + 1
 ```
 
 <a id="def-pl-m1-xs"></a>
-**`PL.M1.xs`** (line 216). The columns x_0 < .. < x_l, l = N1 + 100 + |X| (the integers 0, .., N1 + 100 and X, in their order).
+**`PL.M1.xs`** (line 210). The columns x_0 < .. < x_l, l = N1 + 100 + |X| (the integers 0, .., N1 + 100 and X, in their order).
 
 ```lean
 def PL.M1.xs : (N1 : ℕ) → Finset ℝ → (c : ℕ) → Fin (PL.M1.nc N1 c) → ℝ :=
@@ -23047,7 +23047,7 @@ fun (N1 : ℕ) (X : Finset ℝ) (c : ℕ) (t : Fin (PL.M1.nc N1 c)) ↦ PT4.Arit
 Uses: [`PL.M1.nc`](#def-pl-m1-nc), [`PT4.Arith.col`](#def-pt4-arith-col).
 
 <a id="def-pl-m1-zs"></a>
-**`PL.M1.zs`** (line 219). The rows 0, .., M1 + 100.
+**`PL.M1.zs`** (line 213). The rows 0, .., M1 + 100.
 
 ```lean
 def PL.M1.zs : (M1 : ℕ) → Fin (PT4.Arith.mm M1) → ℝ :=
@@ -23057,7 +23057,7 @@ fun (M1 : ℕ) (r : Fin (PT4.Arith.mm M1)) ↦ ↑↑r
 Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm).
 
 <a id="def-pl-m1-mv"></a>
-**`PL.M1.mv`** (line 268). 𝗆(x) of the paper, by the value of the column.
+**`PL.M1.mv`** (line 262). 𝗆(x) of the paper, by the value of the column.
 
 ```lean
 def PL.M1.mv : ℕ → ℕ → ℝ → ℕ :=
@@ -23065,7 +23065,7 @@ fun (N1 M1 : ℕ) (x : ℝ) ↦ if ↑N1 - 3 ≤ x ∧ x ≤ ↑N1 + 37 then M1 
 ```
 
 <a id="def-pl-m1-nv"></a>
-**`PL.M1.nv`** (line 271). 𝗇(z) of the paper.
+**`PL.M1.nv`** (line 265). 𝗇(z) of the paper.
 
 ```lean
 def PL.M1.nv : ℕ → ℕ → ℕ → ℕ :=
@@ -23073,7 +23073,7 @@ fun (N1 M1 z : ℕ) ↦ if M1 + 57 ≤ z ∧ z ≤ M1 + 97 then N1 + 60 else N1
 ```
 
 <a id="def-pl-m1-frameval"></a>
-**`PL.M1.frameVal`** (line 274). THE LIST OF THE FRAME CAPS as printed (types 1 to 7), by the value at the cell (x, z); xi t = column number t.
+**`PL.M1.frameVal`** (line 268). THE LIST OF THE FRAME CAPS as printed (types 1 to 7), by the value at the cell (x, z); xi t = column number t.
 
 ```lean
 def PL.M1.frameVal : ℕ → ℕ → (ℕ → ℝ) → PT4.Arith.Ix0 → ℝ → ℝ → ℝ :=
@@ -23105,7 +23105,7 @@ fun (N1 M1 : ℕ) (ξ : ℕ → ℝ) (x : PT4.Arith.Ix0) (x_1 x_2 : ℝ) ↦
 Uses: [`PL.M1.mv`](#def-pl-m1-mv), [`PL.M1.nv`](#def-pl-m1-nv), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0).
 
 <a id="def-pl-m1-framef"></a>
-**`PL.M1.frameF`** (line 340). The frame cap with the name d, as an element of 𝓕.
+**`PL.M1.frameF`** (line 334). The frame cap with the name d, as an element of 𝓕.
 
 ```lean
 def PL.M1.frameF : (N1 M1 : ℕ) →
@@ -23119,7 +23119,7 @@ Uses: [`PL.M1.Pla`](#def-pl-m1-pla), [`PL.M1.E4`](#def-pl-m1-e4), [`PT4.Arith.Ix
 ### File `Library/MarkedFacetSteps/GluedFamily.lean`
 
 <a id="def-plm3-thp"></a>
-**`PLM3.thp`** (line 45). The form θ_l of the points p, q: ⟨z - p, q - p⟩ / |q - p|² on the vectors z with s(z) = 1.
+**`PLM3.thp`** (line 39). The form θ_l of the points p, q: ⟨z - p, q - p⟩ / |q - p|² on the vectors z with s(z) = 1.
 
 ```lean
 def PLM3.thp : {m : ℕ} → PT4.Dm.EV m → PT4.Dm.EV m → PT4.Dm.EV m → PT4.Dm.EV m :=
@@ -23131,7 +23131,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/MarkedFacetSteps/GluedLattice.lean`
 
 <a id="def-plm3-gluing"></a>
-**`PLM3.Gluing`** (line 180). The data of the construction for all y: tables of X_y, the slope forms, a small ε(y), hosts R_v(y) with (H1), (H2) and the lock (H3).
+**`PLM3.Gluing`** (line 174). The data of the construction for all y: tables of X_y, the slope forms, a small ε(y), hosts R_v(y) with (H1), (H2) and the lock (H3).
 
 ```lean
 structure PLM3.Gluing {μ : Type} [Fintype μ] {D : ℕ} {G N L B : Type} [Fintype G] [Fintype B] {σ : Type}
@@ -23196,7 +23196,7 @@ constructor:
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dm.Star`](#def-pt4-dm-star), [`PT4.Dm.Rlz`](#def-pt4-dm-rlz), [`PT4.Dm.Comb`](#def-pt4-dm-comb), [`PLM3.KF`](#def-plm3-kf), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PLM3.cap`](#def-plm3-cap), [`PT4.Fdm.rrR`](#def-pt4-fdm-rrr), [`PT4.Dm.Hst`](#def-pt4-dm-hst), [`PLM3.CutAt`](#def-plm3-cutat).
 
 <a id="def-plm3-ink"></a>
-**`PLM3.InK`** (line 195). The cone of K_y.
+**`PLM3.InK`** (line 189). The cone of K_y.
 
 ```lean
 def PLM3.InK : {μ : Type} →
@@ -23222,7 +23222,7 @@ fun {μ : Type} {D : ℕ} {G N L B σ : Type} {E0 H0 : Finset (MvPolynomial σ �
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PLM3.KA`](#def-plm3-ka), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dm.Comb`](#def-pt4-dm-comb).
 
 <a id="def-plm3-inr"></a>
-**`PLM3.InR`** (line 199). The cone of the host R_v(y).
+**`PLM3.InR`** (line 193). The cone of the host R_v(y).
 
 ```lean
 def PLM3.InR : {μ : Type} →
@@ -23254,7 +23254,7 @@ fun {μ : Type} {D : ℕ} {G N L B σ : Type} {E0 H0 : Finset (MvPolynomial σ �
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PLM3.InU`](#def-plm3-inu), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dm.Comb`](#def-pt4-dm-comb).
 
 <a id="def-plm3-jat"></a>
-**`PLM3.JAt`** (line 203). The claims of st:J at one point y; the table of zeros is `Tb (rrR C) (zfR C) Z`, in which no y occurs.
+**`PLM3.JAt`** (line 197). The claims of st:J at one point y; the table of zeros is `Tb (rrR C) (zfR C) Z`, in which no y occurs.
 
 ```lean
 structure PLM3.JAt {μ : Type} [Fintype μ] {D : ℕ} {G N L B : Type} [Fintype G] [Fintype N] [Fintype L] [Fintype B]
@@ -23358,7 +23358,7 @@ Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PLM3.InK`](#def-plm3-ink), [`PLM3
 ### File `Library/MarkedFacetSteps/JointChoices.lean`
 
 <a id="def-pl-m5-chs"></a>
-**`PL.M5.Chs`** (line 90). The conditions of the paper on the choices at one point: forms l_j, a form sigma, points c_j and p.
+**`PL.M5.Chs`** (line 84). The conditions of the paper on the choices at one point: forms l_j, a form sigma, points c_j and p.
 
 ```lean
 structure PL.M5.Chs {J : Type} {V : J → Type} (g : (j : J) → V j → PT4.Dm.EV 5) (l : J → PT4.Dm.EV 5) (ρ : PT4.Dm.EV 5)
@@ -23382,7 +23382,7 @@ constructor:
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Mf.PosM`](#def-pt4-mf-posm).
 
 <a id="def-pl-m5-mg"></a>
-**`PL.M5.mG`** (line 100). The four vectors M_j = (c_j - p, b_j - a_j, c'_j - a_j, d_j - a_j), all vertices scaled to sigma = 1.
+**`PL.M5.mG`** (line 94). The four vectors M_j = (c_j - p, b_j - a_j, c'_j - a_j, d_j - a_j), all vertices scaled to sigma = 1.
 
 ```lean
 def PL.M5.mG : {J : Type} →
@@ -23400,7 +23400,7 @@ fun {J : Type} {V : J → Type} (ρ : PT4.Dm.EV 5) (c : J → PT4.Dm.EV 5) (p : 
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.frm`](#def-pt4-jl-frm).
 
 <a id="def-pl-m5-dat"></a>
-**`PL.M5.Dat`** (line 190). The choices for a family over S: the forms l_j, the form sigma, the points c_j and p, all depending on y, and one corner (a; b, c', d) for each facet, the same for all y.
+**`PL.M5.Dat`** (line 184). The choices for a family over S: the forms l_j, the form sigma, the points c_j and p, all depending on y, and one corner (a; b, c', d) for each facet, the same for all y.
 
 ```lean
 structure PL.M5.Dat (S J : Type) (V : J → Type) : Type
@@ -23422,7 +23422,7 @@ constructor:
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pl-m5-dat-m"></a>
-**`PL.M5.Dat.M`** (line 205). The list M_j(y) of the four vectors.
+**`PL.M5.Dat.M`** (line 199). The list M_j(y) of the four vectors.
 
 ```lean
 def PL.M5.Dat.M : {S J : Type} →
@@ -23434,7 +23434,7 @@ fun {S J : Type} {V : J → Type} (D : PL.M5.Dat S J V) (g : S → (j : J) → V
 Uses: [`PL.M5.Dat`](#def-pl-m5-dat), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PL.M5.mG`](#def-pl-m5-mg).
 
 <a id="def-pl-m5-isch"></a>
-**`PL.M5.IsCh`** (line 208). D is an admitted choice for the family g, and its functions of y are in the class F (F: the continuous functions, or the continuous semialgebraic functions).
+**`PL.M5.IsCh`** (line 202). D is an admitted choice for the family g, and its functions of y are in the class F (F: the continuous functions, or the continuous semialgebraic functions).
 
 ```lean
 structure PL.M5.IsCh {S J : Type} {V : J → Type} (F : Set (S → ℝ)) (L : (j : J) → Set (Set (V j)))
@@ -23465,7 +23465,7 @@ constructor:
 Uses: [`PL.M5.Dat`](#def-pl-m5-dat), [`PL.M5.Chs`](#def-pl-m5-chs), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.Ft`](#def-pt4-jl-ft), [`PT4.Jl.Cor`](#def-pt4-jl-cor).
 
 <a id="def-pl-m5-isom"></a>
-**`PL.M5.IsOm`** (line 217). A is the joint frame map of the family for the choice D: M_j(y) = M_{j0}(y) A_j(y).
+**`PL.M5.IsOm`** (line 211). A is the joint frame map of the family for the choice D: M_j(y) = M_{j0}(y) A_j(y).
 
 ```lean
 def PL.M5.IsOm : {S J : Type} →
@@ -23478,7 +23478,7 @@ fun {S J : Type} {V : J → Type} (D : PL.M5.Dat S J V) (g : S → (j : J) → V
 Uses: [`PL.M5.Dat.M`](#def-pl-m5-dat-m), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PL.M5.Dat`](#def-pl-m5-dat), [`PT4.Mf.M4`](#def-pt4-mf-m4).
 
 <a id="def-pl-m5-trans"></a>
-**`PL.M5.Trans`** (line 478). The transported choice: T_y is applied to the points, the forms are composed with the inverse of T_y.
+**`PL.M5.Trans`** (line 472). The transported choice: T_y is applied to the points, the forms are composed with the inverse of T_y.
 
 ```lean
 structure PL.M5.Trans {S J : Type} {V : J → Type} (T : S → PT4.Dm.EV 5 ≃ₗ[ℝ] PT4.Dm.EV 5) (D D' : PL.M5.Dat S J V) :
@@ -23504,7 +23504,7 @@ constructor:
 Uses: [`PL.M5.Dat`](#def-pl-m5-dat), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pl-m5-stdd"></a>
-**`PL.M5.stdD`** (line 523). The choice of the definition: sigma is the sum of the forms l_j, c_j the mean of the scaled vertices of F_j, p the mean of the c_j.
+**`PL.M5.stdD`** (line 517). The choice of the definition: sigma is the sum of the forms l_j, c_j the mean of the scaled vertices of F_j, p the mean of the c_j.
 
 ```lean
 def PL.M5.stdD : {J : Type} →
@@ -23527,7 +23527,7 @@ Uses: [`PL.M5.Dat`](#def-pl-m5-dat), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Mf.pM`
 ### File `Library/MarkedFacetSteps/JointFacets.lean`
 
 <a id="def-pl4j-sys"></a>
-**`PL4J.Sys`** (line 94). A system of facets with the face lists L.
+**`PL4J.Sys`** (line 88). A system of facets with the face lists L.
 
 ```lean
 structure PL4J.Sys {J : Type} {V : J → Type} (L : (j : J) → Set (Set (V j))) (F : (j : J) → V j → PT4.Dm.EV 5) : Prop
@@ -23543,7 +23543,7 @@ constructor:
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.Fac3`](#def-pt4-jl-fac3), [`PT4.Mf.PosM`](#def-pt4-mf-posm).
 
 <a id="def-pl4j-sysfam"></a>
-**`PL4J.SysFam`** (line 99). A regular family of systems on the basic set S = Basic E H, with fixed face lists.
+**`PL4J.SysFam`** (line 93). A regular family of systems on the basic set S = Basic E H, with fixed face lists.
 
 ```lean
 structure PL4J.SysFam {s J : Type} {V : J → Type} (E H : Finset (MvPolynomial s ℚ)) (L : (j : J) → Set (Set (V j)))
@@ -23562,7 +23562,7 @@ constructor:
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PL4J.Sys`](#def-pl4j-sys), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pl4j-realized"></a>
-**`PL4J.Realized`** (line 104). REALIZED, in the words of the paper: ONE 4-polytope P, pairwise disjoint marked facets e_j, a model θ : S' → S, a homeomorphism Θ' : M(P) → S', regular in both directions; in every realization w of P one linear bijection takes the vectors of all marked facets to positive multiples of the vectors of F_y, y = θ(Θ'([w])).
+**`PL4J.Realized`** (line 98). REALIZED, in the words of the paper: ONE 4-polytope P, pairwise disjoint marked facets e_j, a model θ : S' → S, a homeomorphism Θ' : M(P) → S', regular in both directions; in every realization w of P one linear bijection takes the vectors of all marked facets to positive multiples of the vectors of F_y, y = θ(Θ'([w])).
 
 ```lean
 def PL4J.Realized : {s J : Type} →
@@ -23583,7 +23583,7 @@ fun {s J : Type} {V : J → Type} (E H : Finset (MvPolynomial s ℚ))
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.Mf.JointM`](#def-pt4-mf-jointm), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](VERIFY.md#def-pt4-g-biregular), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PT4.Jc.IsModel`](#def-pt4-jc-ismodel), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pl4j-ischoice"></a>
-**`PL4J.IsChoice`** (line 110). A choice of the forms, in the class C, and of the corners.
+**`PL4J.IsChoice`** (line 104). A choice of the forms, in the class C, and of the corners.
 
 ```lean
 def PL4J.IsChoice : {J : Type} →
@@ -23605,7 +23605,7 @@ fun {J : Type} {V : J → Type} {S : Type} (C : Set (S → ℝ)) (L : (j : J) �
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.Ft`](#def-pt4-jl-ft), [`PT4.Jl.Cor`](#def-pt4-jl-cor), [`PT4.Mf.PosM`](#def-pt4-mf-posm).
 
 <a id="def-pl4j-isframemap"></a>
-**`PL4J.IsFrameMap`** (line 114). A is the joint frame map of a choice with forms in the class C; the facet j0 is the first one.
+**`PL4J.IsFrameMap`** (line 108). A is the joint frame map of a choice with forms in the class C; the facet j0 is the first one.
 
 ```lean
 def PL4J.IsFrameMap : {J : Type} →
@@ -23624,7 +23624,7 @@ fun {J : Type} [Fintype J] {V : J → Type} [(j : J) → Fintype (V j)] {S : Typ
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.JqE.RelA`](#def-pt4-jqe-rela), [`PL4J.IsChoice`](#def-pl4j-ischoice), [`PT4.Mf.M4`](#def-pt4-mf-m4).
 
 <a id="def-pl4j-ct"></a>
-**`PL4J.Ct`** (line 118). Continuous functions.
+**`PL4J.Ct`** (line 112). Continuous functions.
 
 ```lean
 @[reducible] def PL4J.Ct : (X : Type) → [TopologicalSpace X] → Set (X → ℝ) :=
@@ -23632,7 +23632,7 @@ fun (X : Type) [TopologicalSpace X] ↦ {f : X → ℝ | Continuous f}
 ```
 
 <a id="def-pl4j-bounded"></a>
-**`PL4J.Bounded`** (line 121). BOUNDED, in the words of the paper.
+**`PL4J.Bounded`** (line 115). BOUNDED, in the words of the paper.
 
 ```lean
 def PL4J.Bounded : {s J : Type} →
@@ -23655,7 +23655,7 @@ fun {s J : Type} {V : J → Type} (E H : Finset (MvPolynomial s ℚ)) (L : (j : 
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PL4J.Sys`](#def-pl4j-sys), [`PT4.Jc.Expl`](#def-pt4-jc-expl), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pl4j-isframe2"></a>
-**`PL4J.IsFrame2`** (line 273). M is the frame map of the pair for a choice with forms in the class C: the three edge vectors at the corner of the second facet, scaled to σ = 1, are the three edge vectors at the corner of the first facet times M.
+**`PL4J.IsFrame2`** (line 267). M is the frame map of the pair for a choice with forms in the class C: the three edge vectors at the corner of the second facet, scaled to σ = 1, are the three edge vectors at the corner of the first facet times M.
 
 ```lean
 def PL4J.IsFrame2 : {V : Fin 2 → Type} →
@@ -23676,7 +23676,7 @@ Uses: [`PT4.Jf.M3`](#def-pt4-jf-m3), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.frm
 ### File `Library/MarkedFacetSteps/LockAddCore.lean`
 
 <a id="def-paperm-nw"></a>
-**`PaperM.Nw`** (line 40). The names: the places of the pattern and the further names.
+**`PaperM.Nw`** (line 34). The names: the places of the pattern and the further names.
 
 ```lean
 @[reducible] def PaperM.Nw : {Q R : Type} → PT4.Gf.Dat Q R → Type → Type :=
@@ -23686,7 +23686,7 @@ fun {Q R : Type} (D : PT4.Gf.Dat Q R) (W : Type) ↦ ↥D.S ⊕ W
 Uses: [`PT4.Gf.Dat`](#def-pt4-gf-dat).
 
 <a id="def-paperm-xiw"></a>
-**`PaperM.xiw`** (line 46). The numbers of the columns.
+**`PaperM.xiw`** (line 40). The numbers of the columns.
 
 ```lean
 def PaperM.xiw : {Q R Y W : Type} →
@@ -23698,7 +23698,7 @@ fun {Q R Y W : Type} (D : PT4.Gf.Dat Q R) (fr : Y → ℤ → ℝ) (pw : W → �
 Uses: [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PaperM.Nw`](#def-paperm-nw).
 
 <a id="def-paperm-cw"></a>
-**`PaperM.Cw`** (line 72). All caps.
+**`PaperM.Cw`** (line 66). All caps.
 
 ```lean
 def PaperM.Cw : {Q R Y W J : Type} →
@@ -23716,7 +23716,7 @@ Uses: [`PaperM.xiw`](#def-paperm-xiw), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.Cl
 ### File `Library/MarkedFacetSteps/LockCore.lean`
 
 <a id="def-paperm-hb"></a>
-**`PaperM.HB`** (line 54). The base host for the point y.
+**`PaperM.HB`** (line 48). The base host for the point y.
 
 ```lean
 @[reducible] def PaperM.HB : {Λ Y ι : Type} →
@@ -23737,7 +23737,7 @@ fun {Λ Y ι : Type} [Fintype Λ] (N M : ℕ) (ξ : Y → Λ → ℝ) (C : Y →
 Uses: [`PaperM.pbase`](#def-paperm-pbase), [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Dim.Base`](#def-pt4-dim-base), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PT4.Per.XF`](#def-pt4-per-xf), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-paperm-lkf"></a>
-**`PaperM.lkf`** (line 240). The function (x - m)² + (z - b₀)² - 4 on the base.
+**`PaperM.lkf`** (line 234). The function (x - m)² + (z - b₀)² - 4 on the base.
 
 ```lean
 def PaperM.lkf : ℕ → ℕ → PT4.Dim.F5 :=
@@ -23747,7 +23747,7 @@ fun (m b0 : ℕ) ↦ ![↑m ^ 2 + ↑b0 ^ 2 - 4, -2 * ↑m, 1, -2 * ↑b0, 1]
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5).
 
 <a id="def-paperm-lk"></a>
-**`PaperM.lk`** (line 243). The linking cap l_{m,j} with the values (x - m)² + (z - b₀)² - 4 + 3 s_j.
+**`PaperM.lk`** (line 237). The linking cap l_{m,j} with the values (x - m)² + (z - b₀)² - 4 + 3 s_j.
 
 ```lean
 def PaperM.lk : {r : ℕ} → ℕ → ℕ → Fin r → PT4.Dim.FF r :=
@@ -23757,7 +23757,7 @@ fun {r : ℕ} (m b0 : ℕ) (j : Fin r) ↦ (PaperM.lkf m b0, 3 • Pi.single j 1
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PaperM.lkf`](#def-paperm-lkf), [`PT4.Dim.FF`](#def-pt4-dim-ff).
 
 <a id="def-paperm-c2w"></a>
-**`PaperM.C2W`** (line 246). CONDITION (C2) OF THE PAPER for one point y: for each j there are two integers m ≠ m' with the linking caps in U, such that the pairs of the cells (m ± 2, b₀), (m, b₀ ± 2) with all J that do not contain j and of the cells (m ± 1, b₀), (m, b₀ ± 1) with all J that contain j are valid.
+**`PaperM.C2W`** (line 240). CONDITION (C2) OF THE PAPER for one point y: for each j there are two integers m ≠ m' with the linking caps in U, such that the pairs of the cells (m ± 2, b₀), (m, b₀ ± 2) with all J that do not contain j and of the cells (m ± 1, b₀), (m, b₀ ± 1) with all J that contain j are valid.
 
 ```lean
 def PaperM.C2W : {Λ Y ι : Type} →
@@ -23794,7 +23794,7 @@ Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PaperM.lk`](#def-paperm-lk), [`Pape
 ### File `Library/MarkedFacetSteps/LockIntegers.lean`
 
 <a id="def-paperm-pres"></a>
-**`PaperM.Pres`** (line 77). TWO CONVEX POLYGONS PRESENT THE FORMS: a t and b r are the vertices of the polygons A' and B' in their cyclic order, Φ writes a vector of V as the sum of an affine function on the first plane and one on the second, and the form at the outer cell (t,r) is, up to a positive factor, the value at the pair of vertices (a t, b r).
+**`PaperM.Pres`** (line 71). TWO CONVEX POLYGONS PRESENT THE FORMS: a t and b r are the vertices of the polygons A' and B' in their cyclic order, Φ writes a vector of V as the sum of an affine function on the first plane and one on the second, and the form at the outer cell (t,r) is, up to a positive factor, the value at the pair of vertices (a t, b r).
 
 ```lean
 structure PaperM.Pres {V : Type} [AddCommGroup V] [_root_.Module ℝ V] {n m : ℕ} {κ : Type} (B : PT4.Dim.Base n m κ)
@@ -23820,7 +23820,7 @@ Uses: [`PT4.Red.T`](#def-pt4-red-t), [`PT4.Dim.Base`](#def-pt4-dim-base), [`PT4.
 ### File `Library/MarkedFacetSteps/LockLayout.lean`
 
 <a id="def-paperm-hostinput"></a>
-**`PaperM.HostInput`** (line 43). THE INPUT of the base host: the system Σ (`E`: sum equations x_a + x_b = x_c + g, g ∈ {0,1}, and square equations) with a bijection y ↦ x(y) of S onto its solutions in (0,1)^n, near the given points; for each name a ∈ 𝓘 the unknown `vm a` with θ_a(y) = x(y)(vm a) and the integer `mw a` = m_a, divisible by 12, |m_a| + 1 < H; the numbers m_a + θ_a(y) are pairwise different and their order does not depend on y.
+**`PaperM.HostInput`** (line 37). THE INPUT of the base host: the system Σ (`E`: sum equations x_a + x_b = x_c + g, g ∈ {0,1}, and square equations) with a bijection y ↦ x(y) of S onto its solutions in (0,1)^n, near the given points; for each name a ∈ 𝓘 the unknown `vm a` with θ_a(y) = x(y)(vm a) and the integer `mw a` = m_a, divisible by 12, |m_a| + 1 < H; the numbers m_a + θ_a(y) are pairwise different and their order does not depend on y.
 
 ```lean
 structure PaperM.HostInput {I K R Wn Y : Type} (E : PT4.Gf.ES I K R) (x : Y → I → ℝ) (vm : Wn → I) (mw : Wn → ℤ)
@@ -23852,7 +23852,7 @@ constructor:
 Uses: [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.ES.Ok`](#def-pt4-gf-es-ok), [`PT4.Gf.ES.Nr`](#def-pt4-gf-es-nr), [`PT4.Gf.ES.Sl`](#def-pt4-gf-es-sl).
 
 <a id="def-paperm-cbar"></a>
-**`PaperM.cbar`** (line 58). The number c̄ of the caps of the arithmetic.
+**`PaperM.cbar`** (line 52). The number c̄ of the caps of the arithmetic.
 
 ```lean
 def PaperM.cbar : (I K R Wn : Type) → [Fintype I] → [Fintype K] → [Fintype R] → [Fintype Wn] → ℕ :=
@@ -23863,7 +23863,7 @@ fun (I K R Wn : Type) [Fintype I] [Fintype K] [Fintype R] [Fintype Wn] ↦
 Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.instFintypeTh`](#def-pt4-gf-instfintypeth), [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-paperm-kz"></a>
-**`PaperM.kz`** (line 62). k₀ = 12 (n̄ + 2 m̄ + 2 H) + 3.
+**`PaperM.kz`** (line 56). k₀ = 12 (n̄ + 2 m̄ + 2 H) + 3.
 
 ```lean
 def PaperM.kz : (I K R : Type) → [Fintype I] → [Fintype K] → [Fintype R] → ℕ → ℕ :=
@@ -23872,7 +23872,7 @@ fun (I K R : Type) [Fintype I] [Fintype K] [Fintype R] (H : ℕ) ↦
 ```
 
 <a id="def-paperm-np"></a>
-**`PaperM.Np`** (line 66). N₁ = 2 (k₀ + H) + 10 + N.
+**`PaperM.Np`** (line 60). N₁ = 2 (k₀ + H) + 10 + N.
 
 ```lean
 def PaperM.Np : (I K R : Type) → [Fintype I] → [Fintype K] → [Fintype R] → ℕ → ℕ → ℕ :=
@@ -23882,7 +23882,7 @@ fun (I K R : Type) [Fintype I] [Fintype K] [Fintype R] (H N : ℕ) ↦ 2 * (Pape
 Uses: [`PaperM.kz`](#def-paperm-kz).
 
 <a id="def-paperm-bz"></a>
-**`PaperM.bz`** (line 70). b₀ = M₀ + H, M₀ = 20 c̄ + 20.
+**`PaperM.bz`** (line 64). b₀ = M₀ + H, M₀ = 20 c̄ + 20.
 
 ```lean
 def PaperM.bz : (I K R Wn : Type) → [Fintype I] → [Fintype K] → [Fintype R] → [Fintype Wn] → ℕ → ℕ :=
@@ -23892,7 +23892,7 @@ fun (I K R Wn : Type) [Fintype I] [Fintype K] [Fintype R] [Fintype Wn] (H : ℕ)
 Uses: [`PaperM.cbar`](#def-paperm-cbar).
 
 <a id="def-paperm-mp"></a>
-**`PaperM.Mp`** (line 74). M₁ = b₀ + H + 2.
+**`PaperM.Mp`** (line 68). M₁ = b₀ + H + 2.
 
 ```lean
 def PaperM.Mp : (I K R Wn : Type) → [Fintype I] → [Fintype K] → [Fintype R] → [Fintype Wn] → ℕ → ℕ :=
@@ -23902,7 +23902,7 @@ fun (I K R Wn : Type) [Fintype I] [Fintype K] [Fintype R] [Fintype Wn] (H : ℕ)
 Uses: [`PaperM.bz`](#def-paperm-bz).
 
 <a id="def-paperm-dw"></a>
-**`PaperM.Dw`** (line 78). The home columns, the columns of the equations, and their caps, with the numbers N₁ and c̄ of the paper.
+**`PaperM.Dw`** (line 72). The home columns, the columns of the equations, and their caps, with the numbers N₁ and c̄ of the paper.
 
 ```lean
 def PaperM.Dw : {I K R : Type} →
@@ -23918,7 +23918,7 @@ fun {I K R : Type} (Wn : Type) [Fintype I] [Fintype K] [Fintype R] [Fintype Wn] 
 Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PaperM.cbar`](#def-paperm-cbar), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.lay`](#def-pt4-gf-lay), [`PaperM.Np`](#def-paperm-np).
 
 <a id="def-paperm-pw"></a>
-**`PaperM.pw`** (line 81). The place k₀ + m_a of a column of the window.
+**`PaperM.pw`** (line 75). The place k₀ + m_a of a column of the window.
 
 ```lean
 def PaperM.pw : {Wn : Type} → (I K R : Type) → [Fintype I] → [Fintype K] → [Fintype R] → (Wn → ℤ) → ℕ → Wn → ℕ :=
@@ -23929,7 +23929,7 @@ fun {Wn : Type} (I K R : Type) [Fintype I] [Fintype K] [Fintype R] (mw : Wn → 
 Uses: [`PaperM.kz`](#def-paperm-kz).
 
 <a id="def-paperm-piw"></a>
-**`PaperM.piw`** (line 84). The inner integer π = P + ⌊Δ/3⌋ + 2 or 3 of a copy cap, Δ = p - P.
+**`PaperM.piw`** (line 78). The inner integer π = P + ⌊Δ/3⌋ + 2 or 3 of a copy cap, Δ = p - P.
 
 ```lean
 def PaperM.piw : {I Wn : Type} →
@@ -23941,7 +23941,7 @@ fun {I Wn : Type} [Fintype I] (K R : Type) [Fintype K] [Fintype R] (vm : Wn → 
 Uses: [`PT4.Gf.hp`](#def-pt4-gf-hp), [`PaperM.pw`](#def-paperm-pw).
 
 <a id="def-paperm-qw"></a>
-**`PaperM.qw`** (line 87). The four columns of the copy cap 𝖧[P + x, π + Δ | π, p + x].
+**`PaperM.qw`** (line 81). The four columns of the copy cap 𝖧[P + x, π + Δ | π, p + x].
 
 ```lean
 def PaperM.qw : {I K R Wn : Type} →
@@ -23961,7 +23961,7 @@ fun {I K R Wn : Type} [Fintype I] [Fintype K] [Fintype R] [Fintype Wn] (E : PT4.
 Uses: [`PT4.Gf.hp`](#def-pt4-gf-hp), [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PaperM.Dw`](#def-paperm-dw), [`PaperM.pw`](#def-paperm-pw), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PaperM.Nw`](#def-paperm-nw), [`PaperM.piw`](#def-paperm-piw).
 
 <a id="def-paperm-row-prime"></a>
-**`PaperM.row'`** (line 91). The numbers of the centre rows of the copy caps of the window; the row is 10 + 20 · this number.
+**`PaperM.row'`** (line 85). The numbers of the centre rows of the copy caps of the window; the row is 10 + 20 · this number.
 
 ```lean
 def PaperM.row' : {Wn : Type} →
@@ -23973,7 +23973,7 @@ fun {Wn : Type} [Fintype Wn] (I K R : Type) [Fintype I] [Fintype K] [Fintype R] 
 Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.instFintypeTh`](#def-pt4-gf-instfintypeth), [`PT4.Gf.ix`](#def-pt4-gf-ix), [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-paperm-colp"></a>
-**`PaperM.colP`** (line 94). The columns of the host: all numbers P + x_i, P + 4 + x_i, the columns of the equations, and k₀ + m_a + θ_a.
+**`PaperM.colP`** (line 88). The columns of the host: all numbers P + x_i, P + 4 + x_i, the columns of the equations, and k₀ + m_a + θ_a.
 
 ```lean
 def PaperM.colP : {I K R Wn Y : Type} →
@@ -23992,7 +23992,7 @@ fun {I K R Wn Y : Type} [Fintype I] [Fintype K] [Fintype R] [Fintype Wn] (E : PT
 Uses: [`PT4.Gf.fv`](#def-pt4-gf-fv), [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PaperM.xiw`](#def-paperm-xiw), [`PaperM.Dw`](#def-paperm-dw), [`PaperM.pw`](#def-paperm-pw), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PaperM.Nw`](#def-paperm-nw).
 
 <a id="def-paperm-capp"></a>
-**`PaperM.capP`** (line 97). The caps of the arithmetic of the host.
+**`PaperM.capP`** (line 91). The caps of the arithmetic of the host.
 
 ```lean
 def PaperM.capP : {I K R Wn Y : Type} →
@@ -24013,7 +24013,7 @@ Uses: [`PT4.Gf.fv`](#def-pt4-gf-fv), [`PaperM.row'`](#def-paperm-row-prime), [`P
 ### File `Library/MarkedFacetSteps/LockSteps.lean`
 
 <a id="def-paperm-pb"></a>
-**`PaperM.PB`** (line 56). THE BASE HOST of the paper for the point y of S.
+**`PaperM.PB`** (line 50). THE BASE HOST of the paper for the point y of S.
 
 ```lean
 @[reducible] def PaperM.PB : {I K R Wn Y : Type} →
@@ -24042,7 +24042,7 @@ fun {I K R Wn Y : Type} [Fintype I] [Fintype K] [Fintype R] [Fintype Wn] (E : PT
 Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PaperM.Dw`](#def-paperm-dw), [`PaperM.Mp`](#def-paperm-mp), [`PaperM.kz`](#def-paperm-kz), [`PaperM.HB`](#def-paperm-hb), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PaperM.capP`](#def-paperm-capp), [`PaperM.Nw`](#def-paperm-nw), [`PaperM.bz`](#def-paperm-bz), [`PT4.Dim.Base`](#def-pt4-dim-base), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PaperM.Np`](#def-paperm-np), [`PaperM.colP`](#def-paperm-colp), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0).
 
 <a id="def-paperm-np-2"></a>
-**`PaperM.nP`** (line 60). The number of the columns.
+**`PaperM.nP`** (line 54). The number of the columns.
 
 ```lean
 @[reducible] def PaperM.nP : {I K R : Type} →
@@ -24054,7 +24054,7 @@ fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : PT4.Gf.ES I K R) (Wn
 Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PaperM.Dw`](#def-paperm-dw), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PaperM.Nw`](#def-paperm-nw), [`PaperM.Np`](#def-paperm-np).
 
 <a id="def-paperm-capn"></a>
-**`PaperM.capN`** (line 63). The names of the caps of the base host.
+**`PaperM.capN`** (line 57). The names of the caps of the base host.
 
 ```lean
 @[reducible] def PaperM.capN : {I K R : Type} →
@@ -24071,7 +24071,7 @@ Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`P
 ### File `Library/MarkedFacetSteps/LockWindow.lean`
 
 <a id="def-paperm-win"></a>
-**`PaperM.Win`** (line 73). The window: the cells with |x - k0| <= H and |z - b0| <= H.
+**`PaperM.Win`** (line 67). The window: the cells with |x - k0| <= H and |z - b0| <= H.
 
 ```lean
 def PaperM.Win : (N M c : ℕ) → Finset ℝ → ℕ → ℕ → ℕ → ZMod (N + c + 100 + 1) → ZMod (PT4.Arith.mm M) → Prop :=
@@ -24082,7 +24082,7 @@ fun (N M c : ℕ) (X : Finset ℝ) (k0 b0 H : ℕ) (t : ZMod (N + c + 100 + 1)) 
 Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.col`](#def-pt4-arith-col).
 
 <a id="def-paperm-okw"></a>
-**`PaperM.okW`** (line 77). The outer cells: outside the window, and no cap is negative.
+**`PaperM.okW`** (line 71). The outer cells: outside the window, and no cap is negative.
 
 ```lean
 def PaperM.okW : {ι : Type} →
@@ -24095,7 +24095,7 @@ fun {ι : Type} (N M c : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) (k0 b0
 Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Cls.okc`](#def-pt4-cls-okc), [`PaperM.Win`](#def-paperm-win), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-paperm-pbase"></a>
-**`PaperM.pbase`** (line 87). THE BASE HOST: sides, caps, cells, outer cells.
+**`PaperM.pbase`** (line 81). THE BASE HOST: sides, caps, cells, outer cells.
 
 ```lean
 def PaperM.pbase : {ι : Type} →
@@ -24120,7 +24120,7 @@ Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.pt`](#def-pt4-arith-pt), 
 ### File `Library/MarkedFacetSteps/MarkedFaces.lean`
 
 <a id="def-pl4f-boccurs"></a>
-**`PL4F.BOccurs`** (line 71). Clause (i) of Theorem B for the dimension d.
+**`PL4F.BOccurs`** (line 65). Clause (i) of Theorem B for the dimension d.
 
 ```lean
 def PL4F.BOccurs : ℕ → Prop :=
@@ -24147,7 +24147,7 @@ fun (d : ℕ) ↦
 Uses: [`PT4.G.Apart`](#def-pt4-g-apart), [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](VERIFY.md#def-pt4-g-biregular), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PT4.G.Reg`](VERIFY.md#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pl4f-bonly"></a>
-**`PL4F.BOnly`** (line 77). Clause (ii) of Theorem B for the dimension d; the marked faces can have common vertices.
+**`PL4F.BOnly`** (line 71). Clause (ii) of Theorem B for the dimension d; the marked faces can have common vertices.
 
 ```lean
 def PL4F.BOnly : ℕ → Prop :=
@@ -24169,7 +24169,7 @@ fun (d : ℕ) ↦
 Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](VERIFY.md#def-pt4-g-biregular), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PT4.G.Reg`](VERIFY.md#def-pt4-g-reg), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pl4f-mapsi"></a>
-**`PL4F.MapsI`** (line 144). Part (i) for the dimension d.
+**`PL4F.MapsI`** (line 138). Part (i) for the dimension d.
 
 ```lean
 def PL4F.MapsI : ℕ → Prop :=
@@ -24197,7 +24197,7 @@ fun (d : ℕ) ↦
 Uses: [`PT4.Mp.RegMap`](#def-pt4-mp-regmap), [`PT4.Mp.IsRes`](#def-pt4-mp-isres), [`PT4.G.Apart`](#def-pt4-g-apart), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Biregular`](VERIFY.md#def-pt4-g-biregular), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.Basic`](#def-pt4-g-basic), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pl4f-mapsii"></a>
-**`PL4F.MapsII`** (line 150). Part (ii) for the dimension d.
+**`PL4F.MapsII`** (line 144). Part (ii) for the dimension d.
 
 ```lean
 def PL4F.MapsII : ℕ → Prop :=
@@ -24224,7 +24224,7 @@ Uses: [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.Mp.RegMap`](#def-p
 ### File `Library/MarkedFacetSteps/Motions.lean`
 
 <a id="def-pl-m6-motion-distcont"></a>
-**`PL.M6.Motion.DistCont`** (line 110). "continuous in y": for each x the distance from x is continuous in y.
+**`PL.M6.Motion.DistCont`** (line 104). "continuous in y": for each x the distance from x is continuous in y.
 
 ```lean
 def PL.M6.Motion.DistCont : {E : Type} →
@@ -24234,7 +24234,7 @@ fun {E : Type} [NormedAddCommGroup E] {X : Type} [TopologicalSpace X] (C : X →
 ```
 
 <a id="def-pl-m6-motion-cone"></a>
-**`PL.M6.Motion.Cone`** (line 224). A closed convex cone (with the point 0).
+**`PL.M6.Motion.Cone`** (line 218). A closed convex cone (with the point 0).
 
 ```lean
 structure PL.M6.Motion.Cone {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (C : Set E) : Prop
@@ -24250,7 +24250,7 @@ constructor:
 ```
 
 <a id="def-pl-m6-motion-ismotion"></a>
-**`PL.M6.Motion.IsMotion`** (line 525). The maps of `st:move`: homogeneous homeomorphisms Υ_y of E, continuously differentiable off 0 with an invertible derivative, Υ_y and DΥ_y continuous in (y, x).
+**`PL.M6.Motion.IsMotion`** (line 519). The maps of `st:move`: homogeneous homeomorphisms Υ_y of E, continuously differentiable off 0 with an invertible derivative, Υ_y and DΥ_y continuous in (y, x).
 
 ```lean
 structure PL.M6.Motion.IsMotion {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {S : Type}
@@ -24276,7 +24276,7 @@ constructor:
 ### File `Library/MarkedFacetSteps/PointsFrames.lean`
 
 <a id="def-pl-m5-e1"></a>
-**`PL.M5.e1`** (line 42). The vector e_1.
+**`PL.M5.e1`** (line 36). The vector e_1.
 
 ```lean
 def PL.M5.e1 : PT4.Dm.EV 4 :=
@@ -24286,7 +24286,7 @@ def PL.M5.e1 : PT4.Dm.EV 4 :=
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pl-m5-un"></a>
-**`PL.M5.un`** (line 45). x/|x|.
+**`PL.M5.un`** (line 39). x/|x|.
 
 ```lean
 def PL.M5.un : PT4.Dm.EV 4 → PT4.Dm.EV 4 :=
@@ -24296,7 +24296,7 @@ fun (x : PT4.Dm.EV 4) ↦ (√(x ⬝ᵥ x))⁻¹ • x
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pl-m5-rot"></a>
-**`PL.M5.rot`** (line 48). An explicit 4 × 4 matrix that is made from the vector `u`. Its first column is `(-u_0, u_1, u_2, u_3)`.
+**`PL.M5.rot`** (line 42). An explicit 4 × 4 matrix that is made from the vector `u`. Its first column is `(-u_0, u_1, u_2, u_3)`.
 
 ```lean
 def PL.M5.rot : PT4.Dm.EV 4 → PT4.Mf.M4 :=
@@ -24310,7 +24310,7 @@ fun (u : PT4.Dm.EV 4) ↦
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Mf.M4`](#def-pt4-mf-m4).
 
 <a id="def-pl-m5-cg"></a>
-**`PL.M5.cg`** (line 54). The last three rows and columns of rot u * X.
+**`PL.M5.cg`** (line 48). The last three rows and columns of rot u * X.
 
 ```lean
 def PL.M5.cg : PT4.Dm.EV 4 → PT4.Mf.M4 → PT4.Jf.M3 :=
@@ -24320,7 +24320,7 @@ fun (u : PT4.Dm.EV 4) (X : PT4.Mf.M4) ↦ (PL.M5.rot u * X).submatrix Fin.succ F
 Uses: [`PT4.Jf.M3`](#def-pt4-jf-m3), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PL.M5.rot`](#def-pl-m5-rot), [`PT4.Mf.M4`](#def-pt4-mf-m4).
 
 <a id="def-pl-m5-fcol"></a>
-**`PL.M5.fcol`** (line 57). The first column.
+**`PL.M5.fcol`** (line 51). The first column.
 
 ```lean
 def PL.M5.fcol : PT4.Mf.M4 → PT4.Dm.EV 4 :=
@@ -24330,7 +24330,7 @@ fun (B : PT4.Mf.M4) (a : Fin 4) ↦ B a 0
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Mf.M4`](#def-pt4-mf-m4).
 
 <a id="def-pl-m5-gam"></a>
-**`PL.M5.gam`** (line 60). gamma(B): for B = (x | N) the last three rows of tau_x N.
+**`PL.M5.gam`** (line 54). gamma(B): for B = (x | N) the last three rows of tau_x N.
 
 ```lean
 def PL.M5.gam : PT4.Mf.M4 → PT4.Jf.M3 :=
@@ -24340,7 +24340,7 @@ fun (B : PT4.Mf.M4) ↦ PL.M5.cg (PL.M5.un (PL.M5.fcol B)) B
 Uses: [`PT4.Jf.M3`](#def-pt4-jf-m3), [`PL.M5.un`](#def-pl-m5-un), [`PL.M5.cg`](#def-pl-m5-cg), [`PL.M5.fcol`](#def-pl-m5-fcol), [`PT4.Mf.M4`](#def-pt4-mf-m4).
 
 <a id="def-pl-m5-nullpts"></a>
-**`PL.M5.NullPts`** (line 177). The list (u_j), j ≠ j0, of points of S^3 minus e_1 is homotopic to one constant in the space of lists of different points of S^3 minus e_1.
+**`PL.M5.NullPts`** (line 171). The list (u_j), j ≠ j0, of points of S^3 minus e_1 is homotopic to one constant in the space of lists of different points of S^3 minus e_1.
 
 ```lean
 def PL.M5.NullPts : {S J : Type} → [TopologicalSpace S] → J → (J → S → PT4.Dm.EV 4) → Prop :=
@@ -24357,7 +24357,7 @@ Uses: [`PL.M5.e1`](#def-pl-m5-e1), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/MarkedFacetSteps/Preparation.lean`
 
 <a id="def-pl-m6-prep-pface"></a>
-**`PL.M6.Prep.PFace`** (line 117). A set of vertices that is the vertex set of a proper face (or empty): the vertices on all facets of a non-empty set Ψ.
+**`PL.M6.Prep.PFace`** (line 111). A set of vertices that is the vertex set of a proper face (or empty): the vertices on all facets of a non-empty set Ψ.
 
 ```lean
 def PL.M6.Prep.PFace : {W U : Type} → (W → U → Prop) → Set U → Prop :=
@@ -24365,7 +24365,7 @@ fun {W U : Type} (Z : W → U → Prop) (τ : Set U) ↦ ∃ (Ψ : Set W), Ψ.No
 ```
 
 <a id="def-pl-m6-prep-prepared"></a>
-**`PL.M6.Prep.Prepared`** (line 120). THE RESULT OF THE PREPARATION for the family w_y with the marked facets Mk.
+**`PL.M6.Prep.Prepared`** (line 114). THE RESULT OF THE PREPARATION for the family w_y with the marked facets Mk.
 
 ```lean
 structure PL.M6.Prep.Prepared {s : Type} {E H : Finset (MvPolynomial s ℚ)} {D : ℕ} {A : Type}
@@ -24420,7 +24420,7 @@ Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PL.M6.Prep.PFace`](#def-pl-m6-pre
 ### File `Library/MarkedFacetSteps/Prism.lean`
 
 <a id="def-plm3-small"></a>
-**`PLM3.Small`** (line 60). A small function: e(y) = 1 / (C (1 + |y|^2)^N) with positive integers C, N.
+**`PLM3.Small`** (line 54). A small function: e(y) = 1 / (C (1 + |y|^2)^N) with positive integers C, N.
 
 ```lean
 def PLM3.Small : {σ : Type} → [Fintype σ] → {E0 H0 : Finset (MvPolynomial σ ℚ)} → (↑(PT4.Ari.Basic E0 H0) → ℝ) → Prop :=
@@ -24431,7 +24431,7 @@ fun {σ : Type} [Fintype σ] {E0 H0 : Finset (MvPolynomial σ ℚ)} (e : ↑(PT4
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic).
 
 <a id="def-plm3-faces"></a>
-**`PLM3.Faces`** (line 274). The proper non-empty faces of the polytope with the vertices f i.
+**`PLM3.Faces`** (line 268). The proper non-empty faces of the polytope with the vertices f i.
 
 ```lean
 @[reducible] def PLM3.Faces : {O : Type} → [Finite O] → {D : ℕ} → (O → Fin D → ℝ) → Type :=
@@ -24441,7 +24441,7 @@ fun {O : Type} [Finite O] {D : ℕ} (f : O → Fin D → ℝ) ↦ PT4.Dm.Prm.Fcs
 Uses: [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh), [`PT4.Dm.Prm.Fcs`](#def-pt4-dm-prm-fcs).
 
 <a id="def-plm3-facets"></a>
-**`PLM3.Facets`** (line 277). The facets: the faces Z with dim + 1 = rank of the vectors (1, f i), i in Z, equal to D.
+**`PLM3.Facets`** (line 271). The facets: the faces Z with dim + 1 = rank of the vectors (1, f i), i in Z, equal to D.
 
 ```lean
 @[reducible] def PLM3.Facets : {O : Type} → {D : ℕ} → (O → Fin D → ℝ) → Type :=
@@ -24452,7 +24452,7 @@ fun {O : Type} {D : ℕ} (f : O → Fin D → ℝ) ↦
 Uses: [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh).
 
 <a id="def-plm3-flags"></a>
-**`PLM3.Flags`** (line 280). The complete flags c: c.1 (i+1) is the face of dimension i, i = 0, .., D-1.
+**`PLM3.Flags`** (line 274). The complete flags c: c.1 (i+1) is the face of dimension i, i = 0, .., D-1.
 
 ```lean
 @[reducible] def PLM3.Flags : {O : Type} → {D : ℕ} → (O → Fin D → ℝ) → Type :=
@@ -24462,7 +24462,7 @@ fun {O : Type} {D : ℕ} (f : O → Fin D → ℝ) ↦ PT4.Dm.Prm.Flg (PT4Fin.ho
 Uses: [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh), [`PT4.Dm.Prm.Flg`](#def-pt4-dm-prm-flg).
 
 <a id="def-plm3-alp"></a>
-**`PLM3.alp`** (line 283). α_τ = the sum of the facet forms n_g over the facets g that contain τ.
+**`PLM3.alp`** (line 277). α_τ = the sum of the facet forms n_g over the facets g that contain τ.
 
 ```lean
 def PLM3.alp : {O : Type} →
@@ -24478,7 +24478,7 @@ fun {O : Type} [Finite O] {D : ℕ} {f : O → Fin D → ℝ} (n : PLM3.Facets f
 Uses: [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh), [`PLM3.Faces`](#def-plm3-faces), [`PLM3.Facets`](#def-plm3-facets).
 
 <a id="def-plm3-ei"></a>
-**`PLM3.ei`** (line 287). The numbers e_i = ε^(i+1) for 0 ≤ i ≤ D-2 and e_(D-1) = 0.
+**`PLM3.ei`** (line 281). The numbers e_i = ε^(i+1) for 0 ≤ i ≤ D-2 and e_(D-1) = 0.
 
 ```lean
 def PLM3.ei : ℕ → ℝ → ℕ → ℝ :=
@@ -24486,7 +24486,7 @@ fun (D : ℕ) (ε : ℝ) (i : ℕ) ↦ if i + 1 < D then ε ^ (i + 1) else 0
 ```
 
 <a id="def-plm3-pf"></a>
-**`PLM3.pf`** (line 290). The facet forms of the prism X: none is t (the bottom), some (inl τ) is W_τ = α_τ - e_(dim τ) t, some (inr ()) is 1 - t (the top); dim τ = rank - 1.
+**`PLM3.pf`** (line 284). The facet forms of the prism X: none is t (the bottom), some (inl τ) is W_τ = α_τ - e_(dim τ) t, some (inr ()) is 1 - t (the top); dim τ = rank - 1.
 
 ```lean
 def PLM3.pf : {O : Type} →
@@ -24505,7 +24505,7 @@ fun {O : Type} [Finite O] {D : ℕ} {f : O → Fin D → ℝ} (n : PLM3.Facets f
 Uses: [`PLM3.ei`](#def-plm3-ei), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PT4.Dm.Prm.nv`](#def-pt4-dm-prm-nv), [`PT4.GConv.Vf`](#def-pt4-gconv-vf), [`PLM3.alp`](#def-plm3-alp), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4Fin.hom`](#def-pt4fin-hom), [`PT4.Dm.Prm.pht`](#def-pt4-dm-prm-pht), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh), [`PLM3.Faces`](#def-plm3-faces), [`PLM3.Facets`](#def-plm3-facets).
 
 <a id="def-plm3-edge"></a>
-**`PLM3.Edge`** (line 302). a, b are the ends of an edge: the forms of the facets that contain both have as common zeros only the plane of a and b.
+**`PLM3.Edge`** (line 296). a, b are the ends of an edge: the forms of the facets that contain both have as common zeros only the plane of a and b.
 
 ```lean
 def PLM3.Edge : {ι φ : Type} → {m : ℕ} → (ι → PT4.Dm.EV m) → (φ → PT4.Dm.EV m) → ι → ι → Prop :=
@@ -24518,7 +24518,7 @@ fun {ι φ : Type} {m : ℕ} (x : ι → PT4.Dm.EV m) (h : φ → PT4.Dm.EV m) (
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-plm3-prismat"></a>
-**`PLM3.PrismAt`** (line 306). The claims of st:prism at one point: f is the polytope with the names, f' its realization at the point, n the facet forms, U c the vertices of the top.
+**`PLM3.PrismAt`** (line 300). The claims of st:prism at one point: f is the polytope with the names, f' its realization at the point, n the facet forms, U c the vertices of the top.
 
 ```lean
 structure PLM3.PrismAt {O : Type} [Fintype O] {D : ℕ} (f f' : O → Fin D → ℝ)
@@ -24631,7 +24631,7 @@ Uses: [`PLM3.ei`](#def-plm3-ei), [`PT4.GConv.rk`](#def-pt4-gconv-rk), [`PT4.Dm.P
 ### File `Library/MarkedFacetSteps/SecantMaps.lean`
 
 <a id="def-pl-m6-secant-cone"></a>
-**`PL.M6.Secant.cone`** (line 55). The cone of the vectors v_w, w in s.
+**`PL.M6.Secant.cone`** (line 49). The cone of the vectors v_w, w in s.
 
 ```lean
 def PL.M6.Secant.cone : {E : Type} →
@@ -24641,7 +24641,7 @@ fun {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {W : Type} [Fint
 ```
 
 <a id="def-pl-m6-secant-isface"></a>
-**`PL.M6.Secant.IsFace`** (line 58). A face of a cone: its points on which a linear form that is non-negative on the cone is 0 (the cone itself is a face).
+**`PL.M6.Secant.IsFace`** (line 52). A face of a cone: its points on which a linear form that is non-negative on the cone is 0 (the cone itself is a face).
 
 ```lean
 def PL.M6.Secant.IsFace : {E : Type} → [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → Set E → Set E → Prop :=
@@ -24650,7 +24650,7 @@ fun {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (F C : Set E) �
 ```
 
 <a id="def-pl-m6-secant-isfan"></a>
-**`PL.M6.Secant.IsFan`** (line 61). A COMPLETE FAN with the generators v_w and the table K: K is the list of the sets of generators of the cones of the fan.
+**`PL.M6.Secant.IsFan`** (line 55). A COMPLETE FAN with the generators v_w and the table K: K is the list of the sets of generators of the cones of the fan.
 
 ```lean
 structure PL.M6.Secant.IsFan {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {W : Type} [Fintype W]
@@ -24682,7 +24682,7 @@ constructor:
 Uses: [`PL.M6.Secant.IsFace`](#def-pl-m6-secant-isface), [`PL.M6.Secant.cone`](#def-pl-m6-secant-cone).
 
 <a id="def-pl-m6-secant-small"></a>
-**`PL.M6.Secant.Small`** (line 434). A SMALL SIMPLICIAL CONE for the numbers a, ϑ, μ0: k + 1 independent generators v_0, ..., v_k; their simplex has a distance of at least 1/a from 0 and the diameter μ ≤ μ0; and each x is α_0 v_0 + ∑_{i>0} α_i (v_i - v_0) with |α_0| ≤ |x|/ϑ and |α_i| ≤ |x|/(ϑμ).
+**`PL.M6.Secant.Small`** (line 428). A SMALL SIMPLICIAL CONE for the numbers a, ϑ, μ0: k + 1 independent generators v_0, ..., v_k; their simplex has a distance of at least 1/a from 0 and the diameter μ ≤ μ0; and each x is α_0 v_0 + ∑_{i>0} α_i (v_i - v_0) with |α_0| ≤ |x|/ϑ and |α_i| ≤ |x|/(ϑμ).
 
 ```lean
 def PL.M6.Secant.Small : {E : Type} →
@@ -24706,7 +24706,7 @@ fun {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {W : Type} (k : 
 ### File `Library/MarkedFacetSteps/ShapeSets.lean`
 
 <a id="def-pl4s-semialga"></a>
-**`PL4S.SemiAlgA`** (line 46). Semialgebraic with real algebraic coefficients: a finite union of sets, each given by finitely many equations p = 0 and strict inequalities p > 0, p a polynomial with real algebraic coefficients.
+**`PL4S.SemiAlgA`** (line 40). Semialgebraic with real algebraic coefficients: a finite union of sets, each given by finitely many equations p = 0 and strict inequalities p > 0, p a polynomial with real algebraic coefficients.
 
 ```lean
 def PL4S.SemiAlgA : {k : Type} → Set (k → ℝ) → Prop :=
@@ -24717,7 +24717,7 @@ fun {k : Type} (G : Set (k → ℝ)) ↦
 ```
 
 <a id="def-pl4s-lists"></a>
-**`PL4S.Lists`** (line 140). The points of ℝ^n, n = the number of all coordinates, that are the lists of realizations with classes in X.
+**`PL4S.Lists`** (line 134). The points of ℝ^n, n = the number of all coordinates, that are the lists of realizations with classes in X.
 
 ```lean
 def PL4S.Lists : {J : Type} →
@@ -24735,7 +24735,7 @@ Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#d
 ### File `Library/MarkedFacetSteps/SlabBase.lean`
 
 <a id="def-paperm-pt"></a>
-**`PaperM.pt`** (line 50). The point α p₀ + β p₁ + x of E = ℝ p₀ ⊕ ℝ p₁ ⊕ ℝ³, as a list of five coordinates.
+**`PaperM.pt`** (line 44). The point α p₀ + β p₁ + x of E = ℝ p₀ ⊕ ℝ p₁ ⊕ ℝ³, as a list of five coordinates.
 
 ```lean
 def PaperM.pt : ℝ → ℝ → PT4.Dm.EV 3 → PT4.Dm.EV 5 :=
@@ -24745,7 +24745,7 @@ fun (α β : ℝ) (x : PT4.Dm.EV 3) ↦ PT4.Jl.up α (PT4.Jl.up β x)
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.up`](#def-pt4-jl-up).
 
 <a id="def-paperm-body"></a>
-**`PaperM.Body`** (line 53). A BODY over S: a family of 3-polytopes in ℝ³ (`PU6.IsPolytope`: the points span ℝ³ affinely, and no point is in the convex hull of the others) with one face lattice and with vertex coordinates in the class F ("explicit" functions).
+**`PaperM.Body`** (line 47). A BODY over S: a family of 3-polytopes in ℝ³ (`PU6.IsPolytope`: the points span ℝ³ affinely, and no point is in the convex hull of the others) with one face lattice and with vertex coordinates in the class F ("explicit" functions).
 
 ```lean
 structure PaperM.Body {S V : Type} (F : Set (S → ℝ)) (D : S → V → PT4.Dm.EV 3) : Prop
@@ -24763,7 +24763,7 @@ constructor:
 Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.CV`](#def-pt4-jl-cv), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-paperm-isslab"></a>
-**`PaperM.IsSlab`** (line 60). X IS A SLAB FROM D TO D'.
+**`PaperM.IsSlab`** (line 54). X IS A SLAB FROM D TO D'.
 
 ```lean
 structure PaperM.IsSlab {S V V' W : Type} (F : Set (S → ℝ)) (D : S → V → PT4.Dm.EV 3) (D' : S → V' → PT4.Dm.EV 3)
@@ -24795,7 +24795,7 @@ constructor:
 Uses: [`PaperM.pt`](#def-paperm-pt), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.CV`](#def-pt4-jl-cv), [`PU6.HPoly`](#def-pu6-hpoly), [`PT4.Jl.Fc`](#def-pt4-jl-fc).
 
 <a id="def-paperm-rel"></a>
-**`PaperM.Rel`** (line 75). D ~ D'.
+**`PaperM.Rel`** (line 69). D ~ D'.
 
 ```lean
 def PaperM.Rel : {S V V' : Type} → Set (S → ℝ) → (S → V → PT4.Dm.EV 3) → (S → V' → PT4.Dm.EV 3) → Prop :=
@@ -24808,7 +24808,7 @@ Uses: [`PaperM.IsSlab`](#def-paperm-isslab), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/MarkedFacetSteps/SlabCuts.lean`
 
 <a id="def-paperm-tet"></a>
-**`PaperM.tet`** (line 184). The vertices 0, e₁, e₂, e₃ of T₀.
+**`PaperM.tet`** (line 178). The vertices 0, e₁, e₂, e₃ of T₀.
 
 ```lean
 def PaperM.tet : Fin 4 → PT4.Dm.EV 3 :=
@@ -24820,7 +24820,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/MarkedFacetSteps/SlabMatrices.lean`
 
 <a id="def-paperm-cube"></a>
-**`PaperM.cube`** (line 179). The vertices of B = [-1, 1]³.
+**`PaperM.cube`** (line 173). The vertices of B = [-1, 1]³.
 
 ```lean
 def PaperM.cube : (Fin 3 → Bool) → PT4.Dm.EV 3 :=
@@ -24832,7 +24832,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/MarkedFacetSteps/SlabRules.lean`
 
 <a id="def-paperm-isunion"></a>
-**`PaperM.IsUnion`** (line 43). X₂ IS THE UNION of X and X', one after the other, joined along the facet with the names j of X and i' of X' (up to the linear bijections T, T' of E): the names of X₂ are those of X (by a) and those of X' (by a'), and only the names of the common facet are identified; the rays of X₂ are the rays of T X and of T' X'; the cone X₂ is the union of the cones T X and T' X'; their intersection is the cone over the common facet; the facets of X₂ are the facets of X and of X' except the common one.
+**`PaperM.IsUnion`** (line 37). X₂ IS THE UNION of X and X', one after the other, joined along the facet with the names j of X and i' of X' (up to the linear bijections T, T' of E): the names of X₂ are those of X (by a) and those of X' (by a'), and only the names of the common facet are identified; the rays of X₂ are the rays of T X and of T' X'; the cone X₂ is the union of the cones T X and T' X'; their intersection is the cone over the common facet; the facets of X₂ are the facets of X and of X' except the common one.
 
 ```lean
 structure PaperM.IsUnion {W W' W2 K : Type} [Fintype W] [Fintype W'] [Fintype W2] [Fintype K] (X : W → PT4.Dm.EV 5)
@@ -24875,7 +24875,7 @@ Uses: [`PaperM.cn`](#def-paperm-cn), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PaperM.IsF
 ### File `Library/MarkedFacetSteps/SlabTools.lean`
 
 <a id="def-paperm-cn"></a>
-**`PaperM.cn`** (line 353). The cone of a list.
+**`PaperM.cn`** (line 347). The cone of a list.
 
 ```lean
 def PaperM.cn : {m : ℕ} → {W : Type} → [Fintype W] → (W → PT4.Dm.EV m) → Set (PT4.Dm.EV m) :=
@@ -24886,7 +24886,7 @@ fun {m : ℕ} {W : Type} [Fintype W] (x : W → PT4.Dm.EV m) ↦
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-paperm-isfct"></a>
-**`PaperM.IsFct`** (line 356). A is the list of names of a facet: a face, not the whole list, and maximal with this.
+**`PaperM.IsFct`** (line 350). A is the list of names of a facet: a face, not the whole list, and maximal with this.
 
 ```lean
 def PaperM.IsFct : {m : ℕ} → {W : Type} → (W → PT4.Dm.EV m) → Set W → Prop :=
@@ -24899,7 +24899,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.Fc`](#def-pt4-jl-fc).
 ### File `Library/MarkedFacetSteps/SlackFlag.lean`
 
 <a id="def-pl-m5-dl"></a>
-**`PL.M5.dl`** (line 58). delta_c(x) = det(w_{b_1} - w_a, ..., w_{b_{D-1}} - w_a, x - w_a) for the list c = (a; b_1, ..., b_{D-1}), D = n + 1.
+**`PL.M5.dl`** (line 52). delta_c(x) = det(w_{b_1} - w_a, ..., w_{b_{D-1}} - w_a, x - w_a) for the list c = (a; b_1, ..., b_{D-1}), D = n + 1.
 
 ```lean
 def PL.M5.dl : {V : Type} → {n : ℕ} → (V → Fin (n + 1) → ℝ) → V → (Fin n → V) → (Fin (n + 1) → ℝ) → ℝ :=
@@ -24908,7 +24908,7 @@ fun {V : Type} {n : ℕ} (w : V → Fin (n + 1) → ℝ) (a : V) (b : Fin n → 
 ```
 
 <a id="def-pl-m5-ng"></a>
-**`PL.M5.ng`** (line 63). n_g(x) = sum over all lists c = (a; b_1, ..., b_{D-1}) of names in g of delta_c(x) delta_c(w_k), with a fixed name k = k_g not in g.
+**`PL.M5.ng`** (line 57). n_g(x) = sum over all lists c = (a; b_1, ..., b_{D-1}) of names in g of delta_c(x) delta_c(w_k), with a fixed name k = k_g not in g.
 
 ```lean
 def PL.M5.ng : {V : Type} → {n : ℕ} → [Fintype V] → (V → Fin (n + 1) → ℝ) → Set V → V → (Fin (n + 1) → ℝ) → ℝ :=
@@ -24920,7 +24920,7 @@ fun {V : Type} {n : ℕ} [Fintype V] (w : V → Fin (n + 1) → ℝ) (g : Set V)
 Uses: [`PL.M5.dl`](#def-pl-m5-dl).
 
 <a id="def-pl-m5-mw"></a>
-**`PL.M5.Mw`** (line 186). THE MATRIX OF THE PAPER: M_w(a, g) = n_g(w_a), for a choice k of a name k_g outside g for each facet g.
+**`PL.M5.Mw`** (line 180). THE MATRIX OF THE PAPER: M_w(a, g) = n_g(w_a), for a choice k of a name k_g outside g for each facet g.
 
 ```lean
 def PL.M5.Mw : {V : Type} →
@@ -24934,7 +24934,7 @@ fun {V : Type} {n : ℕ} [Fintype V] {v : V → Fin (n + 1) → ℝ} (w : V → 
 Uses: [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PL.M5.ng`](#def-pl-m5-ng).
 
 <a id="def-pl-m5-cflag"></a>
-**`PL.M5.CFlag`** (line 252). A complete flag of faces: d + 2 faces t 0 = {} < t 1 < ... < t (d + 1) = V.
+**`PL.M5.CFlag`** (line 246). A complete flag of faces: d + 2 faces t 0 = {} < t 1 < ... < t (d + 1) = V.
 
 ```lean
 structure PL.M5.CFlag {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (t : Fin (d + 2) → Set V) : Prop
@@ -24953,7 +24953,7 @@ constructor:
 Uses: [`PU6.IsFace`](VERIFY.md#def-pu6-isface).
 
 <a id="def-pl-m5-along"></a>
-**`PL.M5.Along`** (line 259). The choice of the paper: a_i in tau_i but not in tau_{i-1}, and a facet g_i that contains tau_{i-1} but not a_i.
+**`PL.M5.Along`** (line 253). The choice of the paper: a_i in tau_i but not in tau_{i-1}, and a facet g_i that contains tau_{i-1} but not a_i.
 
 ```lean
 structure PL.M5.Along {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (t : Fin (d + 2) → Set V) (a : Fin (d + 1) → V)
@@ -24976,7 +24976,7 @@ Uses: [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.GConv.Fac`](VERIFY
 ### File `Library/MarkedFacetSteps/StarFrame.lean`
 
 <a id="def-plm3-goodwith"></a>
-**`PLM3.GoodWith`** (line 55). The star (h0; p0) is good with the number ε (definition before Theorem thm:host).
+**`PLM3.GoodWith`** (line 49). The star (h0; p0) is good with the number ε (definition before Theorem thm:host).
 
 ```lean
 def PLM3.GoodWith : {m : ℕ} → {I : Type} → [Fintype I] → ℝ → PT4.Dm.EV m → (I → PT4.Dm.EV m) → Prop :=
@@ -24996,7 +24996,7 @@ fun {m : ℕ} {I : Type} [Fintype I] (ε : ℝ) (h0 : PT4.Dm.EV m) (p0 : I → P
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dm.Star`](#def-pt4-dm-star), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4.Fdm.FServedR`](#def-pt4-fdm-fservedr), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-plm3-cornerok"></a>
-**`PLM3.CornerOK`** (line 130). (A) and (B) of st:corner for the vectors a^r, r in Fin 3 + μ (the first three are a^1, a^2, a^3): positive entries; T = {z ≥ 0, ⟨a^r,z⟩ ≥ 1} is simple, that is, at each of its points the linear parts of the tight inequalities are linearly independent; for each of the D + R inequalities some point of T has only this one tight, so it gives a facet; and (B).
+**`PLM3.CornerOK`** (line 124). (A) and (B) of st:corner for the vectors a^r, r in Fin 3 + μ (the first three are a^1, a^2, a^3): positive entries; T = {z ≥ 0, ⟨a^r,z⟩ ≥ 1} is simple, that is, at each of its points the linear parts of the tight inequalities are linearly independent; for each of the D + R inequalities some point of T has only this one tight, so it gives a facet; and (B).
 
 ```lean
 structure PLM3.CornerOK {D : ℕ} {μ : Type} [Fintype μ] (α : Fin 3 ⊕ μ → Fin D → ℝ) : Prop
@@ -25043,7 +25043,7 @@ constructor:
 ```
 
 <a id="def-plm3-edgeforms"></a>
-**`PLM3.EdgeForms`** (line 171). The forms at an edge l = {v, w}: H_1..H_D are independent and 0 on l, S is the form 1, θ is 0 at v and 1 at w.
+**`PLM3.EdgeForms`** (line 165). The forms at an edge l = {v, w}: H_1..H_D are independent and 0 on l, S is the form 1, θ is 0 at v and 1 at w.
 
 ```lean
 structure PLM3.EdgeForms {D : ℕ} (H : Fin D → PT4.Dm.EV (D + 2)) (S θ v w : PT4.Dm.EV (D + 2)) : Prop
@@ -25066,7 +25066,7 @@ constructor:
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-plm3-eta"></a>
-**`PLM3.eta`** (line 181). The numbers η_1 = 0, η_2 = 1, η_3 = 2, η_(3+m) = 3 + (u_m + 1)/2 of (4.4).
+**`PLM3.eta`** (line 175). The numbers η_1 = 0, η_2 = 1, η_3 = 2, η_(3+m) = 3 + (u_m + 1)/2 of (4.4).
 
 ```lean
 def PLM3.eta : {μ : Type} → (μ → ℝ) → Fin 3 ⊕ μ → ℝ :=
@@ -25076,7 +25076,7 @@ fun {μ : Type} (u : μ → ℝ) ↦ PT4.Fa.qr fun (m : μ) ↦ 3 + (u m + 1) / 
 Uses: [`PT4.Fa.qr`](#def-pt4-fa-qr).
 
 <a id="def-plm3-cut"></a>
-**`PLM3.cut`** (line 184). The cuts E^r = Σ_s a^r_s H_s - ε (1 + κ η_r θ) of (4.5).
+**`PLM3.cut`** (line 178). The cuts E^r = Σ_s a^r_s H_s - ε (1 + κ η_r θ) of (4.5).
 
 ```lean
 def PLM3.cut : {D m : ℕ} →
@@ -25091,7 +25091,7 @@ fun {D m : ℕ} {μ : Type} (a : Fin 3 ⊕ μ → Fin D → ℝ) (ε κ : ℝ) (
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PLM3.eta`](#def-plm3-eta).
 
 <a id="def-plm3-brk"></a>
-**`PLM3.brk`** (line 188). [p, p'] = det(H_1, .., H_D, p, p').
+**`PLM3.brk`** (line 182). [p, p'] = det(H_1, .., H_D, p, p').
 
 ```lean
 def PLM3.brk : {D : ℕ} → (Fin D → PT4.Dm.EV (D + 2)) → PT4.Dm.EV (D + 2) → PT4.Dm.EV (D + 2) → ℝ :=
@@ -25103,7 +25103,7 @@ Uses: [`PT4.Fdm.br`](#def-pt4-fdm-br), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Fdm.
 ### File `Library/MarkedFacetSteps/StarsTable.lean`
 
 <a id="def-plm3-vtx"></a>
-**`PLM3.Vtx`** (line 108). V is the set of the facets at a vertex of the simple polytope {h = 0, p ≥ 0}: it has m - 2 = D elements, and some y ≠ 0 of the cone is 0 exactly at the forms of V.
+**`PLM3.Vtx`** (line 102). V is the set of the facets at a vertex of the simple polytope {h = 0, p ≥ 0}: it has m - 2 = D elements, and some y ≠ 0 of the cone is 0 exactly at the forms of V.
 
 ```lean
 def PLM3.Vtx : {m : ℕ} → {I : Type} → PT4.Dm.EV m → (I → PT4.Dm.EV m) → Finset I → Prop :=
@@ -25116,7 +25116,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/MarkedFacetSteps/SteepCaps.lean`
 
 <a id="def-paperm-regh"></a>
-**`PaperM.RegH`** (line 159). A REGULAR FUNCTION of the height at Z0: a quotient of polynomials with rational coefficients, with a denominator that is not 0 at Z0; the formula holds where the denominator is not 0.
+**`PaperM.RegH`** (line 153). A REGULAR FUNCTION of the height at Z0: a quotient of polynomials with rational coefficients, with a denominator that is not 0 at Z0; the formula holds where the denominator is not 0.
 
 ```lean
 def PaperM.RegH : ℝ → (ℝ → ℝ) → Prop :=
@@ -25129,7 +25129,7 @@ fun (Z0 : ℝ) (f : ℝ → ℝ) ↦
 ### File `Library/MarkedFacetSteps/StraightFamily.lean`
 
 <a id="def-pl-m6-straight-cone"></a>
-**`PL.M6.Straight.cone`** (line 65). The cone of the vectors v_w, w in s.
+**`PL.M6.Straight.cone`** (line 59). The cone of the vectors v_w, w in s.
 
 ```lean
 def PL.M6.Straight.cone : {E : Type} →
@@ -25139,7 +25139,7 @@ fun {E : Type} [AddCommGroup E] [_root_.Module ℝ E] {W : Type} [Fintype W] (v 
 ```
 
 <a id="def-pl-m6-straight-isface"></a>
-**`PL.M6.Straight.IsFace`** (line 68). A face of a cone: its points on which a linear form that is non-negative on the cone is 0 (the cone itself is a face).
+**`PL.M6.Straight.IsFace`** (line 62). A face of a cone: its points on which a linear form that is non-negative on the cone is 0 (the cone itself is a face).
 
 ```lean
 def PL.M6.Straight.IsFace : {E : Type} → [inst : AddCommGroup E] → [_root_.Module ℝ E] → Set E → Set E → Prop :=
@@ -25148,7 +25148,7 @@ fun {E : Type} [AddCommGroup E] [_root_.Module ℝ E] (F C : Set E) ↦
 ```
 
 <a id="def-pl-m6-straight-isfan"></a>
-**`PL.M6.Straight.IsFan`** (line 71). A COMPLETE FAN with the generators v_w and the table K: K is the list of the sets of generators of the cones of the fan.
+**`PL.M6.Straight.IsFan`** (line 65). A COMPLETE FAN with the generators v_w and the table K: K is the list of the sets of generators of the cones of the fan.
 
 ```lean
 structure PL.M6.Straight.IsFan {E : Type} [AddCommGroup E] [_root_.Module ℝ E] {W : Type} [Fintype W] (v : W → E)
@@ -25182,7 +25182,7 @@ constructor:
 Uses: [`PL.M6.Straight.cone`](#def-pl-m6-straight-cone), [`PL.M6.Straight.IsFace`](#def-pl-m6-straight-isface).
 
 <a id="def-pl-m6-straight-isstraight"></a>
-**`PL.M6.Straight.IsStraight`** (line 114). One member of a straight family: a complete fan with the vertices of the bodies p_j among the generators, such that the cone over each body is a cone of the fan and all other cones of dimension 4 are simplicial.
+**`PL.M6.Straight.IsStraight`** (line 108). One member of a straight family: a complete fan with the vertices of the bodies p_j among the generators, such that the cone over each body is a cone of the fan and all other cones of dimension 4 are simplicial.
 
 ```lean
 structure PL.M6.Straight.IsStraight {J : Type} {U : J → Type} {W : Type} [Fintype W] (p : (j : J) → U j → PT4.Dm.EV 4)
@@ -25207,7 +25207,7 @@ constructor:
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PL.M6.Straight.IsFan`](#def-pl-m6-straight-isfan).
 
 <a id="def-pl-m6-straight-straight"></a>
-**`PL.M6.Straight.Straight`** (line 121). A STRAIGHT FAMILY over S: complete fans with one table of cones and with continuous rays.
+**`PL.M6.Straight.Straight`** (line 115). A STRAIGHT FAMILY over S: complete fans with one table of cones and with continuous rays.
 
 ```lean
 def PL.M6.Straight.Straight : {S : Type} →
@@ -25222,7 +25222,7 @@ Uses: [`PL.M6.Straight.IsStraight`](#def-pl-m6-straight-isstraight), [`PT4.Dm.EV
 ### File `Library/MarkedFacetSteps/TruncFaces.lean`
 
 <a id="def-pl-m6-trunc-zf"></a>
-**`PL.M6.Trunc.Zf`** (line 70). The vertices on the facet f.
+**`PL.M6.Trunc.Zf`** (line 64). The vertices on the facet f.
 
 ```lean
 def PL.M6.Trunc.Zf : {V Φ : Type} → (Φ → V → Prop) → Φ → Set V :=
@@ -25230,7 +25230,7 @@ fun {V Φ : Type} (T : Φ → V → Prop) (f : Φ) ↦ {v : V | T f v}
 ```
 
 <a id="def-pl-m6-trunc-fa"></a>
-**`PL.M6.Trunc.Fa`** (line 73). A face, given by its set of vertices: the vertices on all facets of a set s of facets (s empty: the whole polytope).
+**`PL.M6.Trunc.Fa`** (line 67). A face, given by its set of vertices: the vertices on all facets of a set s of facets (s empty: the whole polytope).
 
 ```lean
 def PL.M6.Trunc.Fa : {V Φ : Type} → (Φ → V → Prop) → Set V → Prop :=
@@ -25238,7 +25238,7 @@ fun {V Φ : Type} (T : Φ → V → Prop) (τ : Set V) ↦ ∃ (s : Set Φ), τ 
 ```
 
 <a id="def-pl-m6-trunc-ma"></a>
-**`PL.M6.Trunc.mA`** (line 76). The marked vertices, |𝒜|.
+**`PL.M6.Trunc.mA`** (line 70). The marked vertices, |𝒜|.
 
 ```lean
 def PL.M6.Trunc.mA : {V Φ : Type} → (Φ → V → Prop) → Set Φ → Set V :=
@@ -25246,7 +25246,7 @@ fun {V Φ : Type} (T : Φ → V → Prop) (Mk : Set Φ) ↦ {v : V | ∃ f ∈ M
 ```
 
 <a id="def-pl-m6-trunc-ina"></a>
-**`PL.M6.Trunc.InA`** (line 79). τ is a face of a marked facet (τ ∈ 𝒜, for a non-empty face τ).
+**`PL.M6.Trunc.InA`** (line 73). τ is a face of a marked facet (τ ∈ 𝒜, for a non-empty face τ).
 
 ```lean
 def PL.M6.Trunc.InA : {V Φ : Type} → (Φ → V → Prop) → Set Φ → Set V → Prop :=
@@ -25256,7 +25256,7 @@ fun {V Φ : Type} (T : Φ → V → Prop) (Mk : Set Φ) (τ : Set V) ↦ ∃ f �
 Uses: [`PL.M6.Trunc.Zf`](#def-pl-m6-trunc-zf).
 
 <a id="def-pl-m6-trunc-al"></a>
-**`PL.M6.Trunc.al`** (line 83). α_τ, the sum of the forms of the facets that contain τ.
+**`PL.M6.Trunc.al`** (line 77). α_τ, the sum of the forms of the facets that contain τ.
 
 ```lean
 def PL.M6.Trunc.al : {V Φ : Type} → [Fintype Φ] → {n : ℕ} → (Φ → V → Prop) → (Φ → PT4.Dm.EV n) → Set V → PT4.Dm.EV n :=
@@ -25267,7 +25267,7 @@ fun {V Φ : Type} [Fintype Φ] {n : ℕ} (T : Φ → V → Prop) (l : Φ → PT4
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PL.M6.Trunc.Zf`](#def-pl-m6-trunc-zf).
 
 <a id="def-pl-m6-trunc-nm"></a>
-**`PL.M6.Trunc.Nm`** (line 86). The names of the forms of X': the proper non-empty faces that are not in 𝒜, and the marked facets.
+**`PL.M6.Trunc.Nm`** (line 80). The names of the forms of X': the proper non-empty faces that are not in 𝒜, and the marked facets.
 
 ```lean
 @[reducible] def PL.M6.Trunc.Nm : {V Φ : Type} → (Φ → V → Prop) → Set Φ → Type :=
@@ -25278,7 +25278,7 @@ fun {V Φ : Type} (T : Φ → V → Prop) (Mk : Set Φ) ↦
 Uses: [`PL.M6.Trunc.InA`](#def-pl-m6-trunc-ina), [`PL.M6.Trunc.Fa`](#def-pl-m6-trunc-fa).
 
 <a id="def-pl-m6-trunc-flg"></a>
-**`PL.M6.Trunc.Flg`** (line 89). The complete flags φ 1 < φ 2 < ... < φ (D + 1) of non-empty proper faces with φ 1 ∉ 𝒜; φ r is the face of dimension r - 1; φ 0 = ∅ and φ r is the whole polytope for r > D + 1.
+**`PL.M6.Trunc.Flg`** (line 83). The complete flags φ 1 < φ 2 < ... < φ (D + 1) of non-empty proper faces with φ 1 ∉ 𝒜; φ r is the face of dimension r - 1; φ 0 = ∅ and φ r is the whole polytope for r > D + 1.
 
 ```lean
 @[reducible] def PL.M6.Trunc.Flg : {V Φ : Type} → (Φ → V → Prop) → Set Φ → ℕ → Type :=
@@ -25292,7 +25292,7 @@ fun {V Φ : Type} (T : Φ → V → Prop) (Mk : Set Φ) (D : ℕ) ↦
 Uses: [`PL.M6.Trunc.InA`](#def-pl-m6-trunc-ina), [`PL.M6.Trunc.Fa`](#def-pl-m6-trunc-fa).
 
 <a id="def-pl-m6-trunc-vx"></a>
-**`PL.M6.Trunc.Vx`** (line 92). The names of the vertices of X': the marked vertices and the flags.
+**`PL.M6.Trunc.Vx`** (line 86). The names of the vertices of X': the marked vertices and the flags.
 
 ```lean
 @[reducible] def PL.M6.Trunc.Vx : {V Φ : Type} → (Φ → V → Prop) → Set Φ → ℕ → Type :=
@@ -25302,7 +25302,7 @@ fun {V Φ : Type} (T : Φ → V → Prop) (Mk : Set Φ) (D : ℕ) ↦ { v : V //
 Uses: [`PL.M6.Trunc.mA`](#def-pl-m6-trunc-ma), [`PL.M6.Trunc.Flg`](#def-pl-m6-trunc-flg).
 
 <a id="def-pl-m6-trunc-tb"></a>
-**`PL.M6.Trunc.Tb`** (line 95). The table of X'.
+**`PL.M6.Trunc.Tb`** (line 89). The table of X'.
 
 ```lean
 def PL.M6.Trunc.Tb : {V Φ : Type} →
@@ -25318,7 +25318,7 @@ fun {V Φ : Type} (T : Φ → V → Prop) (Mk : Set Φ) (D : ℕ) (x : PL.M6.Tru
 Uses: [`PL.M6.Trunc.Vx`](#def-pl-m6-trunc-vx), [`PL.M6.Trunc.mA`](#def-pl-m6-trunc-ma), [`PL.M6.Trunc.Nm`](#def-pl-m6-trunc-nm), [`PL.M6.Trunc.InA`](#def-pl-m6-trunc-ina), [`PL.M6.Trunc.Fa`](#def-pl-m6-trunc-fa), [`PL.M6.Trunc.Flg`](#def-pl-m6-trunc-flg).
 
 <a id="def-pl-m6-trunc-wf"></a>
-**`PL.M6.Trunc.Wf`** (line 102). The forms of X': W_τ = α_τ - e(rank of τ) α_(τ ∩ |𝒜|), and l_F for the marked facets F.
+**`PL.M6.Trunc.Wf`** (line 96). The forms of X': W_τ = α_τ - e(rank of τ) α_(τ ∩ |𝒜|), and l_F for the marked facets F.
 
 ```lean
 def PL.M6.Trunc.Wf : {V Φ : Type} →
@@ -25338,7 +25338,7 @@ Uses: [`PL.M6.Trunc.al`](#def-pl-m6-trunc-al), [`PL.M6.Trunc.mA`](#def-pl-m6-tru
 ### File `Library/MarkedFacetSteps/TruncPolytope.lean`
 
 <a id="def-pl-m6-trunc-fn"></a>
-**`PL.M6.Trunc.fN`** (line 67). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
+**`PL.M6.Trunc.fN`** (line 61). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
 
 ```lean
 @[instance_reducible] def PL.M6.Trunc.fN : {V Φ : Type} →
@@ -25349,7 +25349,7 @@ fun {V Φ : Type} [Fintype V] [Fintype Φ] (T : Φ → V → Prop) (Mk : Set Φ)
 Uses: [`PL.M6.Trunc.Nm`](#def-pl-m6-trunc-nm).
 
 <a id="def-pl-m6-trunc-fa-2"></a>
-**`PL.M6.Trunc.fA`** (line 69). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
+**`PL.M6.Trunc.fA`** (line 63). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
 
 ```lean
 @[instance_reducible] def PL.M6.Trunc.fA : {V Φ : Type} →
@@ -25360,7 +25360,7 @@ fun {V Φ : Type} [Fintype V] (T : Φ → V → Prop) (Mk : Set Φ) ↦ Fintype.
 Uses: [`PL.M6.Trunc.mA`](#def-pl-m6-trunc-ma).
 
 <a id="def-pl-m6-trunc-fg"></a>
-**`PL.M6.Trunc.fG`** (line 77). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
+**`PL.M6.Trunc.fG`** (line 71). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
 
 ```lean
 @[instance_reducible] def PL.M6.Trunc.fG : {V Φ : Type} →
@@ -25371,7 +25371,7 @@ fun {V Φ : Type} [Fintype V] (T : Φ → V → Prop) (Mk : Set Φ) (D : ℕ) �
 Uses: [`PL.M6.Trunc.Flg`](#def-pl-m6-trunc-flg).
 
 <a id="def-pl-m6-trunc-xv"></a>
-**`PL.M6.Trunc.Xv`** (line 85). The vertices of X': the marked vertices, and the u_φ.
+**`PL.M6.Trunc.Xv`** (line 79). The vertices of X': the marked vertices, and the u_φ.
 
 ```lean
 def PL.M6.Trunc.Xv : {V Φ : Type} →
@@ -25392,7 +25392,7 @@ Uses: [`PL.M6.Trunc.Vx`](#def-pl-m6-trunc-vx), [`PL.M6.Trunc.mA`](#def-pl-m6-tru
 ### File `Library/MarkedFacetSteps/TruncVertices.lean`
 
 <a id="def-pl-m6-trunc-r1"></a>
-**`PL.M6.Trunc.R1`** (line 110). The matrix with the rows α_∅ and W_(φ i), i = 1, ..., D + 1.
+**`PL.M6.Trunc.R1`** (line 104). The matrix with the rows α_∅ and W_(φ i), i = 1, ..., D + 1.
 
 ```lean
 def PL.M6.Trunc.R1 : {V Φ : Type} →
@@ -25408,7 +25408,7 @@ fun {V Φ : Type} [Fintype Φ] {D : ℕ} (T : Φ → V → Prop) (Mk : Set Φ) (
 Uses: [`PL.M6.Trunc.al`](#def-pl-m6-trunc-al), [`PL.M6.Trunc.mA`](#def-pl-m6-trunc-ma), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pl-m6-trunc-uu"></a>
-**`PL.M6.Trunc.uu`** (line 116). THE VERTEX u_φ, by Cramer's rule: α_∅ = 1 and W_(φ i) = 0.
+**`PL.M6.Trunc.uu`** (line 110). THE VERTEX u_φ, by Cramer's rule: α_∅ = 1 and W_(φ i) = 0.
 
 ```lean
 def PL.M6.Trunc.uu : {V Φ : Type} →
@@ -25422,7 +25422,7 @@ fun {V Φ : Type} [Fintype Φ] {D : ℕ} (T : Φ → V → Prop) (Mk : Set Φ) (
 Uses: [`PL.M6.Trunc.R1`](#def-pl-m6-trunc-r1), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Pa.iv`](#def-pt4-pa-iv).
 
 <a id="def-pl-m6-trunc-ep"></a>
-**`PL.M6.Trunc.Ep`** (line 199). Each number e (r + 1) is small compared with e r.
+**`PL.M6.Trunc.Ep`** (line 193). Each number e (r + 1) is small compared with e r.
 
 ```lean
 structure PL.M6.Trunc.Ep (D : ℕ) (K : ℝ) (e : ℕ → ℝ) : Prop
@@ -25440,7 +25440,7 @@ constructor:
 ### File `Library/MarkedFacetSteps/WindowCapsA.lean`
 
 <a id="def-paperm-sp"></a>
-**`PaperM.SP`** (line 42). The parameters (c, dz, dZ, ds) of a steep cap; there are r+3.
+**`PaperM.SP`** (line 36). The parameters (c, dz, dZ, ds) of a steep cap; there are r+3.
 
 ```lean
 @[reducible] def PaperM.SP : ℕ → Type :=
@@ -25448,7 +25448,7 @@ fun (r : ℕ) ↦ ℝ × ℝ × ℝ × (Fin r → ℝ)
 ```
 
 <a id="def-paperm-rp"></a>
-**`PaperM.RP`** (line 45). The names of the rim places.
+**`PaperM.RP`** (line 39). The names of the rim places.
 
 ```lean
 @[reducible] def PaperM.RP : ℕ → Type :=
@@ -25456,7 +25456,7 @@ fun (r : ℕ) ↦ Fin 3 ⊕ Fin r
 ```
 
 <a id="def-paperm-yc"></a>
-**`PaperM.Yc`** (line 48). THE STEEP CAP Y with the parameter p at the pin (x0, z0, Z0; s0).
+**`PaperM.Yc`** (line 42). THE STEEP CAP Y with the parameter p at the pin (x0, z0, Z0; s0).
 
 ```lean
 def PaperM.Yc : {r : ℕ} → ℝ → ℝ → ℝ → ℝ → (Fin r → ℝ) → PaperM.SP r → PT4.Dim.FF r :=
@@ -25469,7 +25469,7 @@ fun {r : ℕ} (K x0 z0 Z0 : ℝ) (s0 : Fin r → ℝ) (p : PaperM.SP r) ↦
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PaperM.SP`](#def-paperm-sp).
 
 <a id="def-paperm-dl-2"></a>
-**`PaperM.Dl`** (line 52). Δ(z,Z,s).
+**`PaperM.Dl`** (line 46). Δ(z,Z,s).
 
 ```lean
 def PaperM.Dl : {r : ℕ} → ℝ → ℝ → (Fin r → ℝ) → PaperM.SP r → ℝ → ℝ → (Fin r → ℝ) → ℝ :=
@@ -25480,7 +25480,7 @@ fun {r : ℕ} (z0 Z0 : ℝ) (s0 : Fin r → ℝ) (p : PaperM.SP r) (z Z : ℝ) (
 Uses: [`PaperM.SP`](#def-paperm-sp).
 
 <a id="def-paperm-lev"></a>
-**`PaperM.lev`** (line 62). The level of a rim place: ∅ for the first three, {j} for the place 3+j.
+**`PaperM.lev`** (line 56). The level of a rim place: ∅ for the first three, {j} for the place 3+j.
 
 ```lean
 def PaperM.lev : {r : ℕ} → PaperM.RP r → Fin r → ℝ :=
@@ -25493,7 +25493,7 @@ fun {r : ℕ} (x : PaperM.RP r) ↦
 Uses: [`PaperM.RP`](#def-paperm-rp).
 
 <a id="def-paperm-dk"></a>
-**`PaperM.Dk`** (line 67). Δ at the rim place k = (R_k, R_k^2; 1_J).
+**`PaperM.Dk`** (line 61). Δ at the rim place k = (R_k, R_k^2; 1_J).
 
 ```lean
 def PaperM.Dk : {r : ℕ} → (PaperM.RP r → ℝ) → ℝ → ℝ → (Fin r → ℝ) → PaperM.SP r → PaperM.RP r → ℝ :=
@@ -25504,7 +25504,7 @@ fun {r : ℕ} (R : PaperM.RP r → ℝ) (z0 Z0 : ℝ) (s0 : Fin r → ℝ) (p : 
 Uses: [`PaperM.Dl`](#def-paperm-dl-2), [`PaperM.lev`](#def-paperm-lev), [`PaperM.RP`](#def-paperm-rp), [`PaperM.SP`](#def-paperm-sp).
 
 <a id="def-paperm-rc"></a>
-**`PaperM.rc`** (line 70). The evaluation at the cell with the column x0 + ξ/K in the rim place k.
+**`PaperM.rc`** (line 64). The evaluation at the cell with the column x0 + ξ/K in the rim place k.
 
 ```lean
 def PaperM.rc : {r : ℕ} → (PaperM.RP r → ℝ) → ℝ → ℝ → PaperM.RP r → ℝ → PT4.Dim.FF r →ₗ[ℝ] ℝ :=
@@ -25515,7 +25515,7 @@ fun {r : ℕ} (R : PaperM.RP r → ℝ) (K x0 : ℝ) (k : PaperM.RP r) (ξ : ℝ
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PaperM.ev`](#def-paperm-ev), [`PaperM.lev`](#def-paperm-lev), [`PaperM.RP`](#def-paperm-rp).
 
 <a id="def-paperm-rt"></a>
-**`PaperM.rt`** (line 76). The larger zero ξ_k of Y in the rim place k.
+**`PaperM.rt`** (line 70). The larger zero ξ_k of Y in the rim place k.
 
 ```lean
 def PaperM.rt : {r : ℕ} → (PaperM.RP r → ℝ) → ℝ → ℝ → (Fin r → ℝ) → PaperM.SP r → PaperM.RP r → ℝ :=
@@ -25526,7 +25526,7 @@ fun {r : ℕ} (R : PaperM.RP r → ℝ) (z0 Z0 : ℝ) (s0 : Fin r → ℝ) (p : 
 Uses: [`PaperM.Dk`](#def-paperm-dk), [`PaperM.RP`](#def-paperm-rp), [`PaperM.SP`](#def-paperm-sp).
 
 <a id="def-paperm-rm"></a>
-**`PaperM.rm`** (line 79). The smaller zero ξ_- of Y in the rim place 1.
+**`PaperM.rm`** (line 73). The smaller zero ξ_- of Y in the rim place 1.
 
 ```lean
 def PaperM.rm : {r : ℕ} → (PaperM.RP r → ℝ) → ℝ → ℝ → (Fin r → ℝ) → PaperM.SP r → ℝ :=
@@ -25537,7 +25537,7 @@ fun {r : ℕ} (R : PaperM.RP r → ℝ) (z0 Z0 : ℝ) (s0 : Fin r → ℝ) (p : 
 Uses: [`PaperM.Dk`](#def-paperm-dk), [`PaperM.RP`](#def-paperm-rp), [`PaperM.SP`](#def-paperm-sp).
 
 <a id="def-paperm-rcell"></a>
-**`PaperM.rcell`** (line 82). The names of the d = r+4 rim cells: `none` is the second zero in the rim place 1.
+**`PaperM.rcell`** (line 76). The names of the d = r+4 rim cells: `none` is the second zero in the rim place 1.
 
 ```lean
 def PaperM.rcell : {r : ℕ} →
@@ -25551,7 +25551,7 @@ fun {r : ℕ} (R : PaperM.RP r → ℝ) (K x0 z0 Z0 : ℝ) (s0 : Fin r → ℝ) 
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PaperM.rc`](#def-paperm-rc), [`PaperM.rt`](#def-paperm-rt), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PaperM.rm`](#def-paperm-rm), [`PaperM.RP`](#def-paperm-rp), [`PaperM.SP`](#def-paperm-sp).
 
 <a id="def-paperm-p0"></a>
-**`PaperM.p0`** (line 87). The start values: c_i = ρ (i+1) and Δ_i = (Z - Z0) - (2 z0 + ρ ((i+1)^2 - 1)) (z - z0) + b_i .
+**`PaperM.p0`** (line 81). The start values: c_i = ρ (i+1) and Δ_i = (Z - Z0) - (2 z0 + ρ ((i+1)^2 - 1)) (z - z0) + b_i .
 
 ```lean
 def PaperM.p0 : {r : ℕ} → ℝ → ℝ → Fin (r + 2) → PaperM.SP r :=
@@ -25562,7 +25562,7 @@ fun {r : ℕ} (ρ z0 : ℝ) (i : Fin (r + 2)) ↦
 Uses: [`PaperM.SP`](#def-paperm-sp).
 
 <a id="def-paperm-rimrows"></a>
-**`PaperM.RimRows`** (line 90). The numbers ρ and ϑ_k of the paper: R_k = -ρ + ϑ_k.
+**`PaperM.RimRows`** (line 84). The numbers ρ and ϑ_k of the paper: R_k = -ρ + ϑ_k.
 
 ```lean
 structure PaperM.RimRows {r : ℕ} (ρ : ℝ) (R : PaperM.RP r → ℝ) : Prop
@@ -25582,7 +25582,7 @@ constructor:
 Uses: [`PaperM.RP`](#def-paperm-rp).
 
 <a id="def-paperm-pinnear"></a>
-**`PaperM.PinNear`** (line 98). A pin as in st:start: z0 is near 0, Z0 near 1, s0 near 1/2.
+**`PaperM.PinNear`** (line 92). A pin as in st:start: z0 is near 0, Z0 near 1, s0 near 1/2.
 
 ```lean
 structure PaperM.PinNear {r : ℕ} (ρ z0 Z0 : ℝ) (s0 : Fin r → ℝ) : Prop
@@ -25599,7 +25599,7 @@ constructor:
 ### File `Library/MarkedFacetSteps/WindowCapsB.lean`
 
 <a id="def-paperm-o1"></a>
-**`PaperM.o1`** (line 46). The two other indices.
+**`PaperM.o1`** (line 40). The two other indices.
 
 ```lean
 def PaperM.o1 : Fin 3 → Fin 3 :=
@@ -25607,7 +25607,7 @@ def PaperM.o1 : Fin 3 → Fin 3 :=
 ```
 
 <a id="def-paperm-o2"></a>
-**`PaperM.o2`** (line 49). The map `0 ↦ 2`, `1 ↦ 0`, `2 ↦ 1` of the three indices.
+**`PaperM.o2`** (line 43). The map `0 ↦ 2`, `1 ↦ 0`, `2 ↦ 1` of the three indices.
 
 ```lean
 def PaperM.o2 : Fin 3 → Fin 3 :=
@@ -25615,7 +25615,7 @@ def PaperM.o2 : Fin 3 → Fin 3 :=
 ```
 
 <a id="def-paperm-den"></a>
-**`PaperM.den`** (line 51). The denominator of the barycentric coordinate m.
+**`PaperM.den`** (line 45). The denominator of the barycentric coordinate m.
 
 ```lean
 def PaperM.den : {r : ℕ} → (PaperM.RP r → ℝ) → Fin 3 → ℝ :=
@@ -25626,7 +25626,7 @@ fun {r : ℕ} (R : PaperM.RP r → ℝ) (m : Fin 3) ↦
 Uses: [`PaperM.o2`](#def-paperm-o2), [`PaperM.RP`](#def-paperm-rp), [`PaperM.o1`](#def-paperm-o1).
 
 <a id="def-paperm-ell"></a>
-**`PaperM.ell`** (line 54). ℓ_m(z, Z) = (Z - (R_l + R_l') z + R_l R_l') / den.
+**`PaperM.ell`** (line 48). ℓ_m(z, Z) = (Z - (R_l + R_l') z + R_l R_l') / den.
 
 ```lean
 def PaperM.ell : {r : ℕ} → (PaperM.RP r → ℝ) → Fin 3 → ℝ → ℝ → ℝ :=
@@ -25639,7 +25639,7 @@ fun {r : ℕ} (R : PaperM.RP r → ℝ) (m : Fin 3) (z Z : ℝ) ↦
 Uses: [`PaperM.den`](#def-paperm-den), [`PaperM.o2`](#def-paperm-o2), [`PaperM.RP`](#def-paperm-rp), [`PaperM.o1`](#def-paperm-o1).
 
 <a id="def-paperm-mu"></a>
-**`PaperM.mu`** (line 57). THE BARYCENTRIC COORDINATES μ_k of the point (z, Z; s) with respect to the r+3 rim places.
+**`PaperM.mu`** (line 51). THE BARYCENTRIC COORDINATES μ_k of the point (z, Z; s) with respect to the r+3 rim places.
 
 ```lean
 def PaperM.mu : {r : ℕ} → (PaperM.RP r → ℝ) → ℝ → ℝ → (Fin r → ℝ) → PaperM.RP r → ℝ :=
@@ -25652,7 +25652,7 @@ fun {r : ℕ} (R : PaperM.RP r → ℝ) (z Z : ℝ) (s : Fin r → ℝ) (x : Pap
 Uses: [`PaperM.ell`](#def-paperm-ell), [`PaperM.RP`](#def-paperm-rp).
 
 <a id="def-paperm-inv"></a>
-**`PaperM.inv`** (line 122). The parameters (dz, dZ, ds) of the affine function with the values D_k at the rim places.
+**`PaperM.inv`** (line 116). The parameters (dz, dZ, ds) of the affine function with the values D_k at the rim places.
 
 ```lean
 def PaperM.inv : {r : ℕ} → (PaperM.RP r → ℝ) → (PaperM.RP r → ℝ) → ℝ × ℝ × (Fin r → ℝ) :=
@@ -25665,7 +25665,7 @@ fun {r : ℕ} (R D : PaperM.RP r → ℝ) ↦
 Uses: [`PaperM.den`](#def-paperm-den), [`PaperM.o2`](#def-paperm-o2), [`PaperM.ell`](#def-paperm-ell), [`PaperM.RP`](#def-paperm-rp), [`PaperM.o1`](#def-paperm-o1).
 
 <a id="def-paperm-cx"></a>
-**`PaperM.cX`** (line 188). c as a function of the fixed zeros ξ_k and of the pin: c = Σ μ_k ξ_k^2 / (2 Σ μ_k ξ_k).
+**`PaperM.cX`** (line 182). c as a function of the fixed zeros ξ_k and of the pin: c = Σ μ_k ξ_k^2 / (2 Σ μ_k ξ_k).
 
 ```lean
 def PaperM.cX : {r : ℕ} → (PaperM.RP r → ℝ) → ℝ → ℝ → (Fin r → ℝ) → (PaperM.RP r → ℝ) → ℝ :=
@@ -25676,7 +25676,7 @@ fun {r : ℕ} (R : PaperM.RP r → ℝ) (z0 Z0 : ℝ) (s0 : Fin r → ℝ) (ξ :
 Uses: [`PaperM.RP`](#def-paperm-rp), [`PaperM.mu`](#def-paperm-mu).
 
 <a id="def-paperm-px"></a>
-**`PaperM.pX`** (line 191). THE PARAMETER OF THE STEEP CAP AS A FUNCTION OF THE HEIGHT Z0 for fixed zeros ξ_k: c as above, and Δ has the values 2 c ξ_k - ξ_k^2 at the rim places.
+**`PaperM.pX`** (line 185). THE PARAMETER OF THE STEEP CAP AS A FUNCTION OF THE HEIGHT Z0 for fixed zeros ξ_k: c as above, and Δ has the values 2 c ξ_k - ξ_k^2 at the rim places.
 
 ```lean
 def PaperM.pX : {r : ℕ} → (PaperM.RP r → ℝ) → ℝ → ℝ → (Fin r → ℝ) → (PaperM.RP r → ℝ) → PaperM.SP r :=
@@ -25689,7 +25689,7 @@ Uses: [`PaperM.inv`](#def-paperm-inv), [`PaperM.RP`](#def-paperm-rp), [`PaperM.c
 ### File `Library/MarkedFacetSteps/WindowList.lean`
 
 <a id="def-paperm-sdc"></a>
-**`PaperM.sdc`** (line 47). The coefficients at 1, x, X.
+**`PaperM.sdc`** (line 41). The coefficients at 1, x, X.
 
 ```lean
 def PaperM.sdc : {κ : Type} → (κ → ℝ) → κ → Fin 3 → ℝ :=
@@ -25699,7 +25699,7 @@ fun {κ : Type} (c : κ → ℝ) (a : κ) ↦
 ```
 
 <a id="def-paperm-sa"></a>
-**`PaperM.sA`** (line 125). A function of (x,X) and a function of (z,Z) with given coefficients, as elements of F_r.
+**`PaperM.sA`** (line 119). A function of (x,X) and a function of (z,Z) with given coefficients, as elements of F_r.
 
 ```lean
 def PaperM.sA : {r : ℕ} → (Fin 3 → ℝ) → PT4.Dim.FF r :=
@@ -25709,7 +25709,7 @@ fun {r : ℕ} (u : Fin 3 → ℝ) ↦ (![u 0, u 1, u 2, 0, 0], 0)
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.FF`](#def-pt4-dim-ff).
 
 <a id="def-paperm-sb"></a>
-**`PaperM.sB`** (line 128). The function with the coefficients `(u_0, 0, 0, u_1, u_2)` and with no other part.
+**`PaperM.sB`** (line 122). The function with the coefficients `(u_0, 0, 0, u_1, u_2)` and with no other part.
 
 ```lean
 def PaperM.sB : {r : ℕ} → (Fin 3 → ℝ) → PT4.Dim.FF r :=
@@ -25719,7 +25719,7 @@ fun {r : ℕ} (u : Fin 3 → ℝ) ↦ (![u 0, 0, 0, u 1, u 2], 0)
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.FF`](#def-pt4-dim-ff).
 
 <a id="def-paperm-sj"></a>
-**`PaperM.sJ`** (line 130). The function s_j.
+**`PaperM.sJ`** (line 124). The function s_j.
 
 ```lean
 def PaperM.sJ : {r : ℕ} → Fin r → PT4.Dim.FF r :=
@@ -25729,7 +25729,7 @@ fun {r : ℕ} (j : Fin r) ↦ (0, Pi.single j 1)
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.FF`](#def-pt4-dim-ff).
 
 <a id="def-paperm-ld"></a>
-**`PaperM.LD`** (line 139). THE FIXED DATA OF THE LOCAL LIST:
+**`PaperM.LD`** (line 133). THE FIXED DATA OF THE LOCAL LIST:
 
 ```lean
 structure PaperM.LD (r : ℕ) (B J : Type) : Type
@@ -25755,7 +25755,7 @@ constructor:
 Uses: [`PaperM.RP`](#def-paperm-rp).
 
 <a id="def-paperm-gr"></a>
-**`PaperM.Gr`** (line 156). The numbers i with |i| <= n_* H_0.
+**`PaperM.Gr`** (line 150). The numbers i with |i| <= n_* H_0.
 
 ```lean
 @[reducible] def PaperM.Gr : {r : ℕ} → {B J : Type} → PaperM.LD r B J → Set ℤ :=
@@ -25765,7 +25765,7 @@ fun {r : ℕ} {B J : Type} (D : PaperM.LD r B J) ↦ Set.Icc (-↑(D.n * D.H0)) 
 Uses: [`PaperM.LD`](#def-paperm-ld).
 
 <a id="def-paperm-cn-2"></a>
-**`PaperM.Cn`** (line 159). The names of the local columns: the numbers i, and the rim columns: pin, steep cap, rim cell (none = the smaller zero in the place 1).
+**`PaperM.Cn`** (line 153). The names of the local columns: the numbers i, and the rim columns: pin, steep cap, rim cell (none = the smaller zero in the place 1).
 
 ```lean
 @[reducible] def PaperM.Cn : {r : ℕ} → {B J : Type} → PaperM.LD r B J → Type :=
@@ -25775,7 +25775,7 @@ fun {r : ℕ} {B J : Type} (D : PaperM.LD r B J) ↦ ↑(PaperM.Gr D) ⊕ J × F
 Uses: [`PaperM.LD`](#def-paperm-ld), [`PaperM.RP`](#def-paperm-rp), [`PaperM.Gr`](#def-paperm-gr).
 
 <a id="def-paperm-ld-par"></a>
-**`PaperM.LD.par`** (line 162). The parameter (c_i, Δ_i) of the steep cap i of the pin j, if the pin has the height Z.
+**`PaperM.LD.par`** (line 156). The parameter (c_i, Δ_i) of the steep cap i of the pin j, if the pin has the height Z.
 
 ```lean
 def PaperM.LD.par : {r : ℕ} → {B J : Type} → PaperM.LD r B J → J → Fin (r + 2) → ℝ → PaperM.SP r :=
@@ -25786,7 +25786,7 @@ fun {r : ℕ} {B J : Type} (D : PaperM.LD r B J) (j : J) (i : Fin (r + 2)) (Z : 
 Uses: [`PaperM.pX`](#def-paperm-px), [`PaperM.LD`](#def-paperm-ld), [`PaperM.SP`](#def-paperm-sp).
 
 <a id="def-paperm-ld-rn"></a>
-**`PaperM.LD.rn`** (line 165). The rim numbers: ξ_{i,k}, and ξ_{i,-} = 2 c_i - ξ_{i,1}.
+**`PaperM.LD.rn`** (line 159). The rim numbers: ξ_{i,k}, and ξ_{i,-} = 2 c_i - ξ_{i,1}.
 
 ```lean
 def PaperM.LD.rn : {r : ℕ} → {B J : Type} → PaperM.LD r B J → J → Fin (r + 2) → ℝ → Option (PaperM.RP r) → ℝ :=
@@ -25799,7 +25799,7 @@ fun {r : ℕ} {B J : Type} (D : PaperM.LD r B J) (j : J) (i : Fin (r + 2)) (Z : 
 Uses: [`PaperM.LD`](#def-paperm-ld), [`PaperM.RP`](#def-paperm-rp), [`PaperM.LD.par`](#def-paperm-ld-par).
 
 <a id="def-paperm-ld-col"></a>
-**`PaperM.LD.col`** (line 170). The local columns, for the heights Z of the pins.
+**`PaperM.LD.col`** (line 164). The local columns, for the heights Z of the pins.
 
 ```lean
 def PaperM.LD.col : {r : ℕ} → {B J : Type} → (D : PaperM.LD r B J) → (J → ℝ) → PaperM.Cn D → ℝ :=
@@ -25812,7 +25812,7 @@ fun {r : ℕ} {B J : Type} (D : PaperM.LD r B J) (Z : J → ℝ) (x : PaperM.Cn 
 Uses: [`PaperM.LD.rn`](#def-paperm-ld-rn), [`PaperM.LD`](#def-paperm-ld), [`PaperM.RP`](#def-paperm-rp), [`PaperM.Gr`](#def-paperm-gr), [`PaperM.Cn`](#def-paperm-cn-2).
 
 <a id="def-paperm-ld-row"></a>
-**`PaperM.LD.row`** (line 175). The local rows.
+**`PaperM.LD.row`** (line 169). The local rows.
 
 ```lean
 def PaperM.LD.row : {r : ℕ} → {B J : Type} → (D : PaperM.LD r B J) → ↑(PaperM.Gr D) → ℝ :=
@@ -25822,7 +25822,7 @@ fun {r : ℕ} {B J : Type} (D : PaperM.LD r B J) (i : ↑(PaperM.Gr D)) ↦ ↑�
 Uses: [`PaperM.LD`](#def-paperm-ld), [`PaperM.Gr`](#def-paperm-gr).
 
 <a id="def-paperm-kn"></a>
-**`PaperM.Kn`** (line 178). The names of the sides of A_K, the sides of B_1, the s_j (false) and 1 - s_j (true), and the steep caps.
+**`PaperM.Kn`** (line 172). The names of the sides of A_K, the sides of B_1, the s_j (false) and 1 - s_j (true), and the steep caps.
 
 ```lean
 @[reducible] def PaperM.Kn : {r : ℕ} → {B J : Type} → PaperM.LD r B J → Type :=
@@ -25832,7 +25832,7 @@ fun {r : ℕ} {B J : Type} (D : PaperM.LD r B J) ↦ PaperM.Cn D ⊕ ↑(PaperM.
 Uses: [`PaperM.LD`](#def-paperm-ld), [`PaperM.Gr`](#def-paperm-gr), [`PaperM.Cn`](#def-paperm-cn-2).
 
 <a id="def-paperm-ld-core"></a>
-**`PaperM.LD.core`** (line 181). The sides, the s_j, 1 - s_j and the steep caps, for the heights Z of the pins.
+**`PaperM.LD.core`** (line 175). The sides, the s_j, 1 - s_j and the steep caps, for the heights Z of the pins.
 
 ```lean
 def PaperM.LD.core : {r : ℕ} → {B J : Type} → (D : PaperM.LD r B J) → (J → ℝ) → PaperM.Kn D → PT4.Dim.FF r :=
@@ -25848,7 +25848,7 @@ fun {r : ℕ} {B J : Type} (D : PaperM.LD r B J) (Z : J → ℝ) (x : PaperM.Kn 
 Uses: [`PaperM.sB`](#def-paperm-sb), [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PaperM.LD`](#def-paperm-ld), [`PaperM.LD.col`](#def-paperm-ld-col), [`PaperM.Yc`](#def-paperm-yc), [`PaperM.sdc`](#def-paperm-sdc), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PaperM.sA`](#def-paperm-sa), [`PaperM.one1`](#def-paperm-one1), [`PaperM.Kn`](#def-paperm-kn), [`PaperM.Gr`](#def-paperm-gr), [`PaperM.Cn`](#def-paperm-cn-2), [`PaperM.LD.row`](#def-paperm-ld-row), [`PaperM.sJ`](#def-paperm-sj), [`PaperM.LD.par`](#def-paperm-ld-par).
 
 <a id="def-paperm-ld-ht"></a>
-**`PaperM.LD.ht`** (line 189). The height of the pin j:
+**`PaperM.LD.ht`** (line 183). The height of the pin j:
 
 ```lean
 def PaperM.LD.ht : {r : ℕ} → {B J : Type} → PaperM.LD r B J → (B → PT4.Dim.FF r) → J → ℝ :=
@@ -25859,7 +25859,7 @@ fun {r : ℕ} {B J : Type} (D : PaperM.LD r B J) (b : B → PT4.Dim.FF r) (j : J
 Uses: [`PaperM.LD`](#def-paperm-ld), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PaperM.LL`](#def-paperm-ll).
 
 <a id="def-paperm-ld-lst"></a>
-**`PaperM.LD.lst`** (line 192). The list of the sides of A_K and B_1, all s_j, 1 - s_j, all elements of b and all steep caps.
+**`PaperM.LD.lst`** (line 186). The list of the sides of A_K and B_1, all s_j, 1 - s_j, all elements of b and all steep caps.
 
 ```lean
 def PaperM.LD.lst : {r : ℕ} →
@@ -25870,7 +25870,7 @@ fun {r : ℕ} {B J : Type} (D : PaperM.LD r B J) (b : B → PT4.Dim.FF r) ↦ Su
 Uses: [`PaperM.LD`](#def-paperm-ld), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PaperM.Kn`](#def-paperm-kn), [`PaperM.LD.ht`](#def-paperm-ld-ht), [`PaperM.LD.core`](#def-paperm-ld-core).
 
 <a id="def-paperm-xl"></a>
-**`PaperM.xL`** (line 260). THE LOCAL LIST x(λ,G) of the paper: the parameter la = (m^i, s_i°)_i, the functions G_i; F gives the vertices f_ν of the polytope Φ as a function of the vectors m^i.
+**`PaperM.xL`** (line 254). THE LOCAL LIST x(λ,G) of the paper: the parameter la = (m^i, s_i°)_i, the functions G_i; F gives the vertices f_ν of the polytope Φ as a function of the vectors m^i.
 
 ```lean
 def PaperM.xL : {r : ℕ} →
@@ -25888,7 +25888,7 @@ Uses: [`PaperM.LD.lst`](#def-paperm-ld-lst), [`PaperM.LD`](#def-paperm-ld), [`PT
 ### File `Library/MarkedFacetSteps/WindowPlace.lean`
 
 <a id="def-paperm-fv"></a>
-**`PaperM.FV`** (line 45). R^(r+3), written as (f_1,f_2,f_3) and (f_(3+j)).
+**`PaperM.FV`** (line 39). R^(r+3), written as (f_1,f_2,f_3) and (f_(3+j)).
 
 ```lean
 @[reducible] def PaperM.FV : ℕ → Type :=
@@ -25896,7 +25896,7 @@ fun (r : ℕ) ↦ (Fin 3 → ℝ) × (Fin r → ℝ)
 ```
 
 <a id="def-paperm-dt"></a>
-**`PaperM.dt`** (line 48). m . f.
+**`PaperM.dt`** (line 42). m . f.
 
 ```lean
 def PaperM.dt : {r : ℕ} → PaperM.FV r → PaperM.FV r → ℝ :=
@@ -25906,7 +25906,7 @@ fun {r : ℕ} (m f : PaperM.FV r) ↦ m.1 0 * f.1 0 + m.1 1 * f.1 1 + m.1 2 * f.
 Uses: [`PaperM.FV`](#def-paperm-fv).
 
 <a id="def-paperm-ev"></a>
-**`PaperM.ev`** (line 51). The evaluation at the point (x, X, z, Z; s).
+**`PaperM.ev`** (line 45). The evaluation at the point (x, X, z, Z; s).
 
 ```lean
 def PaperM.ev : {r : ℕ} → ℝ → ℝ → ℝ → ℝ → (Fin r → ℝ) → PT4.Dim.FF r →ₗ[ℝ] ℝ :=
@@ -25918,7 +25918,7 @@ fun {r : ℕ} (x X z Z : ℝ) (s : Fin r → ℝ) ↦
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.FF`](#def-pt4-dim-ff).
 
 <a id="def-paperm-one1"></a>
-**`PaperM.one1`** (line 59). The function 1.
+**`PaperM.one1`** (line 53). The function 1.
 
 ```lean
 def PaperM.one1 : {r : ℕ} → PT4.Dim.FF r :=
@@ -25928,7 +25928,7 @@ fun {r : ℕ} ↦ (![1, 0, 0, 0, 0], 0)
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.FF`](#def-pt4-dim-ff).
 
 <a id="def-paperm-w0"></a>
-**`PaperM.w0`** (line 62). w_0 = (X + Z - 2)/2.
+**`PaperM.w0`** (line 56). w_0 = (X + Z - 2)/2.
 
 ```lean
 def PaperM.w0 : {r : ℕ} → PT4.Dim.FF r :=
@@ -25938,7 +25938,7 @@ fun {r : ℕ} ↦ (![-1, 0, 1 / 2, 0, 1 / 2], 0)
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.FF`](#def-pt4-dim-ff).
 
 <a id="def-paperm-lam0"></a>
-**`PaperM.Lam0`** (line 65). Λ(c, f, 0) of the paper: c w_0 + δ (f_1 x + (f_2/ϰ)(X-Z)/2 + (f_3/ϰ) z + Σ (f_(3+j)/ϰ)(s_j - 1/2)).
+**`PaperM.Lam0`** (line 59). Λ(c, f, 0) of the paper: c w_0 + δ (f_1 x + (f_2/ϰ)(X-Z)/2 + (f_3/ϰ) z + Σ (f_(3+j)/ϰ)(s_j - 1/2)).
 
 ```lean
 def PaperM.Lam0 : {r : ℕ} → ℝ → ℝ → ℝ → PaperM.FV r → PT4.Dim.FF r :=
@@ -25952,7 +25952,7 @@ fun {r : ℕ} (ka δ c : ℝ) (f : PaperM.FV r) ↦
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PaperM.w0`](#def-paperm-w0), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PaperM.FV`](#def-paperm-fv).
 
 <a id="def-paperm-evq"></a>
-**`PaperM.evq`** (line 69). The evaluation at q_0 = (0,1,0,1; 1/2, .., 1/2).
+**`PaperM.evq`** (line 63). The evaluation at q_0 = (0,1,0,1; 1/2, .., 1/2).
 
 ```lean
 def PaperM.evq : {r : ℕ} → PT4.Dim.FF r →ₗ[ℝ] ℝ :=
@@ -25962,7 +25962,7 @@ fun {r : ℕ} ↦ PaperM.ev 0 1 0 1 fun (x : Fin r) ↦ 1 / 2
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PaperM.ev`](#def-paperm-ev).
 
 <a id="def-paperm-ray"></a>
-**`PaperM.ray`** (line 72). The evaluation at the point q_0 + τ d of the ray with the direction d that belongs to the vector m.
+**`PaperM.ray`** (line 66). The evaluation at the point q_0 + τ d of the ray with the direction d that belongs to the vector m.
 
 ```lean
 def PaperM.ray : {r : ℕ} → ℝ → ℝ → PaperM.FV r → ℝ → PT4.Dim.FF r →ₗ[ℝ] ℝ :=
@@ -25974,7 +25974,7 @@ fun {r : ℕ} (ka δ : ℝ) (m : PaperM.FV r) (τ : ℝ) ↦
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PaperM.ev`](#def-paperm-ev), [`PaperM.FV`](#def-paperm-fv).
 
 <a id="def-paperm-starpoly"></a>
-**`PaperM.StarPoly`** (line 129). THE POLYTOPE Φ OF A STAR in the coordinates of the paper: the facet i is 1 + m_i . f = 0, the vertices are the points f_ν, and `inc ν i` says that the vertex ν is on the facet i.
+**`PaperM.StarPoly`** (line 123). THE POLYTOPE Φ OF A STAR in the coordinates of the paper: the facet i is 1 + m_i . f = 0, the vertices are the points f_ν, and `inc ν i` says that the vertex ν is on the facet i.
 
 ```lean
 structure PaperM.StarPoly {r : ℕ} {I V : Type} [Fintype V] (m : I → PaperM.FV r) (f : V → PaperM.FV r)
@@ -26003,7 +26003,7 @@ constructor:
 Uses: [`PaperM.dt`](#def-paperm-dt), [`PaperM.FV`](#def-paperm-fv).
 
 <a id="def-paperm-wv"></a>
-**`PaperM.wv`** (line 139). w_ν = Λ(1, f_ν, 0).
+**`PaperM.wv`** (line 133). w_ν = Λ(1, f_ν, 0).
 
 ```lean
 def PaperM.wv : {r : ℕ} → {V : Type} → ℝ → ℝ → (V → PaperM.FV r) → V → PT4.Dim.FF r :=
@@ -26013,7 +26013,7 @@ fun {r : ℕ} {V : Type} (ka δ : ℝ) (f : V → PaperM.FV r) (ν : V) ↦ Pape
 Uses: [`PaperM.Lam0`](#def-paperm-lam0), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PaperM.FV`](#def-paperm-fv).
 
 <a id="def-paperm-mean"></a>
-**`PaperM.mean`** (line 143). The mean of the w_ν over the vertices of the facet i.
+**`PaperM.mean`** (line 137). The mean of the w_ν over the vertices of the facet i.
 
 ```lean
 def PaperM.mean : {r : ℕ} → {I V : Type} → [Fintype V] → (V → I → Prop) → (V → PT4.Dim.FF r) → I → PT4.Dim.FF r :=
@@ -26024,7 +26024,7 @@ fun {r : ℕ} {I V : Type} [Fintype V] (inc : V → I → Prop) (w : V → PT4.D
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.FF`](#def-pt4-dim-ff).
 
 <a id="def-paperm-evr"></a>
-**`PaperM.evr`** (line 146). The point r_i of the parameter (m_i, s_i).
+**`PaperM.evr`** (line 140). The point r_i of the parameter (m_i, s_i).
 
 ```lean
 def PaperM.evr : {r : ℕ} → ℝ → ℝ → ℝ → PaperM.FV r × ℝ → PT4.Dim.FF r →ₗ[ℝ] ℝ :=
@@ -26034,7 +26034,7 @@ fun {r : ℕ} (ka δ K0 : ℝ) (p : PaperM.FV r × ℝ) ↦ PaperM.ray ka δ p.1
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PaperM.ray`](#def-paperm-ray), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PaperM.FV`](#def-paperm-fv).
 
 <a id="def-paperm-gi"></a>
-**`PaperM.gi`** (line 149). g_i = G_i - G_i(r_i).
+**`PaperM.gi`** (line 143). g_i = G_i - G_i(r_i).
 
 ```lean
 def PaperM.gi : {r : ℕ} → ℝ → ℝ → ℝ → PaperM.FV r × ℝ → PT4.Dim.FF r → PT4.Dim.FF r :=
@@ -26044,7 +26044,7 @@ fun {r : ℕ} (ka δ K0 : ℝ) (p : PaperM.FV r × ℝ) (G : PT4.Dim.FF r) ↦ G
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PaperM.evr`](#def-paperm-evr), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PaperM.FV`](#def-paperm-fv), [`PaperM.one1`](#def-paperm-one1).
 
 <a id="def-paperm-g0"></a>
-**`PaperM.G0`** (line 152). The start value of G_i: the mean of the w_ν, ν in i, minus γ w_0/t_i.
+**`PaperM.G0`** (line 146). The start value of G_i: the mean of the w_ν, ν in i, minus γ w_0/t_i.
 
 ```lean
 def PaperM.G0 : {r : ℕ} →
@@ -26058,7 +26058,7 @@ fun {r : ℕ} {I V : Type} [Fintype V] (ka δ K0 γ : ℝ) (inc : V → I → Pr
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PaperM.w0`](#def-paperm-w0), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PaperM.FV`](#def-paperm-fv), [`PaperM.wv`](#def-paperm-wv), [`PaperM.mean`](#def-paperm-mean).
 
 <a id="def-paperm-bb"></a>
-**`PaperM.BB`** (line 155). The list B of all w_ν and all g_i.
+**`PaperM.BB`** (line 149). The list B of all w_ν and all g_i.
 
 ```lean
 def PaperM.BB : {r : ℕ} →
@@ -26070,7 +26070,7 @@ fun {r : ℕ} {I V : Type} (ka δ K0 : ℝ) (f : V → PaperM.FV r) (la : I → 
 Uses: [`PaperM.gi`](#def-paperm-gi), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PaperM.FV`](#def-paperm-fv), [`PaperM.wv`](#def-paperm-wv).
 
 <a id="def-paperm-ll"></a>
-**`PaperM.LL`** (line 158). L_b(x,z,s): where b is 0 on X = x^2, solved for Z.
+**`PaperM.LL`** (line 152). L_b(x,z,s): where b is 0 on X = x^2, solved for Z.
 
 ```lean
 def PaperM.LL : {r : ℕ} → PT4.Dim.FF r → ℝ → ℝ → (Fin r → ℝ) → ℝ :=
@@ -26083,7 +26083,7 @@ Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PT4.Dim.FF`](#def-pt4-dim-ff).
 ### File `Library/MarkedFacetSteps/WindowStarA.lean`
 
 <a id="def-paperm-isstar"></a>
-**`PaperM.IsStar`** (line 41). It is the definition `PT4.Dm.Star`, written for forms on any space (see `isStar_dot`). pt: the cone Φ = {h = 0, p_i ≥ 0} is pointed. ind: at each point y ≠ 0 of Φ the form h and the forms p_i with p_i(y) = 0 are independent, so the polytope is simple. fac: each p_i = 0 is a facet, and different i give different facets. up: some vector has h < 0 and all p_i > 0.
+**`PaperM.IsStar`** (line 35). It is the definition `PT4.Dm.Star`, written for forms on any space (see `isStar_dot`). pt: the cone Φ = {h = 0, p_i ≥ 0} is pointed. ind: at each point y ≠ 0 of Φ the form h and the forms p_i with p_i(y) = 0 are independent, so the polytope is simple. fac: each p_i = 0 is a facet, and different i give different facets. up: some vector has h < 0 and all p_i > 0.
 
 ```lean
 structure PaperM.IsStar {W : Type} [AddCommGroup W] [_root_.Module ℝ W] {I : Type} [Fintype I] (h : W →ₗ[ℝ] ℝ)
@@ -26114,7 +26114,7 @@ constructor:
 ```
 
 <a id="def-paperm-dtl"></a>
-**`PaperM.dtl`** (line 113). The form f ↦ m·f.
+**`PaperM.dtl`** (line 107). The form f ↦ m·f.
 
 ```lean
 def PaperM.dtl : {r : ℕ} → PaperM.FV r → PaperM.FV r →ₗ[ℝ] ℝ :=
@@ -26126,7 +26126,7 @@ fun {r : ℕ} (m : PaperM.FV r) ↦
 Uses: [`PaperM.dt`](#def-paperm-dt), [`PaperM.FV`](#def-paperm-fv).
 
 <a id="def-paperm-hco"></a>
-**`PaperM.hco`** (line 124). The form h∘B = -t of (eq:starcoord).
+**`PaperM.hco`** (line 118). The form h∘B = -t of (eq:starcoord).
 
 ```lean
 def PaperM.hco : {r : ℕ} → ℝ × PaperM.FV r × ℝ →ₗ[ℝ] ℝ :=
@@ -26136,7 +26136,7 @@ fun {r : ℕ} ↦ -LinearMap.snd ℝ (PaperM.FV r) ℝ ∘ₗ LinearMap.snd ℝ 
 Uses: [`PaperM.FV`](#def-paperm-fv).
 
 <a id="def-paperm-pco"></a>
-**`PaperM.pco`** (line 127). The form p_i∘B = c + m·f + s t of (eq:starcoord).
+**`PaperM.pco`** (line 121). The form p_i∘B = c + m·f + s t of (eq:starcoord).
 
 ```lean
 def PaperM.pco : {r : ℕ} → PaperM.FV r → ℝ → ℝ × PaperM.FV r × ℝ →ₗ[ℝ] ℝ :=
@@ -26149,7 +26149,7 @@ fun {r : ℕ} (m : PaperM.FV r) (s : ℝ) ↦
 Uses: [`PaperM.dtl`](#def-paperm-dtl), [`PaperM.FV`](#def-paperm-fv).
 
 <a id="def-paperm-starcoord"></a>
-**`PaperM.StarCoord`** (line 137). λ = (m^i,s_i) is the parameter of a star. star: the forms h = -t and p_i = c + m^i·f + s_i t are a star. cpos: the cone Φ lies in c > 0. spos: s_i > 0. m1: m^i_1 ≠ 0.
+**`PaperM.StarCoord`** (line 131). λ = (m^i,s_i) is the parameter of a star. star: the forms h = -t and p_i = c + m^i·f + s_i t are a star. cpos: the cone Φ lies in c > 0. spos: s_i > 0. m1: m^i_1 ≠ 0.
 
 ```lean
 structure PaperM.StarCoord {r : ℕ} {I : Type} [Fintype I] (m : I → PaperM.FV r) (s : I → ℝ) : Prop
@@ -26171,7 +26171,7 @@ constructor:
 Uses: [`PaperM.hco`](#def-paperm-hco), [`PaperM.FV`](#def-paperm-fv), [`PaperM.pco`](#def-paperm-pco), [`PaperM.IsStar`](#def-paperm-isstar).
 
 <a id="def-paperm-slice"></a>
-**`PaperM.slice`** (line 144). The polytope Φ ∩ {c = 1} in the coordinates f.
+**`PaperM.slice`** (line 138). The polytope Φ ∩ {c = 1} in the coordinates f.
 
 ```lean
 def PaperM.slice : {r : ℕ} → {I : Type} → (I → PaperM.FV r) → Set (PaperM.FV r) :=
@@ -26183,7 +26183,7 @@ Uses: [`PaperM.dt`](#def-paperm-dt), [`PaperM.FV`](#def-paperm-fv).
 ### File `Library/MarkedFacetSteps/WindowStarB.lean`
 
 <a id="def-paperm-onf"></a>
-**`PaperM.onf`** (line 122). The vertex ν = f_ν is on the facet i: 1 + m^i·f_ν = 0.
+**`PaperM.onf`** (line 116). The vertex ν = f_ν is on the facet i: 1 + m^i·f_ν = 0.
 
 ```lean
 def PaperM.onf : {r : ℕ} → {I V : Type} → (I → PaperM.FV r) → (V → PaperM.FV r) → V → I → Prop :=
@@ -26193,7 +26193,7 @@ fun {r : ℕ} {I V : Type} (m : I → PaperM.FV r) (f : V → PaperM.FV r) (ν :
 Uses: [`PaperM.dt`](#def-paperm-dt), [`PaperM.FV`](#def-paperm-fv).
 
 <a id="def-paperm-isvert"></a>
-**`PaperM.IsVert`** (line 134). f lists the vertices of the polytope Φ, each of them once.
+**`PaperM.IsVert`** (line 128). f lists the vertices of the polytope Φ, each of them once.
 
 ```lean
 structure PaperM.IsVert {r : ℕ} {I V : Type} (m : I → PaperM.FV r) (f : V → PaperM.FV r) : Prop
@@ -26209,7 +26209,7 @@ constructor:
 Uses: [`PaperM.slice`](#def-paperm-slice), [`PaperM.FV`](#def-paperm-fv).
 
 <a id="def-paperm-isvtx"></a>
-**`PaperM.IsVtx`** (line 139). At the star m0 they list the vertices of Φ, and for m near m0 the point F m ν is on the facets i that contain ν at the star.
+**`PaperM.IsVtx`** (line 133). At the star m0 they list the vertices of Φ, and for m near m0 the point F m ν is on the facets i that contain ν at the star.
 
 ```lean
 structure PaperM.IsVtx {r : ℕ} {I V : Type} (m0 : I → PaperM.FV r) (F : (I → PaperM.FV r) → V → PaperM.FV r) : Prop
@@ -26235,7 +26235,7 @@ field notation resolution order:
 Uses: [`PaperM.dt`](#def-paperm-dt), [`PaperM.FV`](#def-paperm-fv), [`PaperM.IsVert`](#def-paperm-isvert), [`PaperM.onf`](#def-paperm-onf).
 
 <a id="def-paperm-frame"></a>
-**`PaperM.Frame`** (line 187). B is the inverse of the map (c,f,t) ↦ e + h(e)u_0 + t u_0. hB: h∘B = -t. inn: the point c = 1, f = 0 is an inner point of Φ. cpos: Φ lies in c > 0. up: p_i(u_0) > 0. m1: the coefficient of p_i at f_1 is not 0.
+**`PaperM.Frame`** (line 181). B is the inverse of the map (c,f,t) ↦ e + h(e)u_0 + t u_0. hB: h∘B = -t. inn: the point c = 1, f = 0 is an inner point of Φ. cpos: Φ lies in c > 0. up: p_i(u_0) > 0. m1: the coefficient of p_i at f_1 is not 0.
 
 ```lean
 structure PaperM.Frame {r : ℕ} {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {I : Type}
@@ -26261,7 +26261,7 @@ Uses: [`PaperM.FV`](#def-paperm-fv).
 ### File `Library/MarkedFacetSteps/WindowStarC.lean`
 
 <a id="def-paperm-pvec"></a>
-**`PaperM.pvec`** (line 40). The vector (1, x_0, x_0², z_0, s_0) of a pin.
+**`PaperM.pvec`** (line 34). The vector (1, x_0, x_0², z_0, s_0) of a pin.
 
 ```lean
 def PaperM.pvec : {r : ℕ} → ℝ × ℝ × (Fin r → ℝ) → ℝ × ℝ × ℝ × ℝ × (Fin r → ℝ) :=
@@ -26271,7 +26271,7 @@ fun {r : ℕ} (y : ℝ × ℝ × (Fin r → ℝ)) ↦ (1, y.1, y.1 ^ 2, y.2.1, y
 ### File `Library/MarkedFacetSteps/WindowStart.lean`
 
 <a id="def-paperm-startok"></a>
-**`PaperM.StartOK`** (line 49). THE CLAIMS OF st:start for given numbers ϰ, δ, K_0, γ: here b runs over the list B of all w_ν and all g_i at the start values, m = (m_i), s = (s_i).
+**`PaperM.StartOK`** (line 43). THE CLAIMS OF st:start for given numbers ϰ, δ, K_0, γ: here b runs over the list B of all w_ν and all g_i at the start values, m = (m_i), s = (s_i).
 
 ```lean
 structure PaperM.StartOK {r : ℕ} {I V : Type} (ε ka δ K0 γ : ℝ) (inc : V → I → Prop) (m : I → PaperM.FV r) (s : I → ℝ)
@@ -26344,7 +26344,7 @@ Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PaperM.evr`](#def-paperm-evr), [`PaperM
 ### File `Library/MarkedFacetSteps/WindowThinA.lean`
 
 <a id="def-paperm-ld-fix"></a>
-**`PaperM.LD.Fix`** (line 44). THE FIXED CHOICES of the paper for the pins: n_*, H_0 >= 1, K > 0; n_* x_0 is an integer, the numbers x_0 of two pins differ by at least 3/n_*, and the rim columns of all pins are inside of [-H_0, H_0].
+**`PaperM.LD.Fix`** (line 38). THE FIXED CHOICES of the paper for the pins: n_*, H_0 >= 1, K > 0; n_* x_0 is an integer, the numbers x_0 of two pins differ by at least 3/n_*, and the rim columns of all pins are inside of [-H_0, H_0].
 
 ```lean
 structure PaperM.LD.Fix {r : ℕ} {B J : Type} (D : PaperM.LD r B J) : Prop
@@ -26365,7 +26365,7 @@ constructor:
 Uses: [`PaperM.LD`](#def-paperm-ld).
 
 <a id="def-paperm-ld-rim"></a>
-**`PaperM.LD.Rim`** (line 53). THE RIM COLUMNS at the heights Z: the function c_i of the height is defined, the rim columns of a pin are strictly between x_0 and x_0 + 1/n_*, and they are pairwise different.
+**`PaperM.LD.Rim`** (line 47). THE RIM COLUMNS at the heights Z: the function c_i of the height is defined, the rim columns of a pin are strictly between x_0 and x_0 + 1/n_*, and they are pairwise different.
 
 ```lean
 structure PaperM.LD.Rim {r : ℕ} {B J : Type} (D : PaperM.LD r B J) (Z : J → ℝ) : Prop
@@ -26394,7 +26394,7 @@ Uses: [`PaperM.LD`](#def-paperm-ld), [`PaperM.LD.rn`](#def-paperm-ld-rn), [`Pape
 ### File `Library/MarkedFacetSteps/WindowThinC.lean`
 
 <a id="def-paperm-ld-pin"></a>
-**`PaperM.LD.pin`** (line 50). The evaluation at the pin j with the height Z j.
+**`PaperM.LD.pin`** (line 44). The evaluation at the pin j with the height Z j.
 
 ```lean
 def PaperM.LD.pin : {r : ℕ} → {J B : Type} → PaperM.LD r B J → (J → ℝ) → J → PT4.Dim.FF r →ₗ[ℝ] ℝ :=
@@ -26405,7 +26405,7 @@ fun {r : ℕ} {J B : Type} (D : PaperM.LD r B J) (Z : J → ℝ) (j : J) ↦
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PaperM.LD`](#def-paperm-ld), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PaperM.ev`](#def-paperm-ev).
 
 <a id="def-paperm-winat"></a>
-**`PaperM.WinAt`** (line 53). The rim columns are good; the coefficient of Z is > 0 in each element of b; all sides, all s_j, 1 - s_j and all steep caps are > 0 at q_0 and at all r_i; at a pin the sides of B_1, the s_j, 1 - s_j, the steep caps of the other pins and all other elements of b are > 0; if a steep cap of a pin is <= 0 at a point with X >= x^2, Z >= z^2, s in [0,1]^r, then |x - x_0| < 1/n_*; g_i > 0 at q_0 and at r_i' for i' ≠ i.
+**`PaperM.WinAt`** (line 47). The rim columns are good; the coefficient of Z is > 0 in each element of b; all sides, all s_j, 1 - s_j and all steep caps are > 0 at q_0 and at all r_i; at a pin the sides of B_1, the s_j, 1 - s_j, the steep caps of the other pins and all other elements of b are > 0; if a steep cap of a pin is <= 0 at a point with X >= x^2, Z >= z^2, s in [0,1]^r, then |x - x_0| < 1/n_*; g_i > 0 at q_0 and at r_i' for i' ≠ i.
 
 ```lean
 structure PaperM.WinAt {r : ℕ} {I V J : Type} (D : PaperM.LD r (V ⊕ I) J) (la : I → PaperM.FV r × ℝ)
@@ -26456,7 +26456,7 @@ constructor:
 Uses: [`PaperM.sB`](#def-paperm-sb), [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PaperM.evr`](#def-paperm-evr), [`PaperM.LD.pin`](#def-paperm-ld-pin), [`PaperM.LD`](#def-paperm-ld), [`PaperM.sdc`](#def-paperm-sdc), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`PaperM.ev`](#def-paperm-ev), [`PaperM.FV`](#def-paperm-fv), [`PaperM.LD.Rim`](#def-paperm-ld-rim), [`PaperM.Kn`](#def-paperm-kn), [`PaperM.LD.ht`](#def-paperm-ld-ht), [`PaperM.Gr`](#def-paperm-gr), [`PaperM.LD.core`](#def-paperm-ld-core), [`PaperM.Cn`](#def-paperm-cn-2), [`PaperM.LD.row`](#def-paperm-ld-row), [`PaperM.evq`](#def-paperm-evq).
 
 <a id="def-paperm-cf"></a>
-**`PaperM.cf`** (line 449). A form on the coordinates (c,f,t) as a form on E.
+**`PaperM.cf`** (line 443). A form on the coordinates (c,f,t) as a form on E.
 
 ```lean
 def PaperM.cf : {r : ℕ} →
@@ -26472,7 +26472,7 @@ fun {r : ℕ} {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 Uses: [`PaperM.FV`](#def-paperm-fv).
 
 <a id="def-paperm-hz"></a>
-**`PaperM.hz`** (line 454). The form h^0 of the star: h^0 ∘ B = -t.
+**`PaperM.hz`** (line 448). The form h^0 of the star: h^0 ∘ B = -t.
 
 ```lean
 def PaperM.hz : {r : ℕ} →
@@ -26487,7 +26487,7 @@ fun {r : ℕ} {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 Uses: [`PaperM.cf`](#def-paperm-cf), [`PaperM.FV`](#def-paperm-fv).
 
 <a id="def-paperm-par"></a>
-**`PaperM.par`** (line 459). The parameter (m,s) of a form q with q∘B = a (c + m.f + s t).
+**`PaperM.par`** (line 453). The parameter (m,s) of a form q with q∘B = a (c + m.f + s t).
 
 ```lean
 def PaperM.par : {r : ℕ} →
@@ -26503,7 +26503,7 @@ fun {r : ℕ} {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (B : E ≃�
 Uses: [`PaperM.FV`](#def-paperm-fv).
 
 <a id="def-paperm-lamt"></a>
-**`PaperM.lamt`** (line 465). λ~(p) = the parameter of the star (h^0; p + c(p) h^0).
+**`PaperM.lamt`** (line 459). λ~(p) = the parameter of the star (h^0; p + c(p) h^0).
 
 ```lean
 def PaperM.lamt : {r : ℕ} →
@@ -26523,7 +26523,7 @@ Uses: [`PaperM.hz`](#def-paperm-hz), [`PaperM.FV`](#def-paperm-fv), [`PaperM.par
 ### File `Library/MarkedFacetsExact/Statements.lean`
 
 <a id="def-pt4-cb-pp"></a>
-**`PT4.Cb.Pp`** (line 56). (P): lam_j is the greatest of the forms, and positive, on the cone j.
+**`PT4.Cb.Pp`** (line 50). (P): lam_j is the greatest of the forms, and positive, on the cone j.
 
 ```lean
 def PT4.Cb.Pp : {n : ℕ} → {J : Type} → {U : J → Type} → ((j : J) → U j → PT4.Dm.EV n) → (J → PT4.Dm.EV n) → Prop :=
@@ -26534,7 +26534,7 @@ fun {n : ℕ} {J : Type} {U : J → Type} (q : (j : J) → U j → PT4.Dm.EV n) 
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-cb-ins"></a>
-**`PT4.Cb.Ins`** (line 59). p is an inner point of the cone over the vectors x.
+**`PT4.Cb.Ins`** (line 53). p is an inner point of the cone over the vectors x.
 
 ```lean
 def PT4.Cb.Ins : {n : ℕ} → {V : Type} → (V → PT4.Dm.EV n) → PT4.Dm.EV n → Prop :=
@@ -26545,7 +26545,7 @@ fun {n : ℕ} {V : Type} (x : V → PT4.Dm.EV n) (p : PT4.Dm.EV n) ↦
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-cb-lst"></a>
-**`PT4.Cb.Lst`** (line 64). The cell A of a fan with the rays v is listed by the family x, without repetition.
+**`PT4.Cb.Lst`** (line 58). The cell A of a fan with the rays v is listed by the family x, without repetition.
 
 ```lean
 def PT4.Cb.Lst : {n : ℕ} →
@@ -26558,7 +26558,7 @@ fun {n : ℕ} {S W V : Type} [Fintype V] [DecidableEq W] (v : S → W → PT4.Dm
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-cb-gd"></a>
-**`PT4.Cb.Gd`** (line 68). (2.3) GOOD: the cones q_j are cells of one fan with one table and a strictly convex function, and they meet pairwise only in 0.
+**`PT4.Cb.Gd`** (line 62). (2.3) GOOD: the cones q_j are cells of one fan with one table and a strictly convex function, and they meet pairwise only in 0.
 
 ```lean
 def PT4.Cb.Gd : {n : ℕ} →
@@ -26575,7 +26575,7 @@ fun {n : ℕ} {S : Type} (F : Set (S → ℝ)) {J : Type} {U : J → Type} [(j :
 Uses: [`PT4.Ca.SC`](#def-pt4-ca-sc), [`PT4.Ca.PLf`](#def-pt4-ca-plf), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Cb.Lst`](#def-pt4-cb-lst), [`PT4.Ca.TFan`](#def-pt4-ca-tfan), [`PT4.Ca.Mrk`](#def-pt4-ca-mrk).
 
 <a id="def-pt4-cb-onet"></a>
-**`PT4.Cb.OneT`** (line 73). A family of cones with one table.
+**`PT4.Cb.OneT`** (line 67). A family of cones with one table.
 
 ```lean
 def PT4.Cb.OneT : {n : ℕ} → {S : Type} → Set (S → ℝ) → {V : Type} → [Fintype V] → (S → V → PT4.Dm.EV n) → Prop :=
@@ -26586,7 +26586,7 @@ fun {n : ℕ} {S : Type} (F : Set (S → ℝ)) {V : Type} [Fintype V] (x : S →
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.Fam`](#def-pt4-jl-fam).
 
 <a id="def-pt4-cb-rn"></a>
-**`PT4.Cb.Rn`** (line 85). R^n as the closed basic set without conditions.
+**`PT4.Cb.Rn`** (line 79). R^n as the closed basic set without conditions.
 
 ```lean
 @[reducible] def PT4.Cb.Rn : Type → Type :=
@@ -26594,7 +26594,7 @@ fun (s : Type) ↦ { y : s → ℝ // y ∈ Set.univ }
 ```
 
 <a id="def-pt4-cb-cu"></a>
-**`PT4.Cb.Cu`** (line 88). The continuous semialgebraic functions on R^n.
+**`PT4.Cb.Cu`** (line 82). The continuous semialgebraic functions on R^n.
 
 ```lean
 @[reducible] def PT4.Cb.Cu : (s : Type) → Set (PT4.Cb.Rn s → ℝ) :=
@@ -26606,7 +26606,7 @@ Uses: [`PT4.Cb.Rn`](#def-pt4-cb-rn), [`PT4.Jc.CD`](#def-pt4-jc-cd).
 ### File `Library/MarkedMixCompact/Defs.lean`
 
 <a id="def-pt4-mx-crnx"></a>
-**`PT4.Mx.CrnX`** (line 44). A corner of a face with the face list L.
+**`PT4.Mx.CrnX`** (line 38). A corner of a face with the face list L.
 
 ```lean
 def PT4.Mx.CrnX : {V : Type} → Set (Set V) → {d : ℕ} → (Fin (d + 1) → V) → Prop :=
@@ -26619,7 +26619,7 @@ fun {V : Type} (L : Set (Set V)) {d : ℕ} (v : Fin (d + 1) → V) ↦
 ### File `Library/NumberFields/Defs.lean`
 
 <a id="def-pt4-arith-pt"></a>
-**`PT4.Arith.pt`** (line 47). The point of the parabola with the parameter t.
+**`PT4.Arith.pt`** (line 41). The point of the parabola with the parameter t.
 
 ```lean
 def PT4.Arith.pt : ℝ → ℝ × ℝ :=
@@ -26627,7 +26627,7 @@ fun (t : ℝ) ↦ (t, t ^ 2)
 ```
 
 <a id="def-pt4-arith-ell"></a>
-**`PT4.Arith.Ell`** (line 50). An ellipse F(x,z) = la (x-c)^2 + mu (z-d)^2 - rho.
+**`PT4.Arith.Ell`** (line 44). An ellipse F(x,z) = la (x-c)^2 + mu (z-d)^2 - rho.
 
 ```lean
 structure PT4.Arith.Ell : Type
@@ -26643,7 +26643,7 @@ constructor:
 ```
 
 <a id="def-pt4-arith-ell-f"></a>
-**`PT4.Arith.Ell.F`** (line 54). The function `F(x,z) = λ(x-c)² + μ(z-d)² - ρ` of a cap.
+**`PT4.Arith.Ell.F`** (line 48). The function `F(x,z) = λ(x-c)² + μ(z-d)² - ρ` of a cap.
 
 ```lean
 def PT4.Arith.Ell.F : PT4.Arith.Ell → ℝ → ℝ → ℝ :=
@@ -26653,7 +26653,7 @@ fun (w : PT4.Arith.Ell) (x z : ℝ) ↦ w.la * (x - w.c) ^ 2 + w.mu * (z - w.d) 
 Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-arith-ell-vec"></a>
-**`PT4.Arith.Ell.vec`** (line 57). The vector of the coefficients of `1, x, x², z, z²` in the function of a cap.
+**`PT4.Arith.Ell.vec`** (line 51). The vector of the coefficients of `1, x, x², z, z²` in the function of a cap.
 
 ```lean
 def PT4.Arith.Ell.vec : PT4.Arith.Ell → Fin 5 → ℝ :=
@@ -26663,7 +26663,7 @@ fun (w : PT4.Arith.Ell) ↦ ![w.la * w.c ^ 2 + w.mu * w.d ^ 2 - w.rho, -2 * w.la
 Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-arith-nn"></a>
-**`PT4.Arith.nn`** (line 81). Number of columns.
+**`PT4.Arith.nn`** (line 75). Number of columns.
 
 ```lean
 @[reducible] def PT4.Arith.nn : ℕ → Finset ℝ → ℕ :=
@@ -26671,7 +26671,7 @@ fun (N1 : ℕ) (X : Finset ℝ) ↦ N1 + X.card + 100 + 1
 ```
 
 <a id="def-pt4-arith-mm"></a>
-**`PT4.Arith.mm`** (line 84). The number of the rows of the system.
+**`PT4.Arith.mm`** (line 78). The number of the rows of the system.
 
 ```lean
 @[reducible] def PT4.Arith.mm : ℕ → ℕ :=
@@ -26679,7 +26679,7 @@ fun (M1 : ℕ) ↦ M1 + 100 + 1
 ```
 
 <a id="def-pt4-arith-colset"></a>
-**`PT4.Arith.colSet`** (line 87). The set of the columns: the integers `0, …, N1 + 100` and the numbers in `X`.
+**`PT4.Arith.colSet`** (line 81). The set of the columns: the integers `0, …, N1 + 100` and the numbers in `X`.
 
 ```lean
 def PT4.Arith.colSet : ℕ → Finset ℝ → Finset ℝ :=
@@ -26687,7 +26687,7 @@ fun (N1 : ℕ) (X : Finset ℝ) ↦ X ∪ Finset.image (fun (k : ℕ) ↦ ↑k) 
 ```
 
 <a id="def-pt4-arith-col"></a>
-**`PT4.Arith.col`** (line 90). Column number t, in the order of the real numbers.
+**`PT4.Arith.col`** (line 84). Column number t, in the order of the real numbers.
 
 ```lean
 def PT4.Arith.col : ℕ → Finset ℝ → ℕ → ℝ :=
@@ -26697,7 +26697,7 @@ fun (N1 : ℕ) (X : Finset ℝ) (t : ℕ) ↦ ((PT4.Arith.colSet N1 X).sort fun 
 Uses: [`PT4.Arith.colSet`](#def-pt4-arith-colset).
 
 <a id="def-pt4-arith-ix0"></a>
-**`PT4.Arith.Ix0`** (line 94). Names of the caps C0: rdom z s = domino cap number s in row z; rD j, rX j = the caps D'(.,j), X'(.,j); cdom t s = domino cap number s in column t; cD i, cX i = the caps D(i,.), X(i,.); three level caps.
+**`PT4.Arith.Ix0`** (line 88). Names of the caps C0: rdom z s = domino cap number s in row z; rD j, rX j = the caps D'(.,j), X'(.,j); cdom t s = domino cap number s in column t; cD i, cX i = the caps D(i,.), X(i,.); three level caps.
 
 ```lean
 inductive PT4.Arith.Ix0 : Type
@@ -26715,7 +26715,7 @@ PT4.Arith.Ix0.L3 : PT4.Arith.Ix0
 ```
 
 <a id="def-pt4-arith-ix0-ok"></a>
-**`PT4.Arith.Ix0.Ok`** (line 106). The ranges of the numbers (k = number of further columns).
+**`PT4.Arith.Ix0.Ok`** (line 100). The ranges of the numbers (k = number of further columns).
 
 ```lean
 def PT4.Arith.Ix0.Ok : ℕ → ℕ → ℕ → PT4.Arith.Ix0 → Prop :=
@@ -26733,7 +26733,7 @@ fun (N1 M1 k : ℕ) (x : PT4.Arith.Ix0) ↦
 Uses: [`PT4.Arith.Ix0`](#def-pt4-arith-ix0).
 
 <a id="def-pt4-arith-pr"></a>
-**`PT4.Arith.PR`** (line 116). First column of the block that serves row z.
+**`PT4.Arith.PR`** (line 110). First column of the block that serves row z.
 
 ```lean
 def PT4.Arith.PR : ℕ → ℕ → ℕ → ℕ :=
@@ -26741,7 +26741,7 @@ fun (N1 M1 z : ℕ) ↦ if M1 + 57 ≤ z ∧ z ≤ M1 + 97 then N1 + 60 else N1
 ```
 
 <a id="def-pt4-arith-pc"></a>
-**`PT4.Arith.PC`** (line 119). First row of the block that serves a column with the number (or value) t; e = N1 + k for numbers, e = N1 for values.
+**`PT4.Arith.PC`** (line 113). First row of the block that serves a column with the number (or value) t; e = N1 + k for numbers, e = N1 for values.
 
 ```lean
 def PT4.Arith.PC : ℕ → ℕ → ℕ → ℕ :=
@@ -26749,7 +26749,7 @@ fun (e M1 t : ℕ) ↦ if e ≤ t + 3 ∧ t ≤ e + 37 then M1 + 60 else M1
 ```
 
 <a id="def-pt4-arith-ed"></a>
-**`PT4.Arith.eD`** (line 122). D(i,j): (x-i)(x-i-1)/2 + (z-j)^2 - 1.
+**`PT4.Arith.eD`** (line 116). D(i,j): (x-i)(x-i-1)/2 + (z-j)^2 - 1.
 
 ```lean
 def PT4.Arith.eD : ℝ → ℝ → PT4.Arith.Ell :=
@@ -26759,7 +26759,7 @@ fun (i j : ℝ) ↦ { la := 1 / 2, mu := 1, rho := 9 / 8, c := i + 1 / 2, d := j
 Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-arith-ed-prime"></a>
-**`PT4.Arith.eD'`** (line 125). D'(i,j): (x-i)^2 - 1 + (z-j)(z-j-1)/2.
+**`PT4.Arith.eD'`** (line 119). D'(i,j): (x-i)^2 - 1 + (z-j)(z-j-1)/2.
 
 ```lean
 def PT4.Arith.eD' : ℝ → ℝ → PT4.Arith.Ell :=
@@ -26769,7 +26769,7 @@ fun (i j : ℝ) ↦ { la := 1, mu := 1 / 2, rho := 9 / 8, c := i, d := j + 1 / 2
 Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-arith-ex"></a>
-**`PT4.Arith.eX`** (line 128). X(i,j): ((x-i)^2 - 1)/3 + (z-j)^2 - 1.
+**`PT4.Arith.eX`** (line 122). X(i,j): ((x-i)^2 - 1)/3 + (z-j)^2 - 1.
 
 ```lean
 def PT4.Arith.eX : ℝ → ℝ → PT4.Arith.Ell :=
@@ -26779,7 +26779,7 @@ fun (i j : ℝ) ↦ { la := 1 / 3, mu := 1, rho := 4 / 3, c := i, d := j }
 Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-arith-ex-prime"></a>
-**`PT4.Arith.eX'`** (line 131). X'(i,j): (x-i)^2 - 1 + ((z-j)^2 - 1)/3.
+**`PT4.Arith.eX'`** (line 125). X'(i,j): (x-i)^2 - 1 + ((z-j)^2 - 1)/3.
 
 ```lean
 def PT4.Arith.eX' : ℝ → ℝ → PT4.Arith.Ell :=
@@ -26789,7 +26789,7 @@ fun (i j : ℝ) ↦ { la := 1, mu := 1 / 3, rho := 4 / 3, c := i, d := j }
 Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-arith-ec"></a>
-**`PT4.Arith.eC`** (line 134). Domino cap in the column y with the neighbours x < y < x': (t-x)(t-x')/((y-x)(x'-y)) + (z-j)(z-j-1)/2.
+**`PT4.Arith.eC`** (line 128). Domino cap in the column y with the neighbours x < y < x': (t-x)(t-x')/((y-x)(x'-y)) + (z-j)(z-j-1)/2.
 
 ```lean
 def PT4.Arith.eC : ℝ → ℝ → ℝ → ℝ → PT4.Arith.Ell :=
@@ -26801,7 +26801,7 @@ fun (x y x' j : ℝ) ↦
 Uses: [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-arith-cap0"></a>
-**`PT4.Arith.cap0`** (line 138). The caps C0.
+**`PT4.Arith.cap0`** (line 132). The caps C0.
 
 ```lean
 def PT4.Arith.cap0 : ℕ → ℕ → Finset ℝ → PT4.Arith.Ix0 → PT4.Arith.Ell :=
@@ -26823,7 +26823,7 @@ fun (N1 M1 : ℕ) (X : Finset ℝ) (x : PT4.Arith.Ix0) ↦
 Uses: [`PT4.Arith.PR`](#def-pt4-arith-pr), [`PT4.Arith.eD`](#def-pt4-arith-ed), [`PT4.Arith.Ell`](#def-pt4-arith-ell), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Arith.PC`](#def-pt4-arith-pc), [`PT4.Arith.eC`](#def-pt4-arith-ec), [`PT4.Arith.eX`](#def-pt4-arith-ex), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0), [`PT4.Arith.eX'`](#def-pt4-arith-ex-prime), [`PT4.Arith.eD'`](#def-pt4-arith-ed-prime).
 
 <a id="def-pt4-arith-kap"></a>
-**`PT4.Arith.Kap`** (line 154). Names of all caps C0 + C1.
+**`PT4.Arith.Kap`** (line 148). Names of all caps C0 + C1.
 
 ```lean
 @[reducible] def PT4.Arith.Kap : Type → ℕ → ℕ → Finset ℝ → Type :=
@@ -26833,7 +26833,7 @@ fun (ι : Type) (N1 M1 : ℕ) (X : Finset ℝ) ↦ ι ⊕ { c : PT4.Arith.Ix0 //
 Uses: [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0).
 
 <a id="def-pt4-arith-cap"></a>
-**`PT4.Arith.cap`** (line 157). All caps C1 + C0.
+**`PT4.Arith.cap`** (line 151). All caps C1 + C0.
 
 ```lean
 def PT4.Arith.cap : {ι : Type} →
@@ -26847,7 +26847,7 @@ fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) (x : P
 Uses: [`PT4.Arith.Kap`](#def-pt4-arith-kap), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PT4.Arith.cap0`](#def-pt4-arith-cap0), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-arith-val"></a>
-**`PT4.Arith.val`** (line 162). Value of the cap c at the cell (t,r).
+**`PT4.Arith.val`** (line 156). Value of the cap c at the cell (t,r).
 
 ```lean
 def PT4.Arith.val : {ι : Type} →
@@ -26862,7 +26862,7 @@ fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) (c : P
 Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.Kap`](#def-pt4-arith-kap), [`PT4.Arith.cap`](#def-pt4-arith-cap), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Arith.Ell.F`](#def-pt4-arith-ell-f), [`PT4.Arith.nn`](#def-pt4-arith-nn), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-arith-ok"></a>
-**`PT4.Arith.ok`** (line 165). The cell (t,r) is valid: in no hole.
+**`PT4.Arith.ok`** (line 159). The cell (t,r) is valid: in no hole.
 
 ```lean
 def PT4.Arith.ok : {ι : Type} →
@@ -26875,7 +26875,7 @@ fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) (t : Z
 Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.Kap`](#def-pt4-arith-kap), [`PT4.Arith.val`](#def-pt4-arith-val), [`PT4.Arith.nn`](#def-pt4-arith-nn), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-arith-tt"></a>
-**`PT4.Arith.TT`** (line 171). The form of the cell (t,r) on R^5.
+**`PT4.Arith.TT`** (line 165). The form of the cell (t,r) on R^5.
 
 ```lean
 def PT4.Arith.TT : (N1 M1 : ℕ) → (X : Finset ℝ) → ZMod (PT4.Arith.nn N1 X) → ZMod (PT4.Arith.mm M1) → (Fin 5 → ℝ) → ℝ :=
@@ -26886,7 +26886,7 @@ fun (N1 M1 : ℕ) (X : Finset ℝ) (t : ZMod (PT4.Arith.nn N1 X)) (r : ZMod (PT4
 Uses: [`PT4.Red.T`](#def-pt4-red-t), [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.pt`](#def-pt4-arith-pt), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Arith.nn`](#def-pt4-arith-nn).
 
 <a id="def-pt4-arith-vtx"></a>
-**`PT4.Arith.Vtx`** (line 174). Names of the vertices: the sides of A, the sides of B, the caps.
+**`PT4.Arith.Vtx`** (line 168). Names of the vertices: the sides of A, the sides of B, the caps.
 
 ```lean
 @[reducible] def PT4.Arith.Vtx : Type → ℕ → ℕ → Finset ℝ → Type :=
@@ -26896,7 +26896,7 @@ fun (ι : Type) (N1 M1 : ℕ) (X : Finset ℝ) ↦ ZMod (PT4.Arith.nn N1 X) ⊕ 
 Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.Kap`](#def-pt4-arith-kap), [`PT4.Arith.nn`](#def-pt4-arith-nn).
 
 <a id="def-pt4-arith-side"></a>
-**`PT4.Arith.side`** (line 177). The side between the numbers f t and f (t+1) (cyclic, n numbers): coefficients of 1, x, x^2.
+**`PT4.Arith.side`** (line 171). The side between the numbers f t and f (t+1) (cyclic, n numbers): coefficients of 1, x, x^2.
 
 ```lean
 def PT4.Arith.side : ℕ → (ℕ → ℝ) → ℕ → Fin 3 → ℝ :=
@@ -26905,7 +26905,7 @@ fun (n : ℕ) (f : ℕ → ℝ) (t : ℕ) ↦
 ```
 
 <a id="def-pt4-arith-vec"></a>
-**`PT4.Arith.vec`** (line 181). The vertices as vectors of R^5.
+**`PT4.Arith.vec`** (line 175). The vertices as vectors of R^5.
 
 ```lean
 def PT4.Arith.vec : {ι : Type} →
@@ -26926,7 +26926,7 @@ fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) (x : P
 Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.side`](#def-pt4-arith-side), [`PT4.Arith.Kap`](#def-pt4-arith-kap), [`PT4.Arith.Ell.vec`](#def-pt4-arith-ell-vec), [`PT4.Arith.cap`](#def-pt4-arith-cap), [`PT4.Arith.Vtx`](#def-pt4-arith-vtx), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Arith.nn`](#def-pt4-arith-nn), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-arith-hgt"></a>
-**`PT4.Arith.hgt`** (line 187). The sum of the forms of all valid cells.
+**`PT4.Arith.hgt`** (line 181). The sum of the forms of all valid cells.
 
 ```lean
 def PT4.Arith.hgt : {ι : Type} → ℕ → ℕ → Finset ℝ → (ι → PT4.Arith.Ell) → (Fin 5 → ℝ) → ℝ :=
@@ -26938,7 +26938,7 @@ fun {ι : Type} (N1 M1 : ℕ) (X : Finset ℝ) (C : ι → PT4.Arith.Ell) (e : F
 Uses: [`PT4.Arith.mm`](#def-pt4-arith-mm), [`PT4.Arith.TT`](#def-pt4-arith-tt), [`PT4.Arith.ok`](#def-pt4-arith-ok), [`PT4.Arith.nn`](#def-pt4-arith-nn), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-arith-pol"></a>
-**`PT4.Arith.pol`** (line 191). THE POLYTOPE: its vertices in R^4.
+**`PT4.Arith.pol`** (line 185). THE POLYTOPE: its vertices in R^4.
 
 ```lean
 def PT4.Arith.pol : {ι : Type} →
@@ -26952,7 +26952,7 @@ Uses: [`PT4.Arith.hgt`](#def-pt4-arith-hgt), [`PT4.Arith.Vtx`](#def-pt4-arith-vt
 ### File `Library/NumberFields/Exist.lean`
 
 <a id="def-pt4-arith-tl"></a>
-**`PT4.Arith.TL`** (line 116). The form of a cell as a linear map.
+**`PT4.Arith.TL`** (line 110). The form of a cell as a linear map.
 
 ```lean
 def PT4.Arith.TL : ℝ × ℝ → ℝ × ℝ → Module.Dual ℝ (Fin 5 → ℝ) :=
@@ -26966,7 +26966,7 @@ Uses: [`PT4.Red.T`](#def-pt4-red-t).
 ### File `Library/NumberFields/Reduct.lean`
 
 <a id="def-pt4-red-t"></a>
-**`PT4.Red.T`** (line 567). The form of a cell in coordinates: x = [f,g], f = x0 + x1 p1 + x2 p2, g = x3 q1 + x4 q2.
+**`PT4.Red.T`** (line 561). The form of a cell in coordinates: x = [f,g], f = x0 + x1 p1 + x2 p2, g = x3 q1 + x4 q2.
 
 ```lean
 def PT4.Red.T : ℝ × ℝ → ℝ × ℝ → (Fin 5 → ℝ) → ℝ :=
@@ -26974,7 +26974,7 @@ fun (p q : ℝ × ℝ) (x : Fin 5 → ℝ) ↦ x 0 + p.1 * x 1 + p.2 * x 2 + q.1
 ```
 
 <a id="def-pt4-red-poly"></a>
-**`PT4.Red.Poly`** (line 570). (C): the points a t are the vertices of a strictly convex polygon in this cyclic order: each pair t, t+1 is on a side line.
+**`PT4.Red.Poly`** (line 564). (C): the points a t are the vertices of a strictly convex polygon in this cyclic order: each pair t, t+1 is on a side line.
 
 ```lean
 def PT4.Red.Poly : {n : ℕ} → (ZMod n → ℝ × ℝ) → Prop :=
@@ -26987,7 +26987,7 @@ fun {n : ℕ} (a : ZMod n → ℝ × ℝ) ↦
 ### File `Library/PerClass/Core.lean`
 
 <a id="def-pt4-per-cv"></a>
-**`PT4.Per.cv`** (line 49). The column with the name τ: an integer or a further column.
+**`PT4.Per.cv`** (line 43). The column with the name τ: an integer or a further column.
 
 ```lean
 def PT4.Per.cv : {Λ : Type} → (Λ → ℝ) → ℕ ⊕ Λ → ℝ :=
@@ -26995,7 +26995,7 @@ fun {Λ : Type} (ξ : Λ → ℝ) ↦ Sum.elim (fun (m : ℕ) ↦ ↑m) ξ
 ```
 
 <a id="def-pt4-per-in"></a>
-**`PT4.Per.In`** (line 52). The names of the columns of the host.
+**`PT4.Per.In`** (line 46). The names of the columns of the host.
 
 ```lean
 def PT4.Per.In : {Λ : Type} → ℕ → ℕ ⊕ Λ → Prop :=
@@ -27003,7 +27003,7 @@ fun {Λ : Type} (N1 : ℕ) ↦ Sum.elim (fun (m : ℕ) ↦ m ≤ N1 + 100) fun (
 ```
 
 <a id="def-pt4-per-xf"></a>
-**`PT4.Per.XF`** (line 55). The set of the values of the further columns.
+**`PT4.Per.XF`** (line 49). The set of the values of the further columns.
 
 ```lean
 def PT4.Per.XF : {Λ : Type} → [Fintype Λ] → (Λ → ℝ) → Finset ℝ :=
@@ -27013,7 +27013,7 @@ fun {Λ : Type} [Fintype Λ] (ξ : Λ → ℝ) ↦ Finset.image ξ Finset.univ
 ### File `Library/Polar/SpaceDc.lean`
 
 <a id="def-pt4-du-ed"></a>
-**`PT4.Du.Ed`** (line 43). The space `ℝ^n`, as lists of `n` real numbers.
+**`PT4.Du.Ed`** (line 37). The space `ℝ^n`, as lists of `n` real numbers.
 
 ```lean
 @[reducible] def PT4.Du.Ed : ℕ → Type :=
@@ -27021,7 +27021,7 @@ fun (n : ℕ) ↦ Fin n → ℝ
 ```
 
 <a id="def-pt4-du-eqv"></a>
-**`PT4.Du.Eqv`** (line 122). The same up to a linear isomorphism and positive factors.
+**`PT4.Du.Eqv`** (line 116). The same up to a linear isomorphism and positive factors.
 
 ```lean
 def PT4.Du.Eqv : {ι : Type} → {n : ℕ} → (ι → PT4.Du.Ed n) → (ι → PT4.Du.Ed n) → Prop :=
@@ -27034,7 +27034,7 @@ Uses: [`PT4.Du.Ed`](#def-pt4-du-ed).
 ### File `Library/Polytopes/EveryRegularMapIsAFacetMap.lean`
 
 <a id="def-pt4-mp-regmap"></a>
-**`PT4.Mp.RegMap`** (line 53). p is regular over ℚ: each coordinate of p x is ONE quotient of two polynomials over ℚ in the coordinates of x, and the denominator has no zero on S.
+**`PT4.Mp.RegMap`** (line 47). p is regular over ℚ: each coordinate of p x is ONE quotient of two polynomials over ℚ in the coordinates of x, and the denominator has no zero on S.
 
 ```lean
 def PT4.Mp.RegMap : {m n : Type} → {S : Set (m → ℝ)} → {T : Set (n → ℝ)} → (↑S → ↑T) → Prop :=
@@ -27045,7 +27045,7 @@ fun {m n : Type} {S : Set (m → ℝ)} {T : Set (n → ℝ)} (p : ↑S → ↑T)
 Uses: [`PT4.G.Reg`](VERIFY.md#def-pt4-g-reg).
 
 <a id="def-pt4-mp-isres"></a>
-**`PT4.Mp.IsRes`** (line 59). ρ is the restriction map to the marked face e of the type of q: in EVERY realization w of v the list e is a face that is projectively a realization G of q, and ρ carries the class of w to the class of each such G.
+**`PT4.Mp.IsRes`** (line 53). ρ is the restriction map to the marked face e of the type of q: in EVERY realization w of v the list e is a face that is projectively a realization G of q, and ρ carries the class of w to the class of each such G.
 
 ```lean
 def PT4.Mp.IsRes : {I V : Type} →
@@ -27059,7 +27059,7 @@ fun {I V : Type} {r d : ℕ} (q : I → Fin r → ℝ) (v : V → Fin d → ℝ)
 Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-mp-resregular"></a>
-**`PT4.Mp.ResRegular`** (line 94). (5) in every dimension, for each marked face of any dimension and ALL coordinate systems, the restriction map is regular.
+**`PT4.Mp.ResRegular`** (line 88). (5) in every dimension, for each marked face of any dimension and ALL coordinate systems, the restriction map is regular.
 
 ```lean
 def PT4.Mp.ResRegular : Prop :=
@@ -27077,7 +27077,7 @@ Uses: [`PT4.Mp.RegMap`](#def-pt4-mp-regmap), [`PT4.Mp.IsRes`](#def-pt4-mp-isres)
 ### File `Library/PrintedRing/Facets.lean`
 
 <a id="def-pt4-printedj-vz"></a>
-**`PT4.PrintedJ.Vz`** (line 245). The names of the vertices of the polytope.
+**`PT4.PrintedJ.Vz`** (line 239). The names of the vertices of the polytope.
 
 ```lean
 @[reducible] def PT4.PrintedJ.Vz : {I K J : Type} →
@@ -27089,7 +27089,7 @@ fun {I K J : Type} [Fintype I] [Fintype K] [Fintype J] (E : PT4.Gf.ES I K J) (N 
 Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.PrintedJ.lay`](#def-pt4-printedj-lay), [`PT4.Cls.VV`](#def-pt4-cls-vv), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.Dat.M1`](#def-pt4-gf-dat-m1).
 
 <a id="def-pt4-printedj-xr"></a>
-**`PT4.PrintedJ.xR`** (line 249). THE VECTORS OF THE POLYTOPE AT A SOLUTION z OVER THE RING.
+**`PT4.PrintedJ.xR`** (line 243). THE VECTORS OF THE POLYTOPE AT A SOLUTION z OVER THE RING.
 
 ```lean
 def PT4.PrintedJ.xR : {I K J : Type} →
@@ -27109,7 +27109,7 @@ Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`P
 ### File `Library/PrintedRing/Host.lean`
 
 <a id="def-pt4-printedj-lay"></a>
-**`PT4.PrintedJ.lay`** (line 38). THE LAYOUT of the base host with the index set ∅ and H = 9.
+**`PT4.PrintedJ.lay`** (line 32). THE LAYOUT of the base host with the index set ∅ and H = 9.
 
 ```lean
 def PT4.PrintedJ.lay : {I K R : Type} →
@@ -27124,7 +27124,7 @@ fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : PT4.Gf.ES I K R) (N 
 Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.Gf.o4`](#def-pt4-gf-o4), [`PT4.Gf.pl`](#def-pt4-gf-pl), [`PT4.Gf.o1`](#def-pt4-gf-o1), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.instFintypeTh`](#def-pt4-gf-instfintypeth), [`PT4.Gf.o2`](#def-pt4-gf-o2), [`PT4.Gf.o3`](#def-pt4-gf-o3), [`PT4.Gf.Jc`](#def-pt4-gf-jc), [`PT4.Gf.ix`](#def-pt4-gf-ix), [`PT4.Gf.bk`](#def-pt4-gf-bk), [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-printedj-xv"></a>
-**`PT4.PrintedJ.Xv`** (line 255). The columns and the caps of a point.
+**`PT4.PrintedJ.Xv`** (line 249). The columns and the caps of a point.
 
 ```lean
 @[reducible] def PT4.PrintedJ.Xv : {I K R : Type} →
@@ -27136,7 +27136,7 @@ fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : PT4.Gf.ES I K R) (N 
 Uses: [`PT4.Gf.fv`](#def-pt4-gf-fv), [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.Cls.XS`](#def-pt4-cls-xs), [`PT4.PrintedJ.lay`](#def-pt4-printedj-lay), [`PT4.Gf.ES`](#def-pt4-gf-es).
 
 <a id="def-pt4-printedj-cv"></a>
-**`PT4.PrintedJ.Cv`** (line 258). The caps of the arithmetic of a point.
+**`PT4.PrintedJ.Cv`** (line 252). The caps of the arithmetic of a point.
 
 ```lean
 @[reducible] def PT4.PrintedJ.Cv : {I K R : Type} →
@@ -27148,7 +27148,7 @@ fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : PT4.Gf.ES I K R) (N 
 Uses: [`PT4.Gf.fv`](#def-pt4-gf-fv), [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.PrintedJ.lay`](#def-pt4-printedj-lay), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.Dat.C`](#def-pt4-gf-dat-c), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-printedj-kp"></a>
-**`PT4.PrintedJ.Kp`** (line 385). The index type of the caps.
+**`PT4.PrintedJ.Kp`** (line 379). The index type of the caps.
 
 ```lean
 @[reducible] def PT4.PrintedJ.Kp : {I K R : Type} →
@@ -27162,7 +27162,7 @@ fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : PT4.Gf.ES I K R) (N 
 Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.PrintedJ.lay`](#def-pt4-printedj-lay), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.Dat.M1`](#def-pt4-gf-dat-m1), [`PT4.Arith.Ix0.Ok`](#def-pt4-arith-ix0-ok), [`PT4.Arith.Ix0`](#def-pt4-arith-ix0).
 
 <a id="def-pt4-printedj-nc"></a>
-**`PT4.PrintedJ.nc`** (line 388). The number of the columns.
+**`PT4.PrintedJ.nc`** (line 382). The number of the columns.
 
 ```lean
 @[reducible] def PT4.PrintedJ.nc : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → PT4.Gf.ES I K R → ℕ → ℕ :=
@@ -27173,7 +27173,7 @@ fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : PT4.Gf.ES I K R) (N 
 Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.PrintedJ.lay`](#def-pt4-printedj-lay), [`PT4.Gf.ES`](#def-pt4-gf-es).
 
 <a id="def-pt4-printedj-ps"></a>
-**`PT4.PrintedJ.PS`** (line 393). The polytope of a solution in the layout.
+**`PT4.PrintedJ.PS`** (line 387). The polytope of a solution in the layout.
 
 ```lean
 @[reducible] def PT4.PrintedJ.PS : {I K R : Type} →
@@ -27200,7 +27200,7 @@ Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Cls.Qc`](#def-pt4-cls-qc), [`P
 ### File `Library/PrintedRing/Laurent.lean`
 
 <a id="def-pt4-slackring-edge"></a>
-**`PT4.SlackRing.Edge`** (line 57). The edges of the forest, as places off the incidences.
+**`PT4.SlackRing.Edge`** (line 51). The edges of the forest, as places off the incidences.
 
 ```lean
 @[reducible] def PT4.SlackRing.Edge : {V : Type} →
@@ -27212,7 +27212,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ PT4.G
 Uses: [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.SlackRing.Off`](#def-pt4-slackring-off).
 
 <a id="def-pt4-slackring-sinv"></a>
-**`PT4.SlackRing.SInv`** (line 60). The polynomial ring modulo the slack ideal, with the entries off the prescribed zeros inverted.
+**`PT4.SlackRing.SInv`** (line 54). The polynomial ring modulo the slack ideal, with the entries off the prescribed zeros inverted.
 
 ```lean
 @[reducible] def PT4.SlackRing.SInv : {V : Type} → [Finite V] → {d : ℕ} → (V → Fin d → ℝ) → Type :=
@@ -27223,7 +27223,7 @@ fun {V : Type} [Finite V] {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`PT4.SlackRing.instFintypeOff`](#def-pt4-slackring-instfintypeoff), [`PT4.SlackRing.slackIdeal`](#def-pt4-slackring-slackideal), [`PT4.SlackRing.Off`](#def-pt4-slackring-off).
 
 <a id="def-pt4-slackring-sx"></a>
-**`PT4.SlackRing.sx`** (line 63). The entry at a place off the incidences in this ring.
+**`PT4.SlackRing.sx`** (line 57). The entry at a place off the incidences in this ring.
 
 ```lean
 def PT4.SlackRing.sx : {V : Type} →
@@ -27236,7 +27236,7 @@ fun {V : Type} [Finite V] {d : ℕ} (v : V → Fin d → ℝ) (q : PT4.SlackRing
 Uses: [`PT4.SlackRing.instFintypeOff`](#def-pt4-slackring-instfintypeoff), [`PT4.SlackRing.SInv`](#def-pt4-slackring-sinv), [`PT4.SlackRing.slackIdeal`](#def-pt4-slackring-slackideal), [`PT4.SlackRing.Off`](#def-pt4-slackring-off).
 
 <a id="def-pt4-slackring-cinv"></a>
-**`PT4.SlackRing.CInv`** (line 66). The ring of the normalized matrices, with the entries off the prescribed zeros inverted.
+**`PT4.SlackRing.CInv`** (line 60). The ring of the normalized matrices, with the entries off the prescribed zeros inverted.
 
 ```lean
 @[reducible] def PT4.SlackRing.CInv : {V : Type} →
@@ -27248,7 +27248,7 @@ fun {V : Type} [Finite V] {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (
 Uses: [`PT4.SlackRing.instFintypeOff`](#def-pt4-slackring-instfintypeoff), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.SlackRing.slackEqs`](VERIFY.md#def-pt4-slackring-slackeqs), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.SlackRing.CP`](VERIFY.md#def-pt4-slackring-cp), [`PT4.SlackRing.Off`](#def-pt4-slackring-off), [`PT4.SlackRing.mk`](VERIFY.md#def-pt4-slackring-mk).
 
 <a id="def-pt4-slackring-nx"></a>
-**`PT4.SlackRing.nx`** (line 69). The normalized entry in this ring.
+**`PT4.SlackRing.nx`** (line 63). The normalized entry in this ring.
 
 ```lean
 def PT4.SlackRing.nx : {V : Type} →
@@ -27263,7 +27263,7 @@ fun {V : Type} [Finite V] {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (
 Uses: [`PT4.SlackRing.instFintypeOff`](#def-pt4-slackring-instfintypeoff), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.SlackRing.slackEqs`](VERIFY.md#def-pt4-slackring-slackeqs), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.SlackRing.CP`](VERIFY.md#def-pt4-slackring-cp), [`PT4.SlackRing.CInv`](#def-pt4-slackring-cinv), [`PT4.SlackRing.Off`](#def-pt4-slackring-off), [`PT4.SlackRing.mk`](VERIFY.md#def-pt4-slackring-mk).
 
 <a id="def-pt4-slackring-laurent"></a>
-**`PT4.SlackRing.Laurent`** (line 72). The Laurent polynomials in one variable for each edge of the forest over the ring of the normalized matrices.
+**`PT4.SlackRing.Laurent`** (line 66). The Laurent polynomials in one variable for each edge of the forest over the ring of the normalized matrices.
 
 ```lean
 @[reducible] def PT4.SlackRing.Laurent : {V : Type} →
@@ -27275,7 +27275,7 @@ fun {V : Type} [Finite V] {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (
 Uses: [`PT4.SlackRing.instFintypeOff`](#def-pt4-slackring-instfintypeoff), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.SlackRing.Edge`](#def-pt4-slackring-edge), [`PT4.SlackRing.slackEqs`](VERIFY.md#def-pt4-slackring-slackeqs), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.SlackRing.CP`](VERIFY.md#def-pt4-slackring-cp), [`PT4.SlackRing.CInv`](#def-pt4-slackring-cinv), [`PT4.SlackRing.Off`](#def-pt4-slackring-off), [`PT4.SlackRing.mk`](VERIFY.md#def-pt4-slackring-mk).
 
 <a id="def-pt4-slackring-lx"></a>
-**`PT4.SlackRing.lx`** (line 75). The variable of the edge e.
+**`PT4.SlackRing.lx`** (line 69). The variable of the edge e.
 
 ```lean
 def PT4.SlackRing.lx : {V : Type} →
@@ -27293,7 +27293,7 @@ Uses: [`PT4.SlackRing.instFintypeOff`](#def-pt4-slackring-instfintypeoff), [`PT4
 ### File `Library/PrintedRing/Matrices.lean`
 
 <a id="def-pt4-printedj-sols"></a>
-**`PT4.PrintedJ.Sols`** (line 45). The solutions of the system E over all rings with points.
+**`PT4.PrintedJ.Sols`** (line 39). The solutions of the system E over all rings with points.
 
 ```lean
 def PT4.PrintedJ.Sols : {I K J : Type} → PT4.Gf.ES I K J → PT4.PrintedJ.Fam I :=
@@ -27305,7 +27305,7 @@ fun {I K J : Type} (E : PT4.Gf.ES I K J) (x : Type) (x_1 : CommRing x) (x_2 : Al
 Uses: [`PT4.PrintedJ.Fam`](#def-pt4-printedj-fam), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.PrintedJ.SolR`](#def-pt4-printedj-solr).
 
 <a id="def-pt4-printedj-mats"></a>
-**`PT4.PrintedJ.Mats`** (line 48). The normalized matrices of v over all rings with points.
+**`PT4.PrintedJ.Mats`** (line 42). The normalized matrices of v over all rings with points.
 
 ```lean
 def PT4.PrintedJ.Mats : {V : Type} →
@@ -27318,7 +27318,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ PT4.G
 Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.PrintedJ.NR`](#def-pt4-printedj-nr), [`PT4.PrintedJ.Fam`](#def-pt4-printedj-fam).
 
 <a id="def-pt4-printedj-mr"></a>
-**`PT4.PrintedJ.mR`** (line 112). THE MATRIX m(x) OF A SOLUTION x.
+**`PT4.PrintedJ.mR`** (line 106). THE MATRIX m(x) OF A SOLUTION x.
 
 ```lean
 def PT4.PrintedJ.mR : {I K J : Type} →
@@ -27354,7 +27354,7 @@ fun {I K J : Type} [Fintype I] [Fintype K] [Fintype J] [DecidableEq I] [Decidabl
 Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.GConv.graph`](VERIFY.md#def-pt4-gconv-graph), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.PrintedJ.lay`](#def-pt4-printedj-lay), [`PT4.PrintedJ.xR`](#def-pt4-printedj-xr), [`PT4.PrintedJ.NR`](#def-pt4-printedj-nr), [`PT4.Cls.VV`](#def-pt4-cls-vv), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.SlackRing.RealPointed`](#def-pt4-slackring-realpointed), [`PT4.Gf.ES.Ok`](#def-pt4-gf-es-ok), [`PT4.PrintedJ.SolR`](#def-pt4-printedj-solr), [`PT4.GConv.SpanForest`](VERIFY.md#def-pt4-gconv-spanforest), [`PT4.Gf.ES.Nr`](#def-pt4-gf-es-nr), [`PT4.PrintedJ.Vz`](#def-pt4-printedj-vz), [`PT4.Gf.Dat.M1`](#def-pt4-gf-dat-m1), [`PT4.PrintedJ.Rel`](#def-pt4-printedj-rel), [`PT4.PrintedJ.PS`](#def-pt4-printedj-ps), [`PT4.Gf.ES.Sl`](#def-pt4-gf-es-sl).
 
 <a id="def-pt4-printedj-r2"></a>
-**`PT4.PrintedJ.r2`** (line 151). **(R2)** THE BIJECTION x ↦ m(x), for all rings with points, compatible with their maps.
+**`PT4.PrintedJ.r2`** (line 145). **(R2)** THE BIJECTION x ↦ m(x), for all rings with points, compatible with their maps.
 
 ```lean
 def PT4.PrintedJ.r2 : {I K J : Type} →
@@ -27393,7 +27393,7 @@ Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`P
 ### File `Library/PrintedRing/Normalized.lean`
 
 <a id="def-pt4-printedj-nr"></a>
-**`PT4.PrintedJ.NR`** (line 46). A NORMALIZED MATRIX OVER A RING WITH POINTS.
+**`PT4.PrintedJ.NR`** (line 40). A NORMALIZED MATRIX OVER A RING WITH POINTS.
 
 ```lean
 structure PT4.PrintedJ.NR {A : Type} [CommRing A] {V : Type} {d : ℕ} (Ω : Set (A →+* ℝ)) (v : V → Fin d → ℝ)
@@ -27419,7 +27419,7 @@ constructor:
 Uses: [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac).
 
 <a id="def-pt4-printedj-rel"></a>
-**`PT4.PrintedJ.Rel`** (line 66). M is a table of linear forms at the vectors x, scaled by units.
+**`PT4.PrintedJ.Rel`** (line 60). M is a table of linear forms at the vectors x, scaled by units.
 
 ```lean
 def PT4.PrintedJ.Rel : {A : Type} →
@@ -27436,7 +27436,7 @@ Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac).
 ### File `Library/PrintedRing/Parametrization.lean`
 
 <a id="def-pt4-printedj-tur"></a>
-**`PT4.PrintedJ.tuR`** (line 168). The values t and u_i = 1/2 + t y_i.
+**`PT4.PrintedJ.tuR`** (line 162). The values t and u_i = 1/2 + t y_i.
 
 ```lean
 def PT4.PrintedJ.tuR : {s A : Type} → [inst : CommRing A] → [Algebra ℚ A] → A → (s → A) → Option s → A :=
@@ -27445,7 +27445,7 @@ fun {s A : Type} [CommRing A] [Algebra ℚ A] (t : A) (y : s → A) (o : Option 
 ```
 
 <a id="def-pt4-printedj-tinv"></a>
-**`PT4.PrintedJ.tinv`** (line 194). The inverse of 2 + |y|².
+**`PT4.PrintedJ.tinv`** (line 188). The inverse of 2 + |y|².
 
 ```lean
 def PT4.PrintedJ.tinv : {s : Type} → [Fintype s] → {A : Type} → [CommRing A] → (s → A) → A :=
@@ -27453,7 +27453,7 @@ fun {s : Type} [Fintype s] {A : Type} [CommRing A] (y : s → A) ↦ Ring.invers
 ```
 
 <a id="def-pt4-printedj-zers"></a>
-**`PT4.PrintedJ.Zers`** (line 237). The common zeros of the polynomials g_k over all rings with points.
+**`PT4.PrintedJ.Zers`** (line 231). The common zeros of the polynomials g_k over all rings with points.
 
 ```lean
 def PT4.PrintedJ.Zers : {s ρ : Type} → (ρ → MvPolynomial s ℚ) → PT4.PrintedJ.Fam s :=
@@ -27467,7 +27467,7 @@ Uses: [`PT4.PrintedJ.Fam`](#def-pt4-printedj-fam).
 ### File `Library/PrintedRing/RingMaps.lean`
 
 <a id="def-pt4-printedj-fam"></a>
-**`PT4.PrintedJ.Fam`** (line 34). A family of sets of lists with the names σ, one for each ring A with a set Ω of real points.
+**`PT4.PrintedJ.Fam`** (line 28). A family of sets of lists with the names σ, one for each ring A with a set Ω of real points.
 
 ```lean
 @[reducible] def PT4.PrintedJ.Fam : Type → Type 1 :=
@@ -27475,7 +27475,7 @@ fun (σ : Type) ↦ (A : Type) → [inst : CommRing A] → [Algebra ℚ A] → S
 ```
 
 <a id="def-pt4-printedj-natbij"></a>
-**`PT4.PrintedJ.NatBij`** (line 37). A BIJECTION OF TWO FAMILIES FOR ALL RINGS WITH POINTS, COMPATIBLE WITH THE MAPS OF RINGS WITH POINTS.
+**`PT4.PrintedJ.NatBij`** (line 31). A BIJECTION OF TWO FAMILIES FOR ALL RINGS WITH POINTS, COMPATIBLE WITH THE MAPS OF RINGS WITH POINTS.
 
 ```lean
 structure PT4.PrintedJ.NatBij {σ σ' : Type} (P : PT4.PrintedJ.Fam σ) (P' : PT4.PrintedJ.Fam σ') : Type 1
@@ -27511,7 +27511,7 @@ constructor:
 Uses: [`PT4.PrintedJ.Fam`](#def-pt4-printedj-fam), [`PT4.SlackRing.RealPointed`](#def-pt4-slackring-realpointed).
 
 <a id="def-pt4-printedj-pnt"></a>
-**`PT4.PrintedJ.Pnt`** (line 70). THE LISTS OVER (A, Ω) of the equations W and the set S of real points.
+**`PT4.PrintedJ.Pnt`** (line 64). THE LISTS OVER (A, Ω) of the equations W and the set S of real points.
 
 ```lean
 structure PT4.PrintedJ.Pnt {σ : Type} {W : Set (MvPolynomial σ ℚ)} (S : Set (PT4.SlackRing.CW W →ₐ[ℚ] ℝ)) (A : Type)
@@ -27530,7 +27530,7 @@ constructor:
 Uses: [`PT4.SlackRing.mkW`](#def-pt4-slackring-mkw), [`PT4.SlackRing.CW`](#def-pt4-slackring-cw).
 
 <a id="def-pt4-printedj-pts"></a>
-**`PT4.PrintedJ.PtS`** (line 75). The points of the localized ring.
+**`PT4.PrintedJ.PtS`** (line 69). The points of the localized ring.
 
 ```lean
 def PT4.PrintedJ.PtS : {σ : Type} →
@@ -27542,7 +27542,7 @@ fun {σ : Type} {W : Set (MvPolynomial σ ℚ)} (S : Set (PT4.SlackRing.CW W →
 Uses: [`PT4.SlackRing.atPt`](VERIFY.md#def-pt4-slackring-atpt), [`PT4.SlackRing.At`](VERIFY.md#def-pt4-slackring-at), [`PT4.SlackRing.CW`](#def-pt4-slackring-cw), [`PT4.SlackRing.NoZero`](VERIFY.md#def-pt4-slackring-nozero).
 
 <a id="def-pt4-printedj-gen"></a>
-**`PT4.PrintedJ.gen`** (line 78). The image of the variable i in the localized ring.
+**`PT4.PrintedJ.gen`** (line 72). The image of the variable i in the localized ring.
 
 ```lean
 def PT4.PrintedJ.gen : {σ : Type} →
@@ -27556,7 +27556,7 @@ Uses: [`PT4.SlackRing.mkW`](#def-pt4-slackring-mkw), [`PT4.SlackRing.At`](VERIFY
 ### File `Library/PrintedRing/Values.lean`
 
 <a id="def-pt4-printedj-solr"></a>
-**`PT4.PrintedJ.SolR`** (line 109). A SOLUTION OF THE STEP SYSTEM OVER (A, Ω).
+**`PT4.PrintedJ.SolR`** (line 103). A SOLUTION OF THE STEP SYSTEM OVER (A, Ω).
 
 ```lean
 structure PT4.PrintedJ.SolR {I K J A : Type} [CommRing A] (Ω : Set (A →+* ℝ)) (E : PT4.Gf.ES I K J) (z : I → A) : Prop
@@ -27575,7 +27575,7 @@ constructor:
 Uses: [`PT4.Gf.ES`](#def-pt4-gf-es).
 
 <a id="def-pt4-printedj-evr"></a>
-**`PT4.PrintedJ.EvR`** (line 134). A is the value at z of the rational function f.
+**`PT4.PrintedJ.EvR`** (line 128). A is the value at z of the rational function f.
 
 ```lean
 def PT4.PrintedJ.EvR : {I K J A : Type} →
@@ -27590,7 +27590,7 @@ fun {I K J A : Type} [CommRing A] [Algebra ℚ A] (E : PT4.Gf.ES I K J) (z : I �
 Uses: [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Nil.Lw`](#def-pt4-nil-lw).
 
 <a id="def-pt4-printedj-cr"></a>
-**`PT4.PrintedJ.cR`** (line 220). The values of the columns at z.
+**`PT4.PrintedJ.cR`** (line 214). The values of the columns at z.
 
 ```lean
 def PT4.PrintedJ.cR : {I K J : Type} →
@@ -27610,7 +27610,7 @@ fun {I K J : Type} [Fintype I] [Fintype K] [Fintype J] {A : Type} [CommRing A] [
 Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.PrintedJ.lay`](#def-pt4-printedj-lay), [`PT4.PrintedJ.Xv`](#def-pt4-printedj-xv), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Arith.col`](#def-pt4-arith-col), [`PT4.Nil.Lw`](#def-pt4-nil-lw), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.PrintedJ.EvR`](#def-pt4-printedj-evr).
 
 <a id="def-pt4-printedj-er"></a>
-**`PT4.PrintedJ.eR`** (line 224). The values of the coefficients of the caps at z.
+**`PT4.PrintedJ.eR`** (line 218). The values of the coefficients of the caps at z.
 
 ```lean
 def PT4.PrintedJ.eR : {I K J : Type} →
@@ -27639,7 +27639,7 @@ Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`P
 ### File `Library/Restrict/Core.lean`
 
 <a id="def-pt4-gconv-vf"></a>
-**`PT4.GConv.Vf`** (line 43). `Z` is the zero set of a linear form that is `≥ 0` on the vectors `x i`.
+**`PT4.GConv.Vf`** (line 37). `Z` is the zero set of a linear form that is `≥ 0` on the vectors `x i`.
 
 ```lean
 def PT4.GConv.Vf : {V E : Type} → [inst : AddCommGroup E] → [_root_.Module ℝ E] → (V → E) → Set V → Prop :=
@@ -27648,7 +27648,7 @@ fun {V E : Type} [AddCommGroup E] [_root_.Module ℝ E] (x : V → E) (Z : Set V
 ```
 
 <a id="def-pt4-gconv-rk"></a>
-**`PT4.GConv.rk`** (line 46). The rank of the vectors `x i`, `i ∈ Z`.
+**`PT4.GConv.rk`** (line 40). The rank of the vectors `x i`, `i ∈ Z`.
 
 ```lean
 def PT4.GConv.rk : {V E : Type} → [inst : AddCommGroup E] → [_root_.Module ℝ E] → (V → E) → Set V → ℕ :=
@@ -27659,7 +27659,7 @@ fun {V E : Type} [AddCommGroup E] [_root_.Module ℝ E] (x : V → E) (Z : Set V
 ### File `Library/Restrict/Main.lean`
 
 <a id="def-pt4-gconv-ch"></a>
-**`PT4.GConv.ch`** (line 65). The point number i: the entries in the columns z k, divided by the sum of the row.
+**`PT4.GConv.ch`** (line 59). The point number i: the entries in the columns z k, divided by the sum of the row.
 
 ```lean
 def PT4.GConv.ch : {V : Type} →
@@ -27673,7 +27673,7 @@ fun {V : Type} [Finite V] {d r : ℕ} {v : V → Fin d → ℝ} (z : Fin r → P
 Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.instFintypeFacOfFinite`](VERIFY.md#def-pt4-gconv-instfintypefacoffinite).
 
 <a id="def-pt4-gconv-ps"></a>
-**`PT4.GConv.ps`** (line 68). The linear map behind `ch`.
+**`PT4.GConv.ps`** (line 62). The linear map behind `ch`.
 
 ```lean
 def PT4.GConv.ps : {V : Type} →
@@ -27688,7 +27688,7 @@ fun {V : Type} [Finite V] {d r : ℕ} {v : V → Fin d → ℝ} (z : Fin r → P
 Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.R`](#def-pt4-gconv-r), [`PT4.GConv.instFintypeFacOfFinite`](VERIFY.md#def-pt4-gconv-instfintypefacoffinite), [`PT4.GConv.fr`](#def-pt4-gconv-fr), [`PT4Fin.Eh`](VERIFY.md#def-pt4fin-eh).
 
 <a id="def-pt4-gconv-ischart"></a>
-**`PT4.GConv.IsChart`** (line 79). The columns z are a chart of the face K in every matrix of the pattern.
+**`PT4.GConv.IsChart`** (line 73). The columns z are a chart of the face K in every matrix of the pattern.
 
 ```lean
 def PT4.GConv.IsChart : {V : Type} →
@@ -27705,7 +27705,7 @@ Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.R`](#def-pt4-g
 ### File `Library/Restrict/Slack.lean`
 
 <a id="def-pt4-gconv-r"></a>
-**`PT4.GConv.R`** (line 116). The span of the rows.
+**`PT4.GConv.R`** (line 110). The span of the rows.
 
 ```lean
 def PT4.GConv.R : {V : Type} →
@@ -27717,7 +27717,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (M : V × PT4.GConv.Fac v →
 Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac).
 
 <a id="def-pt4-gconv-xr"></a>
-**`PT4.GConv.xr`** (line 119). The row i.
+**`PT4.GConv.xr`** (line 113). The row i.
 
 ```lean
 def PT4.GConv.xr : {V : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → (M : V × PT4.GConv.Fac v → ℝ) → V → ↥(PT4.GConv.R M) :=
@@ -27728,7 +27728,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (M : V × PT4.GConv.Fac v →
 Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.R`](#def-pt4-gconv-r).
 
 <a id="def-pt4-gconv-fr"></a>
-**`PT4.GConv.fr`** (line 122). The coordinate Z on the rows.
+**`PT4.GConv.fr`** (line 116). The coordinate Z on the rows.
 
 ```lean
 def PT4.GConv.fr : {V : Type} →
@@ -27740,7 +27740,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (M : V × PT4.GConv.Fac v →
 Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.R`](#def-pt4-gconv-r).
 
 <a id="def-pt4-gconv-mt"></a>
-**`PT4.GConv.mt`** (line 384). The entry, with 1 at the incidences.
+**`PT4.GConv.mt`** (line 378). The entry, with 1 at the incidences.
 
 ```lean
 def PT4.GConv.mt : {V : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → (V × PT4.GConv.Fac v → ℝ) → V × PT4.GConv.Fac v → ℝ :=
@@ -27751,7 +27751,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (M : V × PT4.GConv.Fac v →
 Uses: [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac).
 
 <a id="def-pt4-gconv-mon"></a>
-**`PT4.GConv.mon`** (line 387). The monomial with the exponents e in the entries that are not 0.
+**`PT4.GConv.mon`** (line 381). The monomial with the exponents e in the entries that are not 0.
 
 ```lean
 def PT4.GConv.mon : {V : Type} →
@@ -27764,7 +27764,7 @@ fun {V : Type} {d : ℕ} [Finite V] {v : V → Fin d → ℝ} (M : V × PT4.GCon
 Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.mt`](#def-pt4-gconv-mt), [`PT4.GConv.instFintypeFacOfFinite`](VERIFY.md#def-pt4-gconv-instfintypefacoffinite).
 
 <a id="def-pt4-gconv-ex1"></a>
-**`PT4.GConv.ex1`** (line 411). The exponent 1 at the place p.
+**`PT4.GConv.ex1`** (line 405). The exponent 1 at the place p.
 
 ```lean
 def PT4.GConv.ex1 : {V : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → V × PT4.GConv.Fac v → V × PT4.GConv.Fac v → ℤ :=
@@ -27774,7 +27774,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (p q : V × PT4.GConv.Fac v) 
 Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac).
 
 <a id="def-pt4-gconv-nrm"></a>
-**`PT4.GConv.nrm`** (line 422). The matrix scaled by the monomials q.
+**`PT4.GConv.nrm`** (line 416). The matrix scaled by the monomials q.
 
 ```lean
 def PT4.GConv.nrm : {V : Type} →
@@ -27790,7 +27790,7 @@ fun {V : Type} {d : ℕ} [Finite V] {v : V → Fin d → ℝ} (q : V ⊕ PT4.GCo
 Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.mon`](#def-pt4-gconv-mon).
 
 <a id="def-pt4-gconv-expo"></a>
-**`PT4.GConv.Expo`** (line 426). The exponents that belong to a forest.
+**`PT4.GConv.Expo`** (line 420). The exponents that belong to a forest.
 
 ```lean
 def PT4.GConv.Expo : {V : Type} →
@@ -27806,7 +27806,7 @@ Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.GConv.ex1`](#def-pt4
 ### File `Library/Restriction/Defs.lean`
 
 <a id="def-pt4-g-setoid0"></a>
-**`PT4.G.setoid0`** (line 140). Projectively equivalent by any bijection of the vertices.
+**`PT4.G.setoid0`** (line 134). Projectively equivalent by any bijection of the vertices.
 
 ```lean
 def PT4.G.setoid0 : {V : Type} → {d : ℕ} → (v : V → Fin d → ℝ) → Setoid (PT4.G.Real v) :=
@@ -27817,7 +27817,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PU6.ProjEquiv`](#def-pu6-projequiv), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-g-cls0"></a>
-**`PT4.G.Cls0`** (line 145). M'(v): the classes with the names forgotten.
+**`PT4.G.Cls0`** (line 139). M'(v): the classes with the names forgotten.
 
 ```lean
 def PT4.G.Cls0 : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
@@ -27827,7 +27827,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ Quotient (PT4.G.setoid0 v
 Uses: [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.setoid0`](#def-pt4-g-setoid0).
 
 <a id="def-pt4-g-over"></a>
-**`PT4.G.Over`** (line 148). The class c has a realization with all coordinates in L.
+**`PT4.G.Over`** (line 142). The class c has a realization with all coordinates in L.
 
 ```lean
 def PT4.G.Over : {V : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → PT4.G.Cls v → Subfield ℝ → Prop :=
@@ -27838,7 +27838,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (c : PT4.G.Cls v) (L : Subfie
 Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-g-nosym"></a>
-**`PT4.G.NoSym`** (line 151). The identity is the only automorphism of the face lattice.
+**`PT4.G.NoSym`** (line 145). The identity is the only automorphism of the face lattice.
 
 ```lean
 def PT4.G.NoSym : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop :=
@@ -27848,7 +27848,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ ∀ (σ : V ≃ V), PU6.I
 Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso).
 
 <a id="def-pt4-g-faceas"></a>
-**`PT4.G.FaceAs`** (line 186). The points w (e i) are the vertices of one face of w, and a projective map carries G to this face, vertex by vertex.
+**`PT4.G.FaceAs`** (line 180). The points w (e i) are the vertices of one face of w, and a projective map carries G to this face, vertex by vertex.
 
 ```lean
 def PT4.G.FaceAs : {I V : Type} → {r d : ℕ} → (I → Fin r → ℝ) → (V → Fin d → ℝ) → (I → V) → Prop :=
@@ -27862,7 +27862,7 @@ fun {I V : Type} {r d : ℕ} (G : I → Fin r → ℝ) (w : V → Fin d → ℝ)
 Uses: [`PU6.IsFace`](VERIFY.md#def-pu6-isface).
 
 <a id="def-pt4-g-restr"></a>
-**`PT4.G.Restr`** (line 192). THE RESTRICTION: the marked face e is projectively G in every realization of the class c.
+**`PT4.G.Restr`** (line 186). THE RESTRICTION: the marked face e is projectively G in every realization of the class c.
 
 ```lean
 def PT4.G.Restr : {I V : Type} → {r d : ℕ} → (v : V → Fin d → ℝ) → (I → V) → PT4.G.Cls v → (I → Fin r → ℝ) → Prop :=
@@ -27873,7 +27873,7 @@ fun {I V : Type} {r d : ℕ} (v : V → Fin d → ℝ) (e : I → V) (c : PT4.G.
 Uses: [`PU6.IsCombIso`](VERIFY.md#def-pu6-iscombiso), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.FaceAs`](#def-pt4-g-faceas), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 <a id="def-pt4-g-basic"></a>
-**`PT4.G.Basic`** (line 247). S is the set of the real solutions of finitely many polynomial equations and strict inequalities with rational coefficients.
+**`PT4.G.Basic`** (line 241). S is the set of the real solutions of finitely many polynomial equations and strict inequalities with rational coefficients.
 
 ```lean
 def PT4.G.Basic : {ν : Type} → Set (ν → ℝ) → Prop :=
@@ -27883,7 +27883,7 @@ fun {ν : Type} (S : Set (ν → ℝ)) ↦
 ```
 
 <a id="def-pt4-g-homeo"></a>
-**`PT4.G.Homeo`** (line 270). The bijection is a homeomorphism.
+**`PT4.G.Homeo`** (line 264). The bijection is a homeomorphism.
 
 ```lean
 def PT4.G.Homeo : {V ν : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → {S : Set (ν → ℝ)} → PT4.G.Cls v ≃ ↑S → Prop :=
@@ -27894,7 +27894,7 @@ fun {V ν : Type} {d : ℕ} {v : V → Fin d → ℝ} {S : Set (ν → ℝ)} (Θ
 Uses: [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls).
 
 <a id="def-pt4-g-apart"></a>
-**`PT4.G.Apart`** (line 290). The marked faces have no common vertex.
+**`PT4.G.Apart`** (line 284). The marked faces have no common vertex.
 
 ```lean
 def PT4.G.Apart : {V J : Type} → {I : J → Type} → ((j : J) → I j → V) → Prop :=
@@ -27905,7 +27905,7 @@ fun {V J : Type} {I : J → Type} (e : (j : J) → I j → V) ↦
 ### File `Library/SemialgProj/Def.lean`
 
 <a id="def-pt4-sa-semialg"></a>
-**`PT4.Sa.SemiAlg`** (line 44). S is semialgebraic over ℚ: a finite union of basic sets.
+**`PT4.Sa.SemiAlg`** (line 38). S is semialgebraic over ℚ: a finite union of basic sets.
 
 ```lean
 def PT4.Sa.SemiAlg : {ν : Type} → Set (ν → ℝ) → Prop :=
@@ -27917,7 +27917,7 @@ Uses: [`PT4.G.Basic`](#def-pt4-g-basic).
 ### File `Library/SlackRing/CyclicIdentity.lean`
 
 <a id="def-pt4-slackring-realpointed"></a>
-**`PT4.SlackRing.RealPointed`** (line 37). (R, X) is real-pointed: X is a non-empty set of homomorphisms to ℝ, and each element without a zero on X is a unit.
+**`PT4.SlackRing.RealPointed`** (line 31). (R, X) is real-pointed: X is a non-empty set of homomorphisms to ℝ, and each element without a zero on X is a unit.
 
 ```lean
 structure PT4.SlackRing.RealPointed.{u_1} (R : Type u_1) [CommRing R] (X : Set (R →+* ℝ)) : Prop
@@ -27933,7 +27933,7 @@ constructor:
 ### File `Library/SlackRing/LocalGlobal.lean`
 
 <a id="def-pt4-slackring-cw"></a>
-**`PT4.SlackRing.CW`** (line 40). The polynomials over ℚ modulo W.
+**`PT4.SlackRing.CW`** (line 34). The polynomials over ℚ modulo W.
 
 ```lean
 @[reducible] def PT4.SlackRing.CW : {σ : Type} → Set (MvPolynomial σ ℚ) → Type :=
@@ -27941,7 +27941,7 @@ fun {σ : Type} (W : Set (MvPolynomial σ ℚ)) ↦ MvPolynomial σ ℚ ⧸ Idea
 ```
 
 <a id="def-pt4-slackring-mkw"></a>
-**`PT4.SlackRing.mkW`** (line 43). The class of a polynomial.
+**`PT4.SlackRing.mkW`** (line 37). The class of a polynomial.
 
 ```lean
 def PT4.SlackRing.mkW : {σ : Type} → (W : Set (MvPolynomial σ ℚ)) → MvPolynomial σ ℚ →ₐ[ℚ] PT4.SlackRing.CW W :=
@@ -27953,7 +27953,7 @@ Uses: [`PT4.SlackRing.CW`](#def-pt4-slackring-cw).
 ### File `Library/SlackRing/Points.lean`
 
 <a id="def-pt4-slackring-ptiso"></a>
-**`PT4.SlackRing.PtIso`** (line 35). The isomorphism φ takes the points of S' to points of S, and each point of S is taken.
+**`PT4.SlackRing.PtIso`** (line 29). The isomorphism φ takes the points of S' to points of S, and each point of S is taken.
 
 ```lean
 def PT4.SlackRing.PtIso : {C C' : Type} →
@@ -27977,7 +27977,7 @@ Uses: [`PT4.SlackRing.atPt`](VERIFY.md#def-pt4-slackring-atpt), [`PT4.SlackRing.
 ### File `Library/SlackRing/PyramidRing.lean`
 
 <a id="def-pt4-slackring-pf"></a>
-**`PT4.SlackRing.pf`** (line 108). The pyramid over the facet Z.
+**`PT4.SlackRing.pf`** (line 102). The pyramid over the facet Z.
 
 ```lean
 def PT4.SlackRing.pf : {V : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → PT4.GConv.Fac v → PT4.GConv.Fac (PT4.G.pyr v) :=
@@ -27988,7 +27988,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (Z : PT4.GConv.Fac v) ↦
 Uses: [`PT4.G.pyr`](#def-pt4-g-pyr), [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac).
 
 <a id="def-pt4-slackring-em"></a>
-**`PT4.SlackRing.em`** (line 144). The graph of the base inside the graph of the pyramid.
+**`PT4.SlackRing.em`** (line 138). The graph of the base inside the graph of the pyramid.
 
 ```lean
 def PT4.SlackRing.em : {V : Type} →
@@ -27999,7 +27999,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ Sum.map some PT4.SlackRin
 Uses: [`PT4.G.pyr`](#def-pt4-g-pyr), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.SlackRing.pf`](#def-pt4-slackring-pf).
 
 <a id="def-pt4-slackring-df"></a>
-**`PT4.SlackRing.dF`** (line 174). The restriction of a forest of the pyramid to the base.
+**`PT4.SlackRing.dF`** (line 168). The restriction of a forest of the pyramid to the base.
 
 ```lean
 def PT4.SlackRing.dF : {V : Type} →
@@ -28014,7 +28014,7 @@ Uses: [`PT4.G.pyr`](#def-pt4-g-pyr), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-f
 ### File `Library/SlackRing/SlackIdealNotRadical.lean`
 
 <a id="def-pt4-slackring-off"></a>
-**`PT4.SlackRing.Off`** (line 44). The places off the incidences.
+**`PT4.SlackRing.Off`** (line 38). The places off the incidences.
 
 ```lean
 @[reducible] def PT4.SlackRing.Off : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Type :=
@@ -28024,7 +28024,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ { q : V × PT4.GConv.Fac 
 Uses: [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac).
 
 <a id="def-pt4-slackring-syms"></a>
-**`PT4.SlackRing.symS`** (line 48). The symbolic slack matrix over the field K: 0 at the incidences, a variable at each other place.
+**`PT4.SlackRing.symS`** (line 42). The symbolic slack matrix over the field K: 0 at the incidences, a variable at each other place.
 
 ```lean
 def PT4.SlackRing.symS : (K : Type) →
@@ -28037,7 +28037,7 @@ fun (K : Type) [Field K] {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (i : V) 
 Uses: [`PT4Fin.IsFacet`](VERIFY.md#def-pt4fin-isfacet), [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.SlackRing.Off`](#def-pt4-slackring-off).
 
 <a id="def-pt4-slackring-minorideal"></a>
-**`PT4.SlackRing.minorIdeal`** (line 51). The ideal of all minors of size d + 2 of the symbolic slack matrix.
+**`PT4.SlackRing.minorIdeal`** (line 45). The ideal of all minors of size d + 2 of the symbolic slack matrix.
 
 ```lean
 def PT4.SlackRing.minorIdeal : (K : Type) →
@@ -28052,7 +28052,7 @@ fun (K : Type) [Field K] {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦
 Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac), [`PT4.SlackRing.symS`](#def-pt4-slackring-syms), [`PT4.SlackRing.Off`](#def-pt4-slackring-off).
 
 <a id="def-pt4-slackring-instfintypeoff"></a>
-**`PT4.SlackRing.instFintypeOff`** (line 57). An instance: the set of the places off the incidences is finite, as Lean needs it for the product of the variables.
+**`PT4.SlackRing.instFintypeOff`** (line 51). An instance: the set of the places off the incidences is finite, as Lean needs it for the product of the variables.
 
 ```lean
 @[instance_reducible] def PT4.SlackRing.instFintypeOff : {V : Type} →
@@ -28063,7 +28063,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) [Finite V] ↦ Fintype.ofFini
 Uses: [`PT4.SlackRing.Off`](#def-pt4-slackring-off).
 
 <a id="def-pt4-slackring-slackideal"></a>
-**`PT4.SlackRing.slackIdeal`** (line 59). The slack ideal: the ideal of the minors, saturated by the product of all variables.
+**`PT4.SlackRing.slackIdeal`** (line 53). The slack ideal: the ideal of the minors, saturated by the product of all variables.
 
 ```lean
 def PT4.SlackRing.slackIdeal : (K : Type) →
@@ -28083,7 +28083,7 @@ Uses: [`PT4.SlackRing.instFintypeOff`](#def-pt4-slackring-instfintypeoff), [`PT4
 ### File `Library/TwoFacetsJoint/CornerCut.lean`
 
 <a id="def-pt4-jl-ed"></a>
-**`PT4.Jl.Ed`** (line 46). The edges, read from the table.
+**`PT4.Jl.Ed`** (line 40). The edges, read from the table.
 
 ```lean
 def PT4.Jl.Ed : {W Φ : Type} → (Φ → W → Prop) → W → W → Prop :=
@@ -28095,7 +28095,7 @@ Uses: [`PT4.Jl.Rdg`](#def-pt4-jl-rdg).
 ### File `Library/TwoFacetsJoint/CornerSteps.lean`
 
 <a id="def-pt4-jl-cor"></a>
-**`PT4.Jl.Cor`** (line 219). A corner, read from the table: a vertex a, an edge ab in exactly the two facets A, A', and the other edges ac of A and ad of A' at a.
+**`PT4.Jl.Cor`** (line 213). A corner, read from the table: a vertex a, an edge ab in exactly the two facets A, A', and the other edges ac of A and ad of A' at a.
 
 ```lean
 structure PT4.Jl.Cor {V Φ : Type} (Z : Φ → V → Prop) (a b c d : V) (A A' : Φ) : Prop
@@ -28129,7 +28129,7 @@ Uses: [`PT4.Jl.Ed`](#def-pt4-jl-ed).
 ### File `Library/TwoFacetsJoint/Defs.lean`
 
 <a id="def-pt4-jl-fc"></a>
-**`PT4.Jl.Fc`** (line 47). Z is a face of the list g: the zero set of a form that is >= 0 on g.
+**`PT4.Jl.Fc`** (line 41). Z is a face of the list g: the zero set of a form that is >= 0 on g.
 
 ```lean
 def PT4.Jl.Fc : {m : ℕ} → {V : Type} → (V → PT4.Dm.EV m) → Set V → Prop :=
@@ -28140,7 +28140,7 @@ fun {m : ℕ} {V : Type} (g : V → PT4.Dm.EV m) (Z : Set V) ↦
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-jl-fac3"></a>
-**`PT4.Jl.Fac3`** (line 50). g lists the vertices of a 3-polytope, up to positive factors, in a hyperplane of R^5; L is its face list.
+**`PT4.Jl.Fac3`** (line 44). g lists the vertices of a 3-polytope, up to positive factors, in a hyperplane of R^5; L is its face list.
 
 ```lean
 structure PT4.Jl.Fac3 {V : Type} (L : Set (Set V)) (g : V → PT4.Dm.EV 5) : Prop
@@ -28159,7 +28159,7 @@ constructor:
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.Fc`](#def-pt4-jl-fc).
 
 <a id="def-pt4-jl-ft"></a>
-**`PT4.Jl.Ft`** (line 57). The facets of a face list.
+**`PT4.Jl.Ft`** (line 51). The facets of a face list.
 
 ```lean
 def PT4.Jl.Ft : {V : Type} → Set (Set V) → Type :=
@@ -28167,7 +28167,7 @@ fun {V : Type} (L : Set (Set V)) ↦ { Z : Set V // Z ∈ L ∧ Z ≠ Set.univ �
 ```
 
 <a id="def-pt4-jl-pos2"></a>
-**`PT4.Jl.Pos2`** (line 60). The position: l1 = 0 is the hyperplane of g', l2 = 0 that of g; each list is on the positive side of the hyperplane of the other.
+**`PT4.Jl.Pos2`** (line 54). The position: l1 = 0 is the hyperplane of g', l2 = 0 that of g; each list is on the positive side of the hyperplane of the other.
 
 ```lean
 structure PT4.Jl.Pos2 {V V' : Type} (g : V → PT4.Dm.EV 5) (g' : V' → PT4.Dm.EV 5) (l1 l2 : PT4.Dm.EV 5) : Prop
@@ -28186,7 +28186,7 @@ constructor:
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-jl-nr"></a>
-**`PT4.Jl.nr`** (line 67). The vertex v on the plane l = 1.
+**`PT4.Jl.nr`** (line 61). The vertex v on the plane l = 1.
 
 ```lean
 def PT4.Jl.nr : {V : Type} → PT4.Dm.EV 5 → (V → PT4.Dm.EV 5) → V → PT4.Dm.EV 5 :=
@@ -28196,7 +28196,7 @@ fun {V : Type} (l : PT4.Dm.EV 5) (g : V → PT4.Dm.EV 5) (v : V) ↦ (l ⬝ᵥ g
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-jl-frm"></a>
-**`PT4.Jl.frm`** (line 70). The frame of a corner: three vectors of the plane l1 = l2 = 0.
+**`PT4.Jl.frm`** (line 64). The frame of a corner: three vectors of the plane l1 = l2 = 0.
 
 ```lean
 def PT4.Jl.frm : {V : Type} → PT4.Dm.EV 5 → (V → PT4.Dm.EV 5) → V → V → V → V → Fin 3 → PT4.Dm.EV 5 :=
@@ -28209,7 +28209,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.nr`](#def-pt4-jl-nr).
 ### File `Library/TwoFacetsJoint/FrameMapDefs.lean`
 
 <a id="def-pt4-jf-m3"></a>
-**`PT4.Jf.M3`** (line 49). The real 3 × 3 matrices.
+**`PT4.Jf.M3`** (line 43). The real 3 × 3 matrices.
 
 ```lean
 @[reducible] def PT4.Jf.M3 : Type :=
@@ -28217,7 +28217,7 @@ Matrix (Fin 3) (Fin 3) ℝ
 ```
 
 <a id="def-pt4-jf-csf"></a>
-**`PT4.Jf.CsF`** (line 51). Continuous functions on S with a semialgebraic graph.
+**`PT4.Jf.CsF`** (line 45). Continuous functions on S with a semialgebraic graph.
 
 ```lean
 def PT4.Jf.CsF : {k : Type} → (S : Set (k → ℝ)) → Set (↑S → ℝ) :=
@@ -28227,7 +28227,7 @@ fun {k : Type} (S : Set (k → ℝ)) ↦ {f : ↑S → ℝ | Continuous f ∧ PT
 Uses: [`PT4.Jc.Grf`](#def-pt4-jc-grf), [`PT4.Jc.SAlg`](#def-pt4-jc-salg).
 
 <a id="def-pt4-jf-csg"></a>
-**`PT4.Jf.CsG`** (line 54). Continuous functions on [0,1] x S with a semialgebraic graph.
+**`PT4.Jf.CsG`** (line 48). Continuous functions on [0,1] x S with a semialgebraic graph.
 
 ```lean
 def PT4.Jf.CsG : {k : Type} → (S : Set (k → ℝ)) → Set (↑unitInterval × ↑S → ℝ) :=
@@ -28242,7 +28242,7 @@ fun {k : Type} (S : Set (k → ℝ)) ↦
 Uses: [`PT4.Jc.SAlg`](#def-pt4-jc-salg).
 
 <a id="def-pt4-jf-nullg"></a>
-**`PT4.Jf.NullG`** (line 57). M is joined to one constant matrix by a homotopy in GL_3(R) with entries in the class G.
+**`PT4.Jf.NullG`** (line 51). M is joined to one constant matrix by a homotopy in GL_3(R) with entries in the class G.
 
 ```lean
 def PT4.Jf.NullG : {S : Type} → Set (↑unitInterval × S → ℝ) → (S → PT4.Jf.M3) → Prop :=
@@ -28257,7 +28257,7 @@ Uses: [`PT4.Jf.M3`](#def-pt4-jf-m3).
 ### File `Library/TwoFacetsJoint/SlabTools.lean`
 
 <a id="def-pt4-jl-rdg"></a>
-**`PT4.Jl.Rdg`** (line 349). g is a neighbour of f0: no third facet contains the common face; read from the table.
+**`PT4.Jl.Rdg`** (line 343). g is a neighbour of f0: no third facet contains the common face; read from the table.
 
 ```lean
 def PT4.Jl.Rdg : {V Φ : Type} → (Φ → V → Prop) → Φ → Φ → Prop :=
@@ -28268,7 +28268,7 @@ fun {V Φ : Type} (Z : Φ → V → Prop) (f0 g : Φ) ↦
 ### File `Library/TwoFacetsJoint/Slabs.lean`
 
 <a id="def-pt4-jl-up"></a>
-**`PT4.Jl.up`** (line 112). The vector (s, v).
+**`PT4.Jl.up`** (line 106). The vector (s, v).
 
 ```lean
 def PT4.Jl.up : {n : ℕ} → ℝ → PT4.Dm.EV n → PT4.Dm.EV (n + 1) :=
@@ -28278,7 +28278,7 @@ fun {n : ℕ} (s : ℝ) (v : PT4.Dm.EV n) ↦ Fin.cons s v
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-jl-cv"></a>
-**`PT4.Jl.CV`** (line 187). A family of vectors in the class.
+**`PT4.Jl.CV`** (line 181). A family of vectors in the class.
 
 ```lean
 def PT4.Jl.CV : {S : Type} → Set (S → ℝ) → {m : ℕ} → (S → PT4.Dm.EV m) → Prop :=
@@ -28288,7 +28288,7 @@ fun {S : Type} (F : Set (S → ℝ)) {m : ℕ} (u : S → PT4.Dm.EV m) ↦ ∀ (
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-jl-fam"></a>
-**`PT4.Jl.Fam`** (line 190). A family of polytopes with one table, in the class.
+**`PT4.Jl.Fam`** (line 184). A family of polytopes with one table, in the class.
 
 ```lean
 structure PT4.Jl.Fam {S : Type} (F : Set (S → ℝ)) {m : ℕ} {W Φ : Type} [Fintype W] [Fintype Φ] (x : S → W → PT4.Dm.EV m)
@@ -28309,7 +28309,7 @@ constructor:
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dm.Pol`](#def-pt4-dm-pol), [`PT4.Jl.CV`](#def-pt4-jl-cv).
 
 <a id="def-pt4-jl-slabd"></a>
-**`PT4.Jl.SlabD`** (line 197). The data of a slab: the ends are the facets f0 (list e) and f1 (list e').
+**`PT4.Jl.SlabD`** (line 191). The data of a slab: the ends are the facets f0 (list e) and f1 (list e').
 
 ```lean
 structure PT4.Jl.SlabD {S : Type} (F : Set (S → ℝ)) {n : ℕ} (h : S → PT4.Dm.EV n) {V V' : Type}
@@ -28343,7 +28343,7 @@ constructor:
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.up`](#def-pt4-jl-up), [`PT4.Jl.Fam`](#def-pt4-jl-fam).
 
 <a id="def-pt4-jl-slab"></a>
-**`PT4.Jl.Slab`** (line 212). D ~ D'.
+**`PT4.Jl.Slab`** (line 206). D ~ D'.
 
 ```lean
 def PT4.Jl.Slab : {S : Type} →
@@ -28360,7 +28360,7 @@ Uses: [`PT4.Jl.SlabD`](#def-pt4-jl-slabd), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/TwoFacetsJointAnyDim/Definitions.lean`
 
 <a id="def-pt4-dma-c1-ve"></a>
-**`PT4.Dma.C1.ve`** (line 45). The vertex of R^(D+1) in R^(D+2).
+**`PT4.Dma.C1.ve`** (line 39). The vertex of R^(D+1) in R^(D+2).
 
 ```lean
 def PT4.Dma.C1.ve : {D : ℕ} → (Fin (D + 1) → ℝ) → PT4.Dm.EV (D + 2) :=
@@ -28372,7 +28372,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `Library/TwoPolygonsJoint/Defs.lean`
 
 <a id="def-pt4-jc-so3"></a>
-**`PT4.Jc.SO3`** (line 54). The rotation group `SO(3)`, as matrices.
+**`PT4.Jc.SO3`** (line 48). The rotation group `SO(3)`, as matrices.
 
 ```lean
 @[reducible] def PT4.Jc.SO3 : Type :=
@@ -28380,7 +28380,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ```
 
 <a id="def-pt4-jc-edg"></a>
-**`PT4.Jc.Edg`** (line 83). The edge graph of the vertices in G, read from the table.
+**`PT4.Jc.Edg`** (line 77). The edge graph of the vertices in G, read from the table.
 
 ```lean
 def PT4.Jc.Edg : {A G Φ : Type} → (Φ → A ⊕ G → Prop) → G → G → Prop :=
@@ -28389,7 +28389,7 @@ fun {A G Φ : Type} (Z : Φ → A ⊕ G → Prop) (g g' : G) ↦
 ```
 
 <a id="def-pt4-jc-topfam"></a>
-**`PT4.Jc.TopFam`** (line 86). A family over S of (D+1)-polytopes with one table: x the vertices, l the facet forms; G is the set V_0 with (P1), (P2), (P3), A the other vertices.
+**`PT4.Jc.TopFam`** (line 80). A family over S of (D+1)-polytopes with one table: x the vertices, l the facet forms; G is the set V_0 with (P1), (P2), (P3), A the other vertices.
 
 ```lean
 structure PT4.Jc.TopFam {s : Type} {D : ℕ} (E H : Finset (MvPolynomial s ℚ)) {A G Φ : Type} [Fintype A] [Fintype G]
@@ -28425,7 +28425,7 @@ constructor:
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dm.Pol`](#def-pt4-dm-pol), [`PT4.Jc.Edg`](#def-pt4-jc-edg).
 
 <a id="def-pt4-jc-expl"></a>
-**`PT4.Jc.Expl`** (line 112). Explicit functions.
+**`PT4.Jc.Expl`** (line 106). Explicit functions.
 
 ```lean
 inductive PT4.Jc.Expl : {s : Type} → (E H : Finset (MvPolynomial s ℚ)) → (↑(PT4.Ari.Basic E H) → ℝ) → Prop
@@ -28450,7 +28450,7 @@ Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fp.Reg`](#def-pt4-fp-reg).
 ### File `Library/TwoPolygonsJoint/FlagFrames.lean`
 
 <a id="def-pt4-jo-colm"></a>
-**`PT4.Jo.colM`** (line 44). The matrix with the given columns.
+**`PT4.Jo.colM`** (line 38). The matrix with the given columns.
 
 ```lean
 def PT4.Jo.colM : (Fin 5 → PT4.Dm.EV 5) → PT4.Jo.M5 :=
@@ -28460,7 +28460,7 @@ fun (w : Fin 5 → PT4.Dm.EV 5) ↦ (Matrix.of w).transpose
 Uses: [`PT4.Jo.M5`](#def-pt4-jo-m5), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-jo-bs"></a>
-**`PT4.Jo.bs`** (line 61). The sum of the vectors of a face.
+**`PT4.Jo.bs`** (line 55). The sum of the vectors of a face.
 
 ```lean
 def PT4.Jo.bs : {V : Type} → [Fintype V] → (V → PT4.Dm.EV 5) → Set V → PT4.Dm.EV 5 :=
@@ -28470,7 +28470,7 @@ fun {V : Type} [Fintype V] (x : V → PT4.Dm.EV 5) (Z : Set V) ↦ ∑ v : V, if
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-jo-flw"></a>
-**`PT4.Jo.flw`** (line 107). The columns of the frame of a flag.
+**`PT4.Jo.flw`** (line 101). The columns of the frame of a flag.
 
 ```lean
 def PT4.Jo.flw : {V : Type} → [Fintype V] → (V → PT4.Dm.EV 5) → (ℕ → Set V) → Fin 5 → PT4.Dm.EV 5 :=
@@ -28482,7 +28482,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jo.bs`](#def-pt4-jo-bs).
 ### File `Library/TwoPolygonsJoint/Layerparts.lean`
 
 <a id="def-pt4-jc-funcls"></a>
-**`PT4.Jc.FunCls`** (line 41). A class of functions on S with the operations of the text.
+**`PT4.Jc.FunCls`** (line 35). A class of functions on S with the operations of the text.
 
 ```lean
 structure PT4.Jc.FunCls {S : Type} (F : Set (S → ℝ)) : Prop
@@ -28503,7 +28503,7 @@ constructor:
 ### File `Library/TwoPolygonsJoint/NullHomotopy.lean`
 
 <a id="def-pt4-jo-m5"></a>
-**`PT4.Jo.M5`** (line 40). The real 5 × 5 matrices.
+**`PT4.Jo.M5`** (line 34). The real 5 × 5 matrices.
 
 ```lean
 @[reducible] def PT4.Jo.M5 : Type :=
@@ -28513,7 +28513,7 @@ Matrix (Fin 5) (Fin 5) ℝ
 ### File `Library/TwoPolygonsJointAll/Definable.lean`
 
 <a id="def-pt4-jc-dn"></a>
-**`PT4.Jc.Dn`** (line 47). The condition `P` on the points `y` is semialgebraic with real algebraic constants: some semialgebraic set `T` contains `(y, c)` exactly for the `y` with `P y`, where `c` is the list of all real algebraic numbers.
+**`PT4.Jc.Dn`** (line 41). The condition `P` on the points `y` is semialgebraic with real algebraic constants: some semialgebraic set `T` contains `(y, c)` exactly for the `y` with `P y`, where `c` is the list of all real algebraic numbers.
 
 ```lean
 def PT4.Jc.Dn : {k : Type} → ((k → ℝ) → Prop) → Prop :=
@@ -28524,7 +28524,7 @@ fun {k : Type} (P : (k → ℝ) → Prop) ↦
 Uses: [`PT4.Jl.cf`](#def-pt4-jl-cf), [`PT4.Jc.Ralg`](#def-pt4-jc-ralg), [`PT4.Sa.SemiAlg`](#def-pt4-sa-semialg).
 
 <a id="def-pt4-jc-df"></a>
-**`PT4.Jc.DF`** (line 99). The graph is definable.
+**`PT4.Jc.DF`** (line 93). The graph is definable.
 
 ```lean
 def PT4.Jc.DF : {k : Type} → ((k → ℝ) → ℝ) → Prop :=
@@ -28536,7 +28536,7 @@ Uses: [`PT4.Jc.Dn`](#def-pt4-jc-dn).
 ### File `Library/TwoPolygonsJointAll/FrameChoice.lean`
 
 <a id="def-pt4-jc-cd"></a>
-**`PT4.Jc.CD`** (line 44). The continuous definable functions on S.
+**`PT4.Jc.CD`** (line 38). The continuous definable functions on S.
 
 ```lean
 def PT4.Jc.CD : {k : Type} → (S : Set (k → ℝ)) → Set (↑S → ℝ) :=
@@ -28547,7 +28547,7 @@ fun {k : Type} (S : Set (k → ℝ)) ↦
 Uses: [`PT4.Jc.DF`](#def-pt4-jc-df).
 
 <a id="def-pt4-jc-cdt"></a>
-**`PT4.Jc.CDT`** (line 47). The continuous definable functions on [0,1] x S.
+**`PT4.Jc.CDT`** (line 41). The continuous definable functions on [0,1] x S.
 
 ```lean
 def PT4.Jc.CDT : {k : Type} → (S : Set (k → ℝ)) → Set (↑unitInterval × ↑S → ℝ) :=
@@ -28563,7 +28563,7 @@ Uses: [`PT4.Jc.DF`](#def-pt4-jc-df).
 ### File `Library/TwoPolygonsJointAll/SmallFunctions.lean`
 
 <a id="def-pt4-jl-cf"></a>
-**`PT4.Jl.cf`** (line 49). The values of the coefficient coordinates.
+**`PT4.Jl.cf`** (line 43). The values of the coefficient coordinates.
 
 ```lean
 def PT4.Jl.cf : ↥PT4.Jc.Ralg → ℝ :=
@@ -28575,7 +28575,7 @@ Uses: [`PT4.Jc.Ralg`](#def-pt4-jc-ralg).
 ### File `Library/TwoPolygonsJointAll/Words.lean`
 
 <a id="def-pt4-jc-ralg"></a>
-**`PT4.Jc.Ralg`** (line 42). The real algebraic numbers.
+**`PT4.Jc.Ralg`** (line 36). The real algebraic numbers.
 
 ```lean
 @[reducible] def PT4.Jc.Ralg : IntermediateField ℚ ℝ :=
@@ -28583,7 +28583,7 @@ algebraicClosure ℚ ℝ
 ```
 
 <a id="def-pt4-jc-salg"></a>
-**`PT4.Jc.SAlg`** (line 45). Semialgebraic over the real algebraic numbers.
+**`PT4.Jc.SAlg`** (line 39). Semialgebraic over the real algebraic numbers.
 
 ```lean
 def PT4.Jc.SAlg : {k : Type} → Set (k → ℝ) → Prop :=
@@ -28595,7 +28595,7 @@ fun {k : Type} (G : Set (k → ℝ)) ↦
 Uses: [`PT4.Jc.Ralg`](#def-pt4-jc-ralg).
 
 <a id="def-pt4-jc-grf"></a>
-**`PT4.Jc.Grf`** (line 48). The graph of a function on S.
+**`PT4.Jc.Grf`** (line 42). The graph of a function on S.
 
 ```lean
 def PT4.Jc.Grf : {k : Type} → {S : Set (k → ℝ)} → (↑S → ℝ) → Set (k ⊕ Unit → ℝ) :=
@@ -28603,7 +28603,7 @@ fun {k : Type} {S : Set (k → ℝ)} (f : ↑S → ℝ) ↦ {z : k ⊕ Unit → 
 ```
 
 <a id="def-pt4-jc-ismodel"></a>
-**`PT4.Jc.IsModel`** (line 51). A model of S: a basic set S' and a homeomorphism to S that is regular.
+**`PT4.Jc.IsModel`** (line 45). A model of S: a basic set S' and a homeomorphism to S that is regular.
 
 ```lean
 def PT4.Jc.IsModel : {s s' : Type} →
@@ -28617,7 +28617,7 @@ fun {s s' : Type} (E H : Finset (MvPolynomial s ℚ)) (E' H' : Finset (MvPolynom
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fp.Reg`](#def-pt4-fp-reg).
 
 <a id="def-pt4-jc-modelex"></a>
-**`PT4.Jc.ModelEx`** (line 65). Section 2: finitely many explicit functions are regular on a closed model.
+**`PT4.Jc.ModelEx`** (line 59). Section 2: finitely many explicit functions are regular on a closed model.
 
 ```lean
 def PT4.Jc.ModelEx : Prop :=
@@ -28634,7 +28634,7 @@ Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`
 ### File `Library/Universal/Bridge.lean`
 
 <a id="def-pt4-gf-cn"></a>
-**`PT4.Gf.Cn`** (line 38). The names of the constants.
+**`PT4.Gf.Cn`** (line 32). The names of the constants.
 
 ```lean
 inductive PT4.Gf.Cn : Type
@@ -28649,7 +28649,7 @@ PT4.Gf.Cn.z8 : PT4.Gf.Cn
 ```
 
 <a id="def-pt4-gf-sn"></a>
-**`PT4.Gf.Sn`** (line 41). The names of a square step.
+**`PT4.Gf.Sn`** (line 35). The names of a square step.
 
 ```lean
 inductive PT4.Gf.Sn : Type
@@ -28665,7 +28665,7 @@ PT4.Gf.Sn.w : PT4.Gf.Sn
 ```
 
 <a id="def-pt4-gf-kc"></a>
-**`PT4.Gf.Kc`** (line 44). The sums of the constants.
+**`PT4.Gf.Kc`** (line 38). The sums of the constants.
 
 ```lean
 inductive PT4.Gf.Kc : Type
@@ -28680,7 +28680,7 @@ PT4.Gf.Kc.f : PT4.Gf.Kc
 ```
 
 <a id="def-pt4-gf-kr"></a>
-**`PT4.Gf.Kr`** (line 47). The sums of a square step.
+**`PT4.Gf.Kr`** (line 41). The sums of a square step.
 
 ```lean
 inductive PT4.Gf.Kr : Type
@@ -28696,7 +28696,7 @@ PT4.Gf.Kr.g : PT4.Gf.Kr
 ```
 
 <a id="def-pt4-gf-in"></a>
-**`PT4.Gf.In`** (line 62). The names of the variables: those of the system `A`, the constants, and seven for each square step.
+**`PT4.Gf.In`** (line 56). The names of the variables: those of the system `A`, the constants, and seven for each square step.
 
 ```lean
 @[reducible] def PT4.Gf.In : PT4.Ari.Sys → Type :=
@@ -28706,7 +28706,7 @@ fun (A : PT4.Ari.Sys) ↦ Fin A.n ⊕ PT4.Gf.Cn ⊕ Fin A.sq.length × PT4.Gf.Sn
 Uses: [`PT4.Gf.Cn`](#def-pt4-gf-cn), [`PT4.Ari.Sys`](#def-pt4-ari-sys), [`PT4.Gf.Sn`](#def-pt4-gf-sn).
 
 <a id="def-pt4-gf-kn"></a>
-**`PT4.Gf.Kn`** (line 64). The names of the sums: those of the system `A`, the six sums of the constants, and seven for each square step.
+**`PT4.Gf.Kn`** (line 58). The names of the sums: those of the system `A`, the six sums of the constants, and seven for each square step.
 
 ```lean
 @[reducible] def PT4.Gf.Kn : PT4.Ari.Sys → Type :=
@@ -28716,7 +28716,7 @@ fun (A : PT4.Ari.Sys) ↦ Fin A.lin.length ⊕ PT4.Gf.Kc ⊕ Fin A.sq.length × 
 Uses: [`PT4.Ari.Sys`](#def-pt4-ari-sys), [`PT4.Gf.Kr`](#def-pt4-gf-kr), [`PT4.Gf.Kc`](#def-pt4-gf-kc).
 
 <a id="def-pt4-gf-rel"></a>
-**`PT4.Gf.rel`** (line 66). The four parts of a sum.
+**`PT4.Gf.rel`** (line 60). The four parts of a sum.
 
 ```lean
 def PT4.Gf.rel : (A : PT4.Ari.Sys) → PT4.Gf.Kn A → PT4.Gf.In A × PT4.Gf.In A × PT4.Gf.In A × ℤ :=
@@ -28754,7 +28754,7 @@ fun (A : PT4.Ari.Sys) (x : PT4.Gf.Kn A) ↦
 Uses: [`PT4.Gf.Cn`](#def-pt4-gf-cn), [`PT4.Gf.Sn`](#def-pt4-gf-sn), [`PT4.Gf.Kn`](#def-pt4-gf-kn), [`PT4.Ari.Sys`](#def-pt4-ari-sys), [`PT4.Gf.In`](#def-pt4-gf-in).
 
 <a id="def-pt4-gf-big"></a>
-**`PT4.Gf.big`** (line 83). The larger system.
+**`PT4.Gf.big`** (line 77). The larger system.
 
 ```lean
 def PT4.Gf.big : (A : PT4.Ari.Sys) → PT4.Gf.ES (PT4.Gf.In A) (PT4.Gf.Kn A) (Fin A.sq.length) :=
@@ -28769,7 +28769,7 @@ fun (A : PT4.Ari.Sys) ↦
 Uses: [`PT4.Gf.Sn`](#def-pt4-gf-sn), [`PT4.Gf.Kn`](#def-pt4-gf-kn), [`PT4.Gf.Cn`](#def-pt4-gf-cn), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Ari.Sys`](#def-pt4-ari-sys), [`PT4.Gf.rel`](#def-pt4-gf-rel), [`PT4.Gf.In`](#def-pt4-gf-in).
 
 <a id="def-pt4-gf-cv"></a>
-**`PT4.Gf.cv`** (line 93). The values of the constants.
+**`PT4.Gf.cv`** (line 87). The values of the constants.
 
 ```lean
 def PT4.Gf.cv : PT4.Gf.Cn → ℝ :=
@@ -28786,7 +28786,7 @@ fun (x : PT4.Gf.Cn) ↦
 Uses: [`PT4.Gf.Cn`](#def-pt4-gf-cn).
 
 <a id="def-pt4-gf-sv"></a>
-**`PT4.Gf.sv`** (line 97). The values of the names of a square step.
+**`PT4.Gf.sv`** (line 91). The values of the names of a square step.
 
 ```lean
 def PT4.Gf.sv : ℝ → ℝ → PT4.Gf.Sn → ℝ :=
@@ -28804,7 +28804,7 @@ fun (p q : ℝ) (x : PT4.Gf.Sn) ↦
 Uses: [`PT4.Gf.Sn`](#def-pt4-gf-sn).
 
 <a id="def-pt4-gf-ext"></a>
-**`PT4.Gf.ext`** (line 101). The extension of a solution.
+**`PT4.Gf.ext`** (line 95). The extension of a solution.
 
 ```lean
 def PT4.Gf.ext : (A : PT4.Ari.Sys) → (Fin A.n → ℝ) → PT4.Gf.In A → ℝ :=
@@ -28820,7 +28820,7 @@ Uses: [`PT4.Gf.Cn`](#def-pt4-gf-cn), [`PT4.Gf.sv`](#def-pt4-gf-sv), [`PT4.Gf.cv`
 ### File `Library/Universal/Caps.lean`
 
 <a id="def-pt4-gf-dat"></a>
-**`PT4.Gf.Dat`** (line 38). The pattern of a system: places S, chord caps with four codes, square caps with an integer, rows.
+**`PT4.Gf.Dat`** (line 32). The pattern of a system: places S, chord caps with four codes, square caps with an integer, rows.
 
 ```lean
 structure PT4.Gf.Dat (Q R : Type) : Type
@@ -28841,7 +28841,7 @@ constructor:
 ```
 
 <a id="def-pt4-gf-kq"></a>
-**`PT4.Gf.kq`** (line 76). The factor of the rows.
+**`PT4.Gf.kq`** (line 70). The factor of the rows.
 
 ```lean
 def PT4.Gf.kq : ℝ → ℝ → ℝ :=
@@ -28849,7 +28849,7 @@ fun (u w : ℝ) ↦ (2 + u) * (12 + w - u) / 24
 ```
 
 <a id="def-pt4-gf-sqc"></a>
-**`PT4.Gf.sqc`** (line 79). The square cap.
+**`PT4.Gf.sqc`** (line 73). The square cap.
 
 ```lean
 def PT4.Gf.sqc : ℝ → ℝ → ℝ → ℝ → PT4.Arith.Ell :=
@@ -28860,7 +28860,7 @@ fun (e u w T : ℝ) ↦
 Uses: [`PT4.Gf.kq`](#def-pt4-gf-kq), [`PT4.Arith.Ell`](#def-pt4-arith-ell).
 
 <a id="def-pt4-gf-dat-t"></a>
-**`PT4.Gf.Dat.T`** (line 215). The centre row.
+**`PT4.Gf.Dat.T`** (line 209). The centre row.
 
 ```lean
 def PT4.Gf.Dat.T : {Q R : Type} → PT4.Gf.Dat Q R → Q ⊕ R → ℤ :=
@@ -28870,7 +28870,7 @@ fun {Q R : Type} (D : PT4.Gf.Dat Q R) (κ : Q ⊕ R) ↦ 10 + 20 * ↑(D.row κ)
 Uses: [`PT4.Gf.Dat`](#def-pt4-gf-dat).
 
 <a id="def-pt4-gf-dat-m1"></a>
-**`PT4.Gf.Dat.M1`** (line 218). The number of rows.
+**`PT4.Gf.Dat.M1`** (line 212). The number of rows.
 
 ```lean
 def PT4.Gf.Dat.M1 : {Q R : Type} → PT4.Gf.Dat Q R → ℕ :=
@@ -28880,7 +28880,7 @@ fun {Q R : Type} (D : PT4.Gf.Dat Q R) ↦ 20 * D.B + 20
 Uses: [`PT4.Gf.Dat`](#def-pt4-gf-dat).
 
 <a id="def-pt4-gf-dat-c"></a>
-**`PT4.Gf.Dat.C`** (line 221). The caps.
+**`PT4.Gf.Dat.C`** (line 215). The caps.
 
 ```lean
 def PT4.Gf.Dat.C : {Q R : Type} → PT4.Gf.Dat Q R → (ℤ → ℝ) → Q ⊕ R → PT4.Arith.Ell :=
@@ -28896,7 +28896,7 @@ Uses: [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.Cls.chord`](#def-pt4-cls-chord), [`
 ### File `Library/Universal/Lay.lean`
 
 <a id="def-pt4-gf-es"></a>
-**`PT4.Gf.ES`** (line 47). A system of steps on the names I: sums K, square steps R.
+**`PT4.Gf.ES`** (line 41). A system of steps on the names I: sums K, square steps R.
 
 ```lean
 structure PT4.Gf.ES (I K R : Type) : Type
@@ -28914,7 +28914,7 @@ constructor:
 ```
 
 <a id="def-pt4-gf-es-sl"></a>
-**`PT4.Gf.ES.Sl`** (line 57). The solutions.
+**`PT4.Gf.ES.Sl`** (line 51). The solutions.
 
 ```lean
 structure PT4.Gf.ES.Sl {I K R : Type} (E : PT4.Gf.ES I K R) (v : I → ℝ) : Prop
@@ -28932,7 +28932,7 @@ constructor:
 Uses: [`PT4.Gf.ES`](#def-pt4-gf-es).
 
 <a id="def-pt4-gf-es-nr"></a>
-**`PT4.Gf.ES.Nr`** (line 63). The bounds at the given points.
+**`PT4.Gf.ES.Nr`** (line 57). The bounds at the given points.
 
 ```lean
 def PT4.Gf.ES.Nr : {I K R : Type} → PT4.Gf.ES I K R → (I → ℝ) → Prop :=
@@ -28943,7 +28943,7 @@ fun {I K R : Type} (E : PT4.Gf.ES I K R) (v : I → ℝ) ↦
 Uses: [`PT4.Gf.ES`](#def-pt4-gf-es).
 
 <a id="def-pt4-gf-es-ok"></a>
-**`PT4.Gf.ES.Ok`** (line 66). The facts on the steps.
+**`PT4.Gf.ES.Ok`** (line 60). The facts on the steps.
 
 ```lean
 structure PT4.Gf.ES.Ok {I K R : Type} (E : PT4.Gf.ES I K R) : Prop
@@ -28965,7 +28965,7 @@ constructor:
 Uses: [`PT4.Gf.ES`](#def-pt4-gf-es).
 
 <a id="def-pt4-gf-th"></a>
-**`PT4.Gf.Th`** (line 71). A set with three elements, named `x`, `y` and `z`.
+**`PT4.Gf.Th`** (line 65). A set with three elements, named `x`, `y` and `z`.
 
 ```lean
 inductive PT4.Gf.Th : Type
@@ -28977,7 +28977,7 @@ PT4.Gf.Th.z : PT4.Gf.Th
 ```
 
 <a id="def-pt4-gf-instdecidableeqth"></a>
-**`PT4.Gf.instDecidableEqTh`** (line 72). An instance: Lean can decide if two elements of this set are equal.
+**`PT4.Gf.instDecidableEqTh`** (line 66). An instance: Lean can decide if two elements of this set are equal.
 
 ```lean
 @[instance_reducible] def PT4.Gf.instDecidableEqTh : DecidableEq PT4.Gf.Th :=
@@ -28989,7 +28989,7 @@ fun (x y : PT4.Gf.Th) ↦
 Uses: [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-instfintypeth"></a>
-**`PT4.Gf.instFintypeTh`** (line 74). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
+**`PT4.Gf.instFintypeTh`** (line 68). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
 
 ```lean
 @[instance_reducible] def PT4.Gf.instFintypeTh : Fintype PT4.Gf.Th :=
@@ -28999,7 +28999,7 @@ Uses: [`PT4.Gf.Th`](#def-pt4-gf-th).
 Uses: [`PT4.Gf.instDecidableEqTh`](#def-pt4-gf-instdecidableeqth), [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-ix"></a>
-**`PT4.Gf.ix`** (line 80). The number of the name `i` in a fixed list of all names.
+**`PT4.Gf.ix`** (line 74). The number of the name `i` in a fixed list of all names.
 
 ```lean
 def PT4.Gf.ix : {I : Type} → [Fintype I] → I → ℕ :=
@@ -29007,7 +29007,7 @@ fun {I : Type} [Fintype I] (i : I) ↦ ↑((Fintype.equivFin I) i)
 ```
 
 <a id="def-pt4-gf-hp"></a>
-**`PT4.Gf.hp`** (line 87). The home place of a name.
+**`PT4.Gf.hp`** (line 81). The home place of a name.
 
 ```lean
 def PT4.Gf.hp : {I : Type} → [Fintype I] → I → ℕ :=
@@ -29017,7 +29017,7 @@ fun {I : Type} [Fintype I] (i : I) ↦ 12 * PT4.Gf.ix i + 15
 Uses: [`PT4.Gf.ix`](#def-pt4-gf-ix).
 
 <a id="def-pt4-gf-bk"></a>
-**`PT4.Gf.bk`** (line 90). The block of a step.
+**`PT4.Gf.bk`** (line 84). The block of a step.
 
 ```lean
 def PT4.Gf.bk : {K R : Type} → [Fintype K] → [Fintype R] → (I : Type) → [Fintype I] → K ⊕ R → ℕ :=
@@ -29028,7 +29028,7 @@ fun {K R : Type} [Fintype K] [Fintype R] (I : Type) [Fintype I] (t : K ⊕ R) �
 Uses: [`PT4.Gf.ix`](#def-pt4-gf-ix).
 
 <a id="def-pt4-gf-off"></a>
-**`PT4.Gf.off`** (line 93). The places in a block.
+**`PT4.Gf.off`** (line 87). The places in a block.
 
 ```lean
 def PT4.Gf.off : {K R : Type} → K ⊕ R → PT4.Gf.Th → ℕ :=
@@ -29045,7 +29045,7 @@ fun {K R : Type} (x : K ⊕ R) (x_1 : PT4.Gf.Th) ↦
 Uses: [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-es-nt"></a>
-**`PT4.Gf.ES.nt`** (line 102). The names in a block.
+**`PT4.Gf.ES.nt`** (line 96). The names in a block.
 
 ```lean
 def PT4.Gf.ES.nt : {I K R : Type} → PT4.Gf.ES I K R → K ⊕ R → PT4.Gf.Th → I :=
@@ -29062,7 +29062,7 @@ fun {I K R : Type} (E : PT4.Gf.ES I K R) (x : K ⊕ R) (x_1 : PT4.Gf.Th) ↦
 Uses: [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-sl"></a>
-**`PT4.Gf.sl`** (line 115). A slot.
+**`PT4.Gf.sl`** (line 109). A slot.
 
 ```lean
 def PT4.Gf.sl : {K R : Type} → [Fintype K] → [Fintype R] → (I : Type) → [Fintype I] → K ⊕ R → PT4.Gf.Th → ℕ :=
@@ -29073,7 +29073,7 @@ fun {K R : Type} [Fintype K] [Fintype R] (I : Type) [Fintype I] (t : K ⊕ R) (s
 Uses: [`PT4.Gf.off`](#def-pt4-gf-off), [`PT4.Gf.bk`](#def-pt4-gf-bk), [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-jc"></a>
-**`PT4.Gf.Jc`** (line 118). All columns: two for a name, three for a step.
+**`PT4.Gf.Jc`** (line 112). All columns: two for a name, three for a step.
 
 ```lean
 @[reducible] def PT4.Gf.Jc : Type → Type → Type → Type :=
@@ -29083,7 +29083,7 @@ fun (I K R : Type) ↦ I × Bool ⊕ (K ⊕ R) × PT4.Gf.Th
 Uses: [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-pl"></a>
-**`PT4.Gf.pl`** (line 121). The place of a column: `hp i` and `hp i + 4` for the two columns of a name, and the slot for a column of a step.
+**`PT4.Gf.pl`** (line 115). The place of a column: `hp i` and `hp i + 4` for the two columns of a name, and the slot for a column of a step.
 
 ```lean
 def PT4.Gf.pl : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → PT4.Gf.Jc I K R → ℕ :=
@@ -29097,7 +29097,7 @@ fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (x : PT4.Gf.Jc I K R) ↦
 Uses: [`PT4.Gf.hp`](#def-pt4-gf-hp), [`PT4.Gf.sl`](#def-pt4-gf-sl), [`PT4.Gf.Jc`](#def-pt4-gf-jc), [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-es-nm"></a>
-**`PT4.Gf.ES.nm`** (line 126). The name that belongs to a column.
+**`PT4.Gf.ES.nm`** (line 120). The name that belongs to a column.
 
 ```lean
 def PT4.Gf.ES.nm : {I K R : Type} → PT4.Gf.ES I K R → PT4.Gf.Jc I K R → I :=
@@ -29110,7 +29110,7 @@ fun {I K R : Type} (E : PT4.Gf.ES I K R) (x : PT4.Gf.Jc I K R) ↦
 Uses: [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.Jc`](#def-pt4-gf-jc), [`PT4.Gf.ES.nt`](#def-pt4-gf-es-nt), [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-qc-prime"></a>
-**`PT4.Gf.Qc'`** (line 151). Chord caps: home caps, copy caps, sum caps.
+**`PT4.Gf.Qc'`** (line 145). Chord caps: home caps, copy caps, sum caps.
 
 ```lean
 @[reducible] def PT4.Gf.Qc' : Type → Type → Type → Type :=
@@ -29120,7 +29120,7 @@ fun (I K R : Type) ↦ I × PT4.Gf.Th ⊕ (K ⊕ R) × PT4.Gf.Th × Bool ⊕ K
 Uses: [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-cm"></a>
-**`PT4.Gf.cm`** (line 154). The inner integer of a copy cap.
+**`PT4.Gf.cm`** (line 148). The inner integer of a copy cap.
 
 ```lean
 def PT4.Gf.cm : {I K R : Type} →
@@ -29132,7 +29132,7 @@ fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : PT4.Gf.ES I K R) (t 
 Uses: [`PT4.Gf.hp`](#def-pt4-gf-hp), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.sl`](#def-pt4-gf-sl), [`PT4.Gf.ES.nt`](#def-pt4-gf-es-nt), [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-o1"></a>
-**`PT4.Gf.o1`** (line 157). The first of the four integers that the pattern gives to each chord cap.
+**`PT4.Gf.o1`** (line 151). The first of the four integers that the pattern gives to each chord cap.
 
 ```lean
 def PT4.Gf.o1 : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → PT4.Gf.ES I K R → PT4.Gf.Qc' I K R → ℤ :=
@@ -29148,7 +29148,7 @@ fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : PT4.Gf.ES I K R) (x 
 Uses: [`PT4.Gf.hp`](#def-pt4-gf-hp), [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.sl`](#def-pt4-gf-sl), [`PT4.Gf.Th`](#def-pt4-gf-th), [`PT4.Gf.ES.nt`](#def-pt4-gf-es-nt).
 
 <a id="def-pt4-gf-o2"></a>
-**`PT4.Gf.o2`** (line 164). The second of the four integers that the pattern gives to each chord cap.
+**`PT4.Gf.o2`** (line 158). The second of the four integers that the pattern gives to each chord cap.
 
 ```lean
 def PT4.Gf.o2 : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → PT4.Gf.ES I K R → PT4.Gf.Qc' I K R → ℤ :=
@@ -29162,7 +29162,7 @@ fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : PT4.Gf.ES I K R) (x 
 Uses: [`PT4.Gf.hp`](#def-pt4-gf-hp), [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.sl`](#def-pt4-gf-sl), [`PT4.Gf.cm`](#def-pt4-gf-cm), [`PT4.Gf.ES.nt`](#def-pt4-gf-es-nt), [`PT4.Gf.bk`](#def-pt4-gf-bk), [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-o3"></a>
-**`PT4.Gf.o3`** (line 169). The third of the four integers that the pattern gives to each chord cap.
+**`PT4.Gf.o3`** (line 163). The third of the four integers that the pattern gives to each chord cap.
 
 ```lean
 def PT4.Gf.o3 : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → PT4.Gf.ES I K R → PT4.Gf.Qc' I K R → ℤ :=
@@ -29178,7 +29178,7 @@ fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : PT4.Gf.ES I K R) (x 
 Uses: [`PT4.Gf.hp`](#def-pt4-gf-hp), [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.sl`](#def-pt4-gf-sl), [`PT4.Gf.cm`](#def-pt4-gf-cm), [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-o4"></a>
-**`PT4.Gf.o4`** (line 176). The fourth of the four integers that the pattern gives to each chord cap.
+**`PT4.Gf.o4`** (line 170). The fourth of the four integers that the pattern gives to each chord cap.
 
 ```lean
 def PT4.Gf.o4 : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → PT4.Gf.Qc' I K R → ℤ :=
@@ -29194,7 +29194,7 @@ fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (x : PT4.Gf.Qc' I K R) �
 Uses: [`PT4.Gf.hp`](#def-pt4-gf-hp), [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.sl`](#def-pt4-gf-sl), [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-lay"></a>
-**`PT4.Gf.lay`** (line 183). THE PATTERN.
+**`PT4.Gf.lay`** (line 177). THE PATTERN.
 
 ```lean
 def PT4.Gf.lay : {I K R : Type} →
@@ -29209,7 +29209,7 @@ fun {I K R : Type} [Fintype I] [Fintype K] [Fintype R] (E : PT4.Gf.ES I K R) (N 
 Uses: [`PT4.Gf.Qc'`](#def-pt4-gf-qc-prime), [`PT4.Gf.Dat`](#def-pt4-gf-dat), [`PT4.Gf.o4`](#def-pt4-gf-o4), [`PT4.Gf.pl`](#def-pt4-gf-pl), [`PT4.Gf.o1`](#def-pt4-gf-o1), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.instFintypeTh`](#def-pt4-gf-instfintypeth), [`PT4.Gf.o2`](#def-pt4-gf-o2), [`PT4.Gf.o3`](#def-pt4-gf-o3), [`PT4.Gf.Jc`](#def-pt4-gf-jc), [`PT4.Gf.ix`](#def-pt4-gf-ix), [`PT4.Gf.bk`](#def-pt4-gf-bk), [`PT4.Gf.Th`](#def-pt4-gf-th).
 
 <a id="def-pt4-gf-fv"></a>
-**`PT4.Gf.fv`** (line 280). The number of the column at the place p.
+**`PT4.Gf.fv`** (line 274). The number of the column at the place p.
 
 ```lean
 def PT4.Gf.fv : {I K R : Type} → [Fintype I] → [Fintype K] → [Fintype R] → PT4.Gf.ES I K R → (I → ℝ) → ℤ → ℝ :=
@@ -29222,7 +29222,7 @@ Uses: [`PT4.Gf.pl`](#def-pt4-gf-pl), [`PT4.Gf.ES`](#def-pt4-gf-es), [`PT4.Gf.ins
 ### File `MarkedFacets/AffineSpaces.lean`
 
 <a id="def-markedfacets-marked-affinespace"></a>
-**`MarkedFacets.Marked.AffineSpace`** (line 44). The realizations of `v` up to affine bijections of `ℝ^d` that keep the names, with the quotient topology.
+**`MarkedFacets.Marked.AffineSpace`** (line 38). The realizations of `v` up to affine bijections of `ℝ^d` that keep the names, with the quotient topology.
 
 ```lean
 def MarkedFacets.Marked.AffineSpace : {d : ℕ} → {V : Type} → (V → Fin d → ℝ) → Type :=
@@ -29234,7 +29234,7 @@ fun {d : ℕ} {V : Type} (v : V → Fin d → ℝ) ↦
 Uses: [`MarkedFacets.Challenge.IsPolytope`](VERIFY.md#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsCombIso`](VERIFY.md#def-markedfacets-challenge-iscombiso), [`MarkedFacets.Challenge.Realization`](VERIFY.md#def-markedfacets-challenge-realization).
 
 <a id="def-markedfacets-marked-insttopologicalspaceaffinespace"></a>
-**`MarkedFacets.Marked.instTopologicalSpaceAffineSpace`** (line 47). The topology of the space of the affine classes: the quotient topology.
+**`MarkedFacets.Marked.instTopologicalSpaceAffineSpace`** (line 41). The topology of the space of the affine classes: the quotient topology.
 
 ```lean
 @[instance_reducible] def MarkedFacets.Marked.instTopologicalSpaceAffineSpace : {d : ℕ} →
@@ -29249,7 +29249,7 @@ fun {d : ℕ} {V : Type} (v : V → Fin d → ℝ) ↦
 Uses: [`MarkedFacets.Marked.AffineSpace`](#def-markedfacets-marked-affinespace).
 
 <a id="def-markedfacets-marked-affineclassof"></a>
-**`MarkedFacets.Marked.affineClassOf`** (line 50). The affine class of a realization.
+**`MarkedFacets.Marked.affineClassOf`** (line 44). The affine class of a realization.
 
 ```lean
 def MarkedFacets.Marked.affineClassOf : {d : ℕ} →
@@ -29266,7 +29266,7 @@ Uses: [`MarkedFacets.Marked.AffineSpace`](#def-markedfacets-marked-affinespace),
 ### File `MarkedFacets/AverageOfAbsoluteValues.lean`
 
 <a id="def-markedfacets-average-signmean"></a>
-**`MarkedFacets.Average.signMean`** (line 59). The mean of the random sign `ε_b`: it is `λ_b / a_b`, and it is `1` (so `ε_b = 1`) if `a_b = 0`.
+**`MarkedFacets.Average.signMean`** (line 53). The mean of the random sign `ε_b`: it is `λ_b / a_b`, and it is `1` (so `ε_b = 1`) if `a_b = 0`.
 
 ```lean
 def MarkedFacets.Average.signMean : {W : Type} → (W → ℝ) → (W → ℝ) → W → ℝ :=
@@ -29274,7 +29274,7 @@ fun {W : Type} (lam a : W → ℝ) (b : W) ↦ if a b = 0 then 1 else lam b / a 
 ```
 
 <a id="def-markedfacets-average-signe"></a>
-**`MarkedFacets.Average.signE`** (line 62). The mean of `f` over independent random signs with the means `ρ b`: the sign list `e` has the probability `∏ (1 + e_b ρ_b)/2`.
+**`MarkedFacets.Average.signE`** (line 56). The mean of `f` over independent random signs with the means `ρ b`: the sign list `e` has the probability `∏ (1 + e_b ρ_b)/2`.
 
 ```lean
 def MarkedFacets.Average.signE : {W : Type} → [Fintype W] → [DecidableEq W] → (W → ℝ) → ((W → Bool) → ℝ) → ℝ :=
@@ -29285,7 +29285,7 @@ fun {W : Type} [Fintype W] [DecidableEq W] (ρ : W → ℝ) (f : (W → Bool) �
 Uses: [`PT4.Ca.sg`](#def-pt4-ca-sg).
 
 <a id="def-markedfacets-average-meanabs"></a>
-**`MarkedFacets.Average.meanAbs`** (line 65). `E |c + ∑ ε_b a_b x_b|`, with the random signs of the paper.
+**`MarkedFacets.Average.meanAbs`** (line 59). `E |c + ∑ ε_b a_b x_b|`, with the random signs of the paper.
 
 ```lean
 def MarkedFacets.Average.meanAbs : {W : Type} → [Fintype W] → [DecidableEq W] → (W → ℝ) → (W → ℝ) → ℝ → (W → ℝ) → ℝ :=
@@ -29297,7 +29297,7 @@ fun {W : Type} [Fintype W] [DecidableEq W] (lam a : W → ℝ) (c : ℝ) (x : W 
 Uses: [`MarkedFacets.Average.signMean`](#def-markedfacets-average-signmean), [`MarkedFacets.Average.signE`](#def-markedfacets-average-signe), [`PT4.Ca.sg`](#def-pt4-ca-sg).
 
 <a id="def-markedfacets-average-iswallform"></a>
-**`MarkedFacets.Average.IsWallForm`** (line 146). `ν` is a tame form of the wall between the cells `G` and `G'`: it is `0` on the wall and positive on the rest of `G'`.
+**`MarkedFacets.Average.IsWallForm`** (line 140). `ν` is a tame form of the wall between the cells `G` and `G'`: it is `0` on the wall and positive on the rest of `G'`.
 
 ```lean
 structure MarkedFacets.Average.IsWallForm {S : Type} {n : ℕ} {W : Type} (F : Set (S → ℝ)) (v : S → W → PT4.Dm.EV n)
@@ -29317,7 +29317,7 @@ constructor:
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.CV`](#def-pt4-jl-cv).
 
 <a id="def-markedfacets-average-issplit"></a>
-**`MarkedFacets.Average.IsSplit`** (line 152). `x = x_R + ∑ x_b v_b` in the cell `G`: `x_R` is in the cone over the marked rays of `G`, and `x_b ≥ 0` are coordinates at unmarked rays of `G`.
+**`MarkedFacets.Average.IsSplit`** (line 146). `x = x_R + ∑ x_b v_b` in the cell `G`: `x_R` is in the cone over the marked rays of `G`, and `x_b ≥ 0` are coordinates at unmarked rays of `G`.
 
 ```lean
 structure MarkedFacets.Average.IsSplit {S : Type} {n : ℕ} {W : Type} [Fintype W] {J : Type} (v : S → W → PT4.Dm.EV n)
@@ -29342,7 +29342,7 @@ constructor:
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-markedfacets-average-amp"></a>
-**`MarkedFacets.Average.amp`** (line 284). The numbers `a_b`: `|λ_b|` at a ray of fixed sign, `(λ_b² + δ²)^{1/2}` at the other rays.
+**`MarkedFacets.Average.amp`** (line 278). The numbers `a_b`: `|λ_b|` at a ray of fixed sign, `(λ_b² + δ²)^{1/2}` at the other rays.
 
 ```lean
 def MarkedFacets.Average.amp : {S W : Type} → (W → PT4.Ca.Cl) → (S → W → ℝ) → (S → ℝ) → S → W → ℝ :=
@@ -29355,7 +29355,7 @@ fun {S W : Type} (τ : W → PT4.Ca.Cl) (lam : S → W → ℝ) (δ : S → ℝ)
 Uses: [`PT4.Ca.Cl`](#def-pt4-ca-cl).
 
 <a id="def-markedfacets-average-averagestep"></a>
-**`MarkedFacets.Average.AverageStep`** (line 289). **What Step 12.e says** for the fan `(v, C)` with the marked cells `c`, the tame functions `F` and the wall forms `nW`.
+**`MarkedFacets.Average.AverageStep`** (line 283). **What Step 12.e says** for the fan `(v, C)` with the marked cells `c`, the tame functions `F` and the wall forms `nW`.
 
 ```lean
 def MarkedFacets.Average.AverageStep : {S : Type} →
@@ -29443,7 +29443,7 @@ Uses: [`PT4.Ca.Wl`](#def-pt4-ca-wl), [`PT4.Ca.PLf`](#def-pt4-ca-plf), [`MarkedFa
 ### File `MarkedFacets/BoxAndFamily.lean`
 
 <a id="def-markedfacets-remarks-collar-chartframe"></a>
-**`MarkedFacets.Remarks.Collar.ChartFrame`** (line 115). The matrices `A_j = (c_j | N_j)` of Section 10: the first column is the centre `c_j`, the columns of `N_j` are the edges at one corner of the body `F_j` (the frame of `F_j`).
+**`MarkedFacets.Remarks.Collar.ChartFrame`** (line 109). The matrices `A_j = (c_j | N_j)` of Section 10: the first column is the centre `c_j`, the columns of `N_j` are the edges at one corner of the body `F_j` (the frame of `F_j`).
 
 ```lean
 structure MarkedFacets.Remarks.Collar.ChartFrame {S J : Type} {U Φ : J → Type} (p : S → (j : J) → U j → PT4.Dm.EV 4)
@@ -29474,7 +29474,7 @@ constructor:
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Mf.M4`](#def-pt4-mf-m4), [`PT4.Jl.Cor`](#def-pt4-jl-cor).
 
 <a id="def-markedfacets-remarks-collar-chartnull"></a>
-**`MarkedFacets.Remarks.Collar.ChartNull`** (line 123). `Ω = (A_j)` is homotopic to one constant: there are paths of invertible matrices from a constant list to `A_j(y)`, such that the first columns have pairwise different directions.
+**`MarkedFacets.Remarks.Collar.ChartNull`** (line 117). `Ω = (A_j)` is homotopic to one constant: there are paths of invertible matrices from a constant list to `A_j(y)`, such that the first columns have pairwise different directions.
 
 ```lean
 def MarkedFacets.Remarks.Collar.ChartNull : {S : Type} →
@@ -29491,7 +29491,7 @@ fun {S : Type} [TopologicalSpace S] {J : Type} (A : J → S → PT4.Mf.M4) ↦
 Uses: [`PT4.Mf.M4`](#def-pt4-mf-m4).
 
 <a id="def-markedfacets-remarks-collar-sf"></a>
-**`MarkedFacets.Remarks.Collar.SF`** (line 256). `G` is the set of the generators of a face of the cone over `F`.
+**`MarkedFacets.Remarks.Collar.SF`** (line 250). `G` is the set of the generators of a face of the cone over `F`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.SF : {N E : Type} →
@@ -29501,7 +29501,7 @@ fun {N E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (P : N → E) 
 ```
 
 <a id="def-markedfacets-remarks-collar-cx"></a>
-**`MarkedFacets.Remarks.Collar.Cx`** (line 324). **A list of cones**, given by the names of their generators: pointed cones with all their faces, each generator is a ray, and two cones meet in a common face.
+**`MarkedFacets.Remarks.Collar.Cx`** (line 318). **A list of cones**, given by the names of their generators: pointed cones with all their faces, each generator is a ray, and two cones meet in a common face.
 
 ```lean
 structure MarkedFacets.Remarks.Collar.Cx {N : Type} [Fintype N] {E : Type} [NormedAddCommGroup E]
@@ -29530,7 +29530,7 @@ constructor:
 Uses: [`PL.M6.Secant.cone`](#def-pl-m6-secant-cone), [`MarkedFacets.Remarks.Collar.SF`](#def-markedfacets-remarks-collar-sf).
 
 <a id="def-markedfacets-remarks-collar-te"></a>
-**`MarkedFacets.Remarks.Collar.tE`** (line 1309). The vectors of `ℝ⁴` as points of the space with the norm.
+**`MarkedFacets.Remarks.Collar.tE`** (line 1303). The vectors of `ℝ⁴` as points of the space with the norm.
 
 ```lean
 def MarkedFacets.Remarks.Collar.tE : PT4.Dm.EV 4 →ₗ[ℝ] MarkedFacets.Remarks.Collar.E4 :=
@@ -29540,7 +29540,7 @@ def MarkedFacets.Remarks.Collar.tE : PT4.Dm.EV 4 →ₗ[ℝ] MarkedFacets.Remark
 Uses: [`MarkedFacets.Remarks.Collar.E4`](#def-markedfacets-remarks-collar-e4), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-markedfacets-remarks-collar-fe"></a>
-**`MarkedFacets.Remarks.Collar.fE`** (line 1312). The form of a vector.
+**`MarkedFacets.Remarks.Collar.fE`** (line 1306). The form of a vector.
 
 ```lean
 def MarkedFacets.Remarks.Collar.fE : PT4.Dm.EV 4 → MarkedFacets.Remarks.Collar.E4 →ₗ[ℝ] ℝ :=
@@ -29550,7 +29550,7 @@ fun (u : PT4.Dm.EV 4) ↦ MarkedFacets.Remarks.Collar.dotL u ∘ₗ ↑(WithLp.l
 Uses: [`MarkedFacets.Remarks.Collar.E4`](#def-markedfacets-remarks-collar-e4), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`MarkedFacets.Remarks.Collar.dotL`](#def-markedfacets-remarks-collar-dotl).
 
 <a id="def-markedfacets-remarks-collar-coln"></a>
-**`MarkedFacets.Remarks.Collar.colN`** (line 1333). The columns of the frame.
+**`MarkedFacets.Remarks.Collar.colN`** (line 1327). The columns of the frame.
 
 ```lean
 def MarkedFacets.Remarks.Collar.colN : PT4.Mf.M4 → (Fin 3 → ℝ) →ₗ[ℝ] PT4.Dm.EV 4 :=
@@ -29562,7 +29562,7 @@ fun (A : PT4.Mf.M4) ↦
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.up`](#def-pt4-jl-up), [`PT4.Mf.M4`](#def-pt4-mf-m4).
 
 <a id="def-markedfacets-remarks-collar-wb"></a>
-**`MarkedFacets.Remarks.Collar.Wb`** (line 1440). The vertices of the box `[-1,1]³` in the hyperplane `x₀ = 1`.
+**`MarkedFacets.Remarks.Collar.Wb`** (line 1434). The vertices of the box `[-1,1]³` in the hyperplane `x₀ = 1`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Wb : (Fin 3 → Bool) → MarkedFacets.Remarks.Collar.E4 :=
@@ -29572,7 +29572,7 @@ fun (s : Fin 3 → Bool) ↦ MarkedFacets.Remarks.Collar.tE (PT4.Jq.bx 1 s)
 Uses: [`MarkedFacets.Remarks.Collar.E4`](#def-markedfacets-remarks-collar-e4), [`PT4.Jq.bx`](#def-pt4-jq-bx), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`MarkedFacets.Remarks.Collar.tE`](#def-markedfacets-remarks-collar-te), [`PT4.Mf.M4`](#def-pt4-mf-m4).
 
 <a id="def-markedfacets-remarks-collar-sq"></a>
-**`MarkedFacets.Remarks.Collar.sq`** (line 1442). The 2-faces of the box, as sets of vertices.
+**`MarkedFacets.Remarks.Collar.sq`** (line 1436). The 2-faces of the box, as sets of vertices.
 
 ```lean
 def MarkedFacets.Remarks.Collar.sq : Fin 3 × Bool → Finset (Fin 3 → Bool) :=
@@ -29580,7 +29580,7 @@ fun (f : Fin 3 × Bool) ↦ {s : Fin 3 → Bool | s f.1 ≠ f.2}
 ```
 
 <a id="def-markedfacets-remarks-collar-cut"></a>
-**`MarkedFacets.Remarks.Collar.Cut`** (line 1445). **The division of the boundary of the box.** Source: "Cut each square face of B into two triangles along the diagonal through its first vertex, for an order of the names of the vertices of B, and cut the faces of all boxes in the same way." The sets of the vertices of the chosen triangles and of their edges and vertices, and the empty set.
+**`MarkedFacets.Remarks.Collar.Cut`** (line 1439). **The division of the boundary of the box.** Source: "Cut each square face of B into two triangles along the diagonal through its first vertex, for an order of the names of the vertices of B, and cut the faces of all boxes in the same way." The sets of the vertices of the chosen triangles and of their edges and vertices, and the empty set.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Cut : LinearOrder (Fin 3 → Bool) → Set (Finset (Fin 3 → Bool)) :=
@@ -29595,7 +29595,7 @@ fun (ord : LinearOrder (Fin 3 → Bool)) ↦
 Uses: [`MarkedFacets.Remarks.Collar.E4`](#def-markedfacets-remarks-collar-e4), [`MarkedFacets.Remarks.Collar.Wb`](#def-markedfacets-remarks-collar-wb), [`MarkedFacets.Remarks.Collar.Faces`](#def-markedfacets-remarks-collar-faces-2), [`MarkedFacets.Remarks.Collar.sq`](#def-markedfacets-remarks-collar-sq), [`MarkedFacets.Remarks.Collar.Pull`](#def-markedfacets-remarks-collar-pull).
 
 <a id="def-markedfacets-remarks-collar-filling"></a>
-**`MarkedFacets.Remarks.Collar.Filling`** (line 1542). **The filling of the box** `B(y) = c + r N B`, for all `y ∈ S` with one table `Q`: `PN y` are the rays, `ei` the names of the vertices of the small copy `c + r'(F - c)` of the body, `eo` those of the outer boundary `c + 2r'(F - c)` of its collar, `bn` those of the vertices of the box.
+**`MarkedFacets.Remarks.Collar.Filling`** (line 1536). **The filling of the box** `B(y) = c + r N B`, for all `y ∈ S` with one table `Q`: `PN y` are the rays, `ei` the names of the vertices of the small copy `c + r'(F - c)` of the body, `eo` those of the outer boundary `c + 2r'(F - c)` of its collar, `bn` those of the vertices of the box.
 
 ```lean
 structure MarkedFacets.Remarks.Collar.Filling (ord : LinearOrder (Fin 3 → Bool)) {S U : Type} [TopologicalSpace S]
@@ -29652,7 +29652,7 @@ constructor:
 Uses: [`MarkedFacets.Remarks.Collar.E4`](#def-markedfacets-remarks-collar-e4), [`PT4.Jq.bx`](#def-pt4-jq-bx), [`MarkedFacets.Remarks.Collar.Cut`](#def-markedfacets-remarks-collar-cut), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`MarkedFacets.Remarks.Collar.tE`](#def-markedfacets-remarks-collar-te), [`PL.M6.Secant.cone`](#def-pl-m6-secant-cone), [`MarkedFacets.Remarks.Collar.Cx`](#def-markedfacets-remarks-collar-cx), [`PT4.Mf.M4`](#def-pt4-mf-m4), [`MarkedFacets.Remarks.Collar.Frustum`](#def-markedfacets-remarks-collar-frustum).
 
 <a id="def-markedfacets-remarks-collar-boxfans"></a>
-**`MarkedFacets.Remarks.Collar.BoxFans`** (line 1705). **The fans of part (2).** Source: "So Step (secant) gives a family of complete fans with one table … So these fans contain the cones over the boxes B_j(y) as unions of cones, with the chosen triangles on the boundary." `v y` are the rays and `K0` is the one table of complete simplicial fans over `S`; `z j` is the name of the centre `c_j` of the box `B_j(y) = c_j + r N_j B`, `b j` are the names of its vertices; the cones with the ray `c_j` are the cones over the chosen triangles from the centre; and the cones over two boxes meet in 0 only (part (1)).
+**`MarkedFacets.Remarks.Collar.BoxFans`** (line 1699). **The fans of part (2).** Source: "So Step (secant) gives a family of complete fans with one table … So these fans contain the cones over the boxes B_j(y) as unions of cones, with the chosen triangles on the boundary." `v y` are the rays and `K0` is the one table of complete simplicial fans over `S`; `z j` is the name of the centre `c_j` of the box `B_j(y) = c_j + r N_j B`, `b j` are the names of its vertices; the cones with the ray `c_j` are the cones over the chosen triangles from the centre; and the cones over two boxes meet in 0 only (part (1)).
 
 ```lean
 structure MarkedFacets.Remarks.Collar.BoxFans {S : Type} [TopologicalSpace S] {J : Type}
@@ -29695,7 +29695,7 @@ Uses: [`MarkedFacets.Remarks.Collar.E4`](#def-markedfacets-remarks-collar-e4), [
 ### File `MarkedFacets/CarrierSentences.lean`
 
 <a id="def-markedfacets-remarks-prismpoints"></a>
-**`MarkedFacets.Remarks.prismPoints`** (line 57). The vertices of the prism `X_y`: the points `(U c, 1)` of the top, one for each complete flag `c`, and the points `(f_i, 0)` of the bottom.
+**`MarkedFacets.Remarks.prismPoints`** (line 51). The vertices of the prism `X_y`: the points `(U c, 1)` of the top, one for each complete flag `c`, and the points `(f_i, 0)` of the bottom.
 
 ```lean
 def MarkedFacets.Remarks.prismPoints : {D : ℕ} →
@@ -29705,7 +29705,7 @@ fun {D : ℕ} {O C : Type} (U : C → Fin D → ℝ) (f : O → Fin D → ℝ) �
 ```
 
 <a id="def-markedfacets-remarks-isridge"></a>
-**`MarkedFacets.Remarks.IsRidge`** (line 201). The facets of the facet `V0`, as sets of vertices: the maximal faces of the polytope that are proper subsets of `V0`.
+**`MarkedFacets.Remarks.IsRidge`** (line 195). The facets of the facet `V0`, as sets of vertices: the maximal faces of the polytope that are proper subsets of `V0`.
 
 ```lean
 def MarkedFacets.Remarks.IsRidge : {W : Type} → {d : ℕ} → (W → Fin d → ℝ) → Set W → Set W → Prop :=
@@ -29718,7 +29718,7 @@ Uses: [`PU6.IsFace`](VERIFY.md#def-pu6-isface).
 ### File `MarkedFacets/CollarCoordinates.lean`
 
 <a id="def-markedfacets-remarks-collar-supp"></a>
-**`MarkedFacets.Remarks.Collar.supp`** (line 72). The names at which a list of numbers is not `0`.
+**`MarkedFacets.Remarks.Collar.supp`** (line 66). The names at which a list of numbers is not `0`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.supp : {ι : Type} → [Fintype ι] → (ι → ℝ) → Finset ι :=
@@ -29726,7 +29726,7 @@ fun {ι : Type} [Fintype ι] (f : ι → ℝ) ↦ {i : ι | f i ≠ 0}
 ```
 
 <a id="def-markedfacets-remarks-collar-wall"></a>
-**`MarkedFacets.Remarks.Collar.Wall`** (line 77). **The walls.** `α` is a set of vertices of `K`, `β` a set of vertices of the division of the outer boundary.
+**`MarkedFacets.Remarks.Collar.Wall`** (line 71). **The walls.** `α` is a set of vertices of `K`, `β` a set of vertices of the division of the outer boundary.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Wall : {V : Type} →
@@ -29740,7 +29740,7 @@ fun {V : Type} [LinearOrder V] {U : Type} (F : Set (Finset V)) (G : Set (Finset 
 ```
 
 <a id="def-markedfacets-remarks-collar-table"></a>
-**`MarkedFacets.Remarks.Collar.Table`** (line 81). **The rule for the collar.** `μ` is a set of names of means.
+**`MarkedFacets.Remarks.Collar.Table`** (line 75). **The rule for the collar.** `μ` is a set of names of means.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Table : {V : Type} →
@@ -29758,7 +29758,7 @@ Uses: [`MarkedFacets.Remarks.Collar.Wall`](#def-markedfacets-remarks-collar-wall
 ### File `MarkedFacets/CollarRule.lean`
 
 <a id="def-markedfacets-remarks-collar-faces"></a>
-**`MarkedFacets.Remarks.Collar.faces`** (line 42). The faces of `K`: the sets of vertices contained in one of the triangles.
+**`MarkedFacets.Remarks.Collar.faces`** (line 36). The faces of `K`: the sets of vertices contained in one of the triangles.
 
 ```lean
 def MarkedFacets.Remarks.Collar.faces : {V : Type} → Set (Finset V) → Set (Finset V) :=
@@ -29766,7 +29766,7 @@ fun {V : Type} (T : Set (Finset V)) ↦ {A : Finset V | ∃ B ∈ T, A ⊆ B}
 ```
 
 <a id="def-markedfacets-remarks-collar-body3"></a>
-**`MarkedFacets.Remarks.Collar.Body3`** (line 45). `K` is the polytope with the vertices `p`, its 2-faces are the triangles `T`, and `c` is an inner point; `h B` is the form with the value `1` on the plane of `B`, for the origin `c`.
+**`MarkedFacets.Remarks.Collar.Body3`** (line 39). `K` is the polytope with the vertices `p`, its 2-faces are the triangles `T`, and `c` is an inner point; `h B` is the form with the value `1` on the plane of `B`, for the origin `c`.
 
 ```lean
 structure MarkedFacets.Remarks.Collar.Body3 {V E : Type} [AddCommGroup E] [_root_.Module ℝ E] (p : V → E) (c : E)
@@ -29789,7 +29789,7 @@ constructor:
 ```
 
 <a id="def-markedfacets-remarks-collar-phi"></a>
-**`MarkedFacets.Remarks.Collar.phi`** (line 54). The point of the cone from `c` with the coordinates `z`.
+**`MarkedFacets.Remarks.Collar.phi`** (line 48). The point of the cone from `c` with the coordinates `z`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.phi : {V : Type} →
@@ -29799,7 +29799,7 @@ fun {V : Type} [Fintype V] {E : Type} [AddCommGroup E] [_root_.Module ℝ E] (p 
 ```
 
 <a id="def-markedfacets-remarks-collar-outer"></a>
-**`MarkedFacets.Remarks.Collar.Outer`** (line 157). The outer boundary of the collar is already divided: the vertices `q u`, the table `G`; `car u` is the face of `K` below `q u`, `top a` the outer copy of `a`.
+**`MarkedFacets.Remarks.Collar.Outer`** (line 151). The outer boundary of the collar is already divided: the vertices `q u`, the table `G`; `car u` is the face of `K` below `q u`, `top a` the outer copy of `a`.
 
 ```lean
 structure MarkedFacets.Remarks.Collar.Outer {V : Type} [Fintype V] {U : Type} [Fintype U] {E : Type} [AddCommGroup E]
@@ -29860,7 +29860,7 @@ constructor:
 Uses: [`MarkedFacets.Remarks.Collar.faces`](#def-markedfacets-remarks-collar-faces), [`MarkedFacets.Remarks.Collar.supp`](#def-markedfacets-remarks-collar-supp).
 
 <a id="def-markedfacets-remarks-collar-mid"></a>
-**`MarkedFacets.Remarks.Collar.mid`** (line 171). The mean of the six vertices of the frustum over the triangle `A`.
+**`MarkedFacets.Remarks.Collar.mid`** (line 165). The mean of the six vertices of the frustum over the triangle `A`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.mid : {V U E : Type} →
@@ -29870,7 +29870,7 @@ fun {V U E : Type} [AddCommGroup E] [_root_.Module ℝ E] (p : V → E) (q : U �
 ```
 
 <a id="def-markedfacets-remarks-collar-pos"></a>
-**`MarkedFacets.Remarks.Collar.pos`** (line 174). The position of each name: a vertex of `K`, a vertex of the outer division, the mean of a frustum.
+**`MarkedFacets.Remarks.Collar.pos`** (line 168). The position of each name: a vertex of `K`, a vertex of the outer division, the mean of a frustum.
 
 ```lean
 def MarkedFacets.Remarks.Collar.pos : {V U E : Type} →
@@ -29882,7 +29882,7 @@ fun {V U E : Type} [AddCommGroup E] [_root_.Module ℝ E] (p : V → E) (q : U �
 Uses: [`MarkedFacets.Remarks.Collar.mid`](#def-markedfacets-remarks-collar-mid).
 
 <a id="def-markedfacets-remarks-collar-intable"></a>
-**`MarkedFacets.Remarks.Collar.InTable`** (line 177). The names of each kind with a weight that is not `0` are a simplex of the table.
+**`MarkedFacets.Remarks.Collar.InTable`** (line 171). The names of each kind with a weight that is not `0` are a simplex of the table.
 
 ```lean
 def MarkedFacets.Remarks.Collar.InTable : {V : Type} →
@@ -29900,7 +29900,7 @@ fun {V : Type} [Fintype V] [LinearOrder V] {U : Type} [Fintype U] (F : Set (Fins
 Uses: [`MarkedFacets.Remarks.Collar.supp`](#def-markedfacets-remarks-collar-supp), [`MarkedFacets.Remarks.Collar.Table`](#def-markedfacets-remarks-collar-table).
 
 <a id="def-markedfacets-remarks-collar-weights"></a>
-**`MarkedFacets.Remarks.Collar.Weights`** (line 181). `w` is a list of weights for the table.
+**`MarkedFacets.Remarks.Collar.Weights`** (line 175). `w` is a list of weights for the table.
 
 ```lean
 structure MarkedFacets.Remarks.Collar.Weights {V : Type} [Fintype V] [LinearOrder V] {U : Type} [Fintype U]
@@ -29920,7 +29920,7 @@ constructor:
 Uses: [`MarkedFacets.Remarks.Collar.InTable`](#def-markedfacets-remarks-collar-intable).
 
 <a id="def-markedfacets-remarks-collar-over"></a>
-**`MarkedFacets.Remarks.Collar.Over`** (line 260). The part of the collar over a face `A` of `K`.
+**`MarkedFacets.Remarks.Collar.Over`** (line 254). The part of the collar over a face `A` of `K`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Over : {V : Type} →
@@ -29936,7 +29936,7 @@ fun {V : Type} [Fintype V] {E : Type} [AddCommGroup E] [_root_.Module ℝ E] (p 
 Uses: [`MarkedFacets.Remarks.Collar.supp`](#def-markedfacets-remarks-collar-supp), [`MarkedFacets.Remarks.Collar.phi`](#def-markedfacets-remarks-collar-phi).
 
 <a id="def-markedfacets-remarks-collar-simplex"></a>
-**`MarkedFacets.Remarks.Collar.Simplex`** (line 407). The set `σ` of names is a simplex of the division.
+**`MarkedFacets.Remarks.Collar.Simplex`** (line 401). The set `σ` of names is a simplex of the division.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Simplex : {V : Type} →
@@ -29955,7 +29955,7 @@ Uses: [`MarkedFacets.Remarks.Collar.Table`](#def-markedfacets-remarks-collar-tab
 ### File `MarkedFacets/CollarSecant.lean`
 
 <a id="def-markedfacets-remarks-collar-newcone"></a>
-**`MarkedFacets.Remarks.Collar.NewCone`** (line 262). The cone of the fan with the names `t` is one of the cones of part (4): the cone over the undivided polytope `K_j`; or the cone over a simplex of the divided collar of `K_j`; or the cone over a simplex of the edgewise subdivision of the other old simplices.
+**`MarkedFacets.Remarks.Collar.NewCone`** (line 256). The cone of the fan with the names `t` is one of the cones of part (4): the cone over the undivided polytope `K_j`; or the cone over a simplex of the divided collar of `K_j`; or the cone over a simplex of the edgewise subdivision of the other old simplices.
 
 ```lean
 def MarkedFacets.Remarks.Collar.NewCone : {E : Type} →
@@ -30004,7 +30004,7 @@ Uses: [`MarkedFacets.Remarks.Collar.Edge`](#def-markedfacets-remarks-collar-edge
 ### File `MarkedFacets/CollaredPolytope.lean`
 
 <a id="def-markedfacets-remarks-collar-dotl"></a>
-**`MarkedFacets.Remarks.Collar.dotL`** (line 41). The linear form with the coefficients `u`.
+**`MarkedFacets.Remarks.Collar.dotL`** (line 35). The linear form with the coefficients `u`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.dotL : {n : ℕ} → PT4.Dm.EV n → PT4.Dm.EV n →ₗ[ℝ] ℝ :=
@@ -30016,7 +30016,7 @@ fun {n : ℕ} (u : PT4.Dm.EV n) ↦
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-markedfacets-remarks-collar-cx-2"></a>
-**`MarkedFacets.Remarks.Collar.cX`** (line 59). The vertices: the old ones, and `(1 - δ, c_j + r (p_j v - c_j))` for each vertex `v` of the body `j`.
+**`MarkedFacets.Remarks.Collar.cX`** (line 53). The vertices: the old ones, and `(1 - δ, c_j + r (p_j v - c_j))` for each vertex `v` of the body `j`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.cX : {J : Type} →
@@ -30031,7 +30031,7 @@ fun {J : Type} {U : J → Type} {W : Type} (p : (j : J) → U j → PT4.Dm.EV 4)
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.up`](#def-pt4-jl-up).
 
 <a id="def-markedfacets-remarks-collar-cf"></a>
-**`MarkedFacets.Remarks.Collar.CF`** (line 62). The facets: the old unmarked ones, the top of the frustum `j`, the side of the frustum `j` over the 2-face `A`.
+**`MarkedFacets.Remarks.Collar.CF`** (line 56). The facets: the old unmarked ones, the top of the frustum `j`, the side of the frustum `j` over the 2-face `A`.
 
 ```lean
 @[reducible] def MarkedFacets.Remarks.Collar.CF : {J Ψ : Type} → (J → Type) → (J → Ψ) → Type :=
@@ -30039,7 +30039,7 @@ fun {J Ψ : Type} (Φ : J → Type) (f : J → Ψ) ↦ { F : Ψ // ∀ (j : J), 
 ```
 
 <a id="def-markedfacets-remarks-collar-cn"></a>
-**`MarkedFacets.Remarks.Collar.cN`** (line 65). The facet forms.
+**`MarkedFacets.Remarks.Collar.cN`** (line 59). The facet forms.
 
 ```lean
 def MarkedFacets.Remarks.Collar.cN : {J : Type} →
@@ -30061,7 +30061,7 @@ fun {J : Type} {Φ : J → Type} {Ψ : Type} (m : (j : J) → Φ j → PT4.Dm.EV
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`MarkedFacets.Remarks.Collar.CF`](#def-markedfacets-remarks-collar-cf), [`PT4.Jl.up`](#def-pt4-jl-up).
 
 <a id="def-markedfacets-remarks-collar-cz"></a>
-**`MarkedFacets.Remarks.Collar.cZ`** (line 71). The table: it does not depend on the positions, on `r` and on `δ`.
+**`MarkedFacets.Remarks.Collar.cZ`** (line 65). The table: it does not depend on the positions, on `r` and on `δ`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.cZ : {J : Type} →
@@ -30084,7 +30084,7 @@ fun {J : Type} {U Φ : J → Type} {W Ψ : Type} (Z : (j : J) → Φ j → U j �
 Uses: [`MarkedFacets.Remarks.Collar.CF`](#def-markedfacets-remarks-collar-cf).
 
 <a id="def-markedfacets-remarks-collar-smalld"></a>
-**`MarkedFacets.Remarks.Collar.SmallD`** (line 159). The finitely many strict inequalities for a small `δ`.
+**`MarkedFacets.Remarks.Collar.SmallD`** (line 153). The finitely many strict inequalities for a small `δ`.
 
 ```lean
 structure MarkedFacets.Remarks.Collar.SmallD {J : Type} {U Φ : J → Type} {W Ψ : Type} (p : (j : J) → U j → PT4.Dm.EV 4)
@@ -30142,7 +30142,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.up`](#def-pt4-jl-up).
 ### File `MarkedFacets/CompactFamilies.lean`
 
 <a id="def-markedfacets-remarks-isconeface"></a>
-**`MarkedFacets.Remarks.IsConeFace`** (line 55). `Z` is the set of the names of the vertices of a face of the cone with the vertices `x`: the zero set of a linear form that is `≥ 0` on `x`.
+**`MarkedFacets.Remarks.IsConeFace`** (line 49). `Z` is the set of the names of the vertices of a face of the cone with the vertices `x`: the zero set of a linear form that is `≥ 0` on `x`.
 
 ```lean
 def MarkedFacets.Remarks.IsConeFace : {W : Type} → (W → Fin 5 → ℝ) → Set W → Prop :=
@@ -30150,7 +30150,7 @@ fun {W : Type} (x : W → Fin 5 → ℝ) (Z : Set W) ↦ ∃ (q : Fin 5 → ℝ)
 ```
 
 <a id="def-markedfacets-remarks-isfourpolytope"></a>
-**`MarkedFacets.Remarks.IsFourPolytope`** (line 58). The vectors `x` of `ℝ⁵` are the vertices of a `4`-polytope, as a cone: they span `ℝ⁵`, and the empty set and each single vector are faces.
+**`MarkedFacets.Remarks.IsFourPolytope`** (line 52). The vectors `x` of `ℝ⁵` are the vertices of a `4`-polytope, as a cone: they span `ℝ⁵`, and the empty set and each single vector are faces.
 
 ```lean
 structure MarkedFacets.Remarks.IsFourPolytope {W : Type} (x : W → Fin 5 → ℝ) : Prop
@@ -30168,7 +30168,7 @@ constructor:
 Uses: [`MarkedFacets.Remarks.IsConeFace`](#def-markedfacets-remarks-isconeface).
 
 <a id="def-markedfacets-remarks-isconefacet"></a>
-**`MarkedFacets.Remarks.IsConeFacet`** (line 64). `Z` is the set of the names of the vertices of a facet: a maximal proper face.
+**`MarkedFacets.Remarks.IsConeFacet`** (line 58). `Z` is the set of the names of the vertices of a facet: a maximal proper face.
 
 ```lean
 def MarkedFacets.Remarks.IsConeFacet : {W : Type} → (W → Fin 5 → ℝ) → Set W → Prop :=
@@ -30180,7 +30180,7 @@ fun {W : Type} (x : W → Fin 5 → ℝ) (Z : Set W) ↦
 Uses: [`MarkedFacets.Remarks.IsConeFace`](#def-markedfacets-remarks-isconeface).
 
 <a id="def-markedfacets-remarks-aredisjointfacets"></a>
-**`MarkedFacets.Remarks.AreDisjointFacets`** (line 68). The lists `F j` are pairwise disjoint facets, listed by `e`, of the `4`-polytope with the vertices `x`.
+**`MarkedFacets.Remarks.AreDisjointFacets`** (line 62). The lists `F j` are pairwise disjoint facets, listed by `e`, of the `4`-polytope with the vertices `x`.
 
 ```lean
 def MarkedFacets.Remarks.AreDisjointFacets : {W J : Type} →
@@ -30194,7 +30194,7 @@ fun {W J : Type} {V : J → Type} (x : W → Fin 5 → ℝ) (e : (j : J) → V j
 Uses: [`MarkedFacets.Remarks.IsConeFacet`](#def-markedfacets-remarks-isconefacet).
 
 <a id="def-markedfacets-remarks-hasextension"></a>
-**`MarkedFacets.Remarks.HasExtension`** (line 72). **An extension** of the family `F`: a continuous family `x` of `4`-polytopes with one face lattice that has the lists `F y j` as pairwise disjoint facets.
+**`MarkedFacets.Remarks.HasExtension`** (line 66). **An extension** of the family `F`: a continuous family `x` of `4`-polytopes with one face lattice that has the lists `F y j` as pairwise disjoint facets.
 
 ```lean
 def MarkedFacets.Remarks.HasExtension : {S J : Type} →
@@ -30212,7 +30212,7 @@ Uses: [`MarkedFacets.Remarks.IsFourPolytope`](#def-markedfacets-remarks-isfourpo
 ### File `MarkedFacets/CompletedSentences.lean`
 
 <a id="def-markedfacets-remarks-homotopicingl3"></a>
-**`MarkedFacets.Remarks.HomotopicInGL3`** (line 119). `M` and `M'` are continuous maps `S → GL₃(ℝ)`, and they are homotopic as such maps.
+**`MarkedFacets.Remarks.HomotopicInGL3`** (line 113). `M` and `M'` are continuous maps `S → GL₃(ℝ)`, and they are homotopic as such maps.
 
 ```lean
 def MarkedFacets.Remarks.HomotopicInGL3 : {S : Type} →
@@ -30225,7 +30225,7 @@ fun {S : Type} [TopologicalSpace S] (M M' : S → PT4.Jf.M3) ↦
 Uses: [`PT4.Jf.M3`](#def-pt4-jf-m3), [`MarkedFacets.Remarks.G3`](#def-markedfacets-remarks-g3).
 
 <a id="def-markedfacets-remarks-isjointframemapfor"></a>
-**`MarkedFacets.Remarks.IsJointFrameMapFor`** (line 224). `A` is the joint frame map of `F` with the first facet `j0`, for the forms `l` and the corners `(a; b, c, d)`.
+**`MarkedFacets.Remarks.IsJointFrameMapFor`** (line 218). `A` is the joint frame map of `F` with the first facet `j0`, for the forms `l` and the corners `(a; b, c, d)`.
 
 ```lean
 def MarkedFacets.Remarks.IsJointFrameMapFor : {S J : Type} →
@@ -30246,7 +30246,7 @@ fun {S J : Type} [Fintype J] {V : J → Type} [(j : J) → Fintype (V j)] (F : S
 Uses: [`MarkedFacets.Challenge.frame`](VERIFY.md#def-markedfacets-challenge-frame).
 
 <a id="def-markedfacets-remarks-ispairframemapfor"></a>
-**`MarkedFacets.Remarks.IsPairFrameMapFor`** (line 228). `M` is the frame map of a pair of facets, for the forms `l` and the corners `(a; b, c, d)`.
+**`MarkedFacets.Remarks.IsPairFrameMapFor`** (line 222). `M` is the frame map of a pair of facets, for the forms `l` and the corners `(a; b, c, d)`.
 
 ```lean
 def MarkedFacets.Remarks.IsPairFrameMapFor : {S : Type} →
@@ -30267,7 +30267,7 @@ Uses: [`MarkedFacets.Challenge.cornerFrame`](VERIFY.md#def-markedfacets-challeng
 ### File `MarkedFacets/CompletionLanguage.lean`
 
 <a id="def-markedfacets-remarks-fieldterm"></a>
-**`MarkedFacets.Remarks.FieldTerm`** (line 30). The terms of the language of ordered fields with rational constants, with the variables `k`.
+**`MarkedFacets.Remarks.FieldTerm`** (line 24). The terms of the language of ordered fields with rational constants, with the variables `k`.
 
 ```lean
 inductive MarkedFacets.Remarks.FieldTerm : Type → Type
@@ -30282,7 +30282,7 @@ MarkedFacets.Remarks.FieldTerm.mul : {k : Type} →
 ```
 
 <a id="def-markedfacets-remarks-fieldformula"></a>
-**`MarkedFacets.Remarks.FieldFormula`** (line 37). The first-order formulas of the language of ordered fields with rational constants, with the free variables `k`.
+**`MarkedFacets.Remarks.FieldFormula`** (line 31). The first-order formulas of the language of ordered fields with rational constants, with the free variables `k`.
 
 ```lean
 inductive MarkedFacets.Remarks.FieldFormula : Type → Type 1
@@ -30303,7 +30303,7 @@ MarkedFacets.Remarks.FieldFormula.ex : {k : Type} →
 Uses: [`MarkedFacets.Remarks.FieldTerm`](#def-markedfacets-remarks-fieldterm).
 
 <a id="def-markedfacets-remarks-fieldterm-value"></a>
-**`MarkedFacets.Remarks.FieldTerm.value`** (line 45). The value of a term at a point of `ℝ^k`.
+**`MarkedFacets.Remarks.FieldTerm.value`** (line 39). The value of a term at a point of `ℝ^k`.
 
 ```lean
 def MarkedFacets.Remarks.FieldTerm.value : {k : Type} → (k → ℝ) → MarkedFacets.Remarks.FieldTerm k → ℝ :=
@@ -30314,7 +30314,7 @@ fun {k : Type} (y : k → ℝ) (x : MarkedFacets.Remarks.FieldTerm k) ↦
 Uses: [`MarkedFacets.Remarks.FieldTerm`](#def-markedfacets-remarks-fieldterm).
 
 <a id="def-markedfacets-remarks-fieldformula-holds"></a>
-**`MarkedFacets.Remarks.FieldFormula.Holds`** (line 52). The formula holds at a point of `ℝ^k`: the quantifiers run over the real numbers.
+**`MarkedFacets.Remarks.FieldFormula.Holds`** (line 46). The formula holds at a point of `ℝ^k`: the quantifiers run over the real numbers.
 
 ```lean
 def MarkedFacets.Remarks.FieldFormula.Holds : {k : Type} → MarkedFacets.Remarks.FieldFormula k → (k → ℝ) → Prop :=
@@ -30326,7 +30326,7 @@ fun (x : Type) (x_1 : MarkedFacets.Remarks.FieldFormula x) (x_2 : x → ℝ) ↦
 Uses: [`MarkedFacets.Remarks.FieldFormula`](#def-markedfacets-remarks-fieldformula).
 
 <a id="def-markedfacets-remarks-coordsof"></a>
-**`MarkedFacets.Remarks.coordsOf`** (line 123). The coordinates of a list of points, as one point.
+**`MarkedFacets.Remarks.coordsOf`** (line 117). The coordinates of a list of points, as one point.
 
 ```lean
 def MarkedFacets.Remarks.coordsOf : {I : Type} → {r : ℕ} → (I → Fin r → ℝ) → I × Fin r → ℝ :=
@@ -30334,7 +30334,7 @@ fun {I : Type} {r : ℕ} (w : I → Fin r → ℝ) (p : I × Fin r) ↦ w p.1 p.
 ```
 
 <a id="def-markedfacets-remarks-isprojectivelyinvariant"></a>
-**`MarkedFacets.Remarks.IsProjectivelyInvariant`** (line 126). The formula does not change under projective maps: it has one truth value on all realizations in one class.
+**`MarkedFacets.Remarks.IsProjectivelyInvariant`** (line 120). The formula does not change under projective maps: it has one truth value on all realizations in one class.
 
 ```lean
 def MarkedFacets.Remarks.IsProjectivelyInvariant : {I : Type} →
@@ -30348,7 +30348,7 @@ fun {I : Type} {r : ℕ} (G : I → Fin r → ℝ) (φ : MarkedFacets.Remarks.Fi
 Uses: [`MarkedFacets.Challenge.IsPolytope`](VERIFY.md#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Remarks.FieldFormula.Holds`](#def-markedfacets-remarks-fieldformula-holds), [`MarkedFacets.Remarks.FieldFormula`](#def-markedfacets-remarks-fieldformula), [`MarkedFacets.Remarks.coordsOf`](#def-markedfacets-remarks-coordsof), [`MarkedFacets.Challenge.IsCombIso`](VERIFY.md#def-markedfacets-challenge-iscombiso), [`MarkedFacets.Challenge.Realization`](VERIFY.md#def-markedfacets-challenge-realization), [`MarkedFacets.Challenge.IsProjIso`](VERIFY.md#def-markedfacets-challenge-isprojiso).
 
 <a id="def-markedfacets-remarks-iscompletioncondition"></a>
-**`MarkedFacets.Remarks.IsCompletionCondition`** (line 130). The set `X` of shapes of `G` is the completion condition of a marked face: some `d`-polytope has a marked face of the type of `G` whose shapes, in all realizations, are exactly those in `X`.
+**`MarkedFacets.Remarks.IsCompletionCondition`** (line 124). The set `X` of shapes of `G` is the completion condition of a marked face: some `d`-polytope has a marked face of the type of `G` whose shapes, in all realizations, are exactly those in `X`.
 
 ```lean
 def MarkedFacets.Remarks.IsCompletionCondition : {I : Type} →
@@ -30369,7 +30369,7 @@ Uses: [`MarkedFacets.Challenge.IsPolytope`](VERIFY.md#def-markedfacets-challenge
 ### File `MarkedFacets/ConeSteps.lean`
 
 <a id="def-markedfacets-conesteps-incone"></a>
-**`MarkedFacets.ConeSteps.InCone`** (line 37). p is in the cone over the generators x.
+**`MarkedFacets.ConeSteps.InCone`** (line 31). p is in the cone over the generators x.
 
 ```lean
 def MarkedFacets.ConeSteps.InCone : {n : ℕ} → {V : Type} → [Fintype V] → (V → PT4.Dm.EV n) → PT4.Dm.EV n → Prop :=
@@ -30380,7 +30380,7 @@ fun {n : ℕ} {V : Type} [Fintype V] (x : V → PT4.Dm.EV n) (p : PT4.Dm.EV n) �
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-markedfacets-conesteps-separate"></a>
-**`MarkedFacets.ConeSteps.Separate`** (line 41). The printed words "`λ_j > 0` and `λ_j > λ_i (i ≠ j)` on `C_j \ {0}`": the forms separate the cones.
+**`MarkedFacets.ConeSteps.Separate`** (line 35). The printed words "`λ_j > 0` and `λ_j > λ_i (i ≠ j)` on `C_j \ {0}`": the forms separate the cones.
 
 ```lean
 def MarkedFacets.ConeSteps.Separate : {S : Type} →
@@ -30396,7 +30396,7 @@ fun {S : Type} {n : ℕ} {J : Type} {U : J → Type} [(j : J) → Fintype (U j)]
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`MarkedFacets.ConeSteps.InCone`](#def-markedfacets-conesteps-incone).
 
 <a id="def-markedfacets-conesteps-relsimp"></a>
-**`MarkedFacets.ConeSteps.RelSimp`** (line 45). The printed words "relatively simplicial": the marked rays of each cell `A` are the rays of a face of ONE marked cell (possibly none), and the unmarked generators of `A` are independent modulo the span of that face.
+**`MarkedFacets.ConeSteps.RelSimp`** (line 39). The printed words "relatively simplicial": the marked rays of each cell `A` are the rays of a face of ONE marked cell (possibly none), and the unmarked generators of `A` are independent modulo the span of that face.
 
 ```lean
 def MarkedFacets.ConeSteps.RelSimp : {S : Type} →
@@ -30416,7 +30416,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `MarkedFacets/ConicDivisions.lean`
 
 <a id="def-markedfacets-remarks-collar-cw"></a>
-**`MarkedFacets.Remarks.Collar.Cw`** (line 47). A list of non-negative coefficients with support in the table.
+**`MarkedFacets.Remarks.Collar.Cw`** (line 41). A list of non-negative coefficients with support in the table.
 
 ```lean
 structure MarkedFacets.Remarks.Collar.Cw {N : Type} [Fintype N] (𝒯 : Set (Finset N)) (w : N → ℝ) : Prop
@@ -30432,7 +30432,7 @@ constructor:
 Uses: [`MarkedFacets.Remarks.Collar.supp`](#def-markedfacets-remarks-collar-supp).
 
 <a id="def-markedfacets-remarks-collar-extl"></a>
-**`MarkedFacets.Remarks.Collar.extL`** (line 197). The list with new names.
+**`MarkedFacets.Remarks.Collar.extL`** (line 191). The list with new names.
 
 ```lean
 def MarkedFacets.Remarks.Collar.extL : {W W' : Type} →
@@ -30451,7 +30451,7 @@ Uses: [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lis
 ### File `MarkedFacets/ConnectedShapes.lean`
 
 <a id="def-markedfacets-remarks-steinitzopenball"></a>
-**`MarkedFacets.Remarks.SteinitzOpenBall`** (line 489). **The cited theorem (Steinitz), a hypothesis and not an axiom.** For a `3`-polytope `v` and four vertices `b` that are affinely independent in every realization, the space of the realizations in which these four vertices are fixed points is an open ball.
+**`MarkedFacets.Remarks.SteinitzOpenBall`** (line 483). **The cited theorem (Steinitz), a hypothesis and not an axiom.** For a `3`-polytope `v` and four vertices `b` that are affinely independent in every realization, the space of the realizations in which these four vertices are fixed points is an open ball.
 
 ```lean
 def MarkedFacets.Remarks.SteinitzOpenBall : Prop :=
@@ -30469,7 +30469,7 @@ Uses: [`MarkedFacets.Challenge.instTopologicalSpaceRealization`](VERIFY.md#def-m
 ### File `MarkedFacets/ContinuousSlabs.lean`
 
 <a id="def-markedfacets-remarks-cont"></a>
-**`MarkedFacets.Remarks.Cont`** (line 38). The continuous functions on `S`.
+**`MarkedFacets.Remarks.Cont`** (line 32). The continuous functions on `S`.
 
 ```lean
 @[reducible] def MarkedFacets.Remarks.Cont : (S : Type) → [TopologicalSpace S] → Set (S → ℝ) :=
@@ -30479,7 +30479,7 @@ fun (S : Type) [TopologicalSpace S] ↦ {f : S → ℝ | Continuous f}
 ### File `MarkedFacets/CrossRatioNumbers.lean`
 
 <a id="def-markedfacets-remarks-crossratio"></a>
-**`MarkedFacets.Remarks.crossRatio`** (line 32). `χ` of the forms `H_1, …, H_D` and the four forms `E¹, E², E³, Eʳ`: `[E¹,Eʳ][E²,E³] / ([E²,Eʳ][E¹,E³])`, where `[p,p'] = det(H_1, …, H_D, p, p')`.
+**`MarkedFacets.Remarks.crossRatio`** (line 26). `χ` of the forms `H_1, …, H_D` and the four forms `E¹, E², E³, Eʳ`: `[E¹,Eʳ][E²,E³] / ([E²,Eʳ][E¹,E³])`, where `[p,p'] = det(H_1, …, H_D, p, p')`.
 
 ```lean
 def MarkedFacets.Remarks.crossRatio : {D : ℕ} →
@@ -30493,7 +30493,7 @@ Uses: [`PLM3.brk`](#def-plm3-brk), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 ### File `MarkedFacets/CutShapeNumbers.lean`
 
 <a id="def-markedfacets-marked-cutset"></a>
-**`MarkedFacets.Marked.cutSet`** (line 41). **The polyhedron `T(ϑ)`** of the vectors `α^r`: `z ≥ 0` and `⟨α^r, z⟩ ≥ ϑ^r` for all `r`.
+**`MarkedFacets.Marked.cutSet`** (line 35). **The polyhedron `T(ϑ)`** of the vectors `α^r`: `z ≥ 0` and `⟨α^r, z⟩ ≥ ϑ^r` for all `r`.
 
 ```lean
 def MarkedFacets.Marked.cutSet : {D : ℕ} → {μ : Type} → (Fin 3 ⊕ μ → Fin D → ℝ) → (Fin 3 ⊕ μ → ℝ) → Set (Fin D → ℝ) :=
@@ -30502,7 +30502,7 @@ fun {D : ℕ} {μ : Type} (α : Fin 3 ⊕ μ → Fin D → ℝ) (b : Fin 3 ⊕ �
 ```
 
 <a id="def-markedfacets-marked-tightat"></a>
-**`MarkedFacets.Marked.tightAt`** (line 44). The set of the inequalities that are tight at `z`: `z_s ≥ 0` has the name `inl s`, and `⟨α^r, z⟩ ≥ ϑ^r` has the name `inr r`.
+**`MarkedFacets.Marked.tightAt`** (line 38). The set of the inequalities that are tight at `z`: `z_s ≥ 0` has the name `inl s`, and `⟨α^r, z⟩ ≥ ϑ^r` has the name `inr r`.
 
 ```lean
 def MarkedFacets.Marked.tightAt : {D : ℕ} →
@@ -30513,7 +30513,7 @@ fun {D : ℕ} {μ : Type} (α : Fin 3 ⊕ μ → Fin D → ℝ) (b : Fin 3 ⊕ �
 ```
 
 <a id="def-markedfacets-marked-vertexsets"></a>
-**`MarkedFacets.Marked.vertexSets`** (line 47). **The sets of tight inequalities at the vertices of `T(ϑ)`.** A vertex is an extreme point.
+**`MarkedFacets.Marked.vertexSets`** (line 41). **The sets of tight inequalities at the vertices of `T(ϑ)`.** A vertex is an extreme point.
 
 ```lean
 def MarkedFacets.Marked.vertexSets : {D : ℕ} →
@@ -30528,7 +30528,7 @@ Uses: [`MarkedFacets.Marked.tightAt`](#def-markedfacets-marked-tightat), [`Marke
 ### File `MarkedFacets/Definitions.lean`
 
 <a id="def-markedfacets-definitions-ismodel"></a>
-**`MarkedFacets.Definitions.IsModel`** (line 55). **Definition 1.5, first part.** A model of `S`: a basic set `S'` with a homeomorphism `θ : S' → S` whose coordinates are regular on `S'`.
+**`MarkedFacets.Definitions.IsModel`** (line 49). **Definition 1.5, first part.** A model of `S`: a basic set `S'` with a homeomorphism `θ : S' → S` whose coordinates are regular on `S'`.
 
 ```lean
 def MarkedFacets.Definitions.IsModel : {ν ν' : Type} → {S : Set (ν → ℝ)} → {S' : Set (ν' → ℝ)} → ↑S' ≃ₜ ↑S → Prop :=
@@ -30539,7 +30539,7 @@ fun {ν ν' : Type} {S : Set (ν → ℝ)} {S' : Set (ν' → ℝ)} (θ : ↑S' 
 Uses: [`MarkedFacets.Challenge.IsRegularMap`](VERIFY.md#def-markedfacets-challenge-isregularmap), [`MarkedFacets.Challenge.IsBasic`](VERIFY.md#def-markedfacets-challenge-isbasic).
 
 <a id="def-markedfacets-definitions-framespace"></a>
-**`MarkedFacets.Definitions.FrameSpace`** (line 81). The space `W_m`: lists of invertible `4 × 4` matrices, the matrix of the first facet is `1`, and for `i ≠ j` the first column of `B i` is not a positive multiple of the first column of `B j`.
+**`MarkedFacets.Definitions.FrameSpace`** (line 75). The space `W_m`: lists of invertible `4 × 4` matrices, the matrix of the first facet is `1`, and for `i ≠ j` the first column of `B i` is not a positive multiple of the first column of `B j`.
 
 ```lean
 def MarkedFacets.Definitions.FrameSpace : {J : Type} → J → Set (J → Matrix (Fin 4) (Fin 4) ℝ) :=
@@ -30550,7 +30550,7 @@ fun {J : Type} (j0 : J) ↦
 ```
 
 <a id="def-markedfacets-definitions-sphereline"></a>
-**`MarkedFacets.Definitions.sphereLine`** (line 165). The set `S² × ℝ`.
+**`MarkedFacets.Definitions.sphereLine`** (line 159). The set `S² × ℝ`.
 
 ```lean
 def MarkedFacets.Definitions.sphereLine : Set (Fin 4 → ℝ) :=
@@ -30558,7 +30558,7 @@ def MarkedFacets.Definitions.sphereLine : Set (Fin 4 → ℝ) :=
 ```
 
 <a id="def-markedfacets-definitions-interval"></a>
-**`MarkedFacets.Definitions.interval`** (line 197). The interval on which `10 c² - c - 5 > 0` and `0 < c < 2`.
+**`MarkedFacets.Definitions.interval`** (line 191). The interval on which `10 c² - c - 5 > 0` and `0 < c < 2`.
 
 ```lean
 def MarkedFacets.Definitions.interval : Set (Fin 1 → ℝ) :=
@@ -30568,7 +30568,7 @@ def MarkedFacets.Definitions.interval : Set (Fin 1 → ℝ) :=
 ### File `MarkedFacets/EdgewiseDivision.lean`
 
 <a id="def-markedfacets-remarks-collar-near"></a>
-**`MarkedFacets.Remarks.Collar.Near`** (line 41). Two lists of partial sums are neighbours.
+**`MarkedFacets.Remarks.Collar.Near`** (line 35). Two lists of partial sums are neighbours.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Near : {W : Type} → (W → ℕ) → (W → ℕ) → Prop :=
@@ -30576,7 +30576,7 @@ fun {W : Type} (a b : W → ℕ) ↦ (∀ (w : W), a w ≤ b w ∧ b w ≤ a w +
 ```
 
 <a id="def-markedfacets-remarks-collar-cum"></a>
-**`MarkedFacets.Remarks.Collar.cum`** (line 182). The partial sum up to `w`.
+**`MarkedFacets.Remarks.Collar.cum`** (line 176). The partial sum up to `w`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.cum : {W : Type} →
@@ -30585,7 +30585,7 @@ fun {W : Type} [Fintype W] [LinearOrder W] {M : Type} [AddCommMonoid M] (x : W �
 ```
 
 <a id="def-markedfacets-remarks-collar-wt"></a>
-**`MarkedFacets.Remarks.Collar.Wt`** (line 251). A list of weights with support in the table.
+**`MarkedFacets.Remarks.Collar.Wt`** (line 245). A list of weights with support in the table.
 
 ```lean
 structure MarkedFacets.Remarks.Collar.Wt {N : Type} [Fintype N] (𝒯 : Set (Finset N)) (w : N → ℝ) : Prop
@@ -30602,7 +30602,7 @@ constructor:
 Uses: [`MarkedFacets.Remarks.Collar.supp`](#def-markedfacets-remarks-collar-supp).
 
 <a id="def-markedfacets-remarks-collar-division"></a>
-**`MarkedFacets.Remarks.Collar.Division`** (line 257). **A division of the set `X`** with the table `𝒯` and the positions `P`: parts of simplices are simplices, each point has at most one list of weights, and the simplices fill `X`.
+**`MarkedFacets.Remarks.Collar.Division`** (line 251). **A division of the set `X`** with the table `𝒯` and the positions `P`: parts of simplices are simplices, each point has at most one list of weights, and the simplices fill `X`.
 
 ```lean
 structure MarkedFacets.Remarks.Collar.Division {E : Type} [AddCommGroup E] [_root_.Module ℝ E] {N : Type} [Fintype N]
@@ -30629,7 +30629,7 @@ constructor:
 Uses: [`MarkedFacets.Remarks.Collar.Wt`](#def-markedfacets-remarks-collar-wt).
 
 <a id="def-markedfacets-remarks-collar-lists"></a>
-**`MarkedFacets.Remarks.Collar.Lists`** (line 326). The names of the vertices of the edgewise subdivision into parts of the size `1/r`: the lists of numbers `≥ 0` with the sum `r`.
+**`MarkedFacets.Remarks.Collar.Lists`** (line 320). The names of the vertices of the edgewise subdivision into parts of the size `1/r`: the lists of numbers `≥ 0` with the sum `r`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Lists : (W : Type) → [Fintype W] → ℕ → Type :=
@@ -30637,7 +30637,7 @@ fun (W : Type) [Fintype W] (r : ℕ) ↦ { n : W → Fin (r + 1) // ∑ w : W, �
 ```
 
 <a id="def-markedfacets-remarks-collar-instfintypelists"></a>
-**`MarkedFacets.Remarks.Collar.instFintypeLists`** (line 329). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
+**`MarkedFacets.Remarks.Collar.instFintypeLists`** (line 323). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
 
 ```lean
 @[instance_reducible] def MarkedFacets.Remarks.Collar.instFintypeLists : {W : Type} →
@@ -30648,7 +30648,7 @@ fun {W : Type} [Fintype W] [LinearOrder W] (r : ℕ) ↦ Subtype.fintype fun (n 
 Uses: [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
 
 <a id="def-markedfacets-remarks-collar-lists-at"></a>
-**`MarkedFacets.Remarks.Collar.Lists.at`** (line 331). The number at the old name `w`.
+**`MarkedFacets.Remarks.Collar.Lists.at`** (line 325). The number at the old name `w`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Lists.at : {W : Type} →
@@ -30659,7 +30659,7 @@ fun {W : Type} [Fintype W] {r : ℕ} (n : MarkedFacets.Remarks.Collar.Lists W r)
 Uses: [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
 
 <a id="def-markedfacets-remarks-collar-lists-car"></a>
-**`MarkedFacets.Remarks.Collar.Lists.car`** (line 334). The old names that a list uses.
+**`MarkedFacets.Remarks.Collar.Lists.car`** (line 328). The old names that a list uses.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Lists.car : {W : Type} →
@@ -30670,7 +30670,7 @@ fun {W : Type} [Fintype W] {r : ℕ} (n : MarkedFacets.Remarks.Collar.Lists W r)
 Uses: [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
 
 <a id="def-markedfacets-remarks-collar-edge"></a>
-**`MarkedFacets.Remarks.Collar.Edge`** (line 337). **The table of the edgewise subdivision.**.
+**`MarkedFacets.Remarks.Collar.Edge`** (line 331). **The table of the edgewise subdivision.**.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Edge : {W : Type} →
@@ -30688,7 +30688,7 @@ fun {W : Type} [Fintype W] [LinearOrder W] (𝒯 : Set (Finset W)) (r : ℕ) ↦
 Uses: [`MarkedFacets.Remarks.Collar.Near`](#def-markedfacets-remarks-collar-near), [`MarkedFacets.Remarks.Collar.cum`](#def-markedfacets-remarks-collar-cum), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists), [`MarkedFacets.Remarks.Collar.Lists.car`](#def-markedfacets-remarks-collar-lists-car).
 
 <a id="def-markedfacets-remarks-collar-place"></a>
-**`MarkedFacets.Remarks.Collar.place`** (line 341). The position of a new vertex.
+**`MarkedFacets.Remarks.Collar.place`** (line 335). The position of a new vertex.
 
 ```lean
 def MarkedFacets.Remarks.Collar.place : {E : Type} →
@@ -30705,7 +30705,7 @@ Uses: [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-
 ### File `MarkedFacets/ExampleSentences.lean`
 
 <a id="def-markedfacets-remarks-turnhull"></a>
-**`MarkedFacets.Remarks.turnHull`** (line 56). The vertices of the hull of `T₀` and `T₁(u, w)`.
+**`MarkedFacets.Remarks.turnHull`** (line 50). The vertices of the hull of `T₀` and `T₁(u, w)`.
 
 ```lean
 def MarkedFacets.Remarks.turnHull : ℝ → ℝ → Fin 2 × Fin 4 → Fin 4 → ℝ :=
@@ -30715,7 +30715,7 @@ fun (u w : ℝ) (v : Fin 2 × Fin 4) ↦ ![MarkedFacets.Examples.T0, MarkedFacet
 Uses: [`MarkedFacets.Examples.T0`](#def-markedfacets-examples-t0), [`MarkedFacets.Examples.T1`](#def-markedfacets-examples-t1).
 
 <a id="def-markedfacets-remarks-isrationalchange"></a>
-**`MarkedFacets.Remarks.IsRationalChange`** (line 194). A rational change of coordinates: a bijection that is regular in both directions.
+**`MarkedFacets.Remarks.IsRationalChange`** (line 188). A rational change of coordinates: a bijection that is regular in both directions.
 
 ```lean
 def MarkedFacets.Remarks.IsRationalChange : {ν μ : Type} → Set (ν → ℝ) → Set (μ → ℝ) → Prop :=
@@ -30726,7 +30726,7 @@ fun {ν μ : Type} (S : Set (ν → ℝ)) (T : Set (μ → ℝ)) ↦
 Uses: [`MarkedFacets.Challenge.IsRegularMap`](VERIFY.md#def-markedfacets-challenge-isregularmap).
 
 <a id="def-markedfacets-remarks-isstableprojection"></a>
-**`MarkedFacets.Remarks.IsStableProjection`** (line 197). The projection `(x, y) ↦ x` takes `S` onto `T`, and its fibre over `x` is given by finitely many linear equations and strict linear inequalities for `y`.
+**`MarkedFacets.Remarks.IsStableProjection`** (line 191). The projection `(x, y) ↦ x` takes `S` onto `T`, and its fibre over `x` is given by finitely many linear equations and strict linear inequalities for `y`.
 
 ```lean
 def MarkedFacets.Remarks.IsStableProjection : {ν μ : Type} → [Fintype μ] → Set (ν ⊕ μ → ℝ) → Set (ν → ℝ) → Prop :=
@@ -30747,7 +30747,7 @@ fun {ν μ : Type} [Fintype μ] (S : Set (ν ⊕ μ → ℝ)) (T : Set (ν → �
 ```
 
 <a id="def-markedfacets-remarks-stablyequivalent"></a>
-**`MarkedFacets.Remarks.StablyEquivalent`** (line 204). Stable equivalence: the equivalence relation that is generated by the rational changes of coordinates and the stable projections.
+**`MarkedFacets.Remarks.StablyEquivalent`** (line 198). Stable equivalence: the equivalence relation that is generated by the rational changes of coordinates and the stable projections.
 
 ```lean
 inductive MarkedFacets.Remarks.StablyEquivalent : {ν μ : Type} → Set (ν → ℝ) → Set (μ → ℝ) → Prop
@@ -30767,7 +30767,7 @@ MarkedFacets.Remarks.StablyEquivalent.trans : ∀ {ν μ κ : Type} {S : Set (ν
 Uses: [`MarkedFacets.Remarks.IsRationalChange`](#def-markedfacets-remarks-isrationalchange), [`MarkedFacets.Remarks.IsStableProjection`](#def-markedfacets-remarks-isstableprojection).
 
 <a id="def-markedfacets-remarks-tableh"></a>
-**`MarkedFacets.Remarks.tableH`** (line 260). The number `h(i)` of the table, for `i = -1, …, 16`.
+**`MarkedFacets.Remarks.tableH`** (line 254). The number `h(i)` of the table, for `i = -1, …, 16`.
 
 ```lean
 def MarkedFacets.Remarks.tableH : ℤ → ℕ :=
@@ -30795,7 +30795,7 @@ fun (i : ℤ) ↦
 ```
 
 <a id="def-markedfacets-remarks-tablee"></a>
-**`MarkedFacets.Remarks.tableE`** (line 264). The lower and the upper end of the interval for `e(i)` in the table, times `10`, for `i = -1, 1, …, 16`.
+**`MarkedFacets.Remarks.tableE`** (line 258). The lower and the upper end of the interval for `e(i)` in the table, times `10`, for `i = -1, 1, …, 16`.
 
 ```lean
 def MarkedFacets.Remarks.tableE : ℤ → ℤ × ℤ :=
@@ -30824,7 +30824,7 @@ fun (i : ℤ) ↦
 ### File `MarkedFacets/Examples.lean`
 
 <a id="def-markedfacets-examples-hom"></a>
-**`MarkedFacets.Examples.hom`** (line 69). The vector `(1, x)` of a point `x` of `ℝ⁴`.
+**`MarkedFacets.Examples.hom`** (line 63). The vector `(1, x)` of a point `x` of `ℝ⁴`.
 
 ```lean
 def MarkedFacets.Examples.hom : (Fin 4 → ℝ) → Fin 5 → ℝ :=
@@ -30832,7 +30832,7 @@ fun (x : Fin 4 → ℝ) ↦ Matrix.vecCons 1 x
 ```
 
 <a id="def-markedfacets-examples-circle"></a>
-**`MarkedFacets.Examples.circle`** (line 72). The circle `u² + w² = 1`.
+**`MarkedFacets.Examples.circle`** (line 66). The circle `u² + w² = 1`.
 
 ```lean
 def MarkedFacets.Examples.circle : Set (Fin 2 → ℝ) :=
@@ -30840,7 +30840,7 @@ def MarkedFacets.Examples.circle : Set (Fin 2 → ℝ) :=
 ```
 
 <a id="def-markedfacets-examples-halfcircle"></a>
-**`MarkedFacets.Examples.halfCircle`** (line 74). The open half circle `u > 0`.
+**`MarkedFacets.Examples.halfCircle`** (line 68). The open half circle `u > 0`.
 
 ```lean
 def MarkedFacets.Examples.halfCircle : Set (Fin 2 → ℝ) :=
@@ -30848,7 +30848,7 @@ def MarkedFacets.Examples.halfCircle : Set (Fin 2 → ℝ) :=
 ```
 
 <a id="def-markedfacets-examples-sphere"></a>
-**`MarkedFacets.Examples.sphere`** (line 76). The unit sphere of `ℝ³`.
+**`MarkedFacets.Examples.sphere`** (line 70). The unit sphere of `ℝ³`.
 
 ```lean
 def MarkedFacets.Examples.sphere : Set (Fin 3 → ℝ) :=
@@ -30856,7 +30856,7 @@ def MarkedFacets.Examples.sphere : Set (Fin 3 → ℝ) :=
 ```
 
 <a id="def-markedfacets-examples-allfaces"></a>
-**`MarkedFacets.Examples.allFaces`** (line 79). All sets of vertices of a tetrahedron are faces.
+**`MarkedFacets.Examples.allFaces`** (line 73). All sets of vertices of a tetrahedron are faces.
 
 ```lean
 def MarkedFacets.Examples.allFaces : {J : Type} → J → Set (Set (Fin 4)) :=
@@ -30864,7 +30864,7 @@ fun {J : Type} (x : J) ↦ Set.univ
 ```
 
 <a id="def-markedfacets-examples-t0"></a>
-**`MarkedFacets.Examples.T0`** (line 82). The tetrahedron `T₀ = conv(0, e₁, e₂, e₃) × {0}`.
+**`MarkedFacets.Examples.T0`** (line 76). The tetrahedron `T₀ = conv(0, e₁, e₂, e₃) × {0}`.
 
 ```lean
 def MarkedFacets.Examples.T0 : Fin 4 → Fin 4 → ℝ :=
@@ -30872,7 +30872,7 @@ def MarkedFacets.Examples.T0 : Fin 4 → Fin 4 → ℝ :=
 ```
 
 <a id="def-markedfacets-examples-t1"></a>
-**`MarkedFacets.Examples.T1`** (line 84). The tetrahedron `T₁(u, w) = conv(0, e₁, u e₂ + w e₃, -w e₂ + u e₃) × {1}`.
+**`MarkedFacets.Examples.T1`** (line 78). The tetrahedron `T₁(u, w) = conv(0, e₁, u e₂ + w e₃, -w e₂ + u e₃) × {1}`.
 
 ```lean
 def MarkedFacets.Examples.T1 : ℝ → ℝ → Fin 4 → Fin 4 → ℝ :=
@@ -30880,7 +30880,7 @@ fun (u w : ℝ) ↦ ![![0, 0, 0, 1], ![1, 0, 0, 1], ![0, u, w, 1], ![0, -w, u, 1
 ```
 
 <a id="def-markedfacets-examples-turnpair"></a>
-**`MarkedFacets.Examples.turnPair`** (line 86). The pair `T₀, T₁(u, w)` as two lists of vectors of `ℝ⁵`.
+**`MarkedFacets.Examples.turnPair`** (line 80). The pair `T₀, T₁(u, w)` as two lists of vectors of `ℝ⁵`.
 
 ```lean
 def MarkedFacets.Examples.turnPair : ℝ → ℝ → Fin 2 → Fin 4 → Fin 5 → ℝ :=
@@ -30891,7 +30891,7 @@ fun (u w : ℝ) (j : Fin 2) (v : Fin 4) ↦
 Uses: [`MarkedFacets.Examples.T0`](#def-markedfacets-examples-t0), [`MarkedFacets.Examples.T1`](#def-markedfacets-examples-t1), [`MarkedFacets.Examples.hom`](#def-markedfacets-examples-hom).
 
 <a id="def-markedfacets-examples-turnforms"></a>
-**`MarkedFacets.Examples.turnForms`** (line 88). The forms `ℓ₀ = t` and `ℓ₁ = 1 - t`.
+**`MarkedFacets.Examples.turnForms`** (line 82). The forms `ℓ₀ = t` and `ℓ₁ = 1 - t`.
 
 ```lean
 def MarkedFacets.Examples.turnForms : Fin 2 → Fin 5 → ℝ :=
@@ -30899,7 +30899,7 @@ def MarkedFacets.Examples.turnForms : Fin 2 → Fin 5 → ℝ :=
 ```
 
 <a id="def-markedfacets-examples-m"></a>
-**`MarkedFacets.Examples.M`** (line 90). The matrix `M(u, w)`.
+**`MarkedFacets.Examples.M`** (line 84). The matrix `M(u, w)`.
 
 ```lean
 def MarkedFacets.Examples.M : ℝ → ℝ → Matrix (Fin 3) (Fin 3) ℝ :=
@@ -30907,7 +30907,7 @@ fun (u w : ℝ) ↦ !![1, 0, 0; 0, u, -w; 0, w, u]
 ```
 
 <a id="def-markedfacets-examples-re"></a>
-**`MarkedFacets.Examples.re`** (line 93). `u_k`, the real part of `(u + i w)^k`.
+**`MarkedFacets.Examples.re`** (line 87). `u_k`, the real part of `(u + i w)^k`.
 
 ```lean
 def MarkedFacets.Examples.re : ℕ → (Fin 2 → ℝ) → ℝ :=
@@ -30915,7 +30915,7 @@ fun (k : ℕ) (y : Fin 2 → ℝ) ↦ ((↑(y 0) + Complex.I * ↑(y 1)) ^ k).re
 ```
 
 <a id="def-markedfacets-examples-im"></a>
-**`MarkedFacets.Examples.im`** (line 95). `w_k`, the imaginary part of `(u + i w)^k`.
+**`MarkedFacets.Examples.im`** (line 89). `w_k`, the imaginary part of `(u + i w)^k`.
 
 ```lean
 def MarkedFacets.Examples.im : ℕ → (Fin 2 → ℝ) → ℝ :=
@@ -30923,7 +30923,7 @@ fun (k : ℕ) (y : Fin 2 → ℝ) ↦ ((↑(y 0) + Complex.I * ↑(y 1)) ^ k).im
 ```
 
 <a id="def-markedfacets-examples-r"></a>
-**`MarkedFacets.Examples.R`** (line 249). The rotation `R_s(u, w)` about the unit vector `cos s e₁ + sin s e₂` with the cosine `a` and the sine `b`; here `c = cos s` and `z = sin s`.
+**`MarkedFacets.Examples.R`** (line 243). The rotation `R_s(u, w)` about the unit vector `cos s e₁ + sin s e₂` with the cosine `a` and the sine `b`; here `c = cos s` and `z = sin s`.
 
 ```lean
 def MarkedFacets.Examples.R : ℝ → ℝ → ℝ → ℝ → Matrix (Fin 3) (Fin 3) ℝ :=
@@ -30932,7 +30932,7 @@ fun (c z a b : ℝ) ↦
 ```
 
 <a id="def-markedfacets-examples-join"></a>
-**`MarkedFacets.Examples.join`** (line 280). The maps `M^m R_s`, `0 ≤ s ≤ π`, with `s = π (1 - t)`.
+**`MarkedFacets.Examples.join`** (line 274). The maps `M^m R_s`, `0 ≤ s ≤ π`, with `s = π (1 - t)`.
 
 ```lean
 def MarkedFacets.Examples.join : ℕ → ↑unitInterval × ↑MarkedFacets.Examples.circle → Matrix (Fin 3) (Fin 3) ℝ :=
@@ -30945,7 +30945,7 @@ fun (m : ℕ) (x : ↑unitInterval × ↑MarkedFacets.Examples.circle) ↦
 Uses: [`MarkedFacets.Examples.circle`](#def-markedfacets-examples-circle), [`MarkedFacets.Examples.R`](#def-markedfacets-examples-r), [`MarkedFacets.Examples.im`](#def-markedfacets-examples-im), [`MarkedFacets.Examples.re`](#def-markedfacets-examples-re), [`MarkedFacets.Examples.M`](#def-markedfacets-examples-m).
 
 <a id="def-markedfacets-examples-samejointclass"></a>
-**`MarkedFacets.Examples.SameJointClass`** (line 401). The marked facets `e` have the same joint class in `w` and `w'`: one linear bijection takes the vectors of one to positive multiples of those of the other.
+**`MarkedFacets.Examples.SameJointClass`** (line 395). The marked facets `e` have the same joint class in `w` and `w'`: one linear bijection takes the vectors of one to positive multiples of those of the other.
 
 ```lean
 def MarkedFacets.Examples.SameJointClass : {U J : Type} →
@@ -30956,7 +30956,7 @@ fun {U J : Type} {V : J → Type} (e : (j : J) → V j → U) (w w' : U → Fin 
 ```
 
 <a id="def-markedfacets-examples-q"></a>
-**`MarkedFacets.Examples.q`** (line 442). The vertices `q₁, …, q₄` of a regular tetrahedron in `ℝ³`.
+**`MarkedFacets.Examples.q`** (line 436). The vertices `q₁, …, q₄` of a regular tetrahedron in `ℝ³`.
 
 ```lean
 def MarkedFacets.Examples.q : Fin 4 → Fin 3 → ℝ :=
@@ -30964,7 +30964,7 @@ def MarkedFacets.Examples.q : Fin 4 → Fin 3 → ℝ :=
 ```
 
 <a id="def-markedfacets-examples-uq"></a>
-**`MarkedFacets.Examples.uq`** (line 444). The number `⟨u, q_v⟩`.
+**`MarkedFacets.Examples.uq`** (line 438). The number `⟨u, q_v⟩`.
 
 ```lean
 def MarkedFacets.Examples.uq : (Fin 3 → ℝ) → Fin 4 → ℝ :=
@@ -30974,7 +30974,7 @@ fun (u : Fin 3 → ℝ) (v : Fin 4) ↦ u ⬝ᵥ MarkedFacets.Examples.q v
 Uses: [`MarkedFacets.Examples.q`](#def-markedfacets-examples-q).
 
 <a id="def-markedfacets-examples-threepoints"></a>
-**`MarkedFacets.Examples.threePoints`** (line 446). The points of the three tetrahedra: `F₀: (q_v/10, 4)`, `F₁: (q_v/10, 0)`, `F₂(u): (u + q_v/10, 1 + ⟨u, q_v⟩/5)`.
+**`MarkedFacets.Examples.threePoints`** (line 440). The points of the three tetrahedra: `F₀: (q_v/10, 4)`, `F₁: (q_v/10, 0)`, `F₂(u): (u + q_v/10, 1 + ⟨u, q_v⟩/5)`.
 
 ```lean
 def MarkedFacets.Examples.threePoints : (Fin 3 → ℝ) → Fin 3 → Fin 4 → Fin 4 → ℝ :=
@@ -30991,7 +30991,7 @@ fun (u : Fin 3 → ℝ) ↦
 Uses: [`MarkedFacets.Examples.uq`](#def-markedfacets-examples-uq), [`MarkedFacets.Examples.q`](#def-markedfacets-examples-q).
 
 <a id="def-markedfacets-examples-three"></a>
-**`MarkedFacets.Examples.three`** (line 449). The three tetrahedra as lists of vectors of `ℝ⁵`.
+**`MarkedFacets.Examples.three`** (line 443). The three tetrahedra as lists of vectors of `ℝ⁵`.
 
 ```lean
 def MarkedFacets.Examples.three : (Fin 3 → ℝ) → Fin 3 → Fin 4 → Fin 5 → ℝ :=
@@ -31001,7 +31001,7 @@ fun (u : Fin 3 → ℝ) (j : Fin 3) (v : Fin 4) ↦ MarkedFacets.Examples.hom (M
 Uses: [`MarkedFacets.Examples.threePoints`](#def-markedfacets-examples-threepoints), [`MarkedFacets.Examples.hom`](#def-markedfacets-examples-hom).
 
 <a id="def-markedfacets-examples-threeforms"></a>
-**`MarkedFacets.Examples.threeForms`** (line 451). The forms `ℓ₀ = 4 - t`, `ℓ₁ = t`, `ℓ₂ = t - 2⟨u, x⟩ + 1`.
+**`MarkedFacets.Examples.threeForms`** (line 445). The forms `ℓ₀ = 4 - t`, `ℓ₁ = t`, `ℓ₂ = t - 2⟨u, x⟩ + 1`.
 
 ```lean
 def MarkedFacets.Examples.threeForms : (Fin 3 → ℝ) → Fin 3 → Fin 5 → ℝ :=
@@ -31009,7 +31009,7 @@ fun (u : Fin 3 → ℝ) ↦ ![![4, 0, 0, 0, -1], ![0, 0, 0, 0, 1], ![1, -2 * u 0
 ```
 
 <a id="def-markedfacets-examples-pair"></a>
-**`MarkedFacets.Examples.pair`** (line 498). The pair of the tetrahedra `i` and `j`.
+**`MarkedFacets.Examples.pair`** (line 492). The pair of the tetrahedra `i` and `j`.
 
 ```lean
 def MarkedFacets.Examples.pair : Fin 3 → Fin 3 → (Fin 3 → ℝ) → Fin 2 → Fin 4 → Fin 5 → ℝ :=
@@ -31019,7 +31019,7 @@ fun (i j : Fin 3) (u : Fin 3 → ℝ) (n : Fin 2) ↦ MarkedFacets.Examples.thre
 Uses: [`MarkedFacets.Examples.three`](#def-markedfacets-examples-three).
 
 <a id="def-markedfacets-examples-equator"></a>
-**`MarkedFacets.Examples.equator`** (line 555). The point `(y₀, y₁, 0)` of the sphere.
+**`MarkedFacets.Examples.equator`** (line 549). The point `(y₀, y₁, 0)` of the sphere.
 
 ```lean
 def MarkedFacets.Examples.equator : ↑MarkedFacets.Examples.circle → ↑MarkedFacets.Examples.sphere :=
@@ -31031,7 +31031,7 @@ Uses: [`MarkedFacets.Examples.sphere`](#def-markedfacets-examples-sphere), [`Mar
 ### File `MarkedFacets/FaceFan.lean`
 
 <a id="def-markedfacets-remarks-collar-facedata"></a>
-**`MarkedFacets.Remarks.Collar.FaceData`** (line 39). **The double description of a cone with an inner point `o`.** The vectors `X i` are the vertices, the forms `N F` the facets, `Zf` is the table of the incidences.
+**`MarkedFacets.Remarks.Collar.FaceData`** (line 33). **The double description of a cone with an inner point `o`.** The vectors `X i` are the vertices, the forms `N F` the facets, `Zf` is the table of the incidences.
 
 ```lean
 structure MarkedFacets.Remarks.Collar.FaceData {V I Ψ : Type} [AddCommGroup V] [_root_.Module ℝ V] [Fintype I]
@@ -31060,7 +31060,7 @@ constructor:
 ```
 
 <a id="def-markedfacets-remarks-collar-facetable"></a>
-**`MarkedFacets.Remarks.Collar.FaceTable`** (line 50). The table of the proper faces: the common zeros of one or more facets.
+**`MarkedFacets.Remarks.Collar.FaceTable`** (line 44). The table of the proper faces: the common zeros of one or more facets.
 
 ```lean
 def MarkedFacets.Remarks.Collar.FaceTable : {I Ψ : Type} → (Ψ → I → Prop) → Set (Set I) :=
@@ -31070,7 +31070,7 @@ fun {I Ψ : Type} (Zf : Ψ → I → Prop) ↦ {s : Set I | ∃ (T : Set Ψ), T.
 ### File `MarkedFacets/FanSteps.lean`
 
 <a id="def-markedfacets-fansteps-normal"></a>
-**`MarkedFacets.FanSteps.Normal`** (line 57). `n_W` for the wall from `G` to `G'`: a form that is 0 on the wall and positive on the rest of `G'`.
+**`MarkedFacets.FanSteps.Normal`** (line 51). `n_W` for the wall from `G` to `G'`: a form that is 0 on the wall and positive on the rest of `G'`.
 
 ```lean
 def MarkedFacets.FanSteps.Normal : {n : ℕ} →
@@ -31082,7 +31082,7 @@ fun {n : ℕ} {W : Type} (u : W → PT4.Dm.EV n) (G G' : Finset W) (m : PT4.Dm.E
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-markedfacets-fansteps-relsimp"></a>
-**`MarkedFacets.FanSteps.RelSimp`** (line 62). The printed "relatively simplicial": the marked rays of each cell `G` are the rays `R` of a face of ONE marked cell, or `R = ∅`; the unmarked generators of `G` are independent modulo the span of `R`.
+**`MarkedFacets.FanSteps.RelSimp`** (line 56). The printed "relatively simplicial": the marked rays of each cell `G` are the rays `R` of a face of ONE marked cell, or `R = ∅`; the unmarked generators of `G` are independent modulo the span of `R`.
 
 ```lean
 def MarkedFacets.FanSteps.RelSimp : {S : Type} →
@@ -31102,7 +31102,7 @@ fun {S : Type} {n : ℕ} {W : Type} [Fintype W] {J : Type} (v : S → W → PT4.
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-markedfacets-fansteps-refinement"></a>
-**`MarkedFacets.FanSteps.Refinement`** (line 71). The printed "refinement": a fan with one table, each new cell in an old cell, and for each new cone (rays `t` of a new cell) one name `Z`, the same for all `y`, of the smallest old cone that contains it: `Z` is a face of an old cell, contains the new cone, and lies in every face of every old cell that contains the new cone.
+**`MarkedFacets.FanSteps.Refinement`** (line 65). The printed "refinement": a fan with one table, each new cell in an old cell, and for each new cone (rays `t` of a new cell) one name `Z`, the same for all `y`, of the smallest old cone that contains it: `Z` is a face of an old cell, contains the new cone, and lies in every face of every old cell that contains the new cone.
 
 ```lean
 def MarkedFacets.FanSteps.Refinement : {S : Type} →
@@ -31137,7 +31137,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Ca.InS`](#def-pt4-ca-ins), [`PT4.Ca.T
 ### File `MarkedFacets/FourVertices.lean`
 
 <a id="def-markedfacets-remarks-fourvertices"></a>
-**`MarkedFacets.Remarks.FourVertices`** (line 40). The printed choice of four vertices: `a` is a vertex of the `2`-face `F`, the different vertices `b`, `c` of `F` are joined to `a` by edges, and `b'` is a vertex outside `F`.
+**`MarkedFacets.Remarks.FourVertices`** (line 34). The printed choice of four vertices: `a` is a vertex of the `2`-face `F`, the different vertices `b`, `c` of `F` are joined to `a` by edges, and `b'` is a vertex outside `F`.
 
 ```lean
 structure MarkedFacets.Remarks.FourVertices {V : Type} (v : V → Fin 3 → ℝ) (F : Set V) (a b c b' : V) : Prop
@@ -31166,7 +31166,7 @@ Uses: [`MarkedFacets.Challenge.IsFace`](VERIFY.md#def-markedfacets-challenge-isf
 ### File `MarkedFacets/FrameData.lean`
 
 <a id="def-markedfacets-remarks-unitvec"></a>
-**`MarkedFacets.Remarks.unitVec`** (line 214). The vector `u`, scaled to `σ = ∑ ℓ_k = 1`.
+**`MarkedFacets.Remarks.unitVec`** (line 208). The vector `u`, scaled to `σ = ∑ ℓ_k = 1`.
 
 ```lean
 def MarkedFacets.Remarks.unitVec : {E : Type} →
@@ -31178,7 +31178,7 @@ fun {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {J : Type} [Fintype J]
 ### File `MarkedFacets/FrameEveryDimension.lean`
 
 <a id="def-markedfacets-remarks-facemean"></a>
-**`MarkedFacets.Remarks.faceMean`** (line 45). The mean of the vectors of the marked face `j`.
+**`MarkedFacets.Remarks.faceMean`** (line 39). The mean of the vectors of the marked face `j`.
 
 ```lean
 def MarkedFacets.Remarks.faceMean : {E : Type} →
@@ -31190,7 +31190,7 @@ fun {E : Type} [AddCommGroup E] [_root_.Module ℝ E] {J : Type} {V : J → Type
 ```
 
 <a id="def-markedfacets-remarks-allmean"></a>
-**`MarkedFacets.Remarks.allMean`** (line 47). The mean of the means.
+**`MarkedFacets.Remarks.allMean`** (line 41). The mean of the means.
 
 ```lean
 def MarkedFacets.Remarks.allMean : {E : Type} →
@@ -31205,7 +31205,7 @@ fun {E : Type} [AddCommGroup E] [_root_.Module ℝ E] {J : Type} [Fintype J] {V 
 Uses: [`MarkedFacets.Remarks.faceMean`](#def-markedfacets-remarks-facemean).
 
 <a id="def-markedfacets-remarks-columns"></a>
-**`MarkedFacets.Remarks.columns`** (line 50). The columns `M_j = (c_j - p, b_1 - a, …, b_r - a)` of the marked face `j`, for a vertex `a` and `r` further vertices `b_1, …, b_r` of this face.
+**`MarkedFacets.Remarks.columns`** (line 44). The columns `M_j = (c_j - p, b_1 - a, …, b_r - a)` of the marked face `j`, for a vertex `a` and `r` further vertices `b_1, …, b_r` of this face.
 
 ```lean
 def MarkedFacets.Remarks.columns : {E : Type} →
@@ -31228,7 +31228,7 @@ Uses: [`MarkedFacets.Remarks.faceMean`](#def-markedfacets-remarks-facemean), [`M
 ### File `MarkedFacets/FrameNoFacet.lean`
 
 <a id="def-markedfacets-remarks-framelists"></a>
-**`MarkedFacets.Remarks.FrameLists`** (line 38). The lists `(B_j)` of real matrices with `d` rows and `r j + 1` columns, each with independent columns, such that for `i ≠ j` the first column of `B_i` is not a positive multiple of the first column of `B_j`.
+**`MarkedFacets.Remarks.FrameLists`** (line 32). The lists `(B_j)` of real matrices with `d` rows and `r j + 1` columns, each with independent columns, such that for `i ≠ j` the first column of `B_i` is not a positive multiple of the first column of `B_j`.
 
 ```lean
 @[reducible] def MarkedFacets.Remarks.FrameLists : {J : Type} → ℕ → (J → ℕ) → Type :=
@@ -31238,7 +31238,7 @@ fun {J : Type} (d : ℕ) (r : J → ℕ) ↦
 ```
 
 <a id="def-markedfacets-remarks-framesetoid"></a>
-**`MarkedFacets.Remarks.frameSetoid`** (line 42). Two lists are equivalent if one invertible matrix `g` takes each `B_j` to `g B_j`: a change of the basis in which the frames are measured.
+**`MarkedFacets.Remarks.frameSetoid`** (line 36). Two lists are equivalent if one invertible matrix `g` takes each `B_j` to `g B_j`: a change of the basis in which the frames are measured.
 
 ```lean
 def MarkedFacets.Remarks.frameSetoid : {J : Type} →
@@ -31251,7 +31251,7 @@ fun {J : Type} (d : ℕ) (r : J → ℕ) ↦
 Uses: [`MarkedFacets.Remarks.FrameLists`](#def-markedfacets-remarks-framelists).
 
 <a id="def-markedfacets-remarks-frameclasses"></a>
-**`MarkedFacets.Remarks.FrameClasses`** (line 50). The space of the lists of frames up to the choice of one basis, with the quotient topology.
+**`MarkedFacets.Remarks.FrameClasses`** (line 44). The space of the lists of frames up to the choice of one basis, with the quotient topology.
 
 ```lean
 @[reducible] def MarkedFacets.Remarks.FrameClasses : {J : Type} → ℕ → (J → ℕ) → Type :=
@@ -31263,7 +31263,7 @@ Uses: [`MarkedFacets.Remarks.frameSetoid`](#def-markedfacets-remarks-framesetoid
 ### File `MarkedFacets/FrameSmallerFaces.lean`
 
 <a id="def-markedfacets-remarks-longcolumns"></a>
-**`MarkedFacets.Remarks.longColumns`** (line 102). The columns `M_(j₀)` of the marked face `j₀`, followed by the edge vectors `w_i - a` to the further vertices `w_1, …, w_n`.
+**`MarkedFacets.Remarks.longColumns`** (line 96). The columns `M_(j₀)` of the marked face `j₀`, followed by the edge vectors `w_i - a` to the further vertices `w_1, …, w_n`.
 
 ```lean
 def MarkedFacets.Remarks.longColumns : {E : Type} →
@@ -31288,7 +31288,7 @@ Uses: [`MarkedFacets.Remarks.columns`](#def-markedfacets-remarks-columns).
 ### File `MarkedFacets/FrameSpaceType.lean`
 
 <a id="def-markedfacets-marked-ster"></a>
-**`MarkedFacets.Marked.ster`** (line 39). The stereographic map from `S³ \ {e₁}` to `ℝ³`.
+**`MarkedFacets.Marked.ster`** (line 33). The stereographic map from `S³ \ {e₁}` to `ℝ³`.
 
 ```lean
 def MarkedFacets.Marked.ster : (Fin 4 → ℝ) → Fin 3 → ℝ :=
@@ -31296,7 +31296,7 @@ fun (u : Fin 4 → ℝ) (k : Fin 3) ↦ (1 - u 0)⁻¹ * u k.succ
 ```
 
 <a id="def-markedfacets-marked-conf"></a>
-**`MarkedFacets.Marked.Conf`** (line 96). The configuration space `𝒞(ℝ³)`: the lists of different points of `ℝ³` with the names in `K`.
+**`MarkedFacets.Marked.Conf`** (line 90). The configuration space `𝒞(ℝ³)`: the lists of different points of `ℝ³` with the names in `K`.
 
 ```lean
 @[reducible] def MarkedFacets.Marked.Conf : Type → Type :=
@@ -31304,7 +31304,7 @@ fun (K : Type) ↦ { x : K → Fin 3 → ℝ // Function.Injective x }
 ```
 
 <a id="def-markedfacets-marked-gl3"></a>
-**`MarkedFacets.Marked.GL3`** (line 99). The invertible real `3 × 3` matrices.
+**`MarkedFacets.Marked.GL3`** (line 93). The invertible real `3 × 3` matrices.
 
 ```lean
 @[reducible] def MarkedFacets.Marked.GL3 : Type :=
@@ -31314,7 +31314,7 @@ fun (K : Type) ↦ { x : K → Fin 3 → ℝ // Function.Injective x }
 ### File `MarkedFacets/FrustaAndForms.lean`
 
 <a id="def-markedfacets-remarks-frustum"></a>
-**`MarkedFacets.Remarks.frustum`** (line 42). The vertices of the hull of `D × {0} ∪ (1 + η) D × {1}`.
+**`MarkedFacets.Remarks.frustum`** (line 36). The vertices of the hull of `D × {0} ∪ (1 + η) D × {1}`.
 
 ```lean
 def MarkedFacets.Remarks.frustum : {A : Type} → {n : ℕ} → ℝ → (A → Fin n → ℝ) → Fin 2 × A → Fin (n + 1) → ℝ :=
@@ -31325,7 +31325,7 @@ fun {A : Type} {n : ℕ} (η : ℝ) (D : A → Fin n → ℝ) (v : Fin 2 × A) �
 ### File `MarkedFacets/FrustaPulled.lean`
 
 <a id="def-markedfacets-remarks-collar-cell"></a>
-**`MarkedFacets.Remarks.Collar.cell`** (line 39). The names over `A`, on the lower level if `b₁`, on the upper level if `b₂`.
+**`MarkedFacets.Remarks.Collar.cell`** (line 33). The names over `A`, on the lower level if `b₁`, on the upper level if `b₂`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.cell : {V : Type} →
@@ -31338,7 +31338,7 @@ fun {V : Type} [Fintype V] (A : Finset V) (b₁ b₂ : Prop) ↦
 Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.inn`](#def-markedfacets-remarks-collar-inn), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out).
 
 <a id="def-markedfacets-remarks-collar-frusta"></a>
-**`MarkedFacets.Remarks.Collar.Frusta`** (line 150). The outer frusta, one over each triangle of `K`.
+**`MarkedFacets.Remarks.Collar.Frusta`** (line 144). The outer frusta, one over each triangle of `K`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Frusta : {V : Type} →
@@ -31352,7 +31352,7 @@ Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2
 ### File `MarkedFacets/FullSentences.lean`
 
 <a id="def-markedfacets-remarks-isboundedby"></a>
-**`MarkedFacets.Remarks.IsBoundedBy`** (line 70). The conditions of Definition 11.1 for the matrices `U` and the factors `k`.
+**`MarkedFacets.Remarks.IsBoundedBy`** (line 64). The conditions of Definition 11.1 for the matrices `U` and the factors `k`.
 
 ```lean
 def MarkedFacets.Remarks.IsBoundedBy : {ν J : Type} →
@@ -31375,7 +31375,7 @@ fun {ν J : Type} {V : J → Type} {S : Set (ν → ℝ)} (L : (j : J) → Set (
 Uses: [`MarkedFacets.Challenge.IsExplicit`](VERIFY.md#def-markedfacets-challenge-isexplicit), [`MarkedFacets.Challenge.IsSystem`](VERIFY.md#def-markedfacets-challenge-issystem).
 
 <a id="def-markedfacets-remarks-punct"></a>
-**`MarkedFacets.Remarks.Punct`** (line 119). The space `S³ \ {e₁}`.
+**`MarkedFacets.Remarks.Punct`** (line 113). The space `S³ \ {e₁}`.
 
 ```lean
 @[reducible] def MarkedFacets.Remarks.Punct : Type :=
@@ -31383,7 +31383,7 @@ Uses: [`MarkedFacets.Challenge.IsExplicit`](VERIFY.md#def-markedfacets-challenge
 ```
 
 <a id="def-markedfacets-remarks-twopoints"></a>
-**`MarkedFacets.Remarks.TwoPoints`** (line 121). The space `𝒞₂` of the pairs of different points of `S³ \ {e₁}`.
+**`MarkedFacets.Remarks.TwoPoints`** (line 115). The space `𝒞₂` of the pairs of different points of `S³ \ {e₁}`.
 
 ```lean
 @[reducible] def MarkedFacets.Remarks.TwoPoints : Type :=
@@ -31393,7 +31393,7 @@ Uses: [`MarkedFacets.Challenge.IsExplicit`](VERIFY.md#def-markedfacets-challenge
 Uses: [`MarkedFacets.Remarks.Punct`](#def-markedfacets-remarks-punct).
 
 <a id="def-markedfacets-remarks-fibre"></a>
-**`MarkedFacets.Remarks.Fibre`** (line 123). The fibre `S³ \ {e₁, -e₁}`.
+**`MarkedFacets.Remarks.Fibre`** (line 117). The fibre `S³ \ {e₁, -e₁}`.
 
 ```lean
 @[reducible] def MarkedFacets.Remarks.Fibre : Type :=
@@ -31401,7 +31401,7 @@ Uses: [`MarkedFacets.Remarks.Punct`](#def-markedfacets-remarks-punct).
 ```
 
 <a id="def-markedfacets-remarks-nn"></a>
-**`MarkedFacets.Remarks.nn`** (line 130). The number `|x|²`.
+**`MarkedFacets.Remarks.nn`** (line 124). The number `|x|²`.
 
 ```lean
 def MarkedFacets.Remarks.nn : (Fin 3 → ℝ) → ℝ :=
@@ -31409,7 +31409,7 @@ fun (x : Fin 3 → ℝ) ↦ x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2
 ```
 
 <a id="def-markedfacets-remarks-south"></a>
-**`MarkedFacets.Remarks.south`** (line 181). The point `-e₁`.
+**`MarkedFacets.Remarks.south`** (line 175). The point `-e₁`.
 
 ```lean
 def MarkedFacets.Remarks.south : MarkedFacets.Remarks.Punct :=
@@ -31419,7 +31419,7 @@ def MarkedFacets.Remarks.south : MarkedFacets.Remarks.Punct :=
 Uses: [`MarkedFacets.Remarks.Punct`](#def-markedfacets-remarks-punct).
 
 <a id="def-markedfacets-remarks-joinedtoconstant"></a>
-**`MarkedFacets.Remarks.JoinedToConstant`** (line 227). A map `g` to `X` is joined to one constant by a continuous homotopy.
+**`MarkedFacets.Remarks.JoinedToConstant`** (line 221). A map `g` to `X` is joined to one constant by a continuous homotopy.
 
 ```lean
 def MarkedFacets.Remarks.JoinedToConstant : {S X : Type} →
@@ -31429,7 +31429,7 @@ fun {S X : Type} [TopologicalSpace S] [TopologicalSpace X] (g : S → X) ↦
 ```
 
 <a id="def-markedfacets-remarks-nonzero"></a>
-**`MarkedFacets.Remarks.Nonzero`** (line 230). The space `ℝ³ \ {0}`.
+**`MarkedFacets.Remarks.Nonzero`** (line 224). The space `ℝ³ \ {0}`.
 
 ```lean
 @[reducible] def MarkedFacets.Remarks.Nonzero : Type :=
@@ -31437,7 +31437,7 @@ fun {S X : Type} [TopologicalSpace S] [TopologicalSpace X] (g : S → X) ↦
 ```
 
 <a id="def-markedfacets-remarks-along"></a>
-**`MarkedFacets.Remarks.along`** (line 242). The projection of `S³ \ {±e₁}` to `ℝ³ \ {0}` along `e₁`.
+**`MarkedFacets.Remarks.along`** (line 236). The projection of `S³ \ {±e₁}` to `ℝ³ \ {0}` along `e₁`.
 
 ```lean
 def MarkedFacets.Remarks.along : MarkedFacets.Remarks.Fibre → MarkedFacets.Remarks.Nonzero :=
@@ -31447,7 +31447,7 @@ fun (v : MarkedFacets.Remarks.Fibre) ↦ ⟨![↑v 1, ↑v 2, ↑v 3], MarkedFac
 Uses: [`MarkedFacets.Remarks.Fibre`](#def-markedfacets-remarks-fibre), [`MarkedFacets.Remarks.Nonzero`](#def-markedfacets-remarks-nonzero).
 
 <a id="def-markedfacets-remarks-direction"></a>
-**`MarkedFacets.Remarks.direction`** (line 303). The direction of `c₂ - p` for `c₂ = (u, 1)` and `p = (0, s)`, in the coordinates in which `c₀ - p` has the direction `e₁`: the last coordinate of `ℝ⁴` comes first.
+**`MarkedFacets.Remarks.direction`** (line 297). The direction of `c₂ - p` for `c₂ = (u, 1)` and `p = (0, s)`, in the coordinates in which `c₀ - p` has the direction `e₁`: the last coordinate of `ℝ⁴` comes first.
 
 ```lean
 def MarkedFacets.Remarks.direction : ℝ → ↑MarkedFacets.Examples.sphere → MarkedFacets.Remarks.Fibre :=
@@ -31466,7 +31466,7 @@ Uses: [`MarkedFacets.Remarks.Fibre`](#def-markedfacets-remarks-fibre), [`MarkedF
 ### File `MarkedFacets/FunctionRings.lean`
 
 <a id="def-markedfacets-marked-functionring"></a>
-**`MarkedFacets.Marked.functionRing`** (line 41). **The ring of functions on the real points of `S`**: the functions `p/q` on `S`, where `p` and `q` are polynomials with rational coefficients and `q` has no zero on `S`, with the operations of functions.
+**`MarkedFacets.Marked.functionRing`** (line 35). **The ring of functions on the real points of `S`**: the functions `p/q` on `S`, where `p` and `q` are polynomials with rational coefficients and `q` has no zero on `S`, with the operations of functions.
 
 ```lean
 def MarkedFacets.Marked.functionRing : {ν : Type} → (S : Set (ν → ℝ)) → Subalgebra ℚ (↑S → ℝ) :=
@@ -31481,7 +31481,7 @@ fun {ν : Type} (S : Set (ν → ℝ)) ↦
 Uses: [`MarkedFacets.Challenge.IsRegularOn`](VERIFY.md#def-markedfacets-challenge-isregularon).
 
 <a id="def-markedfacets-marked-realzeros"></a>
-**`MarkedFacets.Marked.realZeros`** (line 72). The set of the real zeros of an ideal.
+**`MarkedFacets.Marked.realZeros`** (line 66). The set of the real zeros of an ideal.
 
 ```lean
 def MarkedFacets.Marked.realZeros : {n : ℕ} → Ideal (MvPolynomial (Fin n) ℚ) → Set (Fin n → ℝ) :=
@@ -31491,7 +31491,7 @@ fun {n : ℕ} (I : Ideal (MvPolynomial (Fin n) ℚ)) ↦ {x : Fin n → ℝ | �
 ### File `MarkedFacets/GradedDiagrams.lean`
 
 <a id="def-markedfacets-marked-hasnosymmetry"></a>
-**`MarkedFacets.Marked.HasNoSymmetry`** (line 40). The polytope `v` has no symmetry: the identity is the only automorphism of its face lattice.
+**`MarkedFacets.Marked.HasNoSymmetry`** (line 34). The polytope `v` has no symmetry: the identity is the only automorphism of its face lattice.
 
 ```lean
 def MarkedFacets.Marked.HasNoSymmetry : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → Prop :=
@@ -31501,7 +31501,7 @@ fun {V : Type} {d : ℕ} (v : V → Fin d → ℝ) ↦ ∀ (σ : V ≃ V), Marke
 Uses: [`MarkedFacets.Challenge.IsCombIso`](VERIFY.md#def-markedfacets-challenge-iscombiso).
 
 <a id="def-markedfacets-marked-gradeddiagram"></a>
-**`MarkedFacets.Marked.GradedDiagram`** (line 43). A graded diagram of non-empty basic sets and regular maps: nodes on the levels `0, 1, 2, …`, a non-empty basic set at each node, and finitely many arrows from each node of the level `i + 1` to nodes of the level `i`, each with a regular map.
+**`MarkedFacets.Marked.GradedDiagram`** (line 37). A graded diagram of non-empty basic sets and regular maps: nodes on the levels `0, 1, 2, …`, a non-empty basic set at each node, and finitely many arrows from each node of the level `i + 1` to nodes of the level `i`, each with a regular map.
 
 ```lean
 structure MarkedFacets.Marked.GradedDiagram : Type 1
@@ -31534,7 +31534,7 @@ constructor:
 Uses: [`MarkedFacets.Challenge.IsRegularMap`](VERIFY.md#def-markedfacets-challenge-isregularmap), [`MarkedFacets.Challenge.IsBasic`](VERIFY.md#def-markedfacets-challenge-isbasic).
 
 <a id="def-markedfacets-marked-gradeddiagram-path"></a>
-**`MarkedFacets.Marked.GradedDiagram.Path`** (line 66). The paths of arrows, from a node to a node of the same or a lower level.
+**`MarkedFacets.Marked.GradedDiagram.Path`** (line 60). The paths of arrows, from a node to a node of the same or a lower level.
 
 ```lean
 inductive MarkedFacets.Marked.GradedDiagram.Path : (D : MarkedFacets.Marked.GradedDiagram) →
@@ -31550,7 +31550,7 @@ MarkedFacets.Marked.GradedDiagram.Path.cons : {D : MarkedFacets.Marked.GradedDia
 Uses: [`MarkedFacets.Marked.GradedDiagram`](#def-markedfacets-marked-gradeddiagram).
 
 <a id="def-markedfacets-marked-gradeddiagram-path-map"></a>
-**`MarkedFacets.Marked.GradedDiagram.Path.map`** (line 73). The composition of the maps along a path.
+**`MarkedFacets.Marked.GradedDiagram.Path.map`** (line 67). The composition of the maps along a path.
 
 ```lean
 def MarkedFacets.Marked.GradedDiagram.Path.map : {D : MarkedFacets.Marked.GradedDiagram} →
@@ -31565,7 +31565,7 @@ fun {D : MarkedFacets.Marked.GradedDiagram} (x x_1 : ℕ) (x_2 : D.Node x) (x_3 
 Uses: [`MarkedFacets.Marked.GradedDiagram`](#def-markedfacets-marked-gradeddiagram), [`MarkedFacets.Marked.GradedDiagram.Path`](#def-markedfacets-marked-gradeddiagram-path).
 
 <a id="def-markedfacets-marked-gradeddiagram-path-res"></a>
-**`MarkedFacets.Marked.GradedDiagram.Path.res`** (line 78). The composition of the restriction maps `ρ` along a path.
+**`MarkedFacets.Marked.GradedDiagram.Path.res`** (line 72). The composition of the restriction maps `ρ` along a path.
 
 ```lean
 def MarkedFacets.Marked.GradedDiagram.Path.res : {D : MarkedFacets.Marked.GradedDiagram} →
@@ -31599,7 +31599,7 @@ fun {D : MarkedFacets.Marked.GradedDiagram} {d : ℕ} {V : (i : ℕ) → D.Node 
 Uses: [`MarkedFacets.Marked.GradedDiagram`](#def-markedfacets-marked-gradeddiagram), [`MarkedFacets.Marked.GradedDiagram.Path`](#def-markedfacets-marked-gradeddiagram-path), [`MarkedFacets.Challenge.ShapeSpace`](VERIFY.md#def-markedfacets-challenge-shapespace).
 
 <a id="def-markedfacets-marked-gradeddiagram-path-names"></a>
-**`MarkedFacets.Marked.GradedDiagram.Path.names`** (line 84). The composition of the marked faces `e` along a path: the copy of the polytope at the end of the path as a face of the polytope at its start.
+**`MarkedFacets.Marked.GradedDiagram.Path.names`** (line 78). The composition of the marked faces `e` along a path: the copy of the polytope at the end of the path as a face of the polytope at its start.
 
 ```lean
 def MarkedFacets.Marked.GradedDiagram.Path.names : {D : MarkedFacets.Marked.GradedDiagram} →
@@ -31619,7 +31619,7 @@ Uses: [`MarkedFacets.Marked.GradedDiagram`](#def-markedfacets-marked-gradeddiagr
 ### File `MarkedFacets/IntervalReason.lean`
 
 <a id="def-markedfacets-remarks-rayforms"></a>
-**`MarkedFacets.Remarks.rayForms`** (line 114). The forms `ℓ₀ = 4 - t`, `ℓ₁ = t`, `ℓ₂ = t - 2⟨u, x⟩ + 2|u|² - 1` for `u = (c, 0, 0)`.
+**`MarkedFacets.Remarks.rayForms`** (line 108). The forms `ℓ₀ = 4 - t`, `ℓ₁ = t`, `ℓ₂ = t - 2⟨u, x⟩ + 2|u|² - 1` for `u = (c, 0, 0)`.
 
 ```lean
 def MarkedFacets.Remarks.rayForms : ℝ → Fin 3 → Fin 5 → ℝ :=
@@ -31629,7 +31629,7 @@ fun (c : ℝ) ↦ ![![4, 0, 0, 0, -1], ![0, 0, 0, 0, 1], ![2 * c ^ 2 - 1, -2 * c
 ### File `MarkedFacets/MatrixForm.lean`
 
 <a id="def-markedfacets-marked-normalized"></a>
-**`MarkedFacets.Marked.Normalized`** (line 83). The matrices of rank `r` that are `0` outside the set `E` of places, positive on `E` and `1` on `T`.
+**`MarkedFacets.Marked.Normalized`** (line 77). The matrices of rank `r` that are `0` outside the set `E` of places, positive on `E` and `1` on `T`.
 
 ```lean
 def MarkedFacets.Marked.Normalized : {m k : Type} → [Fintype k] → ℕ → Set (m × k) → Set (m × k) → Set (m × k → ℝ) :=
@@ -31639,7 +31639,7 @@ fun {m k : Type} [Fintype k] (r : ℕ) (E T : Set (m × k)) ↦
 ```
 
 <a id="def-markedfacets-marked-isscaling"></a>
-**`MarkedFacets.Marked.IsScaling`** (line 87). `N` is obtained from `M` by positive factors of the rows and the columns.
+**`MarkedFacets.Marked.IsScaling`** (line 81). `N` is obtained from `M` by positive factors of the rows and the columns.
 
 ```lean
 def MarkedFacets.Marked.IsScaling : {m k : Type} → (m × k → ℝ) → (m × k → ℝ) → Prop :=
@@ -31651,7 +31651,7 @@ fun {m k : Type} (M N : m × k → ℝ) ↦
 ### File `MarkedFacets/ModelNeeded.lean`
 
 <a id="def-markedfacets-marked-faceseverydimension-isrealizedwithoutmodel"></a>
-**`MarkedFacets.Marked.FacesEveryDimension.IsRealizedWithoutModel`** (line 470). The family `F` is realized without a model: as in `IsRealized`, with `S` itself in the place of `S'` and the identity in the place of `θ`.
+**`MarkedFacets.Marked.FacesEveryDimension.IsRealizedWithoutModel`** (line 464). The family `F` is realized without a model: as in `IsRealized`, with `S` itself in the place of `S'` and the identity in the place of `θ`.
 
 ```lean
 def MarkedFacets.Marked.FacesEveryDimension.IsRealizedWithoutModel : {ν J : Type} →
@@ -31675,7 +31675,7 @@ fun {ν J : Type} {V : J → Type} (d : ℕ) (a : J → ℕ) {S : Set (ν → �
 Uses: [`MarkedFacets.Challenge.IsPolytope`](VERIFY.md#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsFace`](VERIFY.md#def-markedfacets-challenge-isface), [`MarkedFacets.Challenge.IsCombIso`](VERIFY.md#def-markedfacets-challenge-iscombiso), [`MarkedFacets.Challenge.instTopologicalSpaceShapeSpace`](VERIFY.md#def-markedfacets-challenge-insttopologicalspaceshapespace), [`MarkedFacets.Challenge.Realization`](VERIFY.md#def-markedfacets-challenge-realization), [`MarkedFacets.Challenge.IsBiregular`](VERIFY.md#def-markedfacets-challenge-isbiregular), [`MarkedFacets.Challenge.classOf`](VERIFY.md#def-markedfacets-challenge-classof), [`MarkedFacets.Challenge.ShapeSpace`](VERIFY.md#def-markedfacets-challenge-shapespace).
 
 <a id="def-markedfacets-marked-faceseverydimension-dims"></a>
-**`MarkedFacets.Marked.FacesEveryDimension.dims`** (line 478). The dimensions of the two marked faces: a triangle and a tetrahedron.
+**`MarkedFacets.Marked.FacesEveryDimension.dims`** (line 472). The dimensions of the two marked faces: a triangle and a tetrahedron.
 
 ```lean
 def MarkedFacets.Marked.FacesEveryDimension.dims : Fin 2 → ℕ :=
@@ -31683,7 +31683,7 @@ fun (j : Fin 2) ↦ ↑j + 2
 ```
 
 <a id="def-markedfacets-marked-faceseverydimension-triangleandtetrahedron"></a>
-**`MarkedFacets.Marked.FacesEveryDimension.triangleAndTetrahedron`** (line 481). The triangle `u_1, u_2, u_3` and the tetrahedron `x_1, x_2, x_3 = u_1 + u_2 - 2 u_3 + x_1 + t x_2, x_4 = u_1 - 2 u_2 + u_3 + t x_1 + 2 t^2 x_2` in the coordinates `(u_1, u_2, u_3, x_1, x_2)` of `ℝ^5`.
+**`MarkedFacets.Marked.FacesEveryDimension.triangleAndTetrahedron`** (line 475). The triangle `u_1, u_2, u_3` and the tetrahedron `x_1, x_2, x_3 = u_1 + u_2 - 2 u_3 + x_1 + t x_2, x_4 = u_1 - 2 u_2 + u_3 + t x_1 + 2 t^2 x_2` in the coordinates `(u_1, u_2, u_3, x_1, x_2)` of `ℝ^5`.
 
 ```lean
 def MarkedFacets.Marked.FacesEveryDimension.triangleAndTetrahedron : ℝ →
@@ -31697,7 +31697,7 @@ fun (t : ℝ) (x : Fin 2) ↦
 Uses: [`MarkedFacets.Marked.FacesEveryDimension.dims`](#def-markedfacets-marked-faceseverydimension-dims).
 
 <a id="def-markedfacets-marked-faceseverydimension-nonzero"></a>
-**`MarkedFacets.Marked.FacesEveryDimension.nonzero`** (line 486). The parameter set `{t : t^2 > 0}`.
+**`MarkedFacets.Marked.FacesEveryDimension.nonzero`** (line 480). The parameter set `{t : t^2 > 0}`.
 
 ```lean
 def MarkedFacets.Marked.FacesEveryDimension.nonzero : Set (Unit → ℝ) :=
@@ -31705,7 +31705,7 @@ def MarkedFacets.Marked.FacesEveryDimension.nonzero : Set (Unit → ℝ) :=
 ```
 
 <a id="def-markedfacets-marked-faceseverydimension-mode"></a>
-**`MarkedFacets.Marked.FacesEveryDimension.modE`** (line 542). The model `{(t, s) : s^2 = t^2, s > 0}` of the parameter set.
+**`MarkedFacets.Marked.FacesEveryDimension.modE`** (line 536). The model `{(t, s) : s^2 = t^2, s > 0}` of the parameter set.
 
 ```lean
 @[reducible] def MarkedFacets.Marked.FacesEveryDimension.modE : Finset (MvPolynomial (Fin 2) ℚ) :=
@@ -31713,7 +31713,7 @@ def MarkedFacets.Marked.FacesEveryDimension.nonzero : Set (Unit → ℝ) :=
 ```
 
 <a id="def-markedfacets-marked-faceseverydimension-modh"></a>
-**`MarkedFacets.Marked.FacesEveryDimension.modH`** (line 544). `modH` is the set of the strict inequalities of the model `{(t, s) : s^2 = t^2, s > 0}` of the parameter set; it has the one polynomial `s`.
+**`MarkedFacets.Marked.FacesEveryDimension.modH`** (line 538). `modH` is the set of the strict inequalities of the model `{(t, s) : s^2 = t^2, s > 0}` of the parameter set; it has the one polynomial `s`.
 
 ```lean
 @[reducible] def MarkedFacets.Marked.FacesEveryDimension.modH : Finset (MvPolynomial (Fin 2) ℚ) :=
@@ -31723,7 +31723,7 @@ def MarkedFacets.Marked.FacesEveryDimension.nonzero : Set (Unit → ℝ) :=
 ### File `MarkedFacets/NewFanTable.lean`
 
 <a id="def-markedfacets-remarks-collar-names"></a>
-**`MarkedFacets.Remarks.Collar.Names`** (line 43). The old names, and one new name for each vertex on the level `1 + ϱ₀` of a collar.
+**`MarkedFacets.Remarks.Collar.Names`** (line 37). The old names, and one new name for each vertex on the level `1 + ϱ₀` of a collar.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Names : Type → {J : Type} → (J → Type) → Type :=
@@ -31731,7 +31731,7 @@ fun (W : Type) {J : Type} (V : J → Type) ↦ W ⊕ (j : J) × V j
 ```
 
 <a id="def-markedfacets-remarks-collar-instfintypenames"></a>
-**`MarkedFacets.Remarks.Collar.instFintypeNames`** (line 46). The names of the vertices of the new fans form a finite type.
+**`MarkedFacets.Remarks.Collar.instFintypeNames`** (line 40). The names of the vertices of the new fans form a finite type.
 
 ```lean
 @[instance_reducible] def MarkedFacets.Remarks.Collar.instFintypeNames : {J : Type} →
@@ -31746,7 +31746,7 @@ fun {J : Type} [Fintype J] {V : J → Type} [(j : J) → Fintype (V j)] {W : Typ
 Uses: [`MarkedFacets.Remarks.Collar.Names`](#def-markedfacets-remarks-collar-names).
 
 <a id="def-markedfacets-remarks-collar-oldname"></a>
-**`MarkedFacets.Remarks.Collar.oldName`** (line 48). An old name.
+**`MarkedFacets.Remarks.Collar.oldName`** (line 42). An old name.
 
 ```lean
 def MarkedFacets.Remarks.Collar.oldName : {J W : Type} → (V : J → Type) → W → MarkedFacets.Remarks.Collar.Names W V :=
@@ -31756,7 +31756,7 @@ fun {J W : Type} (V : J → Type) (w : W) ↦ Sum.inl w
 Uses: [`MarkedFacets.Remarks.Collar.Names`](#def-markedfacets-remarks-collar-names).
 
 <a id="def-markedfacets-remarks-collar-outernames"></a>
-**`MarkedFacets.Remarks.Collar.outerNames`** (line 53). The names of the vertices of the outer frusta of the collar `j`: new names on the level `1 + ϱ₀`, old names on the level `1 + ϱ`.
+**`MarkedFacets.Remarks.Collar.outerNames`** (line 47). The names of the vertices of the outer frusta of the collar `j`: new names on the level `1 + ϱ₀`, old names on the level `1 + ϱ`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.outerNames : {J : Type} →
@@ -31770,7 +31770,7 @@ fun {J : Type} {V : J → Type} {W : Type} (o : (j : J) → V j → W) (j : J) �
 Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.Names`](#def-markedfacets-remarks-collar-names).
 
 <a id="def-markedfacets-remarks-collar-pieces"></a>
-**`MarkedFacets.Remarks.Collar.Pieces`** (line 56). **The simplicial cones before the edgewise subdivision**: the cones outside the collars, and the outer frusta divided by the order of the names.
+**`MarkedFacets.Remarks.Collar.Pieces`** (line 50). **The simplicial cones before the edgewise subdivision**: the cones outside the collars, and the outer frusta divided by the order of the names.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Pieces : {J : Type} →
@@ -31797,7 +31797,7 @@ fun {J : Type} {V : J → Type} [(j : J) → Fintype (V j)] {W : Type} (e o : (j
 Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.Others`](#def-markedfacets-remarks-collar-others), [`MarkedFacets.Remarks.Collar.oldName`](#def-markedfacets-remarks-collar-oldname), [`MarkedFacets.Remarks.Collar.faces`](#def-markedfacets-remarks-collar-faces), [`MarkedFacets.Remarks.Collar.Rename`](#def-markedfacets-remarks-collar-rename), [`MarkedFacets.Remarks.Collar.outerNames`](#def-markedfacets-remarks-collar-outernames), [`MarkedFacets.Remarks.Collar.Names`](#def-markedfacets-remarks-collar-names), [`MarkedFacets.Remarks.Collar.Stair`](#def-markedfacets-remarks-collar-stair).
 
 <a id="def-markedfacets-remarks-collar-piecepos"></a>
-**`MarkedFacets.Remarks.Collar.piecePos`** (line 61). The generators before the edgewise subdivision.
+**`MarkedFacets.Remarks.Collar.piecePos`** (line 55). The generators before the edgewise subdivision.
 
 ```lean
 def MarkedFacets.Remarks.Collar.piecePos : {E : Type} →
@@ -31821,7 +31821,7 @@ fun {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {J : Type} {V F 
 Uses: [`MarkedFacets.Remarks.Collar.Names`](#def-markedfacets-remarks-collar-names).
 
 <a id="def-markedfacets-remarks-collar-newnames"></a>
-**`MarkedFacets.Remarks.Collar.NewNames`** (line 67). **The names of the rays of the new fan**: the vertices of the `K_j`, the vertices of the edgewise subdivision, and one mean for each frustum of a thin collar.
+**`MarkedFacets.Remarks.Collar.NewNames`** (line 61). **The names of the rays of the new fan**: the vertices of the `K_j`, the vertices of the edgewise subdivision, and one mean for each frustum of a thin collar.
 
 ```lean
 @[reducible] def MarkedFacets.Remarks.Collar.NewNames : (W : Type) →
@@ -31833,7 +31833,7 @@ fun (W : Type) [Fintype W] {J : Type} [Fintype J] (V : J → Type) [(j : J) → 
 Uses: [`MarkedFacets.Remarks.Collar.instFintypeNames`](#def-markedfacets-remarks-collar-instfintypenames), [`MarkedFacets.Remarks.Collar.Names`](#def-markedfacets-remarks-collar-names), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
 
 <a id="def-markedfacets-remarks-collar-thinnames"></a>
-**`MarkedFacets.Remarks.Collar.thinNames`** (line 79). The names of the thin collar `j` among the names of the new fan.
+**`MarkedFacets.Remarks.Collar.thinNames`** (line 73). The names of the thin collar `j` among the names of the new fan.
 
 ```lean
 def MarkedFacets.Remarks.Collar.thinNames : {J : Type} →
@@ -31865,7 +31865,7 @@ fun {J : Type} [Fintype J] {V : J → Type} [(j : J) → Fintype (V j)] [(j : J)
 Uses: [`MarkedFacets.Remarks.Collar.NewNames`](#def-markedfacets-remarks-collar-newnames), [`MarkedFacets.Remarks.Collar.instFintypeNames`](#def-markedfacets-remarks-collar-instfintypenames), [`MarkedFacets.Remarks.Collar.extL`](#def-markedfacets-remarks-collar-extl), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.outerNames`](#def-markedfacets-remarks-collar-outernames), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.Names`](#def-markedfacets-remarks-collar-names), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
 
 <a id="def-markedfacets-remarks-collar-newsimplices"></a>
-**`MarkedFacets.Remarks.Collar.NewSimplices`** (line 86). **The table of the simplicial cones of the new fan**: the edgewise subdivision of the pieces, and the thin collars divided by the rule.
+**`MarkedFacets.Remarks.Collar.NewSimplices`** (line 80). **The table of the simplicial cones of the new fan**: the edgewise subdivision of the pieces, and the thin collars divided by the rule.
 
 ```lean
 def MarkedFacets.Remarks.Collar.NewSimplices : {J : Type} →
@@ -31903,7 +31903,7 @@ fun {J : Type} [Fintype J] {V : J → Type} [(j : J) → Fintype (V j)] [(j : J)
 Uses: [`MarkedFacets.Remarks.Collar.lowTop`](#def-markedfacets-remarks-collar-lowtop), [`MarkedFacets.Remarks.Collar.Edge`](#def-markedfacets-remarks-collar-edge), [`MarkedFacets.Remarks.Collar.NewNames`](#def-markedfacets-remarks-collar-newnames), [`MarkedFacets.Remarks.Collar.thinNames`](#def-markedfacets-remarks-collar-thinnames), [`MarkedFacets.Remarks.Collar.instFintypeNames`](#def-markedfacets-remarks-collar-instfintypenames), [`MarkedFacets.Remarks.Collar.Simplex`](#def-markedfacets-remarks-collar-simplex), [`MarkedFacets.Remarks.Collar.Pieces`](#def-markedfacets-remarks-collar-pieces), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.faces`](#def-markedfacets-remarks-collar-faces), [`MarkedFacets.Remarks.Collar.Rename`](#def-markedfacets-remarks-collar-rename), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.instFintypeLists`](#def-markedfacets-remarks-collar-instfintypelists), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.lowCar`](#def-markedfacets-remarks-collar-lowcar), [`MarkedFacets.Remarks.Collar.LowTable`](#def-markedfacets-remarks-collar-lowtable), [`MarkedFacets.Remarks.Collar.Names`](#def-markedfacets-remarks-collar-names), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
 
 <a id="def-markedfacets-remarks-collar-newtable"></a>
-**`MarkedFacets.Remarks.Collar.NewTable`** (line 91). **The table of the new fan**: the cones over the `K_j`, which are not divided, and the simplicial cones.
+**`MarkedFacets.Remarks.Collar.NewTable`** (line 85). **The table of the new fan**: the cones over the `K_j`, which are not divided, and the simplicial cones.
 
 ```lean
 def MarkedFacets.Remarks.Collar.NewTable : {J : Type} →
@@ -31933,7 +31933,7 @@ fun {J : Type} [Fintype J] {V : J → Type} [(j : J) → Fintype (V j)] [(j : J)
 Uses: [`MarkedFacets.Remarks.Collar.NewNames`](#def-markedfacets-remarks-collar-newnames), [`MarkedFacets.Remarks.Collar.NewSimplices`](#def-markedfacets-remarks-collar-newsimplices), [`MarkedFacets.Remarks.Collar.instFintypeNames`](#def-markedfacets-remarks-collar-instfintypenames), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.Names`](#def-markedfacets-remarks-collar-names), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
 
 <a id="def-markedfacets-remarks-collar-newpos"></a>
-**`MarkedFacets.Remarks.Collar.newPos`** (line 95). The generators of the new fan.
+**`MarkedFacets.Remarks.Collar.newPos`** (line 89). The generators of the new fan.
 
 ```lean
 def MarkedFacets.Remarks.Collar.newPos : {E : Type} →
@@ -31975,7 +31975,7 @@ Uses: [`MarkedFacets.Remarks.Collar.lowTop`](#def-markedfacets-remarks-collar-lo
 ### File `MarkedFacets/NewFans.lean`
 
 <a id="def-markedfacets-remarks-collar-two"></a>
-**`MarkedFacets.Remarks.Collar.two`** (line 124). The names of the vertices on the two levels.
+**`MarkedFacets.Remarks.Collar.two`** (line 118). The names of the vertices on the two levels.
 
 ```lean
 def MarkedFacets.Remarks.Collar.two : {V W : Type} → (V → W) → (V → W) → MarkedFacets.Remarks.Collar.Two V → W :=
@@ -31985,7 +31985,7 @@ fun {V W : Type} (e o : V → W) ↦ Sum.elim e o
 Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2).
 
 <a id="def-markedfacets-remarks-collar-frustum"></a>
-**`MarkedFacets.Remarks.Collar.Frustum`** (line 127). The names of the vertices of the frustum over the triangle `B`.
+**`MarkedFacets.Remarks.Collar.Frustum`** (line 121). The names of the vertices of the frustum over the triangle `B`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Frustum : {V W : Type} → (V → W) → (V → W) → Finset V → Set W :=
@@ -31993,7 +31993,7 @@ fun {V W : Type} (e o : V → W) (B : Finset V) ↦ {w : W | ∃ a ∈ B, w = e 
 ```
 
 <a id="def-markedfacets-remarks-collar-collarfan"></a>
-**`MarkedFacets.Remarks.Collar.CollarFan`** (line 130). **A fan of part (3) of the proof of (∗).** `u` are the generators and `𝒦` is the table of a complete fan.
+**`MarkedFacets.Remarks.Collar.CollarFan`** (line 124). **A fan of part (3) of the proof of (∗).** `u` are the generators and `𝒦` is the table of a complete fan.
 
 ```lean
 structure MarkedFacets.Remarks.Collar.CollarFan {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {J : Type}
@@ -32048,7 +32048,7 @@ constructor:
 Uses: [`MarkedFacets.Remarks.Collar.Body3`](#def-markedfacets-remarks-collar-body3), [`PL.M6.Secant.IsFan`](#def-pl-m6-secant-isfan), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.Frustum`](#def-markedfacets-remarks-collar-frustum), [`MarkedFacets.Remarks.Collar.two`](#def-markedfacets-remarks-collar-two).
 
 <a id="def-markedfacets-remarks-collar-others"></a>
-**`MarkedFacets.Remarks.Collar.Others`** (line 151). The simplicial cones outside the collars: the cones without a vertex of a `K_j`.
+**`MarkedFacets.Remarks.Collar.Others`** (line 145). The simplicial cones outside the collars: the cones without a vertex of a `K_j`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Others : {J : Type} →
@@ -32060,7 +32060,7 @@ fun {J : Type} {V : J → Type} {W : Type} (e : (j : J) → V j → W) (𝒦 : S
 ### File `MarkedFacets/NormalizedMatrix.lean`
 
 <a id="def-markedfacets-remarks-scaled"></a>
-**`MarkedFacets.Remarks.Scaled`** (line 38). `N` arises from `M` by positive scaling of rows and columns.
+**`MarkedFacets.Remarks.Scaled`** (line 32). `N` arises from `M` by positive scaling of rows and columns.
 
 ```lean
 def MarkedFacets.Remarks.Scaled : {V : Type} →
@@ -32074,7 +32074,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (M N : V × PT4.GConv.Fac v �
 Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac).
 
 <a id="def-markedfacets-remarks-oneon"></a>
-**`MarkedFacets.Remarks.OneOn`** (line 41). `N` has the entry `1` at all edges of `T`.
+**`MarkedFacets.Remarks.OneOn`** (line 35). `N` has the entry `1` at all edges of `T`.
 
 ```lean
 def MarkedFacets.Remarks.OneOn : {V : Type} →
@@ -32088,7 +32088,7 @@ Uses: [`PT4.GConv.Fac`](VERIFY.md#def-pt4-gconv-fac).
 ### File `MarkedFacets/OuterFrusta.lean`
 
 <a id="def-markedfacets-remarks-collar-rename"></a>
-**`MarkedFacets.Remarks.Collar.Rename`** (line 66). The table with the new names.
+**`MarkedFacets.Remarks.Collar.Rename`** (line 60). The table with the new names.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Rename : {N N' : Type} → (N → N') → Set (Finset N) → Set (Finset N') :=
@@ -32096,7 +32096,7 @@ fun {N N' : Type} (j : N → N') (𝒯 : Set (Finset N)) ↦ {σ : Finset N' | �
 ```
 
 <a id="def-markedfacets-remarks-collar-two-2"></a>
-**`MarkedFacets.Remarks.Collar.Two`** (line 191). The names of the vertices of the outer frusta: `inn a` on the level `1 + ϱ₀`, `out a` on the level `1 + ϱ`, for the vertices `a` of `K`.
+**`MarkedFacets.Remarks.Collar.Two`** (line 185). The names of the vertices of the outer frusta: `inn a` on the level `1 + ϱ₀`, `out a` on the level `1 + ϱ`, for the vertices `a` of `K`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Two : Type → Type :=
@@ -32104,7 +32104,7 @@ fun (V : Type) ↦ V ⊕ V
 ```
 
 <a id="def-markedfacets-remarks-collar-instfintypetwo"></a>
-**`MarkedFacets.Remarks.Collar.instFintypeTwo`** (line 194). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
+**`MarkedFacets.Remarks.Collar.instFintypeTwo`** (line 188). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
 
 ```lean
 @[instance_reducible] def MarkedFacets.Remarks.Collar.instFintypeTwo : {V : Type} →
@@ -32117,7 +32117,7 @@ fun {V : Type} [Fintype V] ↦
 Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2).
 
 <a id="def-markedfacets-remarks-collar-inn"></a>
-**`MarkedFacets.Remarks.Collar.inn`** (line 196). The first copy of the element `a` in the two copies of `V`.
+**`MarkedFacets.Remarks.Collar.inn`** (line 190). The first copy of the element `a` in the two copies of `V`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.inn : {V : Type} → V → MarkedFacets.Remarks.Collar.Two V :=
@@ -32127,7 +32127,7 @@ fun {V : Type} (a : V) ↦ Sum.inl a
 Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2).
 
 <a id="def-markedfacets-remarks-collar-out"></a>
-**`MarkedFacets.Remarks.Collar.out`** (line 197). The second copy of the element `a` in the two copies of `V`.
+**`MarkedFacets.Remarks.Collar.out`** (line 191). The second copy of the element `a` in the two copies of `V`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.out : {V : Type} → V → MarkedFacets.Remarks.Collar.Two V :=
@@ -32137,7 +32137,7 @@ fun {V : Type} (a : V) ↦ Sum.inr a
 Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2).
 
 <a id="def-markedfacets-remarks-collar-first"></a>
-**`MarkedFacets.Remarks.Collar.First`** (line 209). The first of the four vertices of the side over the edge `{a, b}` is `a` or `b'`: so the side is divided by the diagonal `{a, b'}`.
+**`MarkedFacets.Remarks.Collar.First`** (line 203). The first of the four vertices of the side over the edge `{a, b}` is `a` or `b'`: so the side is divided by the diagonal `{a, b'}`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.First : {V : Type} → [LinearOrder (MarkedFacets.Remarks.Collar.Two V)] → V → V → Prop :=
@@ -32153,7 +32153,7 @@ fun {V : Type} [LinearOrder (MarkedFacets.Remarks.Collar.Two V)] (a b : V) ↦
 Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.inn`](#def-markedfacets-remarks-collar-inn), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out).
 
 <a id="def-markedfacets-remarks-collar-under"></a>
-**`MarkedFacets.Remarks.Collar.under`** (line 213). The vertices of `K` below a set of names.
+**`MarkedFacets.Remarks.Collar.under`** (line 207). The vertices of `K` below a set of names.
 
 ```lean
 def MarkedFacets.Remarks.Collar.under : {V : Type} →
@@ -32165,7 +32165,7 @@ fun {V : Type} [Fintype V] (σ : Finset (MarkedFacets.Remarks.Collar.Two V)) ↦
 Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.inn`](#def-markedfacets-remarks-collar-inn), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out).
 
 <a id="def-markedfacets-remarks-collar-stair"></a>
-**`MarkedFacets.Remarks.Collar.Stair`** (line 218). **The table of the outer frusta, divided by the order of the names.**.
+**`MarkedFacets.Remarks.Collar.Stair`** (line 212). **The table of the outer frusta, divided by the order of the names.**.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Stair : {V : Type} →
@@ -32184,7 +32184,7 @@ fun {V : Type} [Fintype V] [LinearOrder (MarkedFacets.Remarks.Collar.Two V)] (F 
 Uses: [`MarkedFacets.Remarks.Collar.First`](#def-markedfacets-remarks-collar-first), [`MarkedFacets.Remarks.Collar.under`](#def-markedfacets-remarks-collar-under), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.inn`](#def-markedfacets-remarks-collar-inn), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out).
 
 <a id="def-markedfacets-remarks-collar-level"></a>
-**`MarkedFacets.Remarks.Collar.level`** (line 271). The positions on the two levels.
+**`MarkedFacets.Remarks.Collar.level`** (line 265). The positions on the two levels.
 
 ```lean
 def MarkedFacets.Remarks.Collar.level : {V E : Type} →
@@ -32196,7 +32196,7 @@ fun {V E : Type} [AddCommGroup E] [_root_.Module ℝ E] (p : V → E) (c : E) (s
 Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2).
 
 <a id="def-markedfacets-remarks-collar-shell"></a>
-**`MarkedFacets.Remarks.Collar.Shell`** (line 274). The part of the collar between the levels `1 + s` and `1 + t`, in the coordinates of the faces.
+**`MarkedFacets.Remarks.Collar.Shell`** (line 268). The part of the collar between the levels `1 + s` and `1 + t`, in the coordinates of the faces.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Shell : {V : Type} →
@@ -32214,7 +32214,7 @@ fun {V : Type} [Fintype V] {E : Type} [AddCommGroup E] [_root_.Module ℝ E] (p 
 Uses: [`MarkedFacets.Remarks.Collar.faces`](#def-markedfacets-remarks-collar-faces), [`MarkedFacets.Remarks.Collar.supp`](#def-markedfacets-remarks-collar-supp), [`MarkedFacets.Remarks.Collar.phi`](#def-markedfacets-remarks-collar-phi).
 
 <a id="def-markedfacets-remarks-collar-low"></a>
-**`MarkedFacets.Remarks.Collar.Low`** (line 388). The vertices of the edgewise subdivision on the level `1 + ϱ₀`.
+**`MarkedFacets.Remarks.Collar.Low`** (line 382). The vertices of the edgewise subdivision on the level `1 + ϱ₀`.
 
 ```lean
 @[reducible] def MarkedFacets.Remarks.Collar.Low : (V : Type) → [Fintype V] → ℕ → Type :=
@@ -32226,7 +32226,7 @@ fun (V : Type) [Fintype V] (r : ℕ) ↦
 Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
 
 <a id="def-markedfacets-remarks-collar-lowcar"></a>
-**`MarkedFacets.Remarks.Collar.lowCar`** (line 391). The face of `K` below such a vertex.
+**`MarkedFacets.Remarks.Collar.lowCar`** (line 385). The face of `K` below such a vertex.
 
 ```lean
 def MarkedFacets.Remarks.Collar.lowCar : {V : Type} →
@@ -32238,7 +32238,7 @@ fun {V : Type} [Fintype V] {r : ℕ} (u : MarkedFacets.Remarks.Collar.Low V r) �
 Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.inn`](#def-markedfacets-remarks-collar-inn), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
 
 <a id="def-markedfacets-remarks-collar-lowtop"></a>
-**`MarkedFacets.Remarks.Collar.lowTop`** (line 399). The copy of the vertex `a` of `K`.
+**`MarkedFacets.Remarks.Collar.lowTop`** (line 393). The copy of the vertex `a` of `K`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.lowTop : {V : Type} →
@@ -32254,7 +32254,7 @@ fun {V : Type} [Fintype V] [LinearOrder V] [LinearOrder (MarkedFacets.Remarks.Co
 Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.inn`](#def-markedfacets-remarks-collar-inn), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
 
 <a id="def-markedfacets-remarks-collar-lowtable"></a>
-**`MarkedFacets.Remarks.Collar.LowTable`** (line 409). The division of the outer boundary of the thin collar: the part of the edgewise subdivision on the level `1 + ϱ₀`.
+**`MarkedFacets.Remarks.Collar.LowTable`** (line 403). The division of the outer boundary of the thin collar: the part of the edgewise subdivision on the level `1 + ϱ₀`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.LowTable : {V : Type} →
@@ -32269,7 +32269,7 @@ fun {V : Type} [Fintype V] [LinearOrder (MarkedFacets.Remarks.Collar.Two V)] (F 
 Uses: [`MarkedFacets.Remarks.Collar.Edge`](#def-markedfacets-remarks-collar-edge), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists), [`MarkedFacets.Remarks.Collar.Stair`](#def-markedfacets-remarks-collar-stair).
 
 <a id="def-markedfacets-remarks-collar-thinname"></a>
-**`MarkedFacets.Remarks.Collar.thinName`** (line 521). The names of the thin collar among all names.
+**`MarkedFacets.Remarks.Collar.thinName`** (line 515). The names of the thin collar among all names.
 
 ```lean
 def MarkedFacets.Remarks.Collar.thinName : {V : Type} →
@@ -32283,7 +32283,7 @@ fun {V : Type} [Fintype V] {r : ℕ} ↦ Sum.map id (Sum.map Subtype.val id)
 Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
 
 <a id="def-markedfacets-remarks-collar-outername"></a>
-**`MarkedFacets.Remarks.Collar.outerName`** (line 524). The names of the outer part among all names.
+**`MarkedFacets.Remarks.Collar.outerName`** (line 518). The names of the outer part among all names.
 
 ```lean
 def MarkedFacets.Remarks.Collar.outerName : {V : Type} →
@@ -32298,7 +32298,7 @@ fun {V : Type} [Fintype V] {r : ℕ} (n : MarkedFacets.Remarks.Collar.Lists (Mar
 Uses: [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists).
 
 <a id="def-markedfacets-remarks-collar-whole"></a>
-**`MarkedFacets.Remarks.Collar.Whole`** (line 527). **THE RULE FOR THE COLLAR.** The names are the vertices of `K`, the vertices of the edgewise subdivision, and one mean for each triangle of `K`.
+**`MarkedFacets.Remarks.Collar.Whole`** (line 521). **THE RULE FOR THE COLLAR.** The names are the vertices of `K`, the vertices of the edgewise subdivision, and one mean for each triangle of `K`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Whole : {V : Type} →
@@ -32321,7 +32321,7 @@ fun {V : Type} [Fintype V] [LinearOrder V] [LinearOrder (MarkedFacets.Remarks.Co
 Uses: [`MarkedFacets.Remarks.Collar.lowTop`](#def-markedfacets-remarks-collar-lowtop), [`MarkedFacets.Remarks.Collar.Edge`](#def-markedfacets-remarks-collar-edge), [`MarkedFacets.Remarks.Collar.Simplex`](#def-markedfacets-remarks-collar-simplex), [`MarkedFacets.Remarks.Collar.thinName`](#def-markedfacets-remarks-collar-thinname), [`MarkedFacets.Remarks.Collar.Two`](#def-markedfacets-remarks-collar-two-2), [`MarkedFacets.Remarks.Collar.instFintypeTwo`](#def-markedfacets-remarks-collar-instfintypetwo), [`MarkedFacets.Remarks.Collar.Low`](#def-markedfacets-remarks-collar-low), [`MarkedFacets.Remarks.Collar.Rename`](#def-markedfacets-remarks-collar-rename), [`MarkedFacets.Remarks.Collar.out`](#def-markedfacets-remarks-collar-out), [`MarkedFacets.Remarks.Collar.instFintypeLists`](#def-markedfacets-remarks-collar-instfintypelists), [`MarkedFacets.Remarks.Collar.Lists.at`](#def-markedfacets-remarks-collar-lists-at), [`MarkedFacets.Remarks.Collar.lowCar`](#def-markedfacets-remarks-collar-lowcar), [`MarkedFacets.Remarks.Collar.LowTable`](#def-markedfacets-remarks-collar-lowtable), [`MarkedFacets.Remarks.Collar.outerName`](#def-markedfacets-remarks-collar-outername), [`MarkedFacets.Remarks.Collar.Lists`](#def-markedfacets-remarks-collar-lists), [`MarkedFacets.Remarks.Collar.Stair`](#def-markedfacets-remarks-collar-stair).
 
 <a id="def-markedfacets-remarks-collar-wholepos"></a>
-**`MarkedFacets.Remarks.Collar.wholePos`** (line 531). The position of each name.
+**`MarkedFacets.Remarks.Collar.wholePos`** (line 525). The position of each name.
 
 ```lean
 def MarkedFacets.Remarks.Collar.wholePos : {V : Type} →
@@ -32352,7 +32352,7 @@ Uses: [`MarkedFacets.Remarks.Collar.lowTop`](#def-markedfacets-remarks-collar-lo
 ### File `MarkedFacets/PairsWithFirst.lean`
 
 <a id="def-markedfacets-remarks-g3"></a>
-**`MarkedFacets.Remarks.G3`** (line 53). The space `GL₃(ℝ)`.
+**`MarkedFacets.Remarks.G3`** (line 47). The space `GL₃(ℝ)`.
 
 ```lean
 @[reducible] def MarkedFacets.Remarks.G3 : Type :=
@@ -32362,7 +32362,7 @@ Uses: [`MarkedFacets.Remarks.Collar.lowTop`](#def-markedfacets-remarks-collar-lo
 Uses: [`PT4.Jf.M3`](#def-pt4-jf-m3).
 
 <a id="def-markedfacets-remarks-cts"></a>
-**`MarkedFacets.Remarks.Cts`** (line 56). Continuous functions as a class.
+**`MarkedFacets.Remarks.Cts`** (line 50). Continuous functions as a class.
 
 ```lean
 @[reducible] def MarkedFacets.Remarks.Cts : (X : Type) → [TopologicalSpace X] → Set (X → ℝ) :=
@@ -32370,7 +32370,7 @@ fun (X : Type) [TopologicalSpace X] ↦ {f : X → ℝ | Continuous f}
 ```
 
 <a id="def-markedfacets-remarks-p3"></a>
-**`MarkedFacets.Remarks.P3`** (line 158). The space of two different points of `ℝ³`.
+**`MarkedFacets.Remarks.P3`** (line 152). The space of two different points of `ℝ³`.
 
 ```lean
 @[reducible] def MarkedFacets.Remarks.P3 : Type :=
@@ -32378,7 +32378,7 @@ fun (X : Type) [TopologicalSpace X] ↦ {f : X → ℝ | Continuous f}
 ```
 
 <a id="def-markedfacets-remarks-good"></a>
-**`MarkedFacets.Remarks.Good`** (line 233). The condition on one matrix: invertible, and the first column has not the direction `e₁`.
+**`MarkedFacets.Remarks.Good`** (line 227). The condition on one matrix: invertible, and the first column has not the direction `e₁`.
 
 ```lean
 def MarkedFacets.Remarks.Good : PT4.Mf.M4 → Prop :=
@@ -32388,7 +32388,7 @@ fun (B : PT4.Mf.M4) ↦ Matrix.det B ≠ 0 ∧ PL.M5.un (PL.M5.fcol B) ≠ PL.M5
 Uses: [`PL.M5.e1`](#def-pl-m5-e1), [`PL.M5.un`](#def-pl-m5-un), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PL.M5.fcol`](#def-pl-m5-fcol), [`PT4.Mf.M4`](#def-pt4-mf-m4).
 
 <a id="def-markedfacets-remarks-pairof"></a>
-**`MarkedFacets.Remarks.pairOf`** (line 445). The family of the two facets `i` and `j`.
+**`MarkedFacets.Remarks.pairOf`** (line 439). The family of the two facets `i` and `j`.
 
 ```lean
 def MarkedFacets.Remarks.pairOf : {S J : Type} →
@@ -32399,7 +32399,7 @@ fun {S J : Type} {V : J → Type} (F : S → (j : J) → V j → PT4.Dm.EV 5) (i
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-markedfacets-remarks-listsof"></a>
-**`MarkedFacets.Remarks.listsOf`** (line 447). Its face lists.
+**`MarkedFacets.Remarks.listsOf`** (line 441). Its face lists.
 
 ```lean
 def MarkedFacets.Remarks.listsOf : {J : Type} →
@@ -32408,7 +32408,7 @@ fun {J : Type} {V : J → Type} (L : (j : J) → Set (Set (V j))) (i j : J) (n :
 ```
 
 <a id="def-markedfacets-remarks-paircondition"></a>
-**`MarkedFacets.Remarks.PairCondition`** (line 450). **The condition of a pair**: the frame map of the pair `(F_i, F_j)`, for each continuous choice of the forms and each choice of the corners, is homotopic to one constant in `GL₃(ℝ)`.
+**`MarkedFacets.Remarks.PairCondition`** (line 444). **The condition of a pair**: the frame map of the pair `(F_i, F_j)`, for each continuous choice of the forms and each choice of the corners, is homotopic to one constant in `GL₃(ℝ)`.
 
 ```lean
 def MarkedFacets.Remarks.PairCondition : {S J : Type} →
@@ -32428,7 +32428,7 @@ Uses: [`MarkedFacets.Challenge.MatrixHomotopicToOneConstant`](VERIFY.md#def-mark
 ### File `MarkedFacets/PartThree.lean`
 
 <a id="def-markedfacets-remarks-collar-e4"></a>
-**`MarkedFacets.Remarks.Collar.E4`** (line 46). The space of the chart, with its norm.
+**`MarkedFacets.Remarks.Collar.E4`** (line 40). The space of the chart, with its norm.
 
 ```lean
 @[reducible] def MarkedFacets.Remarks.Collar.E4 : Type :=
@@ -32436,7 +32436,7 @@ EuclideanSpace ℝ (Fin 4)
 ```
 
 <a id="def-markedfacets-remarks-collar-tri"></a>
-**`MarkedFacets.Remarks.Collar.Tri`** (line 70). The triangles of the table of a body.
+**`MarkedFacets.Remarks.Collar.Tri`** (line 64). The triangles of the table of a body.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Tri : {U Φ : Type} → (Φ → U → Prop) → Set (Finset U) :=
@@ -32444,7 +32444,7 @@ fun {U Φ : Type} (Z : Φ → U → Prop) ↦ {B : Finset U | ∃ (A : Φ), ∀ 
 ```
 
 <a id="def-markedfacets-remarks-collar-triform"></a>
-**`MarkedFacets.Remarks.Collar.triForm`** (line 73). The affine form of the 2-face with the triangle `B`, in the coordinates of the hyperplane.
+**`MarkedFacets.Remarks.Collar.triForm`** (line 67). The affine form of the 2-face with the triangle `B`, in the coordinates of the hyperplane.
 
 ```lean
 def MarkedFacets.Remarks.Collar.triForm : {U Φ F : Type} →
@@ -32461,7 +32461,7 @@ fun {U Φ F : Type} [AddCommGroup F] [_root_.Module ℝ F] (m : Φ → PT4.Dm.EV
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`MarkedFacets.Remarks.Collar.dotL`](#def-markedfacets-remarks-collar-dotl).
 
 <a id="def-markedfacets-remarks-collar-fn"></a>
-**`MarkedFacets.Remarks.Collar.fN`** (line 172). The linear map `N_j(y)` from `ℝ³` onto the directions of the hyperplane of `F_j`: its columns are the frame at the end of the path.
+**`MarkedFacets.Remarks.Collar.fN`** (line 166). The linear map `N_j(y)` from `ℝ³` onto the directions of the hyperplane of `F_j`: its columns are the frame at the end of the path.
 
 ```lean
 def MarkedFacets.Remarks.Collar.fN : {S J : Type} →
@@ -32475,7 +32475,7 @@ fun {S J : Type} (P : J → ↑unitInterval × S → PT4.Mf.M4) (j : J) (y : S) 
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Jl.up`](#def-pt4-jl-up), [`PT4.Mf.M4`](#def-pt4-mf-m4).
 
 <a id="def-markedfacets-remarks-collar-fd"></a>
-**`MarkedFacets.Remarks.Collar.fd`** (line 198). The vertices of the body `F_j` in the coordinates of `N_j(y)`, with the origin `c_j`.
+**`MarkedFacets.Remarks.Collar.fd`** (line 192). The vertices of the body `F_j` in the coordinates of `N_j(y)`, with the origin `c_j`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.fd : {S J : Type} →
@@ -32490,7 +32490,7 @@ fun {S J : Type} {U : J → Type} (p : S → (j : J) → U j → PT4.Dm.EV 4) (c
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Mf.M4`](#def-pt4-mf-m4).
 
 <a id="def-markedfacets-remarks-collar-en"></a>
-**`MarkedFacets.Remarks.Collar.eN`** (line 209). The same map into the space with the norm.
+**`MarkedFacets.Remarks.Collar.eN`** (line 203). The same map into the space with the norm.
 
 ```lean
 def MarkedFacets.Remarks.Collar.eN : {S J : Type} →
@@ -32502,7 +32502,7 @@ fun {S J : Type} (P : J → ↑unitInterval × S → PT4.Mf.M4) (j : J) (y : S) 
 Uses: [`MarkedFacets.Remarks.Collar.E4`](#def-markedfacets-remarks-collar-e4), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`MarkedFacets.Remarks.Collar.fN`](#def-markedfacets-remarks-collar-fn), [`PT4.Mf.M4`](#def-pt4-mf-m4).
 
 <a id="def-markedfacets-remarks-collar-eg"></a>
-**`MarkedFacets.Remarks.Collar.eg`** (line 214). The form `φ_j`, the hyperplane of `F_j` is `φ_j = 1`.
+**`MarkedFacets.Remarks.Collar.eg`** (line 208). The form `φ_j`, the hyperplane of `F_j` is `φ_j = 1`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.eg : {S J : Type} →
@@ -32513,7 +32513,7 @@ fun {S J : Type} (φ : J → S → PT4.Dm.EV 4) (j : J) (y : S) ↦ (innerSL ℝ
 Uses: [`MarkedFacets.Remarks.Collar.E4`](#def-markedfacets-remarks-collar-e4), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-markedfacets-remarks-collar-eh"></a>
-**`MarkedFacets.Remarks.Collar.eh`** (line 221). The triangles' forms.
+**`MarkedFacets.Remarks.Collar.eh`** (line 215). The triangles' forms.
 
 ```lean
 def MarkedFacets.Remarks.Collar.eh : {S J : Type} →
@@ -32532,7 +32532,7 @@ Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`MarkedFacets.Remarks.Collar.fN`](#def-mar
 ### File `MarkedFacets/PentagonCrossRatio.lean`
 
 <a id="def-markedfacets-remarks-iscrossratio"></a>
-**`MarkedFacets.Remarks.IsCrossRatio`** (line 51). `c` is the cross ratio of the four lines through one point with the directions `u 0, u 1, u 2, u 3`: the first two directions are linearly independent, the lines are in one plane, no two of the four lines are equal, and with `u 2 = α u 0 + β u 1`, `u 3 = γ u 0 + δ u 1` the number `c` is `β γ / (α δ)`.
+**`MarkedFacets.Remarks.IsCrossRatio`** (line 45). `c` is the cross ratio of the four lines through one point with the directions `u 0, u 1, u 2, u 3`: the first two directions are linearly independent, the lines are in one plane, no two of the four lines are equal, and with `u 2 = α u 0 + β u 1`, `u 3 = γ u 0 + δ u 1` the number `c` is `β γ / (α δ)`.
 
 ```lean
 def MarkedFacets.Remarks.IsCrossRatio : {E : Type} →
@@ -32545,7 +32545,7 @@ fun {E : Type} [AddCommGroup E] [_root_.Module ℝ E] (u : Fin 4 → E) (c : ℝ
 ```
 
 <a id="def-markedfacets-remarks-joins"></a>
-**`MarkedFacets.Remarks.joins`** (line 57). The four lines that join the vertex `e 0` of the list `e` to the vertices `e 1, e 2, e 3, e 4`, in the realization `w`.
+**`MarkedFacets.Remarks.joins`** (line 51). The four lines that join the vertex `e 0` of the list `e` to the vertices `e 1, e 2, e 3, e 4`, in the realization `w`.
 
 ```lean
 def MarkedFacets.Remarks.joins : {V : Type} → {d : ℕ} → (V → Fin d → ℝ) → (Fin 5 → V) → Fin 4 → Fin d → ℝ :=
@@ -32555,7 +32555,7 @@ fun {V : Type} {d : ℕ} (w : V → Fin d → ℝ) (e : Fin 5 → V) (i : Fin 4)
 ### File `MarkedFacets/PentagonFamily.lean`
 
 <a id="def-markedfacets-remarks-br"></a>
-**`MarkedFacets.Remarks.br`** (line 40). `0` on the line through the points `i`, `j`: the determinant of the vectors `(1, w i), (1, w j), (1, w k)` of three points of the plane.
+**`MarkedFacets.Remarks.br`** (line 34). `0` on the line through the points `i`, `j`: the determinant of the vectors `(1, w i), (1, w j), (1, w k)` of three points of the plane.
 
 ```lean
 def MarkedFacets.Remarks.br : {V : Type} → (V → Fin 2 → ℝ) → V → V → V → ℝ :=
@@ -32563,7 +32563,7 @@ fun {V : Type} (w : V → Fin 2 → ℝ) (i j k : V) ↦ (w j 0 - w i 0) * (w k 
 ```
 
 <a id="def-markedfacets-remarks-followsboundary"></a>
-**`MarkedFacets.Remarks.FollowsBoundary`** (line 43). The names follow the boundary: the consecutive pairs are edges.
+**`MarkedFacets.Remarks.FollowsBoundary`** (line 37). The names follow the boundary: the consecutive pairs are edges.
 
 ```lean
 def MarkedFacets.Remarks.FollowsBoundary : (Fin 5 → Fin 2 → ℝ) → Prop :=
@@ -32573,7 +32573,7 @@ fun (w : Fin 5 → Fin 2 → ℝ) ↦ ∀ (i : Fin 5), MarkedFacets.Challenge.Is
 Uses: [`MarkedFacets.Challenge.IsFace`](VERIFY.md#def-markedfacets-challenge-isface).
 
 <a id="def-markedfacets-remarks-pentagonset"></a>
-**`MarkedFacets.Remarks.pentagonSet`** (line 203). The set of the parameters, an open set of the plane.
+**`MarkedFacets.Remarks.pentagonSet`** (line 197). The set of the parameters, an open set of the plane.
 
 ```lean
 def MarkedFacets.Remarks.pentagonSet : Set (Fin 2 → ℝ) :=
@@ -32583,7 +32583,7 @@ def MarkedFacets.Remarks.pentagonSet : Set (Fin 2 → ℝ) :=
 ### File `MarkedFacets/PolygonsConnected.lean`
 
 <a id="def-markedfacets-remarks-oriented"></a>
-**`MarkedFacets.Remarks.Oriented`** (line 58). The lists of `n` points of the plane with the cyclic order and the orientation of the convex polygon `0, 1, …, n - 1`.
+**`MarkedFacets.Remarks.Oriented`** (line 52). The lists of `n` points of the plane with the cyclic order and the orientation of the convex polygon `0, 1, …, n - 1`.
 
 ```lean
 def MarkedFacets.Remarks.Oriented : {n : ℕ} → (Fin n → Fin 2 → ℝ) → Prop :=
@@ -32593,7 +32593,7 @@ fun {n : ℕ} (w : Fin n → Fin 2 → ℝ) ↦ ∀ (i j k : Fin n), i < j → j
 Uses: [`MarkedFacets.Remarks.br`](#def-markedfacets-remarks-br).
 
 <a id="def-markedfacets-remarks-conv"></a>
-**`MarkedFacets.Remarks.Conv`** (line 64). `Oriented`, and the first two points are different.
+**`MarkedFacets.Remarks.Conv`** (line 58). `Oriented`, and the first two points are different.
 
 ```lean
 def MarkedFacets.Remarks.Conv : (m : ℕ) → Set (Fin (m + 2) → Fin 2 → ℝ) :=
@@ -32605,7 +32605,7 @@ Uses: [`MarkedFacets.Remarks.Oriented`](#def-markedfacets-remarks-oriented).
 ### File `MarkedFacets/PullingByOrder.lean`
 
 <a id="def-markedfacets-remarks-collar-coneof"></a>
-**`MarkedFacets.Remarks.Collar.coneOf`** (line 40). The cone over the vectors with the names in `F`.
+**`MarkedFacets.Remarks.Collar.coneOf`** (line 34). The cone over the vectors with the names in `F`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.coneOf : {E : Type} →
@@ -32617,7 +32617,7 @@ fun {E : Type} [AddCommGroup E] [_root_.Module ℝ E] {N : Type} [Fintype N] (P 
 Uses: [`MarkedFacets.Remarks.Collar.supp`](#def-markedfacets-remarks-collar-supp).
 
 <a id="def-markedfacets-remarks-collar-isface"></a>
-**`MarkedFacets.Remarks.Collar.IsFace`** (line 107). `G` is the set of the rays of a face of the cone over `F`.
+**`MarkedFacets.Remarks.Collar.IsFace`** (line 101). `G` is the set of the rays of a face of the cone over `F`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.IsFace : {N E : Type} →
@@ -32627,7 +32627,7 @@ fun {N E : Type} [AddCommGroup E] [_root_.Module ℝ E] (P : N → E) (F G : Fin
 ```
 
 <a id="def-markedfacets-remarks-collar-isfan"></a>
-**`MarkedFacets.Remarks.Collar.IsFan`** (line 257). **A list of cones that meet in common faces** (for a fan: its cones of the highest dimension): each is pointed, and two of them meet exactly in a common face.
+**`MarkedFacets.Remarks.Collar.IsFan`** (line 251). **A list of cones that meet in common faces** (for a fan: its cones of the highest dimension): each is pointed, and two of them meet exactly in a common face.
 
 ```lean
 structure MarkedFacets.Remarks.Collar.IsFan {N : Type} [Fintype N] [LinearOrder N] {E : Type} [AddCommGroup E]
@@ -32655,7 +32655,7 @@ constructor:
 Uses: [`MarkedFacets.Remarks.Collar.coneOf`](#def-markedfacets-remarks-collar-coneof), [`MarkedFacets.Remarks.Collar.IsFace`](#def-markedfacets-remarks-collar-isface).
 
 <a id="def-markedfacets-remarks-collar-faces-2"></a>
-**`MarkedFacets.Remarks.Collar.Faces`** (line 262). All faces of the cones of a list.
+**`MarkedFacets.Remarks.Collar.Faces`** (line 256). All faces of the cones of a list.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Faces : {N E : Type} →
@@ -32667,7 +32667,7 @@ fun {N E : Type} [AddCommGroup E] [_root_.Module ℝ E] (P : N → E) (𝒞 : Se
 Uses: [`MarkedFacets.Remarks.Collar.IsFace`](#def-markedfacets-remarks-collar-isface).
 
 <a id="def-markedfacets-remarks-collar-pull"></a>
-**`MarkedFacets.Remarks.Collar.Pull`** (line 293). **The division by an order**: "to pull the first vertex, and to do the same in the faces that do not contain it".
+**`MarkedFacets.Remarks.Collar.Pull`** (line 287). **The division by an order**: "to pull the first vertex, and to do the same in the faces that do not contain it".
 
 ```lean
 inductive MarkedFacets.Remarks.Collar.Pull : {N : Type} → [LinearOrder N] → Set (Finset N) → Finset N → Finset N → Prop
@@ -32689,7 +32689,7 @@ MarkedFacets.Remarks.Collar.Pull.add : ∀ {N : Type} [inst : LinearOrder N] {�
 ```
 
 <a id="def-markedfacets-remarks-collar-pulled"></a>
-**`MarkedFacets.Remarks.Collar.Pulled`** (line 299). The simplices of the divisions of all faces.
+**`MarkedFacets.Remarks.Collar.Pulled`** (line 293). The simplices of the divisions of all faces.
 
 ```lean
 def MarkedFacets.Remarks.Collar.Pulled : {N : Type} → [LinearOrder N] → Set (Finset N) → Set (Finset N) :=
@@ -32700,7 +32700,7 @@ fun {N : Type} [LinearOrder N] (ℱ : Set (Finset N)) ↦
 Uses: [`MarkedFacets.Remarks.Collar.Pull`](#def-markedfacets-remarks-collar-pull).
 
 <a id="def-markedfacets-remarks-collar-ispolyface"></a>
-**`MarkedFacets.Remarks.Collar.IsPolyFace`** (line 490). `G` is the set of the vertices of a face of the polytope with the vertices in `F`: an affine function `l - c` is `≥ 0` on `F` and `0` exactly at `G`.
+**`MarkedFacets.Remarks.Collar.IsPolyFace`** (line 484). `G` is the set of the vertices of a face of the polytope with the vertices in `F`: an affine function `l - c` is `≥ 0` on `F` and `0` exactly at `G`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.IsPolyFace : {N E : Type} →
@@ -32710,7 +32710,7 @@ fun {N E : Type} [AddCommGroup E] [_root_.Module ℝ E] (P : N → E) (F G : Fin
 ```
 
 <a id="def-markedfacets-remarks-collar-iscomplex"></a>
-**`MarkedFacets.Remarks.Collar.IsComplex`** (line 493). **A list of polytopes any two of which meet exactly in a common face.**.
+**`MarkedFacets.Remarks.Collar.IsComplex`** (line 487). **A list of polytopes any two of which meet exactly in a common face.**.
 
 ```lean
 def MarkedFacets.Remarks.Collar.IsComplex : {N : Type} →
@@ -32725,7 +32725,7 @@ fun {N : Type} [LinearOrder N] {E : Type} [AddCommGroup E] [_root_.Module ℝ E]
 Uses: [`MarkedFacets.Remarks.Collar.IsPolyFace`](#def-markedfacets-remarks-collar-ispolyface).
 
 <a id="def-markedfacets-remarks-collar-polyfaces"></a>
-**`MarkedFacets.Remarks.Collar.PolyFaces`** (line 496). All faces of the polytopes of a list.
+**`MarkedFacets.Remarks.Collar.PolyFaces`** (line 490). All faces of the polytopes of a list.
 
 ```lean
 def MarkedFacets.Remarks.Collar.PolyFaces : {N E : Type} →
@@ -32739,7 +32739,7 @@ Uses: [`MarkedFacets.Remarks.Collar.IsPolyFace`](#def-markedfacets-remarks-colla
 ### File `MarkedFacets/RemarkDeformation.lean`
 
 <a id="def-markedfacets-remarks-scaledblock"></a>
-**`MarkedFacets.Remarks.scaledBlock`** (line 31). The matrix `diag(-r, G)`.
+**`MarkedFacets.Remarks.scaledBlock`** (line 25). The matrix `diag(-r, G)`.
 
 ```lean
 def MarkedFacets.Remarks.scaledBlock : ℝ → PT4.Jf.M3 → PT4.Mf.M4 :=
@@ -32749,7 +32749,7 @@ fun (r : ℝ) (G : PT4.Jf.M3) ↦ !![-r, 0, 0, 0; 0, G 0 0, G 0 1, G 0 2; 0, G 1
 Uses: [`PT4.Jf.M3`](#def-pt4-jf-m3), [`PT4.Mf.M4`](#def-pt4-mf-m4).
 
 <a id="def-markedfacets-remarks-framed"></a>
-**`MarkedFacets.Remarks.framed`** (line 34). The matrix `(r u | τ_u⁻¹(0; G))`: the first column is `r u`.
+**`MarkedFacets.Remarks.framed`** (line 28). The matrix `(r u | τ_u⁻¹(0; G))`: the first column is `r u`.
 
 ```lean
 def MarkedFacets.Remarks.framed : ℝ → PT4.Dm.EV 4 → PT4.Jf.M3 → PT4.Mf.M4 :=
@@ -32761,7 +32761,7 @@ Uses: [`PT4.Jf.M3`](#def-pt4-jf-m3), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`MarkedFace
 ### File `MarkedFacets/RestrictionExamples.lean`
 
 <a id="def-markedfacets-marked-ismarkedpair"></a>
-**`MarkedFacets.Marked.IsMarkedPair`** (line 39). A `d`-polytope `P` with a marked facet `e` of the type of `G`, whose restriction map is `ρ`.
+**`MarkedFacets.Marked.IsMarkedPair`** (line 33). A `d`-polytope `P` with a marked facet `e` of the type of `G`, whose restriction map is `ρ`.
 
 ```lean
 structure MarkedFacets.Marked.IsMarkedPair {I V : Type} {r d : ℕ} (G : I → Fin r → ℝ) (P : V → Fin d → ℝ) (e : I → V)
@@ -32783,7 +32783,7 @@ constructor:
 Uses: [`MarkedFacets.Challenge.IsPolytope`](VERIFY.md#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsRestrictionMap`](VERIFY.md#def-markedfacets-challenge-isrestrictionmap), [`MarkedFacets.Challenge.IsFacet`](VERIFY.md#def-markedfacets-challenge-isfacet), [`MarkedFacets.Challenge.ShapeSpace`](VERIFY.md#def-markedfacets-challenge-shapespace).
 
 <a id="def-markedfacets-marked-plane"></a>
-**`MarkedFacets.Marked.plane`** (line 54). The plane as a set of points.
+**`MarkedFacets.Marked.plane`** (line 48). The plane as a set of points.
 
 ```lean
 def MarkedFacets.Marked.plane : Set (Fin 2 → ℝ) :=
@@ -32791,7 +32791,7 @@ Set.univ
 ```
 
 <a id="def-markedfacets-marked-circle"></a>
-**`MarkedFacets.Marked.circle`** (line 59). The unit circle.
+**`MarkedFacets.Marked.circle`** (line 53). The unit circle.
 
 ```lean
 def MarkedFacets.Marked.circle : Set (Fin 2 → ℝ) :=
@@ -32799,7 +32799,7 @@ def MarkedFacets.Marked.circle : Set (Fin 2 → ℝ) :=
 ```
 
 <a id="def-markedfacets-marked-cx"></a>
-**`MarkedFacets.Marked.cx`** (line 64). The complex number of a point.
+**`MarkedFacets.Marked.cx`** (line 58). The complex number of a point.
 
 ```lean
 def MarkedFacets.Marked.cx : (Fin 2 → ℝ) → ℂ :=
@@ -32809,7 +32809,7 @@ fun (y : Fin 2 → ℝ) ↦ { re := y 0, im := y 1 }
 ### File `MarkedFacets/RimOfTheCapE.lean`
 
 <a id="def-markedfacets-remarks-cape"></a>
-**`MarkedFacets.Remarks.capE`** (line 28). The value of the cap `E(ξ, j)` at the point with the columns `x` and `z`; `ξ⁻ < ξ < ξ⁺` are neighbouring columns.
+**`MarkedFacets.Remarks.capE`** (line 22). The value of the cap `E(ξ, j)` at the point with the columns `x` and `z`; `ξ⁻ < ξ < ξ⁺` are neighbouring columns.
 
 ```lean
 def MarkedFacets.Remarks.capE : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
@@ -32819,7 +32819,7 @@ fun (ξm ξ ξp j x z : ℝ) ↦ (x - ξm) * (x - ξp) / ((ξ - ξm) * (ξp - ξ
 ### File `MarkedFacets/RotationLoops.lean`
 
 <a id="def-markedfacets-rotations-pq"></a>
-**`MarkedFacets.Rotations.Pq`** (line 71). `|q|²` times the rotation of the quaternion `q`.
+**`MarkedFacets.Rotations.Pq`** (line 65). `|q|²` times the rotation of the quaternion `q`.
 
 ```lean
 def MarkedFacets.Rotations.Pq : (Fin 4 → ℝ) → Matrix (Fin 3) (Fin 3) ℝ :=
@@ -32830,7 +32830,7 @@ fun (q : Fin 4 → ℝ) ↦
 ```
 
 <a id="def-markedfacets-rotations-turn"></a>
-**`MarkedFacets.Rotations.turn`** (line 384). The loop `M(u, w)` in `SO(3)`, once around the circle: at the time `t` the point is `(u, w) = (cos 2πt, sin 2πt)`.
+**`MarkedFacets.Rotations.turn`** (line 378). The loop `M(u, w)` in `SO(3)`, once around the circle: at the time `t` the point is `(u, w) = (cos 2πt, sin 2πt)`.
 
 ```lean
 def MarkedFacets.Rotations.turn : Path 1 1 :=
@@ -32847,7 +32847,7 @@ Uses: [`PT4.Jc.SO3`](#def-pt4-jc-so3), [`MarkedFacets.Examples.M`](#def-markedfa
 ### File `MarkedFacets/Scribability.lean`
 
 <a id="def-markedfacets-marked-sphericalrelint"></a>
-**`MarkedFacets.Marked.sphericalRelint`** (line 49). The relative interior of a face `F` of a spherical polytope: the vectors of `S^d` in the relative interior of the cone of the multiples `t y`, `t ≥ 0`, `y ∈ F`.
+**`MarkedFacets.Marked.sphericalRelint`** (line 43). The relative interior of a face `F` of a spherical polytope: the vectors of `S^d` in the relative interior of the cone of the multiples `t y`, `t ≥ 0`, `y ∈ F`.
 
 ```lean
 def MarkedFacets.Marked.sphericalRelint : {d : ℕ} → Set (ℝ × (Fin d → ℝ)) → Set (ℝ × (Fin d → ℝ)) :=
@@ -32858,7 +32858,7 @@ fun {d : ℕ} (F : Set (ℝ × (Fin d → ℝ))) ↦
 Uses: [`MarkedFacets.Marked.sphere`](#def-markedfacets-marked-sphere).
 
 <a id="def-markedfacets-marked-stronglycuts"></a>
-**`MarkedFacets.Marked.StronglyCuts`** (line 52). `F` strongly cuts the sphere: its relative interior meets the ball `B`.
+**`MarkedFacets.Marked.StronglyCuts`** (line 46). `F` strongly cuts the sphere: its relative interior meets the ball `B`.
 
 ```lean
 def MarkedFacets.Marked.StronglyCuts : {d : ℕ} → Set (ℝ × (Fin d → ℝ)) → Prop :=
@@ -32868,7 +32868,7 @@ fun {d : ℕ} (F : Set (ℝ × (Fin d → ℝ))) ↦ (MarkedFacets.Marked.spheri
 Uses: [`MarkedFacets.Marked.ball`](#def-markedfacets-marked-ball), [`MarkedFacets.Marked.sphericalRelint`](#def-markedfacets-marked-sphericalrelint).
 
 <a id="def-markedfacets-marked-stronglyavoids"></a>
-**`MarkedFacets.Marked.StronglyAvoids`** (line 55). `F` strongly avoids the sphere: a supporting hyperplane `g = 0` of `P` meets `P` in `F`, and `B` is on the side of `P`.
+**`MarkedFacets.Marked.StronglyAvoids`** (line 49). `F` strongly avoids the sphere: a supporting hyperplane `g = 0` of `P` meets `P` in `F`, and `B` is on the side of `P`.
 
 ```lean
 def MarkedFacets.Marked.StronglyAvoids : {d : ℕ} → Set (ℝ × (Fin d → ℝ)) → Set (ℝ × (Fin d → ℝ)) → Prop :=
@@ -32880,7 +32880,7 @@ fun {d : ℕ} (P F : Set (ℝ × (Fin d → ℝ))) ↦
 Uses: [`MarkedFacets.Marked.ball`](#def-markedfacets-marked-ball).
 
 <a id="def-markedfacets-marked-isfaceofdim"></a>
-**`MarkedFacets.Marked.IsFaceOfDim`** (line 59). `F` is an `i`-face of `P`: a face whose linear span has dimension `i + 1`.
+**`MarkedFacets.Marked.IsFaceOfDim`** (line 53). `F` is an `i`-face of `P`: a face whose linear span has dimension `i + 1`.
 
 ```lean
 def MarkedFacets.Marked.IsFaceOfDim : {d : ℕ} → Set (ℝ × (Fin d → ℝ)) → Set (ℝ × (Fin d → ℝ)) → ℕ → Prop :=
@@ -32891,7 +32891,7 @@ fun {d : ℕ} (P F : Set (ℝ × (Fin d → ℝ))) (i : ℕ) ↦
 Uses: [`MarkedFacets.Marked.IsSphericalFace`](#def-markedfacets-marked-issphericalface).
 
 <a id="def-markedfacets-marked-isscribed"></a>
-**`MarkedFacets.Marked.IsScribed`** (line 62). `P` is an `(i, j)`-scribed spherical polytope in the strong sense: every `i`-face avoids the sphere, and every `j`-face cuts it.
+**`MarkedFacets.Marked.IsScribed`** (line 56). `P` is an `(i, j)`-scribed spherical polytope in the strong sense: every `i`-face avoids the sphere, and every `j`-face cuts it.
 
 ```lean
 structure MarkedFacets.Marked.IsScribed {d : ℕ} (i j : ℕ) (P : Set (ℝ × (Fin d → ℝ))) : Prop
@@ -32915,7 +32915,7 @@ constructor:
 Uses: [`MarkedFacets.Marked.StronglyAvoids`](#def-markedfacets-marked-stronglyavoids), [`MarkedFacets.Marked.StronglyCuts`](#def-markedfacets-marked-stronglycuts), [`MarkedFacets.Marked.IsFaceOfDim`](#def-markedfacets-marked-isfaceofdim), [`MarkedFacets.Marked.IsSphericalPolytope`](#def-markedfacets-marked-issphericalpolytope).
 
 <a id="def-markedfacets-marked-isscribable"></a>
-**`MarkedFacets.Marked.IsScribable`** (line 68). The combinatorial type of `P` is `(i, j)`-scribable: some spherical polytope with an isomorphic face lattice is `(i, j)`-scribed.
+**`MarkedFacets.Marked.IsScribable`** (line 62). The combinatorial type of `P` is `(i, j)`-scribable: some spherical polytope with an isomorphic face lattice is `(i, j)`-scribed.
 
 ```lean
 def MarkedFacets.Marked.IsScribable : {d : ℕ} → ℕ → ℕ → Set (ℝ × (Fin d → ℝ)) → Prop :=
@@ -32928,7 +32928,7 @@ Uses: [`MarkedFacets.Marked.IsScribed`](#def-markedfacets-marked-isscribed), [`M
 ### File `MarkedFacets/ShortSentences.lean`
 
 <a id="def-markedfacets-marked-roottwo"></a>
-**`MarkedFacets.Marked.rootTwo`** (line 46). The set `{√2}` in `ℝ¹`.
+**`MarkedFacets.Marked.rootTwo`** (line 40). The set `{√2}` in `ℝ¹`.
 
 ```lean
 def MarkedFacets.Marked.rootTwo : Set (Fin 1 → ℝ) :=
@@ -32936,7 +32936,7 @@ def MarkedFacets.Marked.rootTwo : Set (Fin 1 → ℝ) :=
 ```
 
 <a id="def-markedfacets-marked-zeropoint"></a>
-**`MarkedFacets.Marked.zeroPoint`** (line 49). The set `{0}` in `ℝ¹`.
+**`MarkedFacets.Marked.zeroPoint`** (line 43). The set `{0}` in `ℝ¹`.
 
 ```lean
 def MarkedFacets.Marked.zeroPoint : Set (Fin 1 → ℝ) :=
@@ -32946,7 +32946,7 @@ def MarkedFacets.Marked.zeroPoint : Set (Fin 1 → ℝ) :=
 ### File `MarkedFacets/SlabsFramesRefinements.lean`
 
 <a id="def-markedfacets-slabsteps-isfaceof"></a>
-**`MarkedFacets.SlabSteps.IsFaceOf`** (line 56). `Z` names a face of the cone over the vectors `g`: a linear form is `0` on the vectors of `Z` and positive on the others.
+**`MarkedFacets.SlabSteps.IsFaceOf`** (line 50). `Z` names a face of the cone over the vectors `g`: a linear form is `0` on the vectors of `Z` and positive on the others.
 
 ```lean
 def MarkedFacets.SlabSteps.IsFaceOf : {V : Type} → {n : ℕ} → (V → Fin n → ℝ) → Set V → Prop :=
@@ -32955,7 +32955,7 @@ fun {V : Type} {n : ℕ} (g : V → Fin n → ℝ) (Z : Set V) ↦
 ```
 
 <a id="def-markedfacets-slabsteps-isbodycone"></a>
-**`MarkedFacets.SlabSteps.IsBodyCone`** (line 59). A *body cone* `D` over the parameter set `S`, with the functions of the class `C` as coordinates and with the face list `L`: the cones have interior points (the vectors span the space), they are pointed (the empty set is a face), there is one vector on each extreme ray (each single vector is a face), and the list of the faces is `L` for all `y`.
+**`MarkedFacets.SlabSteps.IsBodyCone`** (line 53). A *body cone* `D` over the parameter set `S`, with the functions of the class `C` as coordinates and with the face list `L`: the cones have interior points (the vectors span the space), they are pointed (the empty set is a face), there is one vector on each extreme ray (each single vector is a face), and the list of the faces is `L` for all `y`.
 
 ```lean
 structure MarkedFacets.SlabSteps.IsBodyCone {S V : Type} {n : ℕ} (C : Set (S → ℝ)) (L : Set (Set V))
@@ -32978,7 +32978,7 @@ constructor:
 Uses: [`MarkedFacets.SlabSteps.IsFaceOf`](#def-markedfacets-slabsteps-isfaceof).
 
 <a id="def-markedfacets-slabsteps-scale"></a>
-**`MarkedFacets.SlabSteps.scale`** (line 68). The vector `x`, scaled to the value `1` of the form `h`.
+**`MarkedFacets.SlabSteps.scale`** (line 62). The vector `x`, scaled to the value `1` of the form `h`.
 
 ```lean
 def MarkedFacets.SlabSteps.scale : {n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → Fin n → ℝ :=
@@ -32986,7 +32986,7 @@ fun {n : ℕ} (h x : Fin n → ℝ) ↦ (h ⬝ᵥ x)⁻¹ • x
 ```
 
 <a id="def-markedfacets-slabsteps-isslab"></a>
-**`MarkedFacets.SlabSteps.IsSlab`** (line 71). `D ∼ D'` for the form `h`: there is a *slab* from `D` to `D'`.
+**`MarkedFacets.SlabSteps.IsSlab`** (line 65). `D ∼ D'` for the form `h`: there is a *slab* from `D` to `D'`.
 
 ```lean
 def MarkedFacets.SlabSteps.IsSlab : {S V V' : Type} →
@@ -33006,7 +33006,7 @@ fun {S V V' : Type} {n : ℕ} (C : Set (S → ℝ)) (h : S → Fin n → ℝ) (D
 Uses: [`MarkedFacets.SlabSteps.IsBodyCone`](#def-markedfacets-slabsteps-isbodycone), [`MarkedFacets.SlabSteps.scale`](#def-markedfacets-slabsteps-scale).
 
 <a id="def-markedfacets-slabsteps-isvertexflag"></a>
-**`MarkedFacets.SlabSteps.IsVertexFlag`** (line 82). `(v 0, …, v (d-1))` is a vertex flag for the face list `L`: there are faces `φ 0 ⊂ … ⊂ φ (d-1)`, the last one is the whole cone, `v i` is in `φ i`, and `v i` is not in `φ (i-1)`.
+**`MarkedFacets.SlabSteps.IsVertexFlag`** (line 76). `(v 0, …, v (d-1))` is a vertex flag for the face list `L`: there are faces `φ 0 ⊂ … ⊂ φ (d-1)`, the last one is the whole cone, `v i` is in `φ i`, and `v i` is not in `φ (i-1)`.
 
 ```lean
 def MarkedFacets.SlabSteps.IsVertexFlag : {V : Type} → {d : ℕ} → Set (Set V) → (Fin d → V) → Prop :=
@@ -33019,7 +33019,7 @@ fun {V : Type} {d : ℕ} (L : Set (Set V)) (v : Fin d → V) ↦
 ```
 
 <a id="def-markedfacets-slabsteps-frame"></a>
-**`MarkedFacets.SlabSteps.frame`** (line 87). The *frame* `(v_1 - v_0, …, v_(d-1) - v_0)` of `D` at a vertex flag, the vectors scaled to `h = 1`; here `d = m + 1`.
+**`MarkedFacets.SlabSteps.frame`** (line 81). The *frame* `(v_1 - v_0, …, v_(d-1) - v_0)` of `D` at a vertex flag, the vectors scaled to `h = 1`; here `d = m + 1`.
 
 ```lean
 def MarkedFacets.SlabSteps.frame : {S V : Type} →
@@ -33032,7 +33032,7 @@ fun {S V : Type} {m : ℕ} (h : S → Fin (m + 1) → ℝ) (D : S → V → Fin 
 Uses: [`MarkedFacets.SlabSteps.scale`](#def-markedfacets-slabsteps-scale).
 
 <a id="def-markedfacets-slabsteps-isnull"></a>
-**`MarkedFacets.SlabSteps.IsNull`** (line 91). The matrix map `M` is *null*: a homotopy in `GL_m(ℝ)` with entries in the class `G` joins it to one constant matrix.
+**`MarkedFacets.SlabSteps.IsNull`** (line 85). The matrix map `M` is *null*: a homotopy in `GL_m(ℝ)` with entries in the class `G` joins it to one constant matrix.
 
 ```lean
 def MarkedFacets.SlabSteps.IsNull : {S : Type} →
@@ -33044,7 +33044,7 @@ fun {S : Type} {m : ℕ} (G : Set (↑unitInterval × S → ℝ)) (M : S → Mat
 ```
 
 <a id="def-markedfacets-slabsteps-incone"></a>
-**`MarkedFacets.SlabSteps.InCone`** (line 95). `x` is in the cone over the vectors `v w`, `w ∈ A`.
+**`MarkedFacets.SlabSteps.InCone`** (line 89). `x` is in the cone over the vectors `v w`, `w ∈ A`.
 
 ```lean
 def MarkedFacets.SlabSteps.InCone : {n : ℕ} →
@@ -33054,7 +33054,7 @@ fun {n : ℕ} {W : Type} [Fintype W] (v : W → Fin n → ℝ) (A : Finset W) (x
 ```
 
 <a id="def-markedfacets-slabsteps-isfan"></a>
-**`MarkedFacets.SlabSteps.IsFan`** (line 98). A *fan with one table*: complete fans with the generators `v y w` of the rays and with one list `Kf` of cells for all `y`.
+**`MarkedFacets.SlabSteps.IsFan`** (line 92). A *fan with one table*: complete fans with the generators `v y w` of the rays and with one list `Kf` of cells for all `y`.
 
 ```lean
 structure MarkedFacets.SlabSteps.IsFan {S : Type} {n : ℕ} {W : Type} [Fintype W] [DecidableEq W] (C : Set (S → ℝ))
@@ -33091,7 +33091,7 @@ constructor:
 Uses: [`MarkedFacets.SlabSteps.IsFaceOf`](#def-markedfacets-slabsteps-isfaceof), [`MarkedFacets.SlabSteps.InCone`](#def-markedfacets-slabsteps-incone), [`MarkedFacets.SlabSteps.IsBodyCone`](#def-markedfacets-slabsteps-isbodycone).
 
 <a id="def-markedfacets-slabsteps-isstrictlyconvex"></a>
-**`MarkedFacets.SlabSteps.IsStrictlyConvex`** (line 105). `p` is a *strictly convex* piecewise linear function on the fan, `p y A` is its form on the cell `A`: the forms have coordinates in the class `C`, they agree on common rays, and the bend is positive at each wall, that is, if the common rays of the cells `A` and `A'` span a hyperplane, then `p_(A') - p_A` is positive at the rays of `A'` that are not in `A`.
+**`MarkedFacets.SlabSteps.IsStrictlyConvex`** (line 99). `p` is a *strictly convex* piecewise linear function on the fan, `p y A` is its form on the cell `A`: the forms have coordinates in the class `C`, they agree on common rays, and the bend is positive at each wall, that is, if the common rays of the cells `A` and `A'` span a hyperplane, then `p_(A') - p_A` is positive at the rays of `A'` that are not in `A`.
 
 ```lean
 structure MarkedFacets.SlabSteps.IsStrictlyConvex {S : Type} {n : ℕ} {W : Type} [Fintype W] [DecidableEq W]
@@ -33123,7 +33123,7 @@ constructor:
 ```
 
 <a id="def-markedfacets-slabsteps-isrefinement"></a>
-**`MarkedFacets.SlabSteps.IsRefinement`** (line 112). The fan `(v', K₁)` is a *refinement* of the fan `(v, Kf)`: each new cell lies in an old cell, whose name is the same for all `y`.
+**`MarkedFacets.SlabSteps.IsRefinement`** (line 106). The fan `(v', K₁)` is a *refinement* of the fan `(v, Kf)`: each new cell lies in an old cell, whose name is the same for all `y`.
 
 ```lean
 def MarkedFacets.SlabSteps.IsRefinement : {S : Type} →
@@ -33140,7 +33140,7 @@ Uses: [`MarkedFacets.SlabSteps.InCone`](#def-markedfacets-slabsteps-incone).
 ### File `MarkedFacets/SmallConeSteps.lean`
 
 <a id="def-markedfacets-smallconesteps-rot"></a>
-**`MarkedFacets.SmallConeSteps.Rot`** (line 104). Q is a map to SO(n) with entries in the class F, and Q e_1 = w.
+**`MarkedFacets.SmallConeSteps.Rot`** (line 98). Q is a map to SO(n) with entries in the class F, and Q e_1 = w.
 
 ```lean
 structure MarkedFacets.SmallConeSteps.Rot {S : Type} {n : ℕ} [NeZero n] (F : Set (S → ℝ)) (w : S → PT4.Dm.EV n)
@@ -33160,7 +33160,7 @@ constructor:
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-markedfacets-smallconesteps-unit"></a>
-**`MarkedFacets.SmallConeSteps.unit`** (line 172). The unit vector z/|z|.
+**`MarkedFacets.SmallConeSteps.unit`** (line 166). The unit vector z/|z|.
 
 ```lean
 def MarkedFacets.SmallConeSteps.unit : {n : ℕ} → {s : Type} → (PT4.Cb.Rn s → PT4.Dm.EV n) → PT4.Cb.Rn s → PT4.Dm.EV n :=
@@ -33170,7 +33170,7 @@ fun {n : ℕ} {s : Type} (z : PT4.Cb.Rn s → PT4.Dm.EV n) (y : PT4.Cb.Rn s) ↦
 Uses: [`PT4.Cb.Rn`](#def-pt4-cb-rn), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Ca.len`](#def-pt4-ca-len).
 
 <a id="def-markedfacets-smallconesteps-av"></a>
-**`MarkedFacets.SmallConeSteps.av`** (line 233). The vectors a_0, …, a_(d-1): a_u = e_(u+1) for u ≥ 1 and a_0 = -(a_1 + … + a_(d-1)).
+**`MarkedFacets.SmallConeSteps.av`** (line 227). The vectors a_0, …, a_(d-1): a_u = e_(u+1) for u ≥ 1 and a_0 = -(a_1 + … + a_(d-1)).
 
 ```lean
 def MarkedFacets.SmallConeSteps.av : {n : ℕ} → [NeZero n] → Fin n → PT4.Dm.EV n :=
@@ -33180,7 +33180,7 @@ fun {n : ℕ} [NeZero n] (u : Fin n) ↦ if u = 0 then -∑ w ∈ Finset.univ.er
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-markedfacets-smallconesteps-dcone"></a>
-**`MarkedFacets.SmallConeSteps.Dcone`** (line 236). The generators z + η |z| Q a_u, 0 ≤ u ≤ d - 1, of the cone D_η(z).
+**`MarkedFacets.SmallConeSteps.Dcone`** (line 230). The generators z + η |z| Q a_u, 0 ≤ u ≤ d - 1, of the cone D_η(z).
 
 ```lean
 def MarkedFacets.SmallConeSteps.Dcone : {n : ℕ} →
@@ -33196,7 +33196,7 @@ fun {n : ℕ} [NeZero n] {s : Type} (Q : PT4.Cb.Rn s → Matrix (Fin n) (Fin n) 
 Uses: [`PT4.Cb.Rn`](#def-pt4-cb-rn), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Ca.len`](#def-pt4-ca-len), [`MarkedFacets.SmallConeSteps.av`](#def-markedfacets-smallconesteps-av).
 
 <a id="def-markedfacets-smallconesteps-incone"></a>
-**`MarkedFacets.SmallConeSteps.InCone`** (line 397). x is in the cone over the vectors q.
+**`MarkedFacets.SmallConeSteps.InCone`** (line 391). x is in the cone over the vectors q.
 
 ```lean
 def MarkedFacets.SmallConeSteps.InCone : {n : ℕ} → {U : Type} → [Fintype U] → (U → PT4.Dm.EV n) → PT4.Dm.EV n → Prop :=
@@ -33207,7 +33207,7 @@ fun {n : ℕ} {U : Type} [Fintype U] (q : U → PT4.Dm.EV n) (x : PT4.Dm.EV n) �
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-markedfacets-smallconesteps-separate"></a>
-**`MarkedFacets.SmallConeSteps.Separate`** (line 402). The forms lam_j separate the cones C_j over the vectors a_j: lam_j > 0 and lam_j > lam_i (i ≠ j) on C_j ∖ {0}.
+**`MarkedFacets.SmallConeSteps.Separate`** (line 396). The forms lam_j separate the cones C_j over the vectors a_j: lam_j > 0 and lam_j > lam_i (i ≠ j) on C_j ∖ {0}.
 
 ```lean
 def MarkedFacets.SmallConeSteps.Separate : {n : ℕ} →
@@ -33225,7 +33225,7 @@ fun {n : ℕ} {s J : Type} {U : J → Type} [(j : J) → Fintype (U j)] (a : PT4
 Uses: [`PT4.Cb.Rn`](#def-pt4-cb-rn), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`MarkedFacets.SmallConeSteps.InCone`](#def-markedfacets-smallconesteps-incone).
 
 <a id="def-markedfacets-smallconesteps-admits"></a>
-**`MarkedFacets.SmallConeSteps.Admits`** (line 406). Printed words: "We say that 𝒞 admits z if C_1, …, C_k, D_η(z) are compatible for some η." Here C_j is the cone over the vectors a_j, `Gd` is "compatible" (cells, with exactly their rays and pairwise without a common ray, of a fan with one table that has a strictly convex function), `qo a D` is the system a with the one more cone D, and Q is a tame map to SO(n) with Q e_1 = z/|z| as in the definition of D_η(z).
+**`MarkedFacets.SmallConeSteps.Admits`** (line 400). Printed words: "We say that 𝒞 admits z if C_1, …, C_k, D_η(z) are compatible for some η." Here C_j is the cone over the vectors a_j, `Gd` is "compatible" (cells, with exactly their rays and pairwise without a common ray, of a fan with one table that has a strictly convex function), `qo a D` is the system a with the one more cone D, and Q is a tame map to SO(n) with Q e_1 = z/|z| as in the definition of D_η(z).
 
 ```lean
 def MarkedFacets.SmallConeSteps.Admits : {n : ℕ} →
@@ -33247,7 +33247,7 @@ Uses: [`PT4.Cb.Rn`](#def-pt4-cb-rn), [`MarkedFacets.SmallConeSteps.unit`](#def-m
 ### File `MarkedFacets/SmallSimplices.lean`
 
 <a id="def-markedfacets-marked-lf"></a>
-**`MarkedFacets.Marked.lf`** (line 41). The affine form `b + ∑ a_k x_k`.
+**`MarkedFacets.Marked.lf`** (line 35). The affine form `b + ∑ a_k x_k`.
 
 ```lean
 def MarkedFacets.Marked.lf : {d : ℕ} → ℝ → (Fin d → ℝ) → (Fin d → ℝ) → ℝ :=
@@ -33255,7 +33255,7 @@ fun {d : ℕ} (b : ℝ) (a x : Fin d → ℝ) ↦ b + ∑ k : Fin d, a k * x k
 ```
 
 <a id="def-markedfacets-marked-smallsimplex"></a>
-**`MarkedFacets.Marked.smallSimplex`** (line 113). The vertices of a small simplex at the point `p` in the hyperplane `a · (x - p) = 0`.
+**`MarkedFacets.Marked.smallSimplex`** (line 107). The vertices of a small simplex at the point `p` in the hyperplane `a · (x - p) = 0`.
 
 ```lean
 def MarkedFacets.Marked.smallSimplex : {d : ℕ} → (Fin d → ℝ) → (Fin d → ℝ) → Fin d → ℝ → Fin d → Fin d → ℝ :=
@@ -33264,7 +33264,7 @@ fun {d : ℕ} (p a : Fin d → ℝ) (m : Fin d) (δ : ℝ) (k n : Fin d) ↦
 ```
 
 <a id="def-markedfacets-marked-allsimplices"></a>
-**`MarkedFacets.Marked.allSimplices`** (line 128). All the small simplices at the points `p i`.
+**`MarkedFacets.Marked.allSimplices`** (line 122). All the small simplices at the points `p i`.
 
 ```lean
 def MarkedFacets.Marked.allSimplices : {d : ℕ} →
@@ -33278,7 +33278,7 @@ Uses: [`MarkedFacets.Marked.smallSimplex`](#def-markedfacets-marked-smallsimplex
 ### File `MarkedFacets/SolutionSystems.lean`
 
 <a id="def-markedfacets-solution-theoremgawithmodels"></a>
-**`MarkedFacets.Solution.TheoremGaWithModels`** (line 102). Theorem G (a) of `Challenge.lean` without the words "without a model": "realized" allows a model of `S`.
+**`MarkedFacets.Solution.TheoremGaWithModels`** (line 96). Theorem G (a) of `Challenge.lean` without the words "without a model": "realized" allows a model of `S`.
 
 ```lean
 def MarkedFacets.Solution.TheoremGaWithModels : Prop :=
@@ -33304,7 +33304,7 @@ Uses: [`MarkedFacets.Challenge.HomotopicToOneConstant`](VERIFY.md#def-markedface
 ### File `MarkedFacets/SphericalPolytopes.lean`
 
 <a id="def-markedfacets-marked-lorentz"></a>
-**`MarkedFacets.Marked.lorentz`** (line 44). The scalar product `⟨x, y⟩ = - x_0 y_0 + x_1 y_1 + ⋯ + x_d y_d`; the first factor of `ℝ × ℝ^d` holds `x_0`.
+**`MarkedFacets.Marked.lorentz`** (line 38). The scalar product `⟨x, y⟩ = - x_0 y_0 + x_1 y_1 + ⋯ + x_d y_d`; the first factor of `ℝ × ℝ^d` holds `x_0`.
 
 ```lean
 def MarkedFacets.Marked.lorentz : {d : ℕ} → ℝ × (Fin d → ℝ) → ℝ × (Fin d → ℝ) → ℝ :=
@@ -33312,7 +33312,7 @@ fun {d : ℕ} (x y : ℝ × (Fin d → ℝ)) ↦ -(x.1 * y.1) + ∑ k : Fin d, x
 ```
 
 <a id="def-markedfacets-marked-lightcone"></a>
-**`MarkedFacets.Marked.lightCone`** (line 47). The light cone.
+**`MarkedFacets.Marked.lightCone`** (line 41). The light cone.
 
 ```lean
 def MarkedFacets.Marked.lightCone : (d : ℕ) → Set (ℝ × (Fin d → ℝ)) :=
@@ -33322,7 +33322,7 @@ fun (d : ℕ) ↦ {x : ℝ × (Fin d → ℝ) | MarkedFacets.Marked.lorentz x x 
 Uses: [`MarkedFacets.Marked.lorentz`](#def-markedfacets-marked-lorentz).
 
 <a id="def-markedfacets-marked-sphere"></a>
-**`MarkedFacets.Marked.sphere`** (line 50). The unit sphere `S^d` of `ℝ^{d+1}`.
+**`MarkedFacets.Marked.sphere`** (line 44). The unit sphere `S^d` of `ℝ^{d+1}`.
 
 ```lean
 def MarkedFacets.Marked.sphere : (d : ℕ) → Set (ℝ × (Fin d → ℝ)) :=
@@ -33330,7 +33330,7 @@ fun (d : ℕ) ↦ {x : ℝ × (Fin d → ℝ) | x.1 ^ 2 + ∑ k : Fin d, x.2 k ^
 ```
 
 <a id="def-markedfacets-marked-ball"></a>
-**`MarkedFacets.Marked.ball`** (line 53). The spherical cap `B`.
+**`MarkedFacets.Marked.ball`** (line 47). The spherical cap `B`.
 
 ```lean
 def MarkedFacets.Marked.ball : (d : ℕ) → Set (ℝ × (Fin d → ℝ)) :=
@@ -33340,7 +33340,7 @@ fun (d : ℕ) ↦ MarkedFacets.Marked.lightCone d ∩ MarkedFacets.Marked.sphere
 Uses: [`MarkedFacets.Marked.sphere`](#def-markedfacets-marked-sphere), [`MarkedFacets.Marked.lightCone`](#def-markedfacets-marked-lightcone).
 
 <a id="def-markedfacets-marked-ispolyhedralcone"></a>
-**`MarkedFacets.Marked.IsPolyhedralCone`** (line 56). The conical hull of finitely many vectors.
+**`MarkedFacets.Marked.IsPolyhedralCone`** (line 50). The conical hull of finitely many vectors.
 
 ```lean
 def MarkedFacets.Marked.IsPolyhedralCone : {d : ℕ} → Set (ℝ × (Fin d → ℝ)) → Prop :=
@@ -33350,7 +33350,7 @@ fun {d : ℕ} (K : Set (ℝ × (Fin d → ℝ))) ↦
 ```
 
 <a id="def-markedfacets-marked-issphericalpolytope"></a>
-**`MarkedFacets.Marked.IsSphericalPolytope`** (line 60). A spherical `d`-polytope: the intersection of `S^d` with a pointed polyhedral cone that spans `ℝ^{d+1}`.
+**`MarkedFacets.Marked.IsSphericalPolytope`** (line 54). A spherical `d`-polytope: the intersection of `S^d` with a pointed polyhedral cone that spans `ℝ^{d+1}`.
 
 ```lean
 def MarkedFacets.Marked.IsSphericalPolytope : {d : ℕ} → Set (ℝ × (Fin d → ℝ)) → Prop :=
@@ -33363,7 +33363,7 @@ fun {d : ℕ} (P : Set (ℝ × (Fin d → ℝ))) ↦
 Uses: [`MarkedFacets.Marked.IsPolyhedralCone`](#def-markedfacets-marked-ispolyhedralcone), [`MarkedFacets.Marked.sphere`](#def-markedfacets-marked-sphere).
 
 <a id="def-markedfacets-marked-issphericalface"></a>
-**`MarkedFacets.Marked.IsSphericalFace`** (line 64). The faces of a spherical polytope: a linear form is `≥ 0` on `P`, and the face is the set where it is `0`.
+**`MarkedFacets.Marked.IsSphericalFace`** (line 58). The faces of a spherical polytope: a linear form is `≥ 0` on `P`, and the face is the set where it is `0`.
 
 ```lean
 def MarkedFacets.Marked.IsSphericalFace : {d : ℕ} → Set (ℝ × (Fin d → ℝ)) → Set (ℝ × (Fin d → ℝ)) → Prop :=
@@ -33372,7 +33372,7 @@ fun {d : ℕ} (P F : Set (ℝ × (Fin d → ℝ))) ↦
 ```
 
 <a id="def-markedfacets-marked-sametype"></a>
-**`MarkedFacets.Marked.SameType`** (line 67). The same combinatorial type: the face lattices, ordered by inclusion, are isomorphic.
+**`MarkedFacets.Marked.SameType`** (line 61). The same combinatorial type: the face lattices, ordered by inclusion, are isomorphic.
 
 ```lean
 def MarkedFacets.Marked.SameType : {d : ℕ} → Set (ℝ × (Fin d → ℝ)) → Set (ℝ × (Fin d → ℝ)) → Prop :=
@@ -33385,7 +33385,7 @@ fun {d : ℕ} (P Q : Set (ℝ × (Fin d → ℝ))) ↦
 Uses: [`MarkedFacets.Marked.IsSphericalFace`](#def-markedfacets-marked-issphericalface).
 
 <a id="def-markedfacets-marked-spherical"></a>
-**`MarkedFacets.Marked.spherical`** (line 173). The spherical polytope `hom(P) ∩ S^d` of a polytope in `ℝ^d`: here `hom(P)` is the set of the vectors `(λ, λ y)`, `λ ≥ 0`, `y ∈ P`.
+**`MarkedFacets.Marked.spherical`** (line 167). The spherical polytope `hom(P) ∩ S^d` of a polytope in `ℝ^d`: here `hom(P)` is the set of the vectors `(λ, λ y)`, `λ ≥ 0`, `y ∈ P`.
 
 ```lean
 def MarkedFacets.Marked.spherical : {d : ℕ} → {V : Type} → (V → Fin d → ℝ) → Set (ℝ × (Fin d → ℝ)) :=
@@ -33399,7 +33399,7 @@ Uses: [`MarkedFacets.Marked.sphere`](#def-markedfacets-marked-sphere).
 ### File `MarkedFacets/SquareMapCounts.lean`
 
 <a id="def-markedfacets-remarks-line"></a>
-**`MarkedFacets.Remarks.line`** (line 30). The real line, as a set of points with one coordinate.
+**`MarkedFacets.Remarks.line`** (line 24). The real line, as a set of points with one coordinate.
 
 ```lean
 @[reducible] def MarkedFacets.Remarks.line : Set (Fin 1 → ℝ) :=
@@ -33407,7 +33407,7 @@ Set.univ
 ```
 
 <a id="def-markedfacets-remarks-pt"></a>
-**`MarkedFacets.Remarks.pt`** (line 33). The point of the line with the coordinate `y`.
+**`MarkedFacets.Remarks.pt`** (line 27). The point of the line with the coordinate `y`.
 
 ```lean
 def MarkedFacets.Remarks.pt : ℝ → ↑MarkedFacets.Remarks.line :=
@@ -33419,7 +33419,7 @@ Uses: [`MarkedFacets.Remarks.line`](#def-markedfacets-remarks-line).
 ### File `MarkedFacets/SquareSystem.lean`
 
 <a id="def-markedfacets-remarks-allnames"></a>
-**`MarkedFacets.Remarks.AllNames`** (line 31). All names: the old names, `c₁, …, c₆`, and `(ς, ϱ, h₁, h₂, h₃, h₄, χ)` for each equation of the second form.
+**`MarkedFacets.Remarks.AllNames`** (line 25). All names: the old names, `c₁, …, c₆`, and `(ς, ϱ, h₁, h₂, h₃, h₄, χ)` for each equation of the second form.
 
 ```lean
 @[reducible] def MarkedFacets.Remarks.AllNames : (n : ℕ) → List (Fin n × Fin n) → Type :=
@@ -33427,7 +33427,7 @@ fun (n : ℕ) (Q : List (Fin n × Fin n)) ↦ Fin n ⊕ Fin 6 ⊕ Fin Q.length �
 ```
 
 <a id="def-markedfacets-remarks-old"></a>
-**`MarkedFacets.Remarks.old`** (line 37). The old name.
+**`MarkedFacets.Remarks.old`** (line 31). The old name.
 
 ```lean
 def MarkedFacets.Remarks.old : {n : ℕ} →
@@ -33438,7 +33438,7 @@ fun {n : ℕ} (Q : List (Fin n × Fin n)) (x : MarkedFacets.Remarks.AllNames n Q
 Uses: [`MarkedFacets.Remarks.AllNames`](#def-markedfacets-remarks-allnames).
 
 <a id="def-markedfacets-remarks-con"></a>
-**`MarkedFacets.Remarks.con`** (line 39). The constant `c_(i+1)`.
+**`MarkedFacets.Remarks.con`** (line 33). The constant `c_(i+1)`.
 
 ```lean
 def MarkedFacets.Remarks.con : {n : ℕ} →
@@ -33449,7 +33449,7 @@ fun {n : ℕ} (Q : List (Fin n × Fin n)) (x : MarkedFacets.Remarks.AllNames n Q
 Uses: [`MarkedFacets.Remarks.AllNames`](#def-markedfacets-remarks-allnames).
 
 <a id="def-markedfacets-remarks-new"></a>
-**`MarkedFacets.Remarks.new`** (line 41). The new name number `i` of the equation `r`.
+**`MarkedFacets.Remarks.new`** (line 35). The new name number `i` of the equation `r`.
 
 ```lean
 def MarkedFacets.Remarks.new : {n : ℕ} →
@@ -33461,7 +33461,7 @@ fun {n : ℕ} (Q : List (Fin n × Fin n)) (x : MarkedFacets.Remarks.AllNames n Q
 Uses: [`MarkedFacets.Remarks.AllNames`](#def-markedfacets-remarks-allnames).
 
 <a id="def-markedfacets-remarks-sums"></a>
-**`MarkedFacets.Remarks.Sums`** (line 44). The sum equations: the old ones, the six for the constants, and the seven for each equation `2(x'+3) = (x+2)²`.
+**`MarkedFacets.Remarks.Sums`** (line 38). The sum equations: the old ones, the six for the constants, and the seven for each equation `2(x'+3) = (x+2)²`.
 
 ```lean
 structure MarkedFacets.Remarks.Sums {n : ℕ} (L : List (Fin n × Fin n × Fin n × ℕ)) (Q : List (Fin n × Fin n))
@@ -33522,7 +33522,7 @@ constructor:
 Uses: [`MarkedFacets.Remarks.new`](#def-markedfacets-remarks-new), [`MarkedFacets.Remarks.con`](#def-markedfacets-remarks-con), [`MarkedFacets.Remarks.AllNames`](#def-markedfacets-remarks-allnames), [`MarkedFacets.Remarks.old`](#def-markedfacets-remarks-old).
 
 <a id="def-markedfacets-remarks-square"></a>
-**`MarkedFacets.Remarks.Square`** (line 51). (A.3) `(2+ς)² + (-2+ϱ)² = (14+χ)(ς+ϱ)` for the equation `r`.
+**`MarkedFacets.Remarks.Square`** (line 45). (A.3) `(2+ς)² + (-2+ϱ)² = (14+χ)(ς+ϱ)` for the equation `r`.
 
 ```lean
 def MarkedFacets.Remarks.Square : {n : ℕ} →
@@ -33535,7 +33535,7 @@ fun {n : ℕ} (Q : List (Fin n × Fin n)) (x : MarkedFacets.Remarks.AllNames n Q
 Uses: [`MarkedFacets.Remarks.new`](#def-markedfacets-remarks-new), [`MarkedFacets.Remarks.AllNames`](#def-markedfacets-remarks-allnames).
 
 <a id="def-markedfacets-remarks-squaresolutions"></a>
-**`MarkedFacets.Remarks.SquareSolutions`** (line 54). The solutions of the system `Σ` in the open cube.
+**`MarkedFacets.Remarks.SquareSolutions`** (line 48). The solutions of the system `Σ` in the open cube.
 
 ```lean
 def MarkedFacets.Remarks.SquareSolutions : {n : ℕ} →
@@ -33549,7 +33549,7 @@ fun {n : ℕ} (L : List (Fin n × Fin n × Fin n × ℕ)) (Q : List (Fin n × Fi
 Uses: [`MarkedFacets.Remarks.Sums`](#def-markedfacets-remarks-sums), [`MarkedFacets.Remarks.Square`](#def-markedfacets-remarks-square), [`MarkedFacets.Remarks.AllNames`](#def-markedfacets-remarks-allnames).
 
 <a id="def-markedfacets-remarks-extend"></a>
-**`MarkedFacets.Remarks.extend`** (line 117). The extension of the values of the old names.
+**`MarkedFacets.Remarks.extend`** (line 111). The extension of the values of the old names.
 
 ```lean
 def MarkedFacets.Remarks.extend : {n : ℕ} →
@@ -33570,7 +33570,7 @@ Uses: [`MarkedFacets.Remarks.AllNames`](#def-markedfacets-remarks-allnames).
 ### File `MarkedFacets/StackedForms.lean`
 
 <a id="def-markedfacets-marked-isbeyondonly"></a>
-**`MarkedFacets.Marked.IsBeyondOnly`** (line 36). `v` lies beyond the facet `F` of the polytope with the vertex set `Q`, and beneath each other facet: each form with the zero set `F` that is `≥ 0` on `Q` is negative at `v`, and each form with another facet as zero set that is `≥ 0` on `Q` is positive at `v`.
+**`MarkedFacets.Marked.IsBeyondOnly`** (line 30). `v` lies beyond the facet `F` of the polytope with the vertex set `Q`, and beneath each other facet: each form with the zero set `F` that is `≥ 0` on `Q` is negative at `v`, and each form with another facet as zero set that is `≥ 0` on `Q` is positive at `v`.
 
 ```lean
 structure MarkedFacets.Marked.IsBeyondOnly {d : ℕ} (Q : Set (Fin d → ℝ)) (F : Set ↑Q) (v : Fin d → ℝ) : Prop
@@ -33604,7 +33604,7 @@ constructor:
 Uses: [`MarkedFacets.Challenge.IsFacet`](VERIFY.md#def-markedfacets-challenge-isfacet).
 
 <a id="def-markedfacets-marked-isstacked"></a>
-**`MarkedFacets.Marked.IsStacked`** (line 42). **Stacked polytopes**, given by their vertex sets: a `d`-simplex is stacked; and if `Q` is stacked and `v` lies beyond one facet of `Q` and beneath all others, then `Q ∪ {v}` is stacked.
+**`MarkedFacets.Marked.IsStacked`** (line 36). **Stacked polytopes**, given by their vertex sets: a `d`-simplex is stacked; and if `Q` is stacked and `v` lies beyond one facet of `Q` and beneath all others, then `Q ∪ {v}` is stacked.
 
 ```lean
 inductive MarkedFacets.Marked.IsStacked : {d : ℕ} → Set (Fin d → ℝ) → Prop
@@ -33623,7 +33623,7 @@ Uses: [`MarkedFacets.Marked.IsBeyondOnly`](#def-markedfacets-marked-isbeyondonly
 ### File `MarkedFacets/StarBoxes.lean`
 
 <a id="def-markedfacets-remarks-boxes-m4"></a>
-**`MarkedFacets.Remarks.Boxes.M4`** (line 30). The `4 × 4` matrices; `A = (x | N)` has the first column `x` and the `4 × 3` matrix `N`.
+**`MarkedFacets.Remarks.Boxes.M4`** (line 24). The `4 × 4` matrices; `A = (x | N)` has the first column `x` and the `4 × 3` matrix `N`.
 
 ```lean
 @[reducible] def MarkedFacets.Remarks.Boxes.M4 : Type :=
@@ -33631,7 +33631,7 @@ Matrix (Fin 4) (Fin 4) ℝ
 ```
 
 <a id="def-markedfacets-remarks-boxes-e4"></a>
-**`MarkedFacets.Remarks.Boxes.E4`** (line 33). The space `ℝ⁴`.
+**`MarkedFacets.Remarks.Boxes.E4`** (line 27). The space `ℝ⁴`.
 
 ```lean
 @[reducible] def MarkedFacets.Remarks.Boxes.E4 : Type :=
@@ -33639,7 +33639,7 @@ EuclideanSpace ℝ (Fin 4)
 ```
 
 <a id="def-markedfacets-remarks-boxes-col"></a>
-**`MarkedFacets.Remarks.Boxes.col`** (line 36). The column `k` of a matrix.
+**`MarkedFacets.Remarks.Boxes.col`** (line 30). The column `k` of a matrix.
 
 ```lean
 def MarkedFacets.Remarks.Boxes.col : MarkedFacets.Remarks.Boxes.M4 → Fin 4 → MarkedFacets.Remarks.Boxes.E4 :=
@@ -33649,7 +33649,7 @@ fun (M : MarkedFacets.Remarks.Boxes.M4) (k : Fin 4) ↦ WithLp.toLp 2 fun (a : F
 Uses: [`MarkedFacets.Remarks.Boxes.E4`](#def-markedfacets-remarks-boxes-e4), [`MarkedFacets.Remarks.Boxes.M4`](#def-markedfacets-remarks-boxes-m4).
 
 <a id="def-markedfacets-remarks-boxes-boxpt"></a>
-**`MarkedFacets.Remarks.Boxes.boxPt`** (line 39). The point `x + ρ N z` for the matrix `M = (x | N)`.
+**`MarkedFacets.Remarks.Boxes.boxPt`** (line 33). The point `x + ρ N z` for the matrix `M = (x | N)`.
 
 ```lean
 def MarkedFacets.Remarks.Boxes.boxPt : ℝ →
@@ -33661,7 +33661,7 @@ fun (ρ : ℝ) (M : MarkedFacets.Remarks.Boxes.M4) (z : Fin 3 → ℝ) ↦
 Uses: [`MarkedFacets.Remarks.Boxes.E4`](#def-markedfacets-remarks-boxes-e4), [`MarkedFacets.Remarks.Boxes.M4`](#def-markedfacets-remarks-boxes-m4), [`MarkedFacets.Remarks.Boxes.col`](#def-markedfacets-remarks-boxes-col).
 
 <a id="def-markedfacets-remarks-boxes-box"></a>
-**`MarkedFacets.Remarks.Boxes.Box`** (line 42). **The box** `x + ρ N B` of the matrix `M = (x | N)`, `B = [-1,1]³`.
+**`MarkedFacets.Remarks.Boxes.Box`** (line 36). **The box** `x + ρ N B` of the matrix `M = (x | N)`, `B = [-1,1]³`.
 
 ```lean
 def MarkedFacets.Remarks.Boxes.Box : ℝ → MarkedFacets.Remarks.Boxes.M4 → Set MarkedFacets.Remarks.Boxes.E4 :=
@@ -33673,7 +33673,7 @@ fun (ρ : ℝ) (M : MarkedFacets.Remarks.Boxes.M4) ↦
 Uses: [`MarkedFacets.Remarks.Boxes.E4`](#def-markedfacets-remarks-boxes-e4), [`MarkedFacets.Remarks.Boxes.M4`](#def-markedfacets-remarks-boxes-m4), [`MarkedFacets.Remarks.Boxes.boxPt`](#def-markedfacets-remarks-boxes-boxpt).
 
 <a id="def-markedfacets-remarks-boxes-boxcone"></a>
-**`MarkedFacets.Remarks.Boxes.BoxCone`** (line 45). The cone over the box `x + ρ N B`.
+**`MarkedFacets.Remarks.Boxes.BoxCone`** (line 39). The cone over the box `x + ρ N B`.
 
 ```lean
 def MarkedFacets.Remarks.Boxes.BoxCone : ℝ → MarkedFacets.Remarks.Boxes.M4 → Set MarkedFacets.Remarks.Boxes.E4 :=
@@ -33684,7 +33684,7 @@ fun (ρ : ℝ) (M : MarkedFacets.Remarks.Boxes.M4) ↦
 Uses: [`MarkedFacets.Remarks.Boxes.Box`](#def-markedfacets-remarks-boxes-box), [`MarkedFacets.Remarks.Boxes.E4`](#def-markedfacets-remarks-boxes-e4), [`MarkedFacets.Remarks.Boxes.M4`](#def-markedfacets-remarks-boxes-m4).
 
 <a id="def-markedfacets-remarks-boxes-lin"></a>
-**`MarkedFacets.Remarks.Boxes.lin`** (line 48). The linear map of a matrix.
+**`MarkedFacets.Remarks.Boxes.lin`** (line 42). The linear map of a matrix.
 
 ```lean
 def MarkedFacets.Remarks.Boxes.lin : MarkedFacets.Remarks.Boxes.M4 →
@@ -33697,7 +33697,7 @@ Uses: [`MarkedFacets.Remarks.Boxes.E4`](#def-markedfacets-remarks-boxes-e4), [`M
 ### File `MarkedFacets/StarCoordinatesRational.lean`
 
 <a id="def-markedfacets-marked-sp"></a>
-**`MarkedFacets.Marked.Sp`** (line 41). The space `ℝ^{r+5}`.
+**`MarkedFacets.Marked.Sp`** (line 35). The space `ℝ^{r+5}`.
 
 ```lean
 @[reducible] def MarkedFacets.Marked.Sp : ℕ → Type :=
@@ -33705,7 +33705,7 @@ fun (r : ℕ) ↦ Fin (r + 5) → ℝ
 ```
 
 <a id="def-markedfacets-marked-col"></a>
-**`MarkedFacets.Marked.Col`** (line 44). The names of the columns: `inl 0` for the vector of the coordinate `c`, `inl 1` for `u₀`, and the other names for the vectors of the coordinates `f`.
+**`MarkedFacets.Marked.Col`** (line 38). The names of the columns: `inl 0` for the vector of the coordinate `c`, `inl 1` for `u₀`, and the other names for the vectors of the coordinates `f`.
 
 ```lean
 @[reducible] def MarkedFacets.Marked.Col : ℕ → Type :=
@@ -33713,7 +33713,7 @@ fun (r : ℕ) ↦ Fin 2 ⊕ Fin 3 ⊕ Fin r
 ```
 
 <a id="def-markedfacets-marked-iot"></a>
-**`MarkedFacets.Marked.iot`** (line 47). **The coordinates of `E₀`**: the vector `c g_c + Σ f_k g_k` of a list `g` of vectors.
+**`MarkedFacets.Marked.iot`** (line 41). **The coordinates of `E₀`**: the vector `c g_c + Σ f_k g_k` of a list `g` of vectors.
 
 ```lean
 def MarkedFacets.Marked.iot : {r : ℕ} →
@@ -33725,7 +33725,7 @@ fun {r : ℕ} (g : MarkedFacets.Marked.Col r → MarkedFacets.Marked.Sp r) (e : 
 Uses: [`MarkedFacets.Marked.Col`](#def-markedfacets-marked-col), [`MarkedFacets.Marked.Sp`](#def-markedfacets-marked-sp), [`PaperM.FV`](#def-paperm-fv).
 
 <a id="def-markedfacets-marked-bh"></a>
-**`MarkedFacets.Marked.Bh`** (line 56). **The map `B_h`** for the columns `g`, with `u₀ = g (inl 1)`: `(c, f, t) ↦ e + h'(e) u₀ + t u₀`, where `e` is the vector of `E₀` with the coordinates `(c, f)` and `h' = h/(-h(u₀))` is `h` scaled by `h'(u₀) = -1`.
+**`MarkedFacets.Marked.Bh`** (line 50). **The map `B_h`** for the columns `g`, with `u₀ = g (inl 1)`: `(c, f, t) ↦ e + h'(e) u₀ + t u₀`, where `e` is the vector of `E₀` with the coordinates `(c, f)` and `h' = h/(-h(u₀))` is `h` scaled by `h'(u₀) = -1`.
 
 ```lean
 def MarkedFacets.Marked.Bh : {r : ℕ} →
@@ -33743,7 +33743,7 @@ Uses: [`MarkedFacets.Marked.Col`](#def-markedfacets-marked-col), [`MarkedFacets.
 ### File `MarkedFacets/StarCoordinatesRegular.lean`
 
 <a id="def-markedfacets-marked-bas"></a>
-**`MarkedFacets.Marked.bas`** (line 33). The basis of `ℝ × ℝ^{r+3} × ℝ`, with the names of `Col r`: `inl 0` is `c`, `inl 1` is `t`, the others are the `f_k`.
+**`MarkedFacets.Marked.bas`** (line 27). The basis of `ℝ × ℝ^{r+3} × ℝ`, with the names of `Col r`: `inl 0` is `c`, `inl 1` is `t`, the others are the `f_k`.
 
 ```lean
 def MarkedFacets.Marked.bas : {r : ℕ} → MarkedFacets.Marked.Col r → ℝ × PaperM.FV r × ℝ :=
@@ -33755,7 +33755,7 @@ fun {r : ℕ} ↦
 Uses: [`MarkedFacets.Marked.Col`](#def-markedfacets-marked-col), [`PaperM.FV`](#def-paperm-fv).
 
 <a id="def-markedfacets-marked-coef"></a>
-**`MarkedFacets.Marked.coef`** (line 37). The coefficients of a form.
+**`MarkedFacets.Marked.coef`** (line 31). The coefficients of a form.
 
 ```lean
 def MarkedFacets.Marked.coef : {r : ℕ} → (MarkedFacets.Marked.Sp r →L[ℝ] ℝ) → Fin (r + 5) → ℝ :=
@@ -33765,7 +33765,7 @@ fun {r : ℕ} (h : MarkedFacets.Marked.Sp r →L[ℝ] ℝ) (k : Fin (r + 5)) ↦
 Uses: [`MarkedFacets.Marked.Sp`](#def-markedfacets-marked-sp).
 
 <a id="def-markedfacets-marked-coefs"></a>
-**`MarkedFacets.Marked.coefs`** (line 40). The coefficients of a form `h` and of the forms `p`.
+**`MarkedFacets.Marked.coefs`** (line 34). The coefficients of a form `h` and of the forms `p`.
 
 ```lean
 def MarkedFacets.Marked.coefs : {r : ℕ} →
@@ -33780,7 +33780,7 @@ Uses: [`MarkedFacets.Marked.Sp`](#def-markedfacets-marked-sp), [`MarkedFacets.Ma
 ### File `MarkedFacets/StarFans.lean`
 
 <a id="def-markedfacets-remarks-collar-cubev"></a>
-**`MarkedFacets.Remarks.Collar.CubeV`** (line 240). The names of the vertices of `B = [-1,1]³`.
+**`MarkedFacets.Remarks.Collar.CubeV`** (line 234). The names of the vertices of `B = [-1,1]³`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.CubeV : Type :=
@@ -33788,7 +33788,7 @@ Fin 3 → Bool
 ```
 
 <a id="def-markedfacets-remarks-collar-instfintypecubev"></a>
-**`MarkedFacets.Remarks.Collar.instFintypeCubeV`** (line 243). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
+**`MarkedFacets.Remarks.Collar.instFintypeCubeV`** (line 237). An instance: this set is finite, as Lean needs it for sums and for the number of its elements.
 
 ```lean
 @[instance_reducible] def MarkedFacets.Remarks.Collar.instFintypeCubeV : Fintype MarkedFacets.Remarks.Collar.CubeV :=
@@ -33799,7 +33799,7 @@ Fin 3 → Bool
 Uses: [`MarkedFacets.Remarks.Collar.CubeV`](#def-markedfacets-remarks-collar-cubev).
 
 <a id="def-markedfacets-remarks-collar-sgn"></a>
-**`MarkedFacets.Remarks.Collar.sgn`** (line 245). The sign of a name.
+**`MarkedFacets.Remarks.Collar.sgn`** (line 239). The sign of a name.
 
 ```lean
 def MarkedFacets.Remarks.Collar.sgn : Bool → ℝ :=
@@ -33807,7 +33807,7 @@ fun (s : Bool) ↦ if s = true then 1 else -1
 ```
 
 <a id="def-markedfacets-remarks-collar-cubept"></a>
-**`MarkedFacets.Remarks.Collar.cubePt`** (line 248). The vertex of `B`.
+**`MarkedFacets.Remarks.Collar.cubePt`** (line 242). The vertex of `B`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.cubePt : MarkedFacets.Remarks.Collar.CubeV → Fin 3 → ℝ :=
@@ -33817,7 +33817,7 @@ fun (a : MarkedFacets.Remarks.Collar.CubeV) (i : Fin 3) ↦ MarkedFacets.Remarks
 Uses: [`MarkedFacets.Remarks.Collar.CubeV`](#def-markedfacets-remarks-collar-cubev), [`MarkedFacets.Remarks.Collar.sgn`](#def-markedfacets-remarks-collar-sgn).
 
 <a id="def-markedfacets-remarks-collar-square"></a>
-**`MarkedFacets.Remarks.Collar.square`** (line 251). The square face `z i = s` of `B`.
+**`MarkedFacets.Remarks.Collar.square`** (line 245). The square face `z i = s` of `B`.
 
 ```lean
 def MarkedFacets.Remarks.Collar.square : Fin 3 → Bool → Finset MarkedFacets.Remarks.Collar.CubeV :=
@@ -33827,7 +33827,7 @@ fun (i : Fin 3) (s : Bool) ↦ {a : MarkedFacets.Remarks.Collar.CubeV | a i = s}
 Uses: [`MarkedFacets.Remarks.Collar.instFintypeCubeV`](#def-markedfacets-remarks-collar-instfintypecubev), [`MarkedFacets.Remarks.Collar.CubeV`](#def-markedfacets-remarks-collar-cubev).
 
 <a id="def-markedfacets-remarks-collar-cubet"></a>
-**`MarkedFacets.Remarks.Collar.CubeT`** (line 299). **The boundary of `B` with each square face cut from its first vertex**: the sets of vertices of the triangles, edges and vertices of this division.
+**`MarkedFacets.Remarks.Collar.CubeT`** (line 293). **The boundary of `B` with each square face cut from its first vertex**: the sets of vertices of the triangles, edges and vertices of this division.
 
 ```lean
 def MarkedFacets.Remarks.Collar.CubeT : [LinearOrder MarkedFacets.Remarks.Collar.CubeV] →
@@ -33842,7 +33842,7 @@ fun [LinearOrder MarkedFacets.Remarks.Collar.CubeV] ↦
 Uses: [`MarkedFacets.Remarks.Collar.Pulled`](#def-markedfacets-remarks-collar-pulled), [`MarkedFacets.Remarks.Collar.CubeV`](#def-markedfacets-remarks-collar-cubev), [`MarkedFacets.Remarks.Collar.cubePt`](#def-markedfacets-remarks-collar-cubept), [`MarkedFacets.Remarks.Collar.Faces`](#def-markedfacets-remarks-collar-faces-2), [`MarkedFacets.Remarks.Collar.square`](#def-markedfacets-remarks-collar-square).
 
 <a id="def-markedfacets-remarks-fans-ht"></a>
-**`MarkedFacets.Remarks.Fans.ht`** (line 649). The first coordinate for the matrix `M`.
+**`MarkedFacets.Remarks.Fans.ht`** (line 643). The first coordinate for the matrix `M`.
 
 ```lean
 def MarkedFacets.Remarks.Fans.ht : MarkedFacets.Remarks.Boxes.M4 → MarkedFacets.Remarks.Boxes.E4 →ₗ[ℝ] ℝ :=
@@ -33854,7 +33854,7 @@ fun (M : MarkedFacets.Remarks.Boxes.M4) ↦
 Uses: [`MarkedFacets.Remarks.Boxes.E4`](#def-markedfacets-remarks-boxes-e4), [`MarkedFacets.Remarks.Boxes.M4`](#def-markedfacets-remarks-boxes-m4), [`MarkedFacets.Remarks.Boxes.lin`](#def-markedfacets-remarks-boxes-lin).
 
 <a id="def-markedfacets-remarks-fans-sd"></a>
-**`MarkedFacets.Remarks.Fans.sd`** (line 655). The other three coordinates.
+**`MarkedFacets.Remarks.Fans.sd`** (line 649). The other three coordinates.
 
 ```lean
 def MarkedFacets.Remarks.Fans.sd : MarkedFacets.Remarks.Boxes.M4 → MarkedFacets.Remarks.Boxes.E4 →ₗ[ℝ] Fin 3 → ℝ :=
@@ -33866,7 +33866,7 @@ fun (M : MarkedFacets.Remarks.Boxes.M4) ↦
 Uses: [`MarkedFacets.Remarks.Boxes.E4`](#def-markedfacets-remarks-boxes-e4), [`MarkedFacets.Remarks.Boxes.M4`](#def-markedfacets-remarks-boxes-m4), [`MarkedFacets.Remarks.Boxes.lin`](#def-markedfacets-remarks-boxes-lin).
 
 <a id="def-markedfacets-remarks-fans-fct"></a>
-**`MarkedFacets.Remarks.Fans.fct`** (line 702). The form of the facet `(i, s)` of the cone over the box with the factor `ρ`.
+**`MarkedFacets.Remarks.Fans.fct`** (line 696). The form of the facet `(i, s)` of the cone over the box with the factor `ρ`.
 
 ```lean
 def MarkedFacets.Remarks.Fans.fct : ℝ →
@@ -33879,7 +33879,7 @@ fun (ρ : ℝ) (M : MarkedFacets.Remarks.Boxes.M4) (i : Fin 3) (s : Bool) ↦
 Uses: [`MarkedFacets.Remarks.Fans.ht`](#def-markedfacets-remarks-fans-ht), [`MarkedFacets.Remarks.Boxes.E4`](#def-markedfacets-remarks-boxes-e4), [`MarkedFacets.Remarks.Boxes.M4`](#def-markedfacets-remarks-boxes-m4), [`MarkedFacets.Remarks.Fans.sd`](#def-markedfacets-remarks-fans-sd), [`MarkedFacets.Remarks.Collar.sgn`](#def-markedfacets-remarks-collar-sgn).
 
 <a id="def-markedfacets-remarks-fans-outside"></a>
-**`MarkedFacets.Remarks.Fans.Outside`** (line 837). The points outside the open cones over the doubled boxes.
+**`MarkedFacets.Remarks.Fans.Outside`** (line 831). The points outside the open cones over the doubled boxes.
 
 ```lean
 def MarkedFacets.Remarks.Fans.Outside : {J : Type} →
@@ -33892,7 +33892,7 @@ fun {J : Type} (r : ℝ) (M : J → MarkedFacets.Remarks.Boxes.M4) ↦
 Uses: [`MarkedFacets.Remarks.Boxes.E4`](#def-markedfacets-remarks-boxes-e4), [`MarkedFacets.Remarks.Boxes.M4`](#def-markedfacets-remarks-boxes-m4), [`MarkedFacets.Remarks.Fans.fct`](#def-markedfacets-remarks-fans-fct).
 
 <a id="def-markedfacets-remarks-fans-top"></a>
-**`MarkedFacets.Remarks.Fans.Top`** (line 1078). The cone over the face with the vertices `X` of the box with the factor `ρ`.
+**`MarkedFacets.Remarks.Fans.Top`** (line 1072). The cone over the face with the vertices `X` of the box with the factor `ρ`.
 
 ```lean
 def MarkedFacets.Remarks.Fans.Top : ℝ →
@@ -33907,7 +33907,7 @@ fun (ρ : ℝ) (M : MarkedFacets.Remarks.Boxes.M4) (X : Finset MarkedFacets.Rema
 Uses: [`MarkedFacets.Remarks.Collar.instFintypeCubeV`](#def-markedfacets-remarks-collar-instfintypecubev), [`MarkedFacets.Remarks.Collar.CubeV`](#def-markedfacets-remarks-collar-cubev), [`MarkedFacets.Remarks.Collar.cubePt`](#def-markedfacets-remarks-collar-cubept), [`MarkedFacets.Remarks.Boxes.E4`](#def-markedfacets-remarks-boxes-e4), [`MarkedFacets.Remarks.Boxes.M4`](#def-markedfacets-remarks-boxes-m4), [`MarkedFacets.Remarks.Boxes.boxPt`](#def-markedfacets-remarks-boxes-boxpt), [`PL.M6.Secant.cone`](#def-pl-m6-secant-cone).
 
 <a id="def-markedfacets-remarks-fans-tri"></a>
-**`MarkedFacets.Remarks.Fans.Tri`** (line 1279). The names of the triangles of the cut boundary of `B`.
+**`MarkedFacets.Remarks.Fans.Tri`** (line 1273). The names of the triangles of the cut boundary of `B`.
 
 ```lean
 @[reducible] def MarkedFacets.Remarks.Fans.Tri : [LinearOrder MarkedFacets.Remarks.Collar.CubeV] → Type :=
@@ -33918,7 +33918,7 @@ fun [LinearOrder MarkedFacets.Remarks.Collar.CubeV] ↦
 Uses: [`MarkedFacets.Remarks.Collar.CubeV`](#def-markedfacets-remarks-collar-cubev), [`MarkedFacets.Remarks.Collar.CubeT`](#def-markedfacets-remarks-collar-cubet).
 
 <a id="def-markedfacets-remarks-fans-firstfan"></a>
-**`MarkedFacets.Remarks.Fans.FirstFan`** (line 1282). **The constant complete simplicial fan of (2)**, with the generators `v` and the table `K`: `ctr j` is the name of the centre of the box `j`, `ver j a` the name of its vertex `a`, `mid j A` the name of the mean of the frustum over the triangle `A`.
+**`MarkedFacets.Remarks.Fans.FirstFan`** (line 1276). **The constant complete simplicial fan of (2)**, with the generators `v` and the table `K`: `ctr j` is the name of the centre of the box `j`, `ver j a` the name of its vertex `a`, `mid j A` the name of the mean of the frustum over the triangle `A`.
 
 ```lean
 structure MarkedFacets.Remarks.Fans.FirstFan [LinearOrder MarkedFacets.Remarks.Collar.CubeV] {J : Type} (r : ℝ)
@@ -34018,7 +34018,7 @@ Uses: [`MarkedFacets.Remarks.Boxes.BoxCone`](#def-markedfacets-remarks-boxes-box
 ### File `MarkedFacets/StarProjection.lean`
 
 <a id="def-markedfacets-remarks-projection-cn"></a>
-**`MarkedFacets.Remarks.Projection.Cn`** (line 38). The cone of the vectors `x`.
+**`MarkedFacets.Remarks.Projection.Cn`** (line 32). The cone of the vectors `x`.
 
 ```lean
 def MarkedFacets.Remarks.Projection.Cn : {W : Type} → [Fintype W] → (W → PT4.Dm.EV 5) → Set (PT4.Dm.EV 5) :=
@@ -34029,7 +34029,7 @@ fun {W : Type} [Fintype W] (x : W → PT4.Dm.EV 5) ↦
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-markedfacets-remarks-projection-growslab"></a>
-**`MarkedFacets.Remarks.Projection.GrowSlab`** (line 41). **The slab of part (3), with its data**: a slab `x` from `D` to `D'` over `S` in the coordinates `α p₀ + β p₁ + z`, with the vertices `x y w`, the facet forms `m y f`, one table `Z`, the two ends `f0`, `f1`, and (10.1): each other facet form increases in the direction `p₁ - p₀`.
+**`MarkedFacets.Remarks.Projection.GrowSlab`** (line 35). **The slab of part (3), with its data**: a slab `x` from `D` to `D'` over `S` in the coordinates `α p₀ + β p₁ + z`, with the vertices `x y w`, the facet forms `m y f`, one table `Z`, the two ends `f0`, `f1`, and (10.1): each other facet form increases in the direction `p₁ - p₀`.
 
 ```lean
 structure MarkedFacets.Remarks.Projection.GrowSlab {S V V' W Φ : Type} [TopologicalSpace S] [Fintype W] [Fintype Φ]
@@ -34070,7 +34070,7 @@ constructor:
 Uses: [`PL.M6.Change.pt`](#def-pl-m6-change-pt), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dm.Pol`](#def-pt4-dm-pol).
 
 <a id="def-markedfacets-remarks-projection-above"></a>
-**`MarkedFacets.Remarks.Projection.above`** (line 66). The point over `z` at the height `s`.
+**`MarkedFacets.Remarks.Projection.above`** (line 60). The point over `z` at the height `s`.
 
 ```lean
 def MarkedFacets.Remarks.Projection.above : PT4.Dm.EV 3 → ℝ → PT4.Dm.EV 5 :=
@@ -34080,7 +34080,7 @@ fun (z : PT4.Dm.EV 3) (s : ℝ) ↦ PL.M6.Change.pt (1 - s) s z
 Uses: [`PL.M6.Change.pt`](#def-pl-m6-change-pt), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-markedfacets-remarks-projection-low"></a>
-**`MarkedFacets.Remarks.Projection.low`** (line 69). The `ℝ³`-part.
+**`MarkedFacets.Remarks.Projection.low`** (line 63). The `ℝ³`-part.
 
 ```lean
 def MarkedFacets.Remarks.Projection.low : PT4.Dm.EV 5 → PT4.Dm.EV 3 :=
@@ -34090,7 +34090,7 @@ fun (u : PT4.Dm.EV 5) (k : Fin 3) ↦ u k.succ.succ
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-markedfacets-remarks-projection-height"></a>
-**`MarkedFacets.Remarks.Projection.height`** (line 98). The height of the slab over `z`: the least `s` with a point of the slab over `z`.
+**`MarkedFacets.Remarks.Projection.height`** (line 92). The height of the slab over `z`: the least `s` with a point of the slab over `z`.
 
 ```lean
 def MarkedFacets.Remarks.Projection.height : {W : Type} → [Fintype W] → (W → PT4.Dm.EV 5) → PT4.Dm.EV 3 → ℝ :=
@@ -34101,7 +34101,7 @@ fun {W : Type} [Fintype W] (x : W → PT4.Dm.EV 5) (z : PT4.Dm.EV 3) ↦
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`MarkedFacets.Remarks.Projection.above`](#def-markedfacets-remarks-projection-above), [`MarkedFacets.Remarks.Projection.Cn`](#def-markedfacets-remarks-projection-cn).
 
 <a id="def-markedfacets-remarks-projection-shadow"></a>
-**`MarkedFacets.Remarks.Projection.shadow`** (line 101). The projection of a vertex (as a ray, scaled to `α + β = 1`) along `p₁ - p₀`.
+**`MarkedFacets.Remarks.Projection.shadow`** (line 95). The projection of a vertex (as a ray, scaled to `α + β = 1`) along `p₁ - p₀`.
 
 ```lean
 def MarkedFacets.Remarks.Projection.shadow : PT4.Dm.EV 5 → PT4.Dm.EV 3 :=
@@ -34111,7 +34111,7 @@ fun (u : PT4.Dm.EV 5) ↦ (u 0 + u 1)⁻¹ • MarkedFacets.Remarks.Projection.l
 Uses: [`PT4.Dm.EV`](#def-pt4-dm-ev), [`MarkedFacets.Remarks.Projection.low`](#def-markedfacets-remarks-projection-low).
 
 <a id="def-markedfacets-remarks-projection-stretch"></a>
-**`MarkedFacets.Remarks.Projection.stretch`** (line 435). The map of Step 9.a that multiplies the second end by `s`: `p₂` becomes `p₂/s` in terms of the new end point.
+**`MarkedFacets.Remarks.Projection.stretch`** (line 429). The map of Step 9.a that multiplies the second end by `s`: `p₂` becomes `p₂/s` in terms of the new end point.
 
 ```lean
 def MarkedFacets.Remarks.Projection.stretch : ℝ → PT4.Dm.EV 5 → PT4.Dm.EV 5 :=
@@ -34121,7 +34121,7 @@ fun (s : ℝ) (u : PT4.Dm.EV 5) ↦ PL.M6.Change.pt (u 0) (u 1 / s) (MarkedFacet
 Uses: [`PL.M6.Change.pt`](#def-pl-m6-change-pt), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`MarkedFacets.Remarks.Projection.low`](#def-markedfacets-remarks-projection-low).
 
 <a id="def-markedfacets-remarks-projection-middle"></a>
-**`MarkedFacets.Remarks.Projection.middle`** (line 438). The vertex `(p₀ + p₂)/N + 2d` of the middle facet, in the coordinates `α p₀ + β p₂ + z`.
+**`MarkedFacets.Remarks.Projection.middle`** (line 432). The vertex `(p₀ + p₂)/N + 2d` of the middle facet, in the coordinates `α p₀ + β p₂ + z`.
 
 ```lean
 def MarkedFacets.Remarks.Projection.middle : ℝ → PT4.Dm.EV 3 → PT4.Dm.EV 5 :=
@@ -34131,7 +34131,7 @@ fun (N : ℝ) (d : PT4.Dm.EV 3) ↦ PL.M6.Change.pt N⁻¹ N⁻¹ (2 • d)
 Uses: [`PL.M6.Change.pt`](#def-pl-m6-change-pt), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-markedfacets-remarks-projection-frust"></a>
-**`MarkedFacets.Remarks.Projection.frust`** (line 441). The vertices of the frustum from `p₀ + D` to the middle facet, after the second end is multiplied by `s`.
+**`MarkedFacets.Remarks.Projection.frust`** (line 435). The vertices of the frustum from `p₀ + D` to the middle facet, after the second end is multiplied by `s`.
 
 ```lean
 def MarkedFacets.Remarks.Projection.frust : {V : Type} → ℝ → ℝ → (V → PT4.Dm.EV 3) → V ⊕ V → PT4.Dm.EV 5 :=
@@ -34145,7 +34145,7 @@ Uses: [`MarkedFacets.Remarks.Projection.middle`](#def-markedfacets-remarks-proje
 ### File `MarkedFacets/StepTwelve.lean`
 
 <a id="def-markedfacets-marked-steptwelve-iscompleteflag"></a>
-**`MarkedFacets.Marked.StepTwelve.IsCompleteFlag`** (line 48). A complete flag `φ 0 < … < φ (d-1)` of non-empty faces of a `(d-1)`-polytope with the face list `L`; the last face is the polytope itself.
+**`MarkedFacets.Marked.StepTwelve.IsCompleteFlag`** (line 42). A complete flag `φ 0 < … < φ (d-1)` of non-empty faces of a `(d-1)`-polytope with the face list `L`; the last face is the polytope itself.
 
 ```lean
 structure MarkedFacets.Marked.StepTwelve.IsCompleteFlag {d : ℕ} {A : Type} (L : Set (Set A)) (φ : Fin d → Set A) : Prop
@@ -34163,7 +34163,7 @@ constructor:
 ```
 
 <a id="def-markedfacets-marked-steptwelve-arepointweights"></a>
-**`MarkedFacets.Marked.StepTwelve.ArePointWeights`** (line 55). The weights `w y i` describe a point of the face `φ i` that is not in the face `φ (i-1)`: they are functions of the class `C`, they are `≥ 0` with the sum `1`, they are `0` outside `φ i`, and one vertex outside `φ (i-1)` has a positive weight.
+**`MarkedFacets.Marked.StepTwelve.ArePointWeights`** (line 49). The weights `w y i` describe a point of the face `φ i` that is not in the face `φ (i-1)`: they are functions of the class `C`, they are `≥ 0` with the sum `1`, they are `0` outside `φ i`, and one vertex outside `φ (i-1)` has a positive weight.
 
 ```lean
 structure MarkedFacets.Marked.StepTwelve.ArePointWeights {d : ℕ} {S A : Type} [Fintype A] (C : Set (S → ℝ))
@@ -34185,7 +34185,7 @@ constructor:
 ```
 
 <a id="def-markedfacets-marked-steptwelve-iswidechoice"></a>
-**`MarkedFacets.Marked.StepTwelve.IsWideChoice`** (line 65). A choice in the wide sense of Step 12.a: forms `l j`, a point `q` with `σ(q) = 1` and `l i (q) > 0` for all `i`, and for each facet a complete flag `φ j` and one point of each face of the flag outside the smaller face, all in the class `C`.
+**`MarkedFacets.Marked.StepTwelve.IsWideChoice`** (line 59). A choice in the wide sense of Step 12.a: forms `l j`, a point `q` with `σ(q) = 1` and `l i (q) > 0` for all `i`, and for each facet a complete flag `φ j` and one point of each face of the flag outside the smaller face, all in the class `C`.
 
 ```lean
 structure MarkedFacets.Marked.StepTwelve.IsWideChoice {J : Type} [Fintype J] {V : J → Type} [(j : J) → Fintype (V j)]
@@ -34220,7 +34220,7 @@ constructor:
 Uses: [`MarkedFacets.Marked.StepTwelve.ArePointWeights`](#def-markedfacets-marked-steptwelve-arepointweights), [`MarkedFacets.Marked.EveryDimension.ArePositionForms`](VERIFY.md#def-markedfacets-marked-everydimension-arepositionforms), [`MarkedFacets.Marked.StepTwelve.IsCompleteFlag`](#def-markedfacets-marked-steptwelve-iscompleteflag).
 
 <a id="def-markedfacets-marked-steptwelve-wideframe"></a>
-**`MarkedFacets.Marked.StepTwelve.wideFrame`** (line 76). The frame `(c_j - q, u_1 - u_0, …, u_(d-1) - u_0)`; `u_i` is the point with the weights `w j i` in the vectors of the facet, scaled to `σ = 1`.
+**`MarkedFacets.Marked.StepTwelve.wideFrame`** (line 70). The frame `(c_j - q, u_1 - u_0, …, u_(d-1) - u_0)`; `u_i` is the point with the weights `w j i` in the vectors of the facet, scaled to `σ = 1`.
 
 ```lean
 def MarkedFacets.Marked.StepTwelve.wideFrame : {J : Type} →
@@ -34243,7 +34243,7 @@ fun {J : Type} [Fintype J] {V : J → Type} [(j : J) → Fintype (V j)] {d : ℕ
 Uses: [`MarkedFacets.Marked.EveryDimension.scale`](VERIFY.md#def-markedfacets-marked-everydimension-scale), [`MarkedFacets.Marked.EveryDimension.facetMean`](VERIFY.md#def-markedfacets-marked-everydimension-facetmean).
 
 <a id="def-markedfacets-marked-steptwelve-iswideframemap"></a>
-**`MarkedFacets.Marked.StepTwelve.IsWideFrameMap`** (line 80). `A` is the joint frame map of a wide choice: `M_j = M_{j0} A_j`.
+**`MarkedFacets.Marked.StepTwelve.IsWideFrameMap`** (line 74). `A` is the joint frame map of a wide choice: `M_j = M_{j0} A_j`.
 
 ```lean
 def MarkedFacets.Marked.StepTwelve.IsWideFrameMap : {J : Type} →
@@ -34270,7 +34270,7 @@ fun {J : Type} [Fintype J] {V : J → Type} [(j : J) → Fintype (V j)] {d : ℕ
 Uses: [`MarkedFacets.Marked.StepTwelve.wideFrame`](#def-markedfacets-marked-steptwelve-wideframe).
 
 <a id="def-markedfacets-marked-steptwelve-vertexweights"></a>
-**`MarkedFacets.Marked.StepTwelve.vertexWeights`** (line 85). The weights of a single vertex `v i` for each `i`.
+**`MarkedFacets.Marked.StepTwelve.vertexWeights`** (line 79). The weights of a single vertex `v i` for each `i`.
 
 ```lean
 def MarkedFacets.Marked.StepTwelve.vertexWeights : {d : ℕ} → {A : Type} → (Fin d → A) → Fin d → A → ℝ :=
@@ -34278,7 +34278,7 @@ fun {d : ℕ} {A : Type} (v : Fin d → A) (i : Fin d) (u : A) ↦ if u = v i th
 ```
 
 <a id="def-markedfacets-marked-steptwelve-meanweights"></a>
-**`MarkedFacets.Marked.StepTwelve.meanWeights`** (line 89). The weights of the means `x_{τ_i}` of the faces.
+**`MarkedFacets.Marked.StepTwelve.meanWeights`** (line 83). The weights of the means `x_{τ_i}` of the faces.
 
 ```lean
 def MarkedFacets.Marked.StepTwelve.meanWeights : {d : ℕ} → {A : Type} → (Fin d → Set A) → Fin d → A → ℝ :=
@@ -34286,7 +34286,7 @@ fun {d : ℕ} {A : Type} (φ : Fin d → Set A) (i : Fin d) (u : A) ↦ if u ∈
 ```
 
 <a id="def-markedfacets-marked-steptwelve-ispolytopelist"></a>
-**`MarkedFacets.Marked.StepTwelve.IsPolytopeList`** (line 322). The list `x` of vectors of `ℝ^(d+1)` has the vertices of a `d`-polytope with the face list `P`, up to positive factors: it spans `ℝ^(d+1)`; the empty set and each single vector are faces; and `P` is the set of all faces.
+**`MarkedFacets.Marked.StepTwelve.IsPolytopeList`** (line 316). The list `x` of vectors of `ℝ^(d+1)` has the vertices of a `d`-polytope with the face list `P`, up to positive factors: it spans `ℝ^(d+1)`; the empty set and each single vector are faces; and `P` is the set of all faces.
 
 ```lean
 structure MarkedFacets.Marked.StepTwelve.IsPolytopeList (d : ℕ) {U : Type} (P : Set (Set U)) (x : U → Fin (d + 1) → ℝ) :
@@ -34307,7 +34307,7 @@ constructor:
 ```
 
 <a id="def-markedfacets-marked-steptwelve-aredisjointfacets"></a>
-**`MarkedFacets.Marked.StepTwelve.AreDisjointFacets`** (line 329). The lists of names `e j` are pairwise disjoint facets of a polytope with the face list `P`: a facet is a maximal proper face.
+**`MarkedFacets.Marked.StepTwelve.AreDisjointFacets`** (line 323). The lists of names `e j` are pairwise disjoint facets of a polytope with the face list `P`: a facet is a maximal proper face.
 
 ```lean
 structure MarkedFacets.Marked.StepTwelve.AreDisjointFacets {J : Type} {V : J → Type} {U : Type} (P : Set (Set U))
@@ -34331,7 +34331,7 @@ constructor:
 ```
 
 <a id="def-markedfacets-marked-steptwelve-facesof"></a>
-**`MarkedFacets.Marked.StepTwelve.facesOf`** (line 337). The face list of the facet `e`, read in the face list of the polytope.
+**`MarkedFacets.Marked.StepTwelve.facesOf`** (line 331). The face list of the facet `e`, read in the face list of the polytope.
 
 ```lean
 def MarkedFacets.Marked.StepTwelve.facesOf : {U A : Type} → Set (Set U) → (A → U) → Set (Set A) :=
@@ -34341,7 +34341,7 @@ fun {U A : Type} (P : Set (Set U)) (e : A → U) ↦ {Z : Set A | e '' Z ∈ P}
 ### File `MarkedFacets/StepTwelveContains.lean`
 
 <a id="def-markedfacets-marked-steptwelve-theoremhfour"></a>
-**`MarkedFacets.Marked.StepTwelve.TheoremHFour`** (line 160). The statement of Theorem H for d = 4, in the words of `joint_every_dimension`.
+**`MarkedFacets.Marked.StepTwelve.TheoremHFour`** (line 154). The statement of Theorem H for d = 4, in the words of `joint_every_dimension`.
 
 ```lean
 def MarkedFacets.Marked.StepTwelve.TheoremHFour : Prop :=
@@ -34383,7 +34383,7 @@ Uses: [`MarkedFacets.Challenge.SemialgebraicHomotopies`](VERIFY.md#def-markedfac
 ### File `MarkedFacets/SystemsEveryDimension.lean`
 
 <a id="def-markedfacets-marked-everydimension-isconeface"></a>
-**`MarkedFacets.Marked.EveryDimension.IsConeFace`** (line 65). `Z` is the set of the names of the vertices of a face of the cone with the vertices `x`: the zero set of a linear form that is `≥ 0` on `x`.
+**`MarkedFacets.Marked.EveryDimension.IsConeFace`** (line 59). `Z` is the set of the names of the vertices of a face of the cone with the vertices `x`: the zero set of a linear form that is `≥ 0` on `x`.
 
 ```lean
 def MarkedFacets.Marked.EveryDimension.IsConeFace : {n : ℕ} → {W : Type} → (W → Fin n → ℝ) → Set W → Prop :=
@@ -34392,7 +34392,7 @@ fun {n : ℕ} {W : Type} (x : W → Fin n → ℝ) (Z : Set W) ↦
 ```
 
 <a id="def-markedfacets-marked-everydimension-ispolytopecone"></a>
-**`MarkedFacets.Marked.EveryDimension.IsPolytopeCone`** (line 68). The vectors `x` of `ℝ^(d+1)` are the vertices of a `d`-polytope, as a cone: they span `ℝ^(d+1)`, and the empty set and each single vector are faces.
+**`MarkedFacets.Marked.EveryDimension.IsPolytopeCone`** (line 62). The vectors `x` of `ℝ^(d+1)` are the vertices of a `d`-polytope, as a cone: they span `ℝ^(d+1)`, and the empty set and each single vector are faces.
 
 ```lean
 structure MarkedFacets.Marked.EveryDimension.IsPolytopeCone (d : ℕ) {W : Type} (x : W → Fin (d + 1) → ℝ) : Prop
@@ -34413,7 +34413,7 @@ constructor:
 Uses: [`MarkedFacets.Marked.EveryDimension.IsConeFace`](#def-markedfacets-marked-everydimension-isconeface).
 
 <a id="def-markedfacets-marked-everydimension-isconefacet"></a>
-**`MarkedFacets.Marked.EveryDimension.IsConeFacet`** (line 74). `Z` is the set of the names of the vertices of a facet of the cone: a maximal proper face.
+**`MarkedFacets.Marked.EveryDimension.IsConeFacet`** (line 68). `Z` is the set of the names of the vertices of a facet of the cone: a maximal proper face.
 
 ```lean
 def MarkedFacets.Marked.EveryDimension.IsConeFacet : {n : ℕ} → {W : Type} → (W → Fin n → ℝ) → Set W → Prop :=
@@ -34425,7 +34425,7 @@ fun {n : ℕ} {W : Type} (x : W → Fin n → ℝ) (Z : Set W) ↦
 Uses: [`MarkedFacets.Marked.EveryDimension.IsConeFace`](#def-markedfacets-marked-everydimension-isconeface).
 
 <a id="def-markedfacets-marked-everydimension-aredisjointfacetsofapolytope"></a>
-**`MarkedFacets.Marked.EveryDimension.AreDisjointFacetsOfAPolytope`** (line 80). The lists `F j`, with the face lists `L j`, are the vertices of pairwise disjoint facets of one `d`-polytope `w` in `ℝ^d`: one linear bijection takes the vectors `(1, w (e j v))` to positive multiples of the vectors `F j v`, and `L j` is the list of the faces of `w` in the facet `j`.
+**`MarkedFacets.Marked.EveryDimension.AreDisjointFacetsOfAPolytope`** (line 74). The lists `F j`, with the face lists `L j`, are the vertices of pairwise disjoint facets of one `d`-polytope `w` in `ℝ^d`: one linear bijection takes the vectors `(1, w (e j v))` to positive multiples of the vectors `F j v`, and `L j` is the list of the faces of `w` in the facet `j`.
 
 ```lean
 def MarkedFacets.Marked.EveryDimension.AreDisjointFacetsOfAPolytope : {J : Type} →
@@ -34444,7 +34444,7 @@ fun {J : Type} {V : J → Type} (d : ℕ) (L : (j : J) → Set (Set (V j))) (F :
 Uses: [`MarkedFacets.Challenge.IsPolytope`](VERIFY.md#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.IsFace`](VERIFY.md#def-markedfacets-challenge-isface), [`MarkedFacets.Challenge.IsFacet`](VERIFY.md#def-markedfacets-challenge-isfacet).
 
 <a id="def-markedfacets-marked-everydimension-aredisjointfacetsofacone"></a>
-**`MarkedFacets.Marked.EveryDimension.AreDisjointFacetsOfACone`** (line 87). The lists `F j`, with the face lists `L j`, are the vertices of pairwise disjoint facets of one `d`-polytope cone in `ℝ^(d+1)`.
+**`MarkedFacets.Marked.EveryDimension.AreDisjointFacetsOfACone`** (line 81). The lists `F j`, with the face lists `L j`, are the vertices of pairwise disjoint facets of one `d`-polytope cone in `ℝ^(d+1)`.
 
 ```lean
 def MarkedFacets.Marked.EveryDimension.AreDisjointFacetsOfACone : {J : Type} →
@@ -34464,7 +34464,7 @@ Uses: [`MarkedFacets.Marked.EveryDimension.IsConeFace`](#def-markedfacets-marked
 ### File `MarkedFacets/ThreeFacetsAtAVertex.lean`
 
 <a id="def-markedfacets-remarks-vec"></a>
-**`MarkedFacets.Remarks.vec`** (line 32). The vector `(1, x)` of a point `x` of `ℝ^d`.
+**`MarkedFacets.Remarks.vec`** (line 26). The vector `(1, x)` of a point `x` of `ℝ^d`.
 
 ```lean
 @[reducible] def MarkedFacets.Remarks.vec : {d : ℕ} → (Fin d → ℝ) → ℝ × (Fin d → ℝ) :=
@@ -34472,7 +34472,7 @@ fun {d : ℕ} (x : Fin d → ℝ) ↦ (1, x)
 ```
 
 <a id="def-markedfacets-remarks-atvertex"></a>
-**`MarkedFacets.Remarks.AtVertex`** (line 40). The quotient of `ℝ × ℝ^d` by the line of the vertex `x`.
+**`MarkedFacets.Remarks.AtVertex`** (line 34). The quotient of `ℝ × ℝ^d` by the line of the vertex `x`.
 
 ```lean
 @[reducible] def MarkedFacets.Remarks.AtVertex : {d : ℕ} → (Fin d → ℝ) → Type :=
@@ -34484,7 +34484,7 @@ Uses: [`MarkedFacets.Remarks.vec`](#def-markedfacets-remarks-vec).
 ### File `MarkedFacets/ThreeSphere.lean`
 
 <a id="def-markedfacets-marked-unitquaternions"></a>
-**`MarkedFacets.Marked.unitQuaternions`** (line 59). The sphere of the unit quaternions `q = (q₀, q₁, q₂, q₃)`.
+**`MarkedFacets.Marked.unitQuaternions`** (line 53). The sphere of the unit quaternions `q = (q₀, q₁, q₂, q₃)`.
 
 ```lean
 def MarkedFacets.Marked.unitQuaternions : Set (Fin 4 → ℝ) :=
@@ -34492,7 +34492,7 @@ def MarkedFacets.Marked.unitQuaternions : Set (Fin 4 → ℝ) :=
 ```
 
 <a id="def-markedfacets-marked-t1q"></a>
-**`MarkedFacets.Marked.T1q`** (line 62). The tetrahedron `T₁(q)` in `ℝ³ × {1}`: the vertices `0, e₁, e₂, e₃` of `ℝ³` after the rotation `x ↦ q x q⁻¹`, whose matrix has the columns below.
+**`MarkedFacets.Marked.T1q`** (line 56). The tetrahedron `T₁(q)` in `ℝ³ × {1}`: the vertices `0, e₁, e₂, e₃` of `ℝ³` after the rotation `x ↦ q x q⁻¹`, whose matrix has the columns below.
 
 ```lean
 def MarkedFacets.Marked.T1q : (Fin 4 → ℝ) → Fin 4 → Fin 4 → ℝ :=
@@ -34504,7 +34504,7 @@ fun (q : Fin 4 → ℝ) ↦
 ```
 
 <a id="def-markedfacets-marked-rotatedpair"></a>
-**`MarkedFacets.Marked.rotatedPair`** (line 68). The pair `T₀, T₁(q)` as two lists of vectors of `ℝ⁵`.
+**`MarkedFacets.Marked.rotatedPair`** (line 62). The pair `T₀, T₁(q)` as two lists of vectors of `ℝ⁵`.
 
 ```lean
 def MarkedFacets.Marked.rotatedPair : (Fin 4 → ℝ) → Fin 2 → Fin 4 → Fin 5 → ℝ :=
@@ -34517,7 +34517,7 @@ Uses: [`MarkedFacets.Examples.T0`](#def-markedfacets-examples-t0), [`MarkedFacet
 ### File `MarkedFacets/TouchingFaces.lean`
 
 <a id="def-markedfacets-marked-touching-boundarywithout"></a>
-**`MarkedFacets.Marked.Touching.boundaryWithout`** (line 51). The boundary of the polytope with the vertices `X a`, without the marked faces, whose vertex sets are the `B j`.
+**`MarkedFacets.Marked.Touching.boundaryWithout`** (line 45). The boundary of the polytope with the vertices `X a`, without the marked faces, whose vertex sets are the `B j`.
 
 ```lean
 def MarkedFacets.Marked.Touching.boundaryWithout : {A J : Type} →
@@ -34529,7 +34529,7 @@ fun {A J : Type} {d : ℕ} (X : A → Fin d → ℝ) (B : J → Set A) ↦
 ### File `MarkedFacets/Towers.lean`
 
 <a id="def-markedfacets-marked-stage"></a>
-**`MarkedFacets.Marked.Stage`** (line 89). One stage of a tower: a `d`-polytope with the shape space `S`, in coordinates that are regular in both directions.
+**`MarkedFacets.Marked.Stage`** (line 83). One stage of a tower: a `d`-polytope with the shape space `S`, in coordinates that are regular in both directions.
 
 ```lean
 structure MarkedFacets.Marked.Stage (d : ℕ) {n : ℕ} (S : Set (Fin n → ℝ)) : Type 1
@@ -34550,7 +34550,7 @@ constructor:
 Uses: [`MarkedFacets.Challenge.IsPolytope`](VERIFY.md#def-markedfacets-challenge-ispolytope), [`MarkedFacets.Challenge.instTopologicalSpaceShapeSpace`](VERIFY.md#def-markedfacets-challenge-insttopologicalspaceshapespace), [`MarkedFacets.Challenge.IsBiregular`](VERIFY.md#def-markedfacets-challenge-isbiregular), [`MarkedFacets.Challenge.ShapeSpace`](VERIFY.md#def-markedfacets-challenge-shapespace).
 
 <a id="def-markedfacets-marked-isstep"></a>
-**`MarkedFacets.Marked.IsStep`** (line 98). The polytope of `B` has a marked facet of the type of the polytope of `A`, and in the coordinates of the two stages the restriction map to this facet is `f`.
+**`MarkedFacets.Marked.IsStep`** (line 92). The polytope of `B` has a marked facet of the type of the polytope of `A`, and in the coordinates of the two stages the restriction map to this facet is `f`.
 
 ```lean
 def MarkedFacets.Marked.IsStep : {d d' n n' : ℕ} →
@@ -34569,7 +34569,7 @@ Uses: [`MarkedFacets.Challenge.IsRestrictionMap`](VERIFY.md#def-markedfacets-cha
 ### File `MarkedFacets/TurnClasses.lean`
 
 <a id="def-markedfacets-turnclasses-fam"></a>
-**`MarkedFacets.TurnClasses.fam`** (line 31). The family of Example 8.3 for `k`, over the circle.
+**`MarkedFacets.TurnClasses.fam`** (line 25). The family of Example 8.3 for `k`, over the circle.
 
 ```lean
 def MarkedFacets.TurnClasses.fam : ℕ → ↑MarkedFacets.Examples.circle → Fin 2 → Fin 4 → Fin 5 → ℝ :=
@@ -34580,7 +34580,7 @@ fun (k : ℕ) (y : ↑MarkedFacets.Examples.circle) ↦
 Uses: [`MarkedFacets.Examples.turnPair`](#def-markedfacets-examples-turnpair), [`MarkedFacets.Examples.circle`](#def-markedfacets-examples-circle), [`MarkedFacets.Examples.im`](#def-markedfacets-examples-im), [`MarkedFacets.Examples.re`](#def-markedfacets-examples-re).
 
 <a id="def-markedfacets-turnclasses-sameclass"></a>
-**`MarkedFacets.TurnClasses.SameClass`** (line 35). Two pairs of tetrahedra (as lists of vectors of `ℝ⁵`) have the same joint class: one linear bijection takes each vector of the first to a positive multiple of the matching vector of the second.
+**`MarkedFacets.TurnClasses.SameClass`** (line 29). Two pairs of tetrahedra (as lists of vectors of `ℝ⁵`) have the same joint class: one linear bijection takes each vector of the first to a positive multiple of the matching vector of the second.
 
 ```lean
 def MarkedFacets.TurnClasses.SameClass : (Fin 2 → Fin 4 → Fin 5 → ℝ) → (Fin 2 → Fin 4 → Fin 5 → ℝ) → Prop :=
@@ -34590,7 +34590,7 @@ fun (a b : Fin 2 → Fin 4 → Fin 5 → ℝ) ↦
 ```
 
 <a id="def-markedfacets-turnclasses-jointclass"></a>
-**`MarkedFacets.TurnClasses.jointClass`** (line 42). The joint class of a pair: all pairs with the same joint class.
+**`MarkedFacets.TurnClasses.jointClass`** (line 36). The joint class of a pair: all pairs with the same joint class.
 
 ```lean
 def MarkedFacets.TurnClasses.jointClass : (Fin 2 → Fin 4 → Fin 5 → ℝ) → Set (Fin 2 → Fin 4 → Fin 5 → ℝ) :=
@@ -34602,7 +34602,7 @@ Uses: [`MarkedFacets.TurnClasses.SameClass`](#def-markedfacets-turnclasses-samec
 ### File `MarkedFacets/TwoTetrahedra.lean`
 
 <a id="def-markedfacets-remarks-tetra"></a>
-**`MarkedFacets.Remarks.tetra`** (line 54). The vertices `0, t e₁, e₂, e₃` in `ℝ³`, at the height `h` in `ℝ⁴`: the tetrahedron `conv(0, t e₁, e₂, e₃) × {h}`.
+**`MarkedFacets.Remarks.tetra`** (line 48). The vertices `0, t e₁, e₂, e₃` in `ℝ³`, at the height `h` in `ℝ⁴`: the tetrahedron `conv(0, t e₁, e₂, e₃) × {h}`.
 
 ```lean
 def MarkedFacets.Remarks.tetra : ℝ → ℝ → Fin 4 → Fin 4 → ℝ :=
@@ -34610,7 +34610,7 @@ fun (t h : ℝ) ↦ ![![0, 0, 0, h], ![t, 0, 0, h], ![0, 1, 0, h], ![0, 0, 1, h]
 ```
 
 <a id="def-markedfacets-remarks-hullx"></a>
-**`MarkedFacets.Remarks.hullX`** (line 57). The eight vertices of `X_t`: `(0, i)` is the vertex `i` of `conv(0, e₁, e₂, e₃) × {0}`, and `(1, i)` is the vertex `i` of `conv(0, t e₁, e₂, e₃) × {1}`.
+**`MarkedFacets.Remarks.hullX`** (line 51). The eight vertices of `X_t`: `(0, i)` is the vertex `i` of `conv(0, e₁, e₂, e₃) × {0}`, and `(1, i)` is the vertex `i` of `conv(0, t e₁, e₂, e₃) × {1}`.
 
 ```lean
 def MarkedFacets.Remarks.hullX : ℝ → Fin 2 × Fin 4 → Fin 4 → ℝ :=
@@ -34620,7 +34620,7 @@ fun (t : ℝ) (v : Fin 2 × Fin 4) ↦ ![MarkedFacets.Remarks.tetra 1 0, MarkedF
 Uses: [`MarkedFacets.Remarks.tetra`](#def-markedfacets-remarks-tetra).
 
 <a id="def-markedfacets-remarks-ray"></a>
-**`MarkedFacets.Remarks.ray`** (line 274). The numbers `t > 1`.
+**`MarkedFacets.Remarks.ray`** (line 268). The numbers `t > 1`.
 
 ```lean
 def MarkedFacets.Remarks.ray : Set (Fin 1 → ℝ) :=
@@ -34630,7 +34630,7 @@ def MarkedFacets.Remarks.ray : Set (Fin 1 → ℝ) :=
 ### File `MarkedFacets/VertexCountSteps/Hosts.lean`
 
 <a id="def-pt4-fdm-fservedcard"></a>
-**`PT4.Fdm.FServedCard`** (line 39). `FServedR` WITH AN EXACT NUMBER: a family of hosts over S, each with exactly `n` vertices, with one table, regular vertices and a lock that gives the point of S.
+**`PT4.Fdm.FServedCard`** (line 33). `FServedR` WITH AN EXACT NUMBER: a family of hosts over S, each with exactly `n` vertices, with one table, regular vertices and a lock that gives the point of S.
 
 ```lean
 def PT4.Fdm.FServedCard : {m : ℕ} →
@@ -34665,7 +34665,7 @@ fun {m : ℕ} {s : Type} (E H : Finset (MvPolynomial s ℚ)) (n : ℕ) {I : Type
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dm.Pol`](#def-pt4-dm-pol), [`PT4.Dm.fct`](#def-pt4-dm-fct).
 
 <a id="def-pt4-fdm-fservedlarge"></a>
-**`PT4.Fdm.FServedLarge`** (line 50). The family has such hosts for every number `n` from some number on.
+**`PT4.Fdm.FServedLarge`** (line 44). The family has such hosts for every number `n` from some number on.
 
 ```lean
 def PT4.Fdm.FServedLarge : {m : ℕ} →
@@ -34681,7 +34681,7 @@ fun {m : ℕ} {s : Type} (E H : Finset (MvPolynomial s ℚ)) {I : Type} [Fintype
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fdm.FServedCard`](#def-pt4-fdm-fservedcard), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-pt4-fdm-fgoodstarlarge"></a>
-**`PT4.Fdm.FGoodStarLarge`** (line 54). AN EXACTLY GOOD STAR: one number ε for all basic sets S and all regular families of stars near it; each such family has hosts with exactly `n` vertices for every `n` from some number on, and this number may depend on the family.
+**`PT4.Fdm.FGoodStarLarge`** (line 48). AN EXACTLY GOOD STAR: one number ε for all basic sets S and all regular families of stars near it; each such family has hosts with exactly `n` vertices for every `n` from some number on, and this number may depend on the family.
 
 ```lean
 def PT4.Fdm.FGoodStarLarge : {m : ℕ} → {I : Type} → [Fintype I] → PT4.Dm.EV m → (I → PT4.Dm.EV m) → Prop :=
@@ -34702,7 +34702,7 @@ fun {m : ℕ} {I : Type} [Fintype I] (h0 : PT4.Dm.EV m) (p0 : I → PT4.Dm.EV m)
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dm.Star`](#def-pt4-dm-star), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Fdm.FServedLarge`](#def-pt4-fdm-fservedlarge).
 
 <a id="def-pt4-fdm-famhostlarge"></a>
-**`PT4.Fdm.FamHostLarge`** (line 59). The host lemma for families in R^m, with exact numbers of vertices.
+**`PT4.Fdm.FamHostLarge`** (line 53). The host lemma for families in R^m, with exact numbers of vertices.
 
 ```lean
 def PT4.Fdm.FamHostLarge : ℕ → Prop :=
@@ -34718,7 +34718,7 @@ Uses: [`PT4.Dm.Star`](#def-pt4-dm-star), [`PT4.Fdm.FGoodStarLarge`](#def-pt4-fdm
 ### File `MarkedFacets/VertexCountsPrintedLock.lean`
 
 <a id="def-markedfacets-vertexcounts-printedlock-hostscard"></a>
-**`MarkedFacets.VertexCounts.PrintedLock.HostsCard`** (line 39). **Hosts with exactly `n` vertices**, with (H1), (H2) and (H3) as printed: a family of cones over the basic set, each with exactly `n` vertices, with one table `Z` of vertices and facets and regular vertex vectors, up to positive factors.
+**`MarkedFacets.VertexCounts.PrintedLock.HostsCard`** (line 33). **Hosts with exactly `n` vertices**, with (H1), (H2) and (H3) as printed: a family of cones over the basic set, each with exactly `n` vertices, with one table `Z` of vertices and facets and regular vertex vectors, up to positive factors.
 
 ```lean
 def MarkedFacets.VertexCounts.PrintedLock.HostsCard : {m : ℕ} →
@@ -34752,7 +34752,7 @@ fun {m : ℕ} {s : Type} (E H : Finset (MvPolynomial s ℚ)) (n : ℕ) {I : Type
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Fp.Reg`](#def-pt4-fp-reg), [`PT4.Dm.EV`](#def-pt4-dm-ev), [`PT4.Dm.Pol`](#def-pt4-dm-pol), [`PT4.Dm.fct`](#def-pt4-dm-fct).
 
 <a id="def-markedfacets-vertexcounts-printedlock-hostslarge"></a>
-**`MarkedFacets.VertexCounts.PrintedLock.HostsLarge`** (line 50). The family has such hosts for every number `n` from some number on.
+**`MarkedFacets.VertexCounts.PrintedLock.HostsLarge`** (line 44). The family has such hosts for every number `n` from some number on.
 
 ```lean
 def MarkedFacets.VertexCounts.PrintedLock.HostsLarge : {m : ℕ} →
@@ -34768,7 +34768,7 @@ fun {m : ℕ} {s : Type} (E H : Finset (MvPolynomial s ℚ)) {I : Type} [Fintype
 Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`MarkedFacets.VertexCounts.PrintedLock.HostsCard`](#def-markedfacets-vertexcounts-printedlock-hostscard), [`PT4.Dm.EV`](#def-pt4-dm-ev).
 
 <a id="def-markedfacets-vertexcounts-printedlock-everylargestar"></a>
-**`MarkedFacets.VertexCounts.PrintedLock.EveryLargeStar`** (line 54). **A star that has hosts with every large number of vertices**: there is one `ε > 0` such that each regular family of stars over a non-empty basic set, with coefficients nearer than `ε`, has hosts with exactly `n` vertices for every `n` from some number on; this number may depend on the family.
+**`MarkedFacets.VertexCounts.PrintedLock.EveryLargeStar`** (line 48). **A star that has hosts with every large number of vertices**: there is one `ε > 0` such that each regular family of stars over a non-empty basic set, with coefficients nearer than `ε`, has hosts with exactly `n` vertices for every `n` from some number on; this number may depend on the family.
 
 ```lean
 def MarkedFacets.VertexCounts.PrintedLock.EveryLargeStar : {m : ℕ} →
@@ -34792,7 +34792,7 @@ Uses: [`PT4.Ari.Basic`](#def-pt4-ari-basic), [`PT4.Dm.Star`](#def-pt4-dm-star), 
 ### File `MarkedFacets/WindowConditions.lean`
 
 <a id="def-markedfacets-remarks-plc"></a>
-**`MarkedFacets.Remarks.plc`** (line 43). The rim place of a rim number: the smaller zero `none` is in the first place.
+**`MarkedFacets.Remarks.plc`** (line 37). The rim place of a rim number: the smaller zero `none` is in the first place.
 
 ```lean
 def MarkedFacets.Remarks.plc : {r : ℕ} → Option (PaperM.RP r) → PaperM.RP r :=
@@ -34805,7 +34805,7 @@ fun {r : ℕ} (x : Option (PaperM.RP r)) ↦
 Uses: [`PaperM.RP`](#def-paperm-rp).
 
 <a id="def-markedfacets-remarks-rimcell"></a>
-**`MarkedFacets.Remarks.rimCell`** (line 103). The evaluation at the rim cell number `k` of the steep cap `i` of the pin `j`: the column is `x₀ + ξ/K`, the row and the level are those of the rim place.
+**`MarkedFacets.Remarks.rimCell`** (line 97). The evaluation at the rim cell number `k` of the steep cap `i` of the pin `j`: the column is `x₀ + ξ/K`, the row and the level are those of the rim place.
 
 ```lean
 def MarkedFacets.Remarks.rimCell : {r : ℕ} →
@@ -34818,7 +34818,7 @@ fun {r : ℕ} {I V J : Type} (D : PaperM.LD r (V ⊕ I) J) (Z : J → ℝ) (j : 
 Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PaperM.rc`](#def-paperm-rc), [`PaperM.LD.rn`](#def-paperm-ld-rn), [`PaperM.LD`](#def-paperm-ld), [`PT4.Dim.FF`](#def-pt4-dim-ff), [`MarkedFacets.Remarks.plc`](#def-markedfacets-remarks-plc), [`PaperM.RP`](#def-paperm-rp).
 
 <a id="def-markedfacets-remarks-rimandbox"></a>
-**`MarkedFacets.Remarks.RimAndBox`** (line 106). (W3), and the bound of `X` in (W4).
+**`MarkedFacets.Remarks.RimAndBox`** (line 100). (W3), and the bound of `X` in (W4).
 
 ```lean
 structure MarkedFacets.Remarks.RimAndBox {r : ℕ} {I V J : Type} (D : PaperM.LD r (V ⊕ I) J) (b : V ⊕ I → PT4.Dim.FF r) :
@@ -34861,7 +34861,7 @@ Uses: [`PT4.Dim.F5`](#def-pt4-dim-f5), [`PaperM.LD`](#def-paperm-ld), [`PT4.Dim.
 ### File `MarkedFacets/WindowDrawn.lean`
 
 <a id="def-markedfacets-remarks-rimxi"></a>
-**`MarkedFacets.Remarks.rimXi`** (line 87). The column numbers ξ of the five rim cells of a cap: `none` is the smaller zero in the first rim row.
+**`MarkedFacets.Remarks.rimXi`** (line 81). The column numbers ξ of the five rim cells of a cap: `none` is the smaller zero in the first rim row.
 
 ```lean
 def MarkedFacets.Remarks.rimXi : (PaperM.RP 1 → ℝ) → ℝ → ℝ → (Fin 1 → ℝ) → PaperM.SP 1 → Option (PaperM.RP 1) → ℝ :=
@@ -34874,7 +34874,7 @@ fun (R : PaperM.RP 1 → ℝ) (z0 Z0 : ℝ) (s0 : Fin 1 → ℝ) (p : PaperM.SP 
 Uses: [`PaperM.rt`](#def-paperm-rt), [`PaperM.rm`](#def-paperm-rm), [`PaperM.RP`](#def-paperm-rp), [`PaperM.SP`](#def-paperm-sp).
 
 <a id="def-markedfacets-remarks-drawnr"></a>
-**`MarkedFacets.Remarks.drawnR`** (line 192). The rim rows of the drawing: ρ = 1600 and ϑ_k = (5 - k) / 10⁶.
+**`MarkedFacets.Remarks.drawnR`** (line 186). The rim rows of the drawing: ρ = 1600 and ϑ_k = (5 - k) / 10⁶.
 
 ```lean
 def MarkedFacets.Remarks.drawnR : PaperM.RP 1 → ℝ :=
@@ -34886,7 +34886,7 @@ Uses: [`PaperM.RP`](#def-paperm-rp).
 ### File `MarkedFacets/WindowSentences.lean`
 
 <a id="def-markedfacets-marked-lam"></a>
-**`MarkedFacets.Marked.Lam`** (line 44). **The map `Λ`**: `Λ(c, f, t) = Λ(c, f, 0) + t (1 - K₀ w₀)`.
+**`MarkedFacets.Marked.Lam`** (line 38). **The map `Λ`**: `Λ(c, f, t) = Λ(c, f, 0) + t (1 - K₀ w₀)`.
 
 ```lean
 def MarkedFacets.Marked.Lam : {r : ℕ} → ℝ → ℝ → ℝ → ℝ × PaperM.FV r × ℝ →ₗ[ℝ] PT4.Dim.FF r :=

@@ -1,0 +1,30 @@
+printed	lean	file	compared	note
+Theorem 1	RealizationSpaces.theorem_1	MarkedFacets/ShortPaper/Headlines.lean	yes	both parts and the sentence on subfields
+Theorem 1 (i), d = 4	PT4.Topo.basic_is_space	MarkedFacets/ShortPaper/ListTheorem.lean	no	follows the printed proof, with the printed list of caps and its sizes; used in the proof of theorem_1; README.md has the differences
+Theorem 1 (ii), for each d >= 1	PL4F.bOnly	Library/MarkedFacetSteps/MarkedFaces.lean	no	for each natural number d, also with marked faces; the print is the case without one
+Theorem 2	RealizationSpaces.theorem_2	MarkedFacets/ShortPaper/Headlines.lean	yes	for each choice of the spanning forest
+Corollary 3	RealizationSpaces.corollary_3	MarkedFacets/ShortPaper/Headlines.lean	yes	fields in any universe
+Corollary 3, along the printed proof	PT4.PrintedJ.example_printed PT4.SlackRing.laurent	Library/PrintedRing/Example.lean Library/PrintedRing/Laurent.lean	no	fields in the lowest universe; laurent: the step with Laurent polynomials
+Section 1, connected for d <= 3	MarkedFacets.Remarks.three_shapes_connected MarkedFacets.Remarks.polygon_shapes_connected MarkedFacets.Remarks.one_shape	MarkedFacets/ConnectedShapes.lean	no	for d = 3 with the cited theorem of Steinitz as the hypothesis SteinitzOpenBall
+Example 2.1	MarkedFacets.ShortPaper.example_half	MarkedFacets/ShortPaper/OneUnknown.lean	no	-
+Lemma 3.1	MarkedFacets.fields_and_topology_automatic	MarkedFacets/Statements.lean	no	-
+Lemma 3.2	MarkedFacets.facet_forms	MarkedFacets/Statements.lean	no	other letters
+Lemma 4.1	MarkedFacets.slack1	MarkedFacets/Statements.lean	no	-
+Lemma 4.2	MarkedFacets.flag_step	MarkedFacets/Statements.lean	no	other letters
+Lemma 4.3	MarkedFacets.slack2	MarkedFacets/Statements.lean	no	other letters
+Lemma 4.4	MarkedFacets.ShortPaper.lemma_pyramids	MarkedFacets/ShortPaper/Pyramids.lean	no	-
+Section 4, formula for the entries of the normalized matrix	MarkedFacets.ShortPaper.real_formula MarkedFacets.ShortPaper.path_formula	MarkedFacets/ShortPaper/PathFormula.lean	no	real_formula is for each real matrix, not only a slack matrix; path_formula is over each commutative ring
+Lemma 5.1	MarkedFacets.st_basic PT4.Ari.basic_sys	MarkedFacets/Statements.lean Library/BasicSys/Any.lean	no	with further functions; the print is the case without them
+Lemma 6.1	MarkedFacets.st_points	MarkedFacets/Statements.lean	no	more general; the print is d = 4, r = 0
+Lemma 6.2	MarkedFacets.st_polar	MarkedFacets/Statements.lean	no	more general; the print is d = 4, r = 0
+Lemma 6.3	MarkedFacets.st_rank	MarkedFacets/Statements.lean	no	-
+Lemma 6.4	MarkedFacets.st_lattice MarkedFacets.st_lattice_same	MarkedFacets/Statements.lean	no	-
+Section 7, list of caps	PT4.Gf.lay PT4.Gf.lay_ok PT4.Arith.cap0 MarkedFacets.ShortPaper.printed_list	Library/Universal/Lay.lean Library/NumberFields/Defs.lean MarkedFacets/ShortPaper/PrintedList.lean	no	a definition, with the printed columns and formulas in printed_list
+Lemma 7.1	MarkedFacets.ShortPaper.arsign_printed MarkedFacets.ShortPaper.code_range	MarkedFacets/ShortPaper/PrintedList.lean	no	-
+Lemma 7.2	MarkedFacets.st_frameok PT4.Arith.sep0 PT4.Arith.non_out PT4.Arith.hol_out PT4.Arith.c0_signs PT4.Arith.disj	MarkedFacets/Statements.lean Library/NumberFields/Separation.lean Library/NumberFields/Layout.lean	no	st_frameok is the whole lemma; the other names are parts of it
+Lemma 7.3	MarkedFacets.ShortPaper.basefacts_printed MarkedFacets.ShortPaper.printed_ok	MarkedFacets/ShortPaper/PrintedList.lean	no	-
+Section 8, incidence system; Lemma 8.1	RealizationShort.lock RealizationShort.lemma_lock	MarkedFacets/ShortPaper/Lock.lean	no	the hypotheses of lock are the printed definition; lemma_lock is the printed list
+Lemmas 8.2 and 8.3	MarkedFacets.ShortPaper.integers_arith_printed MarkedFacets.ShortPaper.planes_core	MarkedFacets/ShortPaper/IntegerPoints.lean	no	-
+Lemma 9.1	MarkedFacets.ShortPaper.readoff_printed	MarkedFacets/ShortPaper/PrintedList.lean	no	-
+Section 10, (R1), (R2), (L)	PT4.PrintedJ.numbers PT4.PrintedJ.r1 PT4.PrintedJ.r2 PT4.PrintedJ.printed_ring PT4.PrintedJ.theorem_J_four PT4.SlackRing.ker_eq PT4.SlackRing.ker_inj	MarkedFacets/ShortPaper/RingPrintedSizes/Host.lean MarkedFacets/ShortPaper/RingPrintedSizes/Parametrization.lean MarkedFacets/ShortPaper/RingPrintedSizes/Matrices.lean MarkedFacets/ShortPaper/RingPrintedSizes/TheoremJ.lean Library/SlackRing/CyclicIdentity.lean	no	ker_eq and ker_inj are (L); the other names are in RingPrintedSizes/, with the printed sizes; never import this folder together with Library/PrintedRing, which has the same names
+Section 10, another spanning forest	MarkedFacets.ShortPaper.forest_formula MarkedFacets.ShortPaper.forest_ring	MarkedFacets/ShortPaper/PathFormula.lean MarkedFacets/ShortPaper/AnotherForest.lean	no	forest_formula: the matrix for the other forest by the formula of Section 4, with uniqueness; forest_ring: the rings are isomorphic

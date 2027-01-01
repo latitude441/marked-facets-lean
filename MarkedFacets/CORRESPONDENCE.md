@@ -1,6 +1,6 @@
 # Correspondence between the paper and the Lean statements
 
-Paper: *Universality for projective realization spaces of polytopes and the joint position of marked facets*, by W. J. Cahill.
+Paper: *Universality for projective realization spaces of polytopes and the joint position of marked facets*, by W. J. Cahill. In this folder "version 1" is version 1 of the paper, of 28 December 2026. "Version 2" means a longer text that is not published; it does not mean version 2 in the public record of the paper.
 
 For each numbered statement and each lettered step: the printed text, the Lean statement, and every difference between them. `CLAIMS.tsv` is the same list as a table.
 Marks: "Reader" is a separate AI reader, which compared a Lean statement with the printed text; SAME, STRONGER, WEAKER and DIFFERENT are its results. "Reader verdict: FAITHFUL" in a comment of a Lean file says that the sentence in words next to it says what the Lean statement says.

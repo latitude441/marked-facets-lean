@@ -2,20 +2,9 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Palomar.theorem_A",
-    "Palomar.theorem_B",
-    "Palomar.corollary_1_1",
-    "Palomar.theorem_C",
-    "Palomar.corollary_1_2",
-    "Palomar.corollary_1_3",
-    "Palomar.corollary_1_4",
-    "Palomar.theorem_D",
-    "Palomar.theorem_E",
-    "Palomar.theorem_F",
-    "Palomar.frameMapsExist",
-    "Palomar.theorem_G_a",
-    "Palomar.theorem_G_b",
-    "Palomar.theorem_H"
+    "RealizationSpaces.theorem_1",
+    "RealizationSpaces.theorem_2",
+    "RealizationSpaces.corollary_3"
   ],
   "permitted_axioms": [
     "propext",
