@@ -7,8 +7,6 @@ module
 public import MarkedFacets.ConicDivisions
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 10, the fans of part (3) of the proof of (∗), and their cones outside the collars

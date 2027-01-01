@@ -8,8 +8,6 @@ public import MarkedFacets.PartThree
 public import MarkedFacets.CompactFamilies
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 10, the end of the proof of (∗), for the given system: the slab to the box, and the straight family for `F`

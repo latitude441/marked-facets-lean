@@ -11,8 +11,6 @@ public import AuditExtra.Solution
 public import Library.SlackRing.SlackIdealNotRadical
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Theorems 1 and 2 and Corollary 3 of "Realization spaces of four-dimensional polytopes"
@@ -77,7 +75,7 @@ theorem over_iff {V ν : Type} {d : ℕ} {P : V → Fin d → ℝ} {S : Set (ν 
     IsOver c L ↔ ∀ k, (Θ c).1 k ∈ L :=
   PT4.G.Biregular.fields (Θ := Θ.toEquiv) h c L
 
-/-- **Theorem 1.** Let `d ≥ 4`. (i) Let `S` be a non-empty basic set, and let `N` be a natural number. There are a `d`-polytope `P` with more than `N` vertices and a homeomorphism `Θ` from its projective realization
+/-- **Theorem 1.** Let `d ≥ 4`. (i) Let `S ⊆ ℝ^n` be a non-empty basic set, for any `n`, and let `N` be a natural number. There are a `d`-polytope `P` with more than `N` vertices and a homeomorphism `Θ` from its projective realization
 space onto `S`, regular in both directions. (ii) Let `P` be a `d`-polytope. There are a non-empty basic set `S` and a homeomorphism `Θ` from the projective realization space of `P` onto `S`, regular in both directions.
 In both parts, for each subfield `L` of `ℝ`, a class is over `L` if and only if its image under `Θ` has all coordinates in `L`. -/
 theorem theorem_1 :
@@ -108,7 +106,7 @@ theorem evalAt_X {σ : Type} (I : Ideal (MvPolynomial σ ℚ)) (Z : Set (σ → 
   exact aeval_X x s
 
 /-- **Theorem 2.** Let `d ≥ 4`, let `I` be an ideal of `ℚ[y_1, …, y_n]` whose set `S` of real zeros is not empty, and let `N` be a natural number. There are a `d`-polytope `P` with more than `N` vertices and, for each
-choice of the spanning forest in the definition of `A_P`, an isomorphism `φ : A_P ≅ B_I` of `ℚ`-algebras that induces a homeomorphism `Θ` from the projective realization space of `P` onto `S`, regular in both
+choice of the spanning forest `T` in the definition of `A_P` (`P` does not depend on `T`), an isomorphism `φ : A_P ≅ B_I` of `ℚ`-algebras that induces a homeomorphism `Θ` from the projective realization space of `P` onto `S`, regular in both
 directions. The last clause says what "induces" means: the value of `φ x` at the point `Θ [w]` is the value of `x` at the normalized slack matrix `m` of `w`. Here `α` is the evaluation at `m` and `β` is the evaluation at
 `Θ [w]`; a ring homomorphism to `ℝ` is determined by its values at the unknowns. -/
 theorem theorem_2 :
@@ -130,7 +128,8 @@ theorem theorem_2 :
   exact ⟨m, hm, h6, AuditExtra.Challenge.evalAt (AuditExtra.Challenge.slackIdeal P T) (AuditExtra.Challenge.normalizedSlack P T) m hm (AuditExtra.Challenge.slackIdeal_zero hm),
     AuditExtra.Challenge.evalAt I (AuditExtra.Challenge.realZeros I) (Θ (classOf w)).1 (Θ (classOf w)).2 (Θ (classOf w)).2, fun s => evalAt_X _ _ _ _ _ s, fun k => evalAt_X _ _ _ _ _ k, h7⟩
 
-/-- **Corollary 3.** For each `d ≥ 4` there is a `d`-polytope with rational vertices, unique up to projective maps, whose slack ideal is not radical, over any field of characteristic `0`. -/
+/-- **Corollary 3.** For each `d ≥ 4` there is a `d`-polytope with rational vertices, unique up to projective maps, whose slack ideal is not radical, over any field of characteristic `0`. In Lean: one polytope `P` serves for
+all fields `K` of characteristic `0` in the universe `u`, and `u` is arbitrary. This answers a question of Gouveia, Macchia, Thomas and Wiebe, whether slack ideals are always radical. -/
 theorem corollary_3 :
     ∀ d : ℕ, 4 ≤ d → ∃ (V : Type) (_ : Fintype V) (P : V → Fin d → ℝ), IsPolytope P ∧ (∀ a k, ∃ q : ℚ, P a k = q) ∧ ProjectivelyUnique P ∧
       ∀ (K : Type u) [Field K] [CharZero K], ¬ (slackIdeal K P).IsRadical := by

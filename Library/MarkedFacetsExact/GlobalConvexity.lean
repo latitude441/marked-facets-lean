@@ -8,8 +8,6 @@ public import Library.MarkedFacetsExact.Statements
 public import Library.FacetsJointCompact.SpanAndForms
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -34,8 +34,6 @@ public import Library.RestrictNoNames.Sym
 public import Library.RestrictNoNames.Free
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

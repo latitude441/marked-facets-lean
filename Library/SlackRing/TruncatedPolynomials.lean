@@ -10,8 +10,6 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.Tactic.LinearCombination
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

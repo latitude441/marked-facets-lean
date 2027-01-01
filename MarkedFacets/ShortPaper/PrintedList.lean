@@ -9,8 +9,6 @@ public import Library.Universal.Lay
 public import MarkedFacets.ShortPaper.OneUnknown
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Lemmas 7.1, 7.3 and 9.1 of the short paper on realization spaces, for the printed list of caps

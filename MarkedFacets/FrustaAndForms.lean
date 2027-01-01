@@ -7,8 +7,6 @@ module
 public import MarkedFacets.IntroSentences
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -27,7 +25,7 @@ Lean: `frustum_slab`, for each dimension n and each finite list D of points that
 the faces of D (so in a family of bodies with one lattice the slab has one lattice); and for each facet other than the ends the form is larger at the point (0, 1) than at (0, 0), which is condition (10.1) (label eq:grow)
 with p_0 = (0, 0), p_1 = (0, 1). The vertices are products of η and of the coordinates of D, so they are regular if η and D are regular; this last remark is not in the statement.
 No cited theorem.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `frustum_slab` STRONGER: in every dimension n, not only three. The printed
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `frustum_slab` STRONGER: in every dimension n, not only three. The printed
 reason (one and the same outer normal at both ends) is not stated.
 -/
 

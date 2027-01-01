@@ -7,8 +7,6 @@ module
 public import MarkedFacets.EdgewiseDivision
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 10, "Collars": the outer frusta, and the rule for the whole collar

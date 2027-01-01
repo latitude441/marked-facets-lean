@@ -7,8 +7,6 @@ module
 public import MarkedFacets.GrowthStraight
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 10, part (4) of the proof of (∗): the cones over the F_j meet pairwise in 0 only

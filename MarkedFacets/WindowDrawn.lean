@@ -7,8 +7,6 @@ module
 public import Library.MarkedFacetSteps.SteepCaps
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 The caption of Figure 17 (the window for d = 5, r = 1): the columns of the rim cells and the signs of the steep caps.

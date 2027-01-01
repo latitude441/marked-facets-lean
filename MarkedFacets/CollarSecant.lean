@@ -7,8 +7,6 @@ module
 public import MarkedFacets.CollarLengths
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 10, the use of the rule for the collars: all new cones meet the condition of Step 10.f

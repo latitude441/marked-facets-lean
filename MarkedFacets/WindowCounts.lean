@@ -8,8 +8,6 @@ public import Library.MarkedFacetSteps.SteepCaps
 public import Library.MarkedFacetSteps.WindowStarB
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -31,7 +29,7 @@ together; J is the set of the pins and b(pi) is the element of B to which pi bel
 the paper (`RimRows`, `PinNear`), all start values near the given ones, each x_0 and each K other than 0: each of the three caps of a pin has 5 rim cells, together they are 15 different cells with a level, and each is a zero of
 exactly one of the three caps. A cell with a level is given by its evaluation on the affine functions.
 The number of five pins for each element is the choice "Choose d rational points" of the text and is a hypothesis here. Drawn positions, line styles and the scale of the figure are not statements. No cited theorem.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `window_counts` SAME, when each element of B has five pins, as chosen in the
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `window_counts` SAME, when each element of B has five pins, as chosen in the
 text. `pin_count` STRONGER: the count for all numbers. `simplex_count` STRONGER: for every r. `rim_cells_differ` STRONGER: for every r; not in it are that the rim columns are different and the sign of Step (a) on the steep
 caps.
 -/

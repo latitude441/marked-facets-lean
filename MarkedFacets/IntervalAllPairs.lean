@@ -7,8 +7,6 @@ module
 public import MarkedFacets.IntervalReason
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -29,7 +27,7 @@ forms; at c_0 the form l_2 is 0 at exactly the vertices 0, 1 of the
 tetrahedron F_1, the ends of an edge, and is not negative on F_1; for all four pairs (a, b), a on the edge and b off it, and each choice of the position forms the number is in (0, delta) for all c of the interval near c_0; and the
 family is not bounded. The values 2c^2 - 1 -+ c/5 are `ray_values`, the invariance
 is `ratio_invariant` and the lower bound is `ratio_bound`, all in IntervalReason.lean. No cited theorem.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `second_form` SAME. `interval_reason_all_pairs` SAME; the invariance and
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `second_form` SAME. `interval_reason_all_pairs` SAME; the invariance and
 the lower bound are not in it, they are `ratio_invariant` and `ratio_bound`.
 -/
 

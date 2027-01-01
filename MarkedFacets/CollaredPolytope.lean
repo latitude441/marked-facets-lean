@@ -8,8 +8,6 @@ public import MarkedFacets.FaceFan
 public import Library.FacetsJointCompact.Exact
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # A frustum on each marked facet

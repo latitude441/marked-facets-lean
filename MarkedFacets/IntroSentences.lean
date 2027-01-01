@@ -8,8 +8,6 @@ public import MarkedFacets.PentagonCrossRatio
 public import MarkedFacets.TwoTetrahedra
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -35,7 +33,7 @@ no member. The printed "can" is read as "there is a family".
 `triangles_one_shape`: any two triangles are equivalent, for each bijection of the vertices. `quadrilaterals_one_shape`: any two quadrilaterals are equivalent for some bijection of the vertices. `quadrilateral_named`: a
 polygon with at most four named vertices is projectively unique. The family of pentagons is in PentagonFamily.lean.
 No cited theorem.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `pentagon_has_cross_ratio` SAME. `realizations_and_equivalent_members` SAME: the
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `pentagon_has_cross_ratio` SAME. `realizations_and_equivalent_members` SAME: the
 printed "can" is an existence claim, and one family is given; it may be constant. `triangles_one_shape` SAME. `quadrilaterals_one_shape` SAME, for the reading without names, and `quadrilateral_named` SAME, for the reading with
 names.
 -/

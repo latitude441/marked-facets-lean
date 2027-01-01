@@ -7,8 +7,6 @@ module
 public import MarkedFacets.Solution
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 1.8: completion conditions and first-order formulas

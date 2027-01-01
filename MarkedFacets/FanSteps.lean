@@ -7,8 +7,6 @@ module
 public import Library.CutLemma.Subdivision
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Steps 12.d and 12.f: relatively simplicial refinements and the maximum with one table

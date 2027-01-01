@@ -7,8 +7,6 @@ module
 public import Library.PrintedRing.Values
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The facet forms over a ring with points

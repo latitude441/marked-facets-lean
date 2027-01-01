@@ -7,8 +7,6 @@ module
 public import Library.SlackRing.Points
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Maps of rings with points, and the isomorphism of two rings from a natural bijection

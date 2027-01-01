@@ -7,8 +7,6 @@ module
 public import AuditExtra.Challenge
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Boundary examples for the definitions of the headline statements

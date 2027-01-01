@@ -8,8 +8,6 @@ public import MarkedFacets.StepTwelveFour
 public import MarkedFacets.CompletedSentences
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 12, the case d = 4: Theorem H contains Theorems E, F and G

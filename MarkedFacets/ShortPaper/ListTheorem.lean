@@ -8,8 +8,6 @@ public import Library.Universal.Main
 public import Library.LocalStructure.Helpers
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Every non-empty basic set is the realization space of a 4-polytope, by one list of caps

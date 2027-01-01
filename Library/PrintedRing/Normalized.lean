@@ -8,8 +8,6 @@ public import Library.PrintedRing.Facets
 public import Library.PrintedRing.Planes
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # From the solutions to the normalized matrices

@@ -10,8 +10,6 @@ public import Library.AllDims.Base
 public import Library.DimThree.Few
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The ring of a pyramid is the ring of its base

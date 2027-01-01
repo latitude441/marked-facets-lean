@@ -7,8 +7,6 @@ module
 public import MarkedFacets.FormSentences
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -30,7 +28,7 @@ vertex and b = the third vertex of F_1 is in (0, δ) for all c of the interval n
 for all systems.
 The vertex a is the vertex 0 of F_1 and b is the vertex 2. That the family is not bounded is `interval_not_bounded` in Definitions.lean.
 No cited theorem.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `position_forms_unique` SAME. `ray_values` SAME; that ℓ_2 vanishes on F_2(u) is
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `position_forms_unique` SAME. `ray_values` SAME; that ℓ_2 vanishes on F_2(u) is
 not in it, it is `second_form` in IntervalAllPairs.lean. `ratio_invariant` STRONGER: for all indices, and the second family need not be a system. `ratio_bound` STRONGER: for all indices. `interval_reason` WEAKER: the limit only
 for the vertices a = 0 and b = 2; missing are the other three pairs and that position forms exist for these c. Both are in `interval_reason_all_pairs` of IntervalAllPairs.lean.
 -/

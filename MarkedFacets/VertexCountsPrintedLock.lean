@@ -7,8 +7,6 @@ module
 public import MarkedFacets.VertexCountsNearStars
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Proposition A.3 with the lock (H3) as it is printed

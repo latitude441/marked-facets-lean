@@ -40,7 +40,7 @@ linear inequalities whose coefficients are polynomials in the base point with ra
 `cap_zeros`: the zeros among the integer cells (i + a, j + b). `square_table`: the bounds of ϖ and χ are hypotheses; the paper proves such bounds where it chooses these numbers. The values of the window figure are not
 here.
 No cited theorem.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `hull_type_changes` SAME. `hyperplane_touches` STRONGER: the point is in
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `hull_type_changes` SAME. `hyperplane_touches` STRONGER: the point is in
 the hyperplane for every q, not only for the four vertices. `space_basic` SAME, `sqrt_two_basic` SAME, `line_stably_point` SAME, `cap_zeros` SAME. `square_table` SAME, with the bounds of ϖ and χ as hypotheses, as in the
 text above the table.
 -/

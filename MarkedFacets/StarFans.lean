@@ -10,8 +10,6 @@ public import MarkedFacets.NewFanTable
 public import MarkedFacets.CollarSecant
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Part (2) of the proof of (*) in Section 10: a first family of fans

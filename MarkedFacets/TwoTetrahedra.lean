@@ -8,8 +8,6 @@ public import MarkedFacets.Solution
 public import Library.KFields.Conv
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -41,7 +39,7 @@ two realizations with projectively equivalent positions of the marked facets hav
 Notes. (1) "Shape" is, as in the paper, up to projective maps vertex by vertex; so "determine t" is for the tetrahedra with the names of their vertices. (2) That X_t is a polytope with these facets is not printed; it is what Theorem D needs. (3) The two sentences before the
 example (that X_y can have many more realizations, and that different y can give equivalent X_y) are `realizations_and_equivalent_members` in IntroSentences.lean. (4) A point x is the vector (1, x); the paper writes (x, 1).
 No cited theorem.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `example_X`, `hullX_polytope`, `hullX_facets`, `hullX_faces`, `hullX_hull` and `tetra_shape` SAME.
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `example_X`, `hullX_polytope`, `hullX_facets`, `hullX_faces`, `hullX_hull` and `tetra_shape` SAME.
 `pair_determines` STRONGER: t' is any real number. `position_carries` STRONGER: the exact form of "The position can carry the parameter alone", for one polytope P; the constant shape of each facet comes from `tetra_shape`.
 -/
 
@@ -309,5 +307,3 @@ theorem position_carries : ∃ (V : Type) (_ : Fintype V) (P : V → Fin 4 → �
 
 end MarkedFacets.Remarks
 
-#print axioms MarkedFacets.Remarks.example_X
-#print axioms MarkedFacets.Remarks.position_carries

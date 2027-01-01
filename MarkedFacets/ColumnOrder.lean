@@ -7,8 +7,6 @@ module
 public import Library.MarkedFacetSteps.BaseHost
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Appendix A.3: the copies are far from their names, and the order of the columns is fixed

@@ -7,8 +7,6 @@ module
 public import MarkedFacets.ColumnOrder
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Appendix A.3: the place of each column, the home columns and the copies

@@ -7,8 +7,6 @@ module
 public import MarkedFacets.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The start of Section 10: slabs with continuous bodies

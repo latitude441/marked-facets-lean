@@ -9,8 +9,6 @@ public import Library.TwoPolygonsJointAll.CompactSteps
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -36,9 +34,9 @@ Notes on the statements. The full turn is the loop t ↦ M(cos 2πt, sin 2πt), 
 * sphere_null : each map from S² to ℝ⁴ without 0 is homotopic to a constant.
 * turn, loop_cases, turn_not : the full turn; each loop of rotations at 1 is homotopic to the constant loop or to the full turn, and the full turn is not homotopic to the constant loop.
 * fundamentalGroup_rotations : an isomorphism of π₁(SO(3)) with ℤ/2 that takes the class of the full turn to the generator.
-  Reader verdict: SAME
+  AI reader verdict: SAME
 * sphere_rotations_null : each continuous map from S² to SO(3) is homotopic to a constant.
-  Reader verdict: SAME
+  AI reader verdict: SAME
 -/
 
 /-! # Loops and spheres of rotations -/

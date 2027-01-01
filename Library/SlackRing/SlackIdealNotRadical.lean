@@ -7,8 +7,6 @@ module
 public import Library.SlackRing.EveryDimension
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The example with the ideal (y^m): the slack ideal is not radical, for every d ≥ 4

@@ -7,8 +7,6 @@ module
 public import MarkedFacets.ShortPaper.Headlines
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 The theorems of `Challenge.lean`, with the same names and types, are proved in `MarkedFacets/ShortPaper/Headlines.lean`, which this file imports:

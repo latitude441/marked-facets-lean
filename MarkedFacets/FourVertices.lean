@@ -8,8 +8,6 @@ public import MarkedFacets.AffineShapes
 public import MarkedFacets.FrameData
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -28,7 +26,7 @@ Lean: `FourVertices v F a b c b'` is the printed choice, word by word: F is a fa
 `four_vertices_independent`: a, b, c, b' are affinely independent in every realization.
 `four_vertices_fixed`: for any four affinely independent points q, each realization w has an affine bijection A of R^3 and a realization w' = A w with a, b, c, b' at q and with the class of w. The map from the space of the realizations with a, b, c, b' at q to M(P) is continuous and surjective.
 Not here: the open ball of the next sentences of the paper; it is the cited hypothesis `SteinitzOpenBall` of ConnectedShapes.lean. No cited theorem.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `four_vertices_exist` STRONGER: for each vertex a and each 2-face through a, where the print needs one choice. `four_vertices_independent` SAME. `four_vertices_fixed` SAME.
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `four_vertices_exist` STRONGER: for each vertex a and each 2-face through a, where the print needs one choice. `four_vertices_independent` SAME. `four_vertices_fixed` SAME.
 -/
 
 open Module

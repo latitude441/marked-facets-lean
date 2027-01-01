@@ -7,8 +7,6 @@ module
 public import MarkedFacets.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -37,7 +35,7 @@ moved by one, and dimension d = D + 1 ≥ 4. The conclusion `TopFam` is that of 
 `one_facet_top`: `IsRidge X V0 G` says that G is a maximal proper face of the facet V0. A D-polytope is simple if each vertex is in exactly D of its facets. The family has regular vertices and one lattice, as in the
 definition of a carrier; a single polytope with rational vertices is a case.
 No cited theorem.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `prisms_are_a_carrier` STRONGER: already for D ≥ 2 and for any
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `prisms_are_a_carrier` STRONGER: already for D ≥ 2 and for any
 regular facet forms; that such forms exist is a hypothesis here, and it is Step 2.d. `truncation_with_small_functions` SAME: Steps 7.a and 7.b together for d ≥ 4; that X' lies in X is not a clause, it follows from
 e(D + 1) = 0. `small_list` WEAKER: only the list of the small functions; the truncated polytope is in `truncation_with_small_functions`. `one_facet_top` STRONGER: from (P1) and "V_0 is a facet" alone, without (P3), for D ≥ 1.
 -/

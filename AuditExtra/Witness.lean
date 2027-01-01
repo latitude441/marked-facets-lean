@@ -10,8 +10,6 @@ public import MarkedFacets.StepTwelveFour
 public import MarkedFacets.IndependentFaces
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Objects that satisfy the hypotheses of the headline theorems

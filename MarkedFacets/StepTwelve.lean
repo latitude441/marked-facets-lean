@@ -7,8 +7,6 @@ module
 public import MarkedFacets.StepTwelveMoves
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 12: the choices do not matter, the walk, a tame family is enough, and the case d = 4

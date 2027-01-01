@@ -8,8 +8,6 @@ public import AuditExtra.Challenge
 public import MarkedFacets.VertexCounts
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem K of `AuditExtra/Challenge.lean`, derived from `MarkedFacets.VertexCounts.every_large_number`

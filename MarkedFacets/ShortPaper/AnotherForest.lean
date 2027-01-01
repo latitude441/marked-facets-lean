@@ -7,8 +7,6 @@ module
 public import Library.PrintedRing.Matrices
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Another spanning forest gives an isomorphic ring

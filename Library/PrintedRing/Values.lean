@@ -7,8 +7,6 @@ module
 public import Library.PrintedRing.Host
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Values of the columns and the caps at a solution over a ring with points

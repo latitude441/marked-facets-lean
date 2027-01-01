@@ -8,8 +8,6 @@ public import Library.MarkedFacesEveryDim.Enlarge
 public import Library.MarkedFacesEveryDim.Leaf
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Steps 12.g, 12.j and 12.k: prescribed heights, enlargement, a body cone in a cell

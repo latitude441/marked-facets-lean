@@ -7,8 +7,6 @@ module
 public import MarkedFacets.StarProjection
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 10, part (3) of the proof of (∗): a large constant for the second end

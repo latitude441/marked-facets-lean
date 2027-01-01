@@ -7,8 +7,6 @@ module
 public import MarkedFacets.FrameData
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The joint frame map when no marked face is a facet

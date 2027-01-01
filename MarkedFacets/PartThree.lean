@@ -8,8 +8,6 @@ public import MarkedFacets.CollaredPolytope
 public import MarkedFacets.ConesApart
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 10, parts (3) and (4) of the proof of (∗): the fans with the collars, and the straight family

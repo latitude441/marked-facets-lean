@@ -9,8 +9,6 @@ public import Library.MarkedFacesEveryDim.FlagAndSlab
 public import Library.MarkedFacetsExact.EnlargeSlab
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Steps 12.h and 12.i of the proof of Theorem H: slabs from frames, and slabs from refinements

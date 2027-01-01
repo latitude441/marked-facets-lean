@@ -7,8 +7,6 @@ module
 public import MarkedFacets.PairsWithFirst
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The deformation of the remark after Example 8.4

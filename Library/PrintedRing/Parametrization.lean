@@ -9,8 +9,6 @@ public import Library.PrintedRing.Matrices
 public import Library.Universal.Bridge
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # (R1): the zeros of the polynomials over a ring with points are the solutions of the system

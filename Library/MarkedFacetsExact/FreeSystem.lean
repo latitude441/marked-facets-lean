@@ -8,8 +8,6 @@ public import Library.MarkedFacetsExact.MoveLemma
 public import Library.MarkedFacetsExact.Orthants
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

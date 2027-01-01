@@ -9,8 +9,6 @@ public import Library.FacetsJointCompact.Exact
 public import Library.TwoFacetsJoint.FullTurn
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -47,11 +45,11 @@ No cited theorem.
 === STATEMENTS
 * circle_basic : Section 1.3 has the circle as an example of a basic set. Lean: `IsBasic circle`, where `circle` is the set of the points y of ℝ² with y₀² + y₁² = 1. No difference in content.
 * turn_forms, turn_directions, turn_matrix, turn_system, turn_frame, loop_not, circle_not_realized, half_basic, half_contraction, half_realized : Example 8.2.
-  Reader verdict: SAME; STRONGER for turn_forms and turn_matrix, which hold for all real u, w
+  AI reader verdict: SAME; STRONGER for turn_forms and turn_matrix, which hold for all real u, w
 * re_two, M_pow, join_spec, R_axis, R_trace, loop_iff, turns_realized_iff, two_turns_same, two_turns_classes, class_joint : Example 8.3.
-  Reader verdict: SAME or STRONGER; R_axis and R_trace are each WEAKER than the printed words on R_s: together they give the axis and the cosine, and the sign of the sine is only in the definition of R
+  AI reader verdict: SAME or STRONGER; R_axis and R_trace are each WEAKER than the printed words on R_s: together they give the axis and the cosine, and the sign of the sine is only in the definition of R
 * three_values, three_forms, three_system, pair_realized, pair_frame_null, three_not_realized, three_means, three_directions, sphere_id_not, equator_realized, equator_restrict, equator_null, half_sphere_contractible : Example 8.4.
-  Reader verdict: SAME; STRONGER for three_means, sphere_id_not and equator_restrict
+  AI reader verdict: SAME; STRONGER for three_means, sphere_id_not and equator_restrict
 
 Reader, against the printed text: `circle_basic`, `re_two`, `M_pow`, `join_spec`, `loop_iff`, `turns_realized_iff`, `two_turns_same`, `two_turns_classes`, `class_joint` SAME. `R_axis` WEAKER: only the axis. `R_rotation_s` has the rest. `R_trace` WEAKER: only the cosine. `R_rotation_s` has the rest.
 -/

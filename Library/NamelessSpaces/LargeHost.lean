@@ -17,8 +17,6 @@ public import Library.CutLemma.ConstantTables
 public import Library.NamelessSpaces.HostOwn
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-! # Nameless spaces: large host
 

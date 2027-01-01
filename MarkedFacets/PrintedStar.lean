@@ -8,8 +8,6 @@ public import Library.LargeLayout.Stars
 public import MarkedFacets.Challenge
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Stars (Definition 4.1)

@@ -8,8 +8,6 @@ public import MarkedFacets.Solution
 public import Library.MarkedFacetSteps.Motions
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 10, part (1) of the proof of (∗): the boxes

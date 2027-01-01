@@ -26,8 +26,6 @@ public import Library.TwoPolygonsJointAll.CompactSteps
 public import Library.Classes.Lattice
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

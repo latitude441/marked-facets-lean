@@ -8,8 +8,6 @@ public import MarkedFacets.BoxAndFamily
 public import MarkedFacets.StarFans
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 10, parts (2) and (3) of the proof of (∗) together: the filling of the boxes replaces the cones in the fans of (2)

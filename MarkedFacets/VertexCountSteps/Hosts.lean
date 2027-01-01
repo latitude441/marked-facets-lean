@@ -8,8 +8,6 @@ public import Library.LargeHosts.OwnCaps
 public import MarkedFacets.VertexCountSteps.Boxes
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -7,8 +7,6 @@ module
 public import MarkedFacets.PolygonsConnected
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -35,7 +33,7 @@ Definition 2 and Section 2, first consequence of Steinitz's Theorem, as the pape
 of P if these points are affinely independent in any realization of P" and "For every 3-polytope P the realization space R(P) is a smooth open ball", where R(P) is R(P, B) for a basis B.
 Only the homeomorphism is used; smooth, and the dimension e - 6 of the ball, are left out, so the hypothesis asks for less.
 Difference: the four vertices come from a complete flag, so c is a vertex of the 2-face that is not on the edge {a, b}; the paper takes the second neighbour of a.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `shapes_connected` SAME: one point for d <= 1 and connected for d = 2 without
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `shapes_connected` SAME: one point for d <= 1 and connected for d = 2 without
 hypothesis, and for d = 3 conditional on the cited hypothesis `SteinitzOpenBall`. `one_shape` SAME, `polygon_shapes_connected` SAME. `three_shapes_connected` SAME: the printed deduction from the cited claim.
 The four printed vertices, with the two neighbours of a, are in FourVertices.lean.
 

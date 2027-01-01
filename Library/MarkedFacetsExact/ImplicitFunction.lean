@@ -9,8 +9,6 @@ public import Library.TwoPolygonsJointAll.Models
 public import Library.TwoPolygonsJointAll.FrameChoice
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

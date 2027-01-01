@@ -7,8 +7,6 @@ module
 public import MarkedFacets.JointEveryDimension
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Sections 1.5 and 12.1: the joint frame map is continuous, in every dimension

@@ -9,8 +9,6 @@ public import Library.PrintedRing.RingMaps
 public import Library.SlackRing.AllIdeals
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # (R2): the solutions over a ring with points are the matrices over it

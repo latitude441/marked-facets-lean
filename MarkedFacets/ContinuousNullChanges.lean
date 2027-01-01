@@ -7,8 +7,6 @@ module
 public import MarkedFacets.ShortProofs.NullHomotopicSlabs
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 10, start: Step 9.f for continuous maps

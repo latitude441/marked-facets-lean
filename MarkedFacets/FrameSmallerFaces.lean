@@ -7,8 +7,6 @@ module
 public import MarkedFacets.FrameEveryDimension
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -32,7 +30,7 @@ unit matrix over zeros, the first columns have different directions, and A_j is 
 The forms l_j, scaled to the sum 1, and g are data, as in frame_every_dimension; g(y) need not be continuous. That lists a, b, w with the same names for all y exist for a family with one face lattice is `frame_vertices` in
 FrameVertices.lean. The definition of the paper for d = 4 is A_j = M_1^(-1)M_j in Section 8.2. The matrices depend on the
 choice of w. That the homotopy class does not depend on it, and a theorem like Theorem E, are not claimed by the paper and are not here. No cited theorem.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `joint_frame_map` WEAKER: the frame data are hypotheses; missing is that
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `joint_frame_map` WEAKER: the frame data are hypotheses; missing is that
 such data exist for marked faces of any dimensions. That is in `joint_frame_map_exists` of FrameData.lean, for families with one face lattice. For given forms and corners the case n = 0, a marked facet, is complete.
 
 Reader, against the printed text: `joint_frame_map` DIFFERENT: the paper has no such passage.

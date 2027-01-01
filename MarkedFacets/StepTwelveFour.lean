@@ -7,8 +7,6 @@ module
 public import MarkedFacets.StepTwelve
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 12, the case d = 4: corners and vertex flags

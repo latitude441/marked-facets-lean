@@ -9,8 +9,6 @@ public import Library.CutLemma.MeanLemma
 public import MarkedFacets.TameFrameMap
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 12.2, Step 12.e: an average of absolute values

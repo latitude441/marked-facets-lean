@@ -7,8 +7,6 @@ module
 public import Library.MarkedFacetSteps.BasicSquare
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The system of sums and squares over ℚ-algebras

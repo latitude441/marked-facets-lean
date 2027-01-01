@@ -8,8 +8,6 @@ public import Library.MarkedFacetSteps.CutBounds
 public import Library.MarkedFacetSteps.HostBall
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

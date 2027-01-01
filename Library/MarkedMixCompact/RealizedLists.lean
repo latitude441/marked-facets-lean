@@ -9,8 +9,6 @@ public import Library.MarkedMixCompact.OnlyIf
 public import Library.FacetsJointCompact.AllChoices
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

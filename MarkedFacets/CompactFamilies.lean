@@ -9,8 +9,6 @@ public import Library.FacetsJointBounded.EnoughFromWeld
 public import Library.FacetsJointCompact.Exact
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -38,7 +36,7 @@ Printed (Section 8.1): "Let F_1,…,F_m, m ≥ 2, be lists of vectors in E such 
 some 4-polytope if and only if there are linear forms ℓ_1,…,ℓ_m with (1.3)."
 Lean: `which_lists`, with the words of `Challenge.lean` for the lists and the forms. The library form with a polytope in ℝ⁴ is `PT4.Mf.sysM_iff`.
 The printed proof takes the hull of the lists; the proof here takes the polytope from `star_contractible`.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `star` STRONGER, because S is any compact Hausdorff space. `which_lists` SAME. `PT4.Mf.sysM_iff` SAME, up to one linear bijection and positive factors.
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `star` STRONGER, because S is any compact Hausdorff space. `which_lists` SAME. `PT4.Mf.sysM_iff` SAME, up to one linear bijection and positive factors.
 -/
 
 open Module Matrix unitInterval

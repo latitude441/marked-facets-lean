@@ -8,8 +8,6 @@ public import Library.SlackRing.CyclicIdentity
 public import Library.LocalStructure.NormalizedSystem
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

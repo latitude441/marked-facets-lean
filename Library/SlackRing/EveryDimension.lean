@@ -9,8 +9,6 @@ public import Library.PrintedRing.TheoremJ
 public import Library.AllDims.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem J for every d ≥ 4, and the example with the ideal (y^m)

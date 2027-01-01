@@ -8,8 +8,6 @@ public import MarkedFacets.GradedDiagrams
 public import MarkedFacets.Levels
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The text on paths after Corollary 6.3, for every choice of the polytopes

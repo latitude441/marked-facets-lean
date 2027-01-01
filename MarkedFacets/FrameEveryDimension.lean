@@ -7,8 +7,6 @@ module
 public import MarkedFacets.Challenge
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -29,7 +27,7 @@ One of the marked faces, the face j₀ that gives the coordinates, is a facet. I
 smaller face exist only if it is in a hyperplane that has the other marked faces on one side, and they are not unique; so they are a part of the data.
 That the map is an invariant up to homotopy, and a theorem like Theorem E for it, are not claimed by the paper and are not here.
 No cited theorem.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `frame_every_dimension` WEAKER: missing are the matrices A_j when no marked
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `frame_every_dimension` WEAKER: missing are the matrices A_j when no marked
 face is a facet, and that the map is continuous on S. Both are in `joint_frame_map` of FrameSmallerFaces.lean and `joint_frame_map_exists` of FrameData.lean.
 
 Reader, against the printed text: `frame_every_dimension` DIFFERENT: the paper has no such passage.

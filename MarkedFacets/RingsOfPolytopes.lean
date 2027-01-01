@@ -13,8 +13,6 @@ public import Library.PrintedRing.Example
 public import Library.PrintedRing.BaseHost
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The ring of a polytope: Theorem J

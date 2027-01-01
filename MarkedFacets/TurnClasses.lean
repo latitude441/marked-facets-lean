@@ -7,8 +7,6 @@ module
 public import MarkedFacets.Examples
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Example 8.3: the joint classes in a family do not decide whether it is realized

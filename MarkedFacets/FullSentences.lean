@@ -7,8 +7,6 @@ module
 public import MarkedFacets.Definitions
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -34,7 +32,7 @@ printed case. `R_axis` and `R_trace` do not give the sign of the sine; this does
 (4) Printed (Example 8.4): "The projection C_2 → C_1 to the first point is a bundle over a contractible space with the fibre S³∖{±e₁}. So the condition (a) of Step 8.c says that c_2-p, projected along c_1-c_0 to ℝ³∖{0}, is homotopic to one constant. This
 projection is u, in a constant frame of F_0. The identity of S² is not homotopic to a constant." Lean: `two_points_bundle` (a global trivialization over the first point, with fibre S³ \ {±e₁}, and the base is contractible), `second_point_null` (condition (a), for a
 first point that is constantly -e₁, is equivalent to the condition on the projection, for every space S), and `three_points_not_null` (with f = the direction of c₂ - p, for each p on the open segment between c₀ and c₁, condition (a) fails over the sphere).
-Reader verdict (the Lean statements were read without the printed text, and then compared with it):
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it):
 (1) `realized_composite` SAME; it writes the definition out. (2) `compact_bounded_by_one` SAME; `isBounded_iff_by` SAME, it writes the definition out.
 (3) `R_rodrigues` and `R_rotation_s` SAME; `R_rotation` STRONGER, for all unit vectors (c, z, 0) and all a, b with a² + b² = 1. They say that R_s is this rotation, and no more.
 (4) `two_points_bundle` STRONGER: the bundle is trivial. `second_point_null` STRONGER: for every space S and every map to the fibre. `three_points_not_null` SAME for the claim that condition (a) fails. It does not say that the three

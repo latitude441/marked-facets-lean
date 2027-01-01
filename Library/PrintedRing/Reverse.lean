@@ -8,8 +8,6 @@ public import Library.PrintedRing.Normalized
 public import Library.PrintedRing.Arithmetic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # From the normalized matrices to the solutions

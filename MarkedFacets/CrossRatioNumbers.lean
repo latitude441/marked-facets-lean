@@ -7,8 +7,6 @@ module
 public import MarkedFacets.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The example after Step 4.g: the numbers 7/2 and 7/10

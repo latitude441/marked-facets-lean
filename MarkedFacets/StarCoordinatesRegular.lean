@@ -7,8 +7,6 @@ module
 public import MarkedFacets.StarCoordinatesRational
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Appendix A.5, coordinates for stars: `B_h` and `λ` are regular

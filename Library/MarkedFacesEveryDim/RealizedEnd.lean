@@ -8,8 +8,6 @@ public import Library.MarkedFacesEveryDim.RealizedLists
 public import Library.MarkedFacesEveryDim.Definitions
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

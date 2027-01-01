@@ -8,8 +8,6 @@ public import MarkedFacets.IntroSentences
 public import MarkedFacets.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -27,7 +25,7 @@ Printed: "With this convention all triangles have one shape, all quadrilaterals 
 Lean: `pentagon_shapes`: for each pentagon P whose names 0, ..., 4 follow the boundary, the shape space of P is homeomorphic to {(p, q) : 1 < q < p}, an open and non-empty subset of the plane, by a map that is regular in
 both directions. This is read as "a family of shapes of dimension two". The hypothesis `FollowsBoundary P` only fixes the names. That the vertices of each pentagon can be named in this way is not stated.
 No cited theorem.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `pentagon_shapes` SAME. The names follow the boundary; that each pentagon has
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `pentagon_shapes` SAME. The names follow the boundary; that each pentagon has
 such names is not stated.
 -/
 

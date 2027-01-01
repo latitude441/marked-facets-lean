@@ -7,8 +7,6 @@ module
 public import MarkedFacets.CollarCoordinates
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 10: the rule for the collar

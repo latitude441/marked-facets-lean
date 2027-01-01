@@ -7,8 +7,6 @@ module
 public import Library.MarkedFacesEveryDim.FanStatements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -61,7 +59,7 @@ theorem leaf_ofN (hn : 0 < n) (hL : LeafFN n) : LeafN n := by
   classical
   intro S F hF J _ U U' _ _ q q' Q H
   rcases isEmpty_or_nonempty S with emp | ⟨⟨y0⟩⟩
-  · 
+  ·
     have z : ∀ {m : ℕ} (u : S → EV m), CV F u := fun u a => by
       have : (fun y => u y a) = fun _ => (0 : ℝ) := funext fun y => isEmptyElim y
       rw [this]; exact cls_zero hF

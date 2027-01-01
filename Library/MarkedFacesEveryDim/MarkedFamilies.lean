@@ -8,8 +8,6 @@ public import Library.TwoFacesMeeting.Host
 public import Library.MarkedFacesEveryDim.TruncationInput
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

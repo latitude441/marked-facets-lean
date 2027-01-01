@@ -7,8 +7,6 @@ module
 public import MarkedFacets.Solution
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -29,7 +27,7 @@ Lean: `infinitely_many_unique`: for d ≥ 4 there is a sequence of projectively 
 sequence, and each of its polytopes has a realization with all coordinates in L if and only if K ⊆ L, for all subfields L of ℝ. This is stronger than "some". `number_field_many` is the form with more than N vertices.
 Both are proved from Theorem A (`theorem_A`), as the remark says. "Projectively unique" is the definition of Challenge.lean. The sentences of the remark on earlier results of others are history and are not stated.
 `point_basic`: for each real algebraic number x the set {x} in ℝ¹ is a basic set. Section 1.3 has the case x = √2 as an example ("the single point √2"), so the Lean statement says more. Its proof is the first paragraph above.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `infinitely_many_unique` SAME. `number_field_unique` STRONGER: it gives infinitely many polytopes, no two with isomorphic face lattices, where the remark has "some".
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `infinitely_many_unique` SAME. `number_field_unique` STRONGER: it gives infinitely many polytopes, no two with isomorphic face lattices, where the remark has "some".
 `number_field_many` STRONGER: as printed, and with more than N vertices.
 
 Reader, against the printed text: `point_basic` STRONGER: every real algebraic number.

@@ -7,8 +7,6 @@ module
 public import Library.SlackRing.StepPolytope
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The polytope of the printed proof: the base host with an empty window

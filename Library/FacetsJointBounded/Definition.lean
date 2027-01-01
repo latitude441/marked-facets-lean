@@ -10,8 +10,6 @@ public import Library.FacetsJointBounded.NoGrowth
 public import Library.FacetsJointOnlyIf.WhichLists
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -8,8 +8,6 @@ public import MarkedFacets.RealizedCrossRatio
 public import Library.MarkedFacetSteps.GluedFamily
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The example after Step 4.g: the printed construction has the data that the example uses

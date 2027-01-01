@@ -8,8 +8,6 @@ public import MarkedFacets.PrintedStar
 public import Library.LargeLayout.Hosts
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hosts of every large size (Definition A.1 and Proposition A.2)

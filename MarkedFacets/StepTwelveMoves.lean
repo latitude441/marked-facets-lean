@@ -7,8 +7,6 @@ module
 public import MarkedFacets.TameFrameMap
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 12, Step 12.a: the choices do not matter, for a class of functions

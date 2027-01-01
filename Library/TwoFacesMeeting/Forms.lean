@@ -37,8 +37,6 @@ public import Library.KeptFace.ParityFlag
 public import Library.FacesAnyDim.MarkedFacets
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

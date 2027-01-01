@@ -10,8 +10,6 @@ public import Library.SlackRing.TruncatedRing
 public import Library.SlackRing.Points
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -10,8 +10,6 @@ public import Library.MarkedFacetsExact.SmallAndLarge
 public import Library.FacetsJointCompact.Approximation
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

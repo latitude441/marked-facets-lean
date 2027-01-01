@@ -9,8 +9,6 @@ public import Library.FacetAllDim.End
 public import Library.FacetAllDim.LayDef
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

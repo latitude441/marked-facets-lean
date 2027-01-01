@@ -8,8 +8,6 @@ public import Library.MarkedMixCompact.Defs
 public import Library.FacetsJointOnlyIf.FrameNull
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

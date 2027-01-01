@@ -8,8 +8,6 @@ public import MarkedFacets.OuterFrusta
 public import MarkedFacets.PullingByOrder
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 10, "Collars": the table of the outer frusta is the division by the order of the names

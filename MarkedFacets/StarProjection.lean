@@ -9,8 +9,6 @@ public import Library.MarkedFacetSteps.FacetChange
 public import Library.MarkedFacetSteps.SlabTools
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 10, the middle of part (3) of the proof of (∗): the projection of the slab and the width of the collar

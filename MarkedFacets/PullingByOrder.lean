@@ -7,8 +7,6 @@ module
 public import MarkedFacets.EdgewiseDivision
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 10, "Fine subdivisions": polytopes and cones divided by one order

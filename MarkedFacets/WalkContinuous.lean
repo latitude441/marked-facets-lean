@@ -7,8 +7,6 @@ module
 public import MarkedFacets.StepTwelve
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 12.1: the walk for families that are only continuous

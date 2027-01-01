@@ -7,8 +7,6 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The definitions of the statements of "Realization spaces of four-dimensional polytopes"
@@ -26,12 +24,13 @@ open MvPolynomial Module Matrix
 
 /-! ## Polytopes and faces -/
 
-/-- `v` lists the vertices of a `d`-polytope in `ℝ^d`, each of them once: the points are in convex position, and they span `ℝ^d` affinely. -/
+/-- `v` lists the vertices of a `d`-polytope in `ℝ^d`, each of them once: the points are in convex position (`ConvexIndependent`: no point is in the convex hull of the others, so the points are distinct), and they span
+`ℝ^d` affinely. The polytope is their convex hull. -/
 def IsPolytope {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Prop :=
   affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
 
 /-- `Z` is the set of the vertices of a face: an affine function `b + ∑ a_k y_k` is `≥ 0` at all vertices, and `Z` is the set where it is `0`.
-The empty face and the whole polytope are faces. -/
+The empty face (`a = 0`, `b = 1`) and the whole polytope (`a = 0`, `b = 0`) are faces. -/
 def IsFace {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) : Prop :=
   ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
 
@@ -61,8 +60,8 @@ def Realization {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Type := {w : V 
 instance {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : TopologicalSpace (Realization v) :=
   inferInstanceAs (TopologicalSpace {w : V → Fin d → ℝ // IsPolytope w ∧ IsCombIso v w (Equiv.refl V)})
 
-/-- The shape space `M(v)`: the realizations of `v` up to projective maps that keep the names, with the quotient topology. The relation is an
-equivalence relation (`Solution.lean`, `classOf_eq`). -/
+/-- The projective realization space `M(v)` of the paper: the realizations of `v` up to projective maps that keep the names, with the quotient topology. The relation is an equivalence relation, as the linear
+bijections of `ℝ × ℝ^d` form a group; so two realizations have the same class if and only if they are projectively equivalent (`systems_classOf_eq` in `MarkedFacets/SolutionSystems.lean`). -/
 def ShapeSpace {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Type := Quot fun w w' : Realization v => IsProjIso w.1 w'.1 (Equiv.refl V)
 
 instance {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : TopologicalSpace (ShapeSpace v) :=
@@ -76,8 +75,8 @@ def IsOver {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (c : ShapeSpace v) (L 
 
 /-! ## Basic sets and regular functions -/
 
-/-- `S` is a basic set: the solutions of finitely many equations `f = 0` and finitely many inequalities `f > 0`, where the `f` are polynomials with rational
-coefficients. -/
+/-- `S` is a basic set: the solutions of finitely many equations `f = 0` (`f ∈ E`) and finitely many strict inequalities `f > 0` (`f ∈ P`), where the `f` are polynomials with rational
+coefficients. Each of the two finite sets can be empty. -/
 def IsBasic {ν : Type} (S : Set (ν → ℝ)) : Prop :=
   ∃ E P : Finset (MvPolynomial ν ℚ), S = {x | (∀ f ∈ E, aeval x f = 0) ∧ ∀ f ∈ P, 0 < aeval x f}
 
@@ -105,7 +104,7 @@ def nonvanishing (X : Set (σ → ℝ)) : Submonoid (MvPolynomial σ ℚ) where
   one_mem' := fun x _ => by simp
   mul_mem' := fun hp hq x hx => by rw [map_mul]; exact mul_ne_zero (hp x hx) (hq x hx)
 
-/-- The ring `ℚ[x]/I`, with all elements without a zero on `X` inverted. -/
+/-- The ring `ℚ[x]/I`, with all elements without a zero on `X` inverted. In both uses below the points of `X` are zeros of `I`, so an element of `ℚ[x]/I` has a value at each of them. -/
 abbrev RingAt (I : Ideal (MvPolynomial σ ℚ)) (X : Set (σ → ℝ)) : Type := Localization ((nonvanishing X).map (Ideal.Quotient.mk I))
 
 /-- The set of the real zeros of the ideal `I`. -/
@@ -125,13 +124,15 @@ def Facet (P : V → Fin d → ℝ) : Type := {Z : Set V // IsFacet P Z}
 /-- The graph that joins each vertex to the facets on which it does not lie. -/
 def offGraph (P : V → Fin d → ℝ) : SimpleGraph (V ⊕ Facet P) := SimpleGraph.fromRel fun x y => ∃ (a : V) (g : Facet P), x = .inl a ∧ y = .inr g ∧ a ∉ g.1
 
-/-- `T` is a spanning forest of this graph: a subgraph without cycles that joins the same pairs by paths. -/
+/-- `T` is a spanning forest of this graph: a subgraph without cycles that joins the same pairs by paths. Each polytope has one, as each graph has a spanning forest (`exists_isSpanningForest` in
+`AuditExtra/Sanity.lean`). -/
 structure IsSpanningForest (P : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ Facet P)) : Prop where
   le : T ≤ offGraph P
   acyclic : T.IsAcyclic
   spanning : ∀ x y, (offGraph P).Reachable x y → T.Reachable x y
 
-/-- The normalized slack matrices of `P`: real matrices with a row for each vertex and a column for each facet, with the entry `0` if the vertex lies on the facet and a positive entry otherwise, with the entry `1` at
+/-- The normalized slack matrices of `P`. The slack matrix of a polytope has the value of the affine function of the facet `g` at the vertex `a` in the place `(a, g)`; its rank is `d + 1`, and the edges of `T` fix the
+free factors of its rows and columns. So the set has the real matrices with a row for each vertex and a column for each facet, with the entry `0` if the vertex lies on the facet and a positive entry otherwise, with the entry `1` at
 the edges of `T`, and with all minors of size `d + 2` equal to `0`. -/
 def normalizedSlack (P : V → Fin d → ℝ) (T : SimpleGraph (V ⊕ Facet P)) : Set (V × Facet P → ℝ) :=
   {m | (∀ a g, a ∈ g.1 → m (a, g) = 0) ∧ (∀ a g, a ∉ g.1 → 0 < m (a, g)) ∧ (∀ a g, T.Adj (.inl a) (.inr g) → m (a, g) = 1) ∧

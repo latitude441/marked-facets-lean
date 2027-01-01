@@ -7,8 +7,6 @@ module
 public import Library.MarkedFacetSteps.SteepCaps
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 The caption of Figure 17 (the window for d = 5, r = 1): words that `cap_disc`, `drawn_discs`, `rim_columns`, `drawn_columns` (WindowDrawn.lean) do not state.

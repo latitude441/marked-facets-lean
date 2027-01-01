@@ -8,8 +8,6 @@ public import Library.MarkedFacesEveryDim.FrameExtension
 public import Library.MarkedFacesEveryDim.FreeSystem
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

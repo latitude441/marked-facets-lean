@@ -7,8 +7,6 @@ module
 public import MarkedFacets.Towers
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Corollary 6.2 for finite sequences

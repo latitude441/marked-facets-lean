@@ -7,8 +7,6 @@ module
 public import MarkedFacets.AffineShapes
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -24,7 +22,7 @@ Printed: "For $d=2$ the convex $n$-gons with vertices in a given cyclic order an
 Lean: `conv_connected`: for each n = m + 2 the set of the lists of n points of the plane in convex position, in the given cyclic order and with positive orientation, is connected. The order is given by the signs of the
 determinants; that these lists are exactly such polygons is in ConnectedShapes.lean (`oriented_polytope`, `boundary_order`, `order_of_edges`).
 No cited theorem.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `conv_connected` SAME. The Lean word is preconnected; that the set is not
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `conv_connected` SAME. The Lean word is preconnected; that the set is not
 empty is not stated.
 -/
 

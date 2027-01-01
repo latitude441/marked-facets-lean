@@ -9,8 +9,6 @@ public import Library.SlackRing.Descent
 public import Mathlib.RingTheory.Polynomial.Basic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

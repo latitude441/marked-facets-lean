@@ -9,8 +9,6 @@ public import Library.MarkedFacesEveryDim.UniformWeights
 public import Library.MarkedFacesEveryDim.Enlarge
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

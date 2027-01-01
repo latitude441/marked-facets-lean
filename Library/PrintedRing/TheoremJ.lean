@@ -7,8 +7,6 @@ module
 public import Library.PrintedRing.Parametrization
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Theorem J for d = 4, by the printed proof

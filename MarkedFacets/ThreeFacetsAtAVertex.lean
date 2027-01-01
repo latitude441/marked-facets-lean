@@ -7,8 +7,6 @@ module
 public import MarkedFacets.Challenge
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Three marked facets with one common vertex

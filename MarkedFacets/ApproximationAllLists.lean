@@ -8,8 +8,6 @@ public import Library.MarkedFacetsExact.Approximation
 public import Library.Restrict.Slack
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Step 7.c (b) for each number of marked facets
@@ -31,7 +29,7 @@ dimension 4. If all vertices were in e(F_j), then the linear bijection would tak
 So e(F_j) is a proper face whose vectors have rank 4, that is, a facet (`jf_facet`). The other steps do not use m. Part (a) (`realModel`), which holds for each m, takes the result from the model back to S.
 
 === FIDELITY
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `extRealC_all` SAME. `extRealK_all` SAME. Facet forms and exact vertex vectors are asked for as data. That a printed family always supplies them (Step 2.d and a positive rescaling) is a
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `extRealC_all` SAME. `extRealK_all` SAME. Facet forms and exact vertex vectors are asked for as data. That a printed family always supplies them (Step 2.d and a positive rescaling) is a
 remark by hand, not a Lean statement.
 
 The printed text:

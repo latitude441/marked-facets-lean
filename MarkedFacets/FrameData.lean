@@ -14,8 +14,6 @@ public import Library.LinkedCaps.Points
 public import Library.FacetEveryDimension.Prism
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -48,7 +46,7 @@ If K_(j0) is a facet, then n = 0 and B_y = M_(j0), as in the paper.
 Choices that the paper leaves open: the completion of M_(j0) by further edge vectors when K_(j0) is not a facet. In dimension four a corner of the paper asks also that the second and the third edge are next to the first one in two 2-faces; here the second one is, and the third edge is only outside the 2-face of the first two.
 Not here: lists F_j alone with no marked facet and no polytope family with one face lattice; there the further vertices have no names that serve for all y. The printed sentence does not say which families it means; the paper speaks of one face lattice or of systems of facets.
 Also not here, and not stated: the independence of the choices, and a theorem like Theorem E. No cited theorem.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `realizations_are_families` SAME; it is a supporting link, not a printed claim.
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `realizations_are_families` SAME; it is a supporting link, not a printed claim.
 `joint_frame_map_exists` WEAKER, alone: it covers disjoint marked faces of any dimensions in a family of d-polytopes with one face lattice; missing are families that are given only by the lists F_j, where the lattice of the whole polytope can change.
 `system_frame_map_exists` WEAKER, alone: it covers lists F_j when one of them is a facet; missing are lists with no marked facet.
 So this sentence is covered if its marked faces are faces of one polytope or of polytopes with one face lattice, and for marked facets also for lists alone. Lists of lower faces with no marked facet and no common face lattice are not covered.

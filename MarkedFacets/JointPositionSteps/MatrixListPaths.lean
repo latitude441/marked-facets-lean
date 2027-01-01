@@ -8,8 +8,6 @@ public import MarkedFacets.JointPositionSteps.SegmentPaths
 public import Library.MarkedFacesEveryDim.CompletedMatrices
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

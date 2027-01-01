@@ -8,8 +8,6 @@ public import MarkedFacets.RemarkUnique
 public import Library.KFields.Conv
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -37,7 +35,7 @@ vertices of a face that is projectively equivalent to G, and the lines from w(e 
 Notes. (1) The names of the list e need not follow the boundary of the pentagon; the list gives "one order of the lines". (2) The proof uses Theorem A(i) for the pentagon itself, not Corollary 1.1 for a repeated pyramid. So the Lean statement does not say that the pentagon
 is a face of a facet that is a repeated pyramid; the paper names this only as the way to the polytope. (3) In the converse the five vertices need not be the vertices of a pentagon. (4) `IsCrossRatio u c` contains the condition that the four lines are different and in one plane.
 No cited theorem.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `pentagon_with_cross_ratio` SAME; the route of the print, Corollary 1.1 for a repeated pyramid, is not in the
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `pentagon_with_cross_ratio` SAME; the route of the print, Corollary 1.1 for a repeated pyramid, is not in the
 statement. `constant_cross_ratio_algebraic` STRONGER: for any dimension and any five vertices; the printed reason (a realization with algebraic coordinates) is not stated. `crossRatio_det` SAME, `crossRatio_ne` SAME. `crossRatio_shape` STRONGER: for any five points in any
 dimension. `crossRatio_unique` WEAKER: it gives at most one value; missing is that each pentagon has a cross ratio at each vertex. That is `pentagon_has_cross_ratio` in IntroSentences.lean.
 -/
@@ -198,7 +196,7 @@ theorem parabola_crossRatio {x : Fin 5 → ℝ} (hx : Function.Injective x) : Is
   · field_simp
 
 /-- For each number `c ≠ 0, 1` a pentagon whose coordinates are quotients of polynomials in `c`, with the cross ratio `c`. -/
-theorem pentagon_exists {c : ℝ} (c0 : c ≠ 0) (c1 : c ≠ 1) : ∃ (q t : ℚ), c + q ≠ 0 ∧ 
+theorem pentagon_exists {c : ℝ} (c0 : c ≠ 0) (c1 : c ≠ 1) : ∃ (q t : ℚ), c + q ≠ 0 ∧
     ∀ x : Fin 5 → ℝ, x = ![(t : ℝ), 0, 1, (q : ℝ) / (1 + q), (q : ℝ) / (c + q)] → Function.Injective x ∧ (x 3 - x 1) * (x 2 - x 4) / ((x 2 - x 3) * (x 4 - x 1)) = c := by
   obtain ⟨q, q0, hq⟩ : ∃ q : ℚ, 0 < q ∧ c + q ≠ 0 := by
     by_cases h : c + 1 = 0
@@ -293,5 +291,3 @@ theorem constant_cross_ratio_algebraic {V : Type} [Fintype V] {d : ℕ} {P : V �
 
 end MarkedFacets.Remarks
 
-#print axioms MarkedFacets.Remarks.pentagon_with_cross_ratio
-#print axioms MarkedFacets.Remarks.constant_cross_ratio_algebraic

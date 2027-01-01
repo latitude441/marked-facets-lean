@@ -11,8 +11,6 @@ public import Library.MarkedFacesEveryDim.ExplicitFamily
 public import Library.MarkedFacesEveryDim.OnlyIf
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

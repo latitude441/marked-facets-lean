@@ -8,8 +8,6 @@ public import Library.PrintedRing.Values
 public import Library.PrintedRing.IntegerPoints
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The arithmetic over a ring with points

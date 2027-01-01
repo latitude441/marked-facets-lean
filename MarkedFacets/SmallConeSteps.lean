@@ -9,8 +9,6 @@ public import Library.MarkedFacesEveryDim.ComplementVectors
 public import Library.MarkedFacesEveryDim.FlagAndSlab
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Steps 12.m and 12.n. Small cones: the printed cone `D_η(z)`, "admits", and the two steps on small cones

@@ -1,8 +1,18 @@
 # Lean proofs for "Realization spaces of four-dimensional polytopes"
 
-Lean 4 proofs of the theorems of the paper *Realization spaces of four-dimensional polytopes* by W. J. Cahill, December 2026. The paper is version 2 of the record [10.5281/zenodo.25703596](https://doi.org/10.5281/zenodo.25703596). Version 1, posted on 28 December 2026, is longer and has another title. This is the release `marked-facets-v2.6`.
+Lean 4 proofs of the theorems of the paper *Realization spaces of four-dimensional polytopes* by W. J. Cahill, December 2026. The paper is version 2 of the record [10.5281/zenodo.25703596](https://doi.org/10.5281/zenodo.25703596). Version 1, posted on 28 December 2026, is longer and has another title. This is the release `marked-facets-v2.7`.
 
 **To judge the claims, read one file:** `Challenge.lean`. It states Theorems 1 and 2 and Corollary 3 from Mathlib definitions only. `Solution.lean` proves the same statements. The `lake comparator` tool checks that the statements agree, that the proofs use only the three standard axioms of Lean, and that the kernels accept the proofs.
+
+## The theorems and earlier work
+
+The projective realization space `M(P)` of a polytope `P` consists of all polytopes with the same face lattice and the same names of the vertices, up to projective maps that keep the names. A basic set is the set of the solutions of finitely many equations and strict inequalities between polynomials with rational coefficients.
+
+- **Theorem 1.** For each `d ≥ 4`, each non-empty basic set is homeomorphic to `M(P)` for a `d`-polytope `P` with as many vertices as we like, and each `M(P)` is homeomorphic to a non-empty basic set. The homeomorphisms are given in both directions by quotients of rational polynomials. So they keep, for each class of polytopes, the real fields over which it has a realization.
+- **Theorem 2.** For sets given by equations alone, the multiplicities can be prescribed too: the ring of the normalized slack matrices of `P`, localized at these matrices, can be made isomorphic to `ℚ[y_1, …, y_n]/I`, localized at the real zeros of `I`, for each ideal `I` with a real zero.
+- **Corollary 3.** For each `d ≥ 4` some projectively unique `d`-polytope with rational vertices has a slack ideal that is not radical, over any field of characteristic zero.
+
+N. E. Mnëv (1988) and J. Richter-Gebert (1996, for 4-polytopes) proved universality theorems up to stable equivalence, for realizations up to affine maps. M. Winter stated an exact form for polytopes of unrestricted dimension in a preliminary manuscript of 10 October 2026; Theorem 1 has each fixed dimension from four on. J. Gouveia, A. Macchia, R. R. Thomas and A. Wiebe asked whether slack ideals are always radical, and Corollary 3 answers this. No theorem here uses a result of these works. T. Correia (preprint of 3 December 2026) has a formal verification in Lean for one polytope with a compact and not discrete realization space; this repository does not use it. We know of no formal proof of the theorems above by others; we cannot exclude one.
 
 ## Printed statements and Lean names
 
@@ -66,8 +76,8 @@ lake comparator --config comparator.json
 
 ## The other files
 
-`MarkedFacets/ShortPaper/` belongs to this paper. The other files of `Library/`, `MarkedFacets/` and `AuditExtra/` come from the release `marked-facets-v2.4`, which was made for a longer text on marked faces and facets. Since then a few comments were changed, and the fields in `Library/SlackRing/SlackIdealNotRadical.lean` are now in any universe. The folder `longer-paper/` has the documents of the release `marked-facets-v2.3`, with small changes of wording. The file hashes and line numbers in them, and the script `check.sh` in that folder, are for the files of that release. The `VERIFY.md` and the `check.sh` beside this page are for the present files. Where these documents, or the files of `MarkedFacets/` and `AuditExtra/`, say "version 2", they mean that longer text, which is not published, and not version 2 of the record, which is the paper of this release.
+`MarkedFacets/ShortPaper/` belongs to this paper. The other files of `Library/`, `MarkedFacets/` and `AuditExtra/` come from the release `marked-facets-v2.4`, which was made for a longer text on marked faces and facets. Since then comments were changed, two settings for old code were deleted in almost all files, some lines that print axioms were deleted, and the fields in `Library/SlackRing/SlackIdealNotRadical.lean` are now in any universe. The folder `longer-paper/` has the documents of the release `marked-facets-v2.3`, with small changes of wording. The file hashes and line numbers in them, and the script `check.sh` in that folder, are for the files of that release. The `VERIFY.md` and the `check.sh` beside this page are for the present files. Where these documents, or the files of `MarkedFacets/` and `AuditExtra/`, say "version 2", they mean that longer text, which is not published, and not version 2 of the record, which is the paper of this release.
 
 ## Licence
 
-The code is under the Apache License 2.0 (`LICENSE`). `LICENSE-TEXT.md` has the licence of the texts. Some files are changed copies of the work of others; the section "Licence" of `longer-paper/README.md` lists them, and a comment in each file names its source.
+The code is under the Apache License 2.0 (`LICENSE`). `MarkedFacets/LICENSE-TEXT.md` has the licence of the texts. Some files are changed copies of the work of others; the section "Licence" of `longer-paper/README.md` lists them, and a comment in each file names its source.

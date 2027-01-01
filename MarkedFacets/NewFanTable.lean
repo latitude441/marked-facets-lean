@@ -7,8 +7,6 @@ module
 public import MarkedFacets.NewFans
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 10, part (4) of the proof of (∗): the new cones form a complete fan, with a table that does not depend on y

@@ -7,8 +7,6 @@ module
 public import MarkedFacets.AffineShapes
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -23,7 +21,7 @@ Not printed in the paper: "Theorem D holds for all $d\ge4$, and a joint frame ma
 Lean: `frame_vertices` gives the names of the vertices that `joint_frame_map` takes as data, for a marked face K of any dimension r < d of a d-polytope: r + 1 vertices of K and n = d - 1 - r further vertices of a face G that
 contains K and is not the whole polytope. The vectors (1, w(v)) of these d vertices are independent in EVERY realization, so the same names
 serve for a whole family with one face lattice. In the statement G is a proper face; since it has d independent vertices it is a facet. No cited theorem.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `frame_vertices` WEAKER: one list of names serves for all realizations, but
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `frame_vertices` WEAKER: one list of names serves for all realizations, but
 r = dim K is not stated (r = 0 is allowed), and it is not stated that G does not contain all marked faces. Both are in `joint_frame_map_exists` of FrameData.lean.
 
 Reader, against the printed text: `frame_vertices` DIFFERENT: the paper has no such passage.

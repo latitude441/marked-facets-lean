@@ -9,8 +9,6 @@ public import Library.MarkedFacetSteps.SteepCaps
 public import Library.MarkedFacetSteps.ConstantPattern
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

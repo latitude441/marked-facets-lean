@@ -8,8 +8,6 @@ public import Library.MarkedFacesEveryDim.Main
 public import Library.MarkedFacesEveryDim.SameFormsStep
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Steps 12.l, 12.o and 12.p, with no published theorem as a hypothesis

@@ -7,8 +7,6 @@ module
 public import MarkedFacets.Solution
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -29,7 +27,7 @@ homotopic to one constant in GL₃(ℝ) by a continuous homotopy. `continuous_if
 The last sentence is read as in the statement of Theorem F in Challenge.lean: "it is enough that the frame map is homotopic to one constant" means that the criterion holds with continuous homotopies in the place of semialgebraic ones.
 "Semialgebraic" functions are continuous with a semialgebraic graph over the real algebraic numbers (`SemialgebraicFunctions`).
 No cited theorem is a hypothesis. The proof of Step 8.d in the paper cites Bochnak, Coste and Roy, Real Algebraic Geometry (Springer 1998), Corollary 9.3.7 with Proposition 5.2.3; the part that is needed is proved in `Library/MarkedFacetSteps/BoundedDeformation.lean`.
-Reader verdict, for the statements of `marked-facets-v2.1`, which had this cited theorem as a hypothesis (the Lean statements were read without the printed text, and then compared with it): `continuous_iff_semialgebraic` SAME and `every_continuous_homotopy` SAME. The statements here are the same without the hypothesis.
+AI reader verdict, for the statements of `marked-facets-v2.1`, which had this cited theorem as a hypothesis (the Lean statements were read without the printed text, and then compared with it): `continuous_iff_semialgebraic` SAME and `every_continuous_homotopy` SAME. The statements here are the same without the hypothesis.
 -/
 
 open Module Matrix unitInterval
@@ -94,4 +92,3 @@ theorem continuous_iff_semialgebraic (ν : Type) [Fintype ν] (S : Set (ν → �
 
 end MarkedFacets.Remarks
 
-#print axioms MarkedFacets.Remarks.every_continuous_homotopy

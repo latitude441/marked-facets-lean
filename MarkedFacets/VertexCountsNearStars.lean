@@ -7,8 +7,6 @@ module
 public import MarkedFacets.VertexCounts
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Proposition A.3 (ii), first claim, with the form `h` free

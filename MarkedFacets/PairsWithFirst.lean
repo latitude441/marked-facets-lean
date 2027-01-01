@@ -9,8 +9,6 @@ public import MarkedFacets.RotationLoops
 public import MarkedFacets.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -35,7 +33,7 @@ constant in GL₃(ℝ); the frame map of a pair is `IsPairFrameMap` of `Challeng
 condition (a) holds and the pairs with the first facet satisfy theirs. `pairs_with_first_facet`: if these pairs do, then so does each pair (F_i, F_j) with i, j ≠ j0 different. The first theorem needs a joint frame map for some continuous choice of the forms;
 `pairs_with_first_facet_regular` is the case of a regular family on a non-empty basic set, where such a map exists; it gives all ordered pairs, also (F_j, F_{j0}) (`pair_symm`). `condition_iff_quotient`: the condition of (F_i, F_j) is that γ(A_i⁻¹ A_j) is homotopic to one constant.
 `sphere_gl_null` is the second half of the last printed sentence. `two_points_sphere` is a part of its first half. The full first half, and the printed homotopy from the frame map of the pair to γ(A_i⁻¹ A_j), are in `CompletedSentences.lean`. Homotopies are continuous, as in Step 8.c.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `pairs_with_first_facet`, `joint_iff_first_pairs`, `condition_b_iff` and `sphere_gl_null` SAME.
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `pairs_with_first_facet`, `joint_iff_first_pairs`, `condition_b_iff` and `sphere_gl_null` SAME.
 `pairs_with_first_facet_regular` WEAKER: alone it leaves out the continuous families that are not regular; `pairs_with_first_facet` has them.
 `condition_iff_quotient` WEAKER: it says that one map is homotopic to one constant if and only if the other is; the printed homotopy between the two maps is missing. `pair_frame_homotopic` in `CompletedSentences.lean` has it.
 `two_points_sphere` WEAKER: only one of the two composites is homotopic to the identity; the other one is missing. `two_points_homotopy_type` in `CompletedSentences.lean` has both.

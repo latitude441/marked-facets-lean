@@ -7,8 +7,6 @@ module
 public import Library.PrintedRing.Laurent
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The example after Theorem J, by the printed argument

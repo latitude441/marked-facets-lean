@@ -8,8 +8,6 @@ public import MarkedFacets.PairsWithFirst
 public import MarkedFacets.CompactFamilies
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -43,7 +41,7 @@ Supplements that the paper does not print: `contractible_realized`. S is a compa
 (`maps_from_contractible`: also for S any contractible space). The second part, for each regular family F of systems of at least two facets on S: each joint frame map (any first facet, any continuous choice of the forms, any corners) is homotopic to one constant, F has an extension, and F
 is realized (`IsRealized` of `Challenge.lean`). `joint_null_contractible` is the statement on the frame map for a continuous family over any contractible space, and `star_contractible` of `CompactFamilies.lean` the extension for a continuous family over a compact contractible Hausdorff space.
 Other statements without a printed counterpart: `corners_hom`, `pair_frame_any_choice` and `choices_hom`. The last one is only a part of Step 8.b, which is `choices_continuous` and `choices_semialgebraic` in `Statements.lean`.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `two_points_homotopy_equiv` SAME and `two_points_homotopy_type` STRONGER, because it names the two maps. `pair_frame_homotopic` STRONGER: also if one of the two is the first
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `two_points_homotopy_equiv` SAME and `two_points_homotopy_type` STRONGER, because it names the two maps. `pair_frame_homotopic` STRONGER: also if one of the two is the first
 facet, and for any continuous forms of the pair. `pair_frame_exists` WEAKER: alone it gives only the matrix M; that M is continuous and invertible, and the homotopy, are in `pair_frame_homotopic`. `first_pair_frame_homotopic` SAME.
 `choices_hom` WEAKER than Step 8.b: the directions, the change of the corners, the semialgebraic case and the linear bijections are missing. `corners_hom` and `pair_frame_any_choice` match no printed sentence.
 

@@ -7,8 +7,6 @@ module
 public import MarkedFacets.Challenge
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The theorems of the introduction, stated a second time

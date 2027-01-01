@@ -7,8 +7,6 @@ module
 public import MarkedFacets.Solution
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The example after Theorem B: the map t²

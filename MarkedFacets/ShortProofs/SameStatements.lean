@@ -32,8 +32,6 @@ public import MarkedFacets.ShortProofs.Truncation
 public import MarkedFacets.ShortProofs.UnionOneLattice
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The statements of the second proofs are the statements of the paper

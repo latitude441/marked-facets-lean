@@ -7,8 +7,6 @@ module
 public import MarkedFacets.ShortPaper.AnotherForest
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The path formula for the matrix of a spanning forest

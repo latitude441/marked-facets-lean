@@ -7,8 +7,6 @@ module
 public import MarkedFacets.StarCoordinatesRegular
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Appendix A.5, coordinates for stars: the whole passage in one theorem

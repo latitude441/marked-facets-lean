@@ -8,8 +8,6 @@ public import MarkedFacets.Examples
 public import Library.FacetsJointBounded.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -33,11 +31,11 @@ No cited theorem.
 
 === STATEMENTS
 * IsModel, isRealized_iff, realized_homeomorph : Definition 1.5 and the sentence after it.
-  Reader verdict: SAME; the last theorem is WEAKER than the sentence, because it does not name the polytope and the map (`isRealized_iff` has both)
+  AI reader verdict: SAME; the last theorem is WEAKER than the sentence, because it does not name the polytope and the map (`isRealized_iff` has both)
 * FrameSpace, jointFrameMap_exists_unique, homotopicToOneConstant_iff, semialgebraic_frame_map : Definition 8.1.
-  Reader verdict: SAME
+  AI reader verdict: SAME
 * isBounded_iff, compact_bounded, sphereLine_bounded_not_realized, interval_not_bounded : Definition 11.1 and the sentences after it.
-  Reader verdict: SAME; `compact_bounded` is WEAKER than the sentence, because the printed witness U = 1, k = 1 is only in its proof
+  AI reader verdict: SAME; `compact_bounded` is WEAKER than the sentence, because the printed witness U = 1, k = 1 is only in its proof
 -/
 
 /-! # Definitions 1.5, 8.1 and 11.1 -/

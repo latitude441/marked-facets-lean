@@ -7,8 +7,6 @@ module
 public import MarkedFacets.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Appendix A: all conditions (W1) to (W4) of the window

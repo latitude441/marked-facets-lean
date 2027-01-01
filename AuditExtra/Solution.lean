@@ -12,8 +12,6 @@ public import MarkedFacets.JointPositionSets
 public import Library.SlackRing.EveryDimension
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The statements of `AuditExtra/Challenge.lean`, derived from the theorems of this repository

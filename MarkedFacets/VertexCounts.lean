@@ -8,8 +8,6 @@ public import MarkedFacets.Challenge
 public import MarkedFacets.VertexCountSteps.Faces
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

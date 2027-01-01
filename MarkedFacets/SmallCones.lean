@@ -8,8 +8,6 @@ public import MarkedFacets.OuterFrusta
 public import Library.MarkedFacetSteps.SecantMaps
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 10, the last sentence of "Collars": the linear part, and one ϑ for the small cones

@@ -8,8 +8,6 @@ public import MarkedFacets.PentagonFamily
 public import Library.FacetEveryDimension.PrismFlag
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -25,7 +23,7 @@ realizations."
 Lean: `always_independent`: in each d-polytope there are d + 1 vertices that are affinely independent in every realization; the paper names four such vertices of a 3-polytope by edges of one 2-face, here they come from a complete
 flag of any d-polytope. `class_with_fixed`: each point of M(P) is the class of a realization in which these vertices are where they are in P.
 No cited theorem.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `always_independent` WEAKER: some d + 1 vertices are independent in every
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `always_independent` WEAKER: some d + 1 vertices are independent in every
 realization; missing is that the printed four vertices have this property. `class_with_fixed` WEAKER: the equivalence is projective, the printed one is affine. The printed forms of both are `four_vertices_independent` and
 `four_vertices_fixed` in FourVertices.lean.
 -/

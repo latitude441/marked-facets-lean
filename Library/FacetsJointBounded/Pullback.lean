@@ -15,8 +15,6 @@ public import Library.TwoPolygonsJointAll.StepNumber
 public import Library.FacetsJointCompact.StartChartOver
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

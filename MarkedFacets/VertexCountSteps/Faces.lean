@@ -8,8 +8,6 @@ public import Library.FaceExactDim.Main
 public import MarkedFacets.VertexCountSteps.Gluing
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # One marked face, with every large number of vertices

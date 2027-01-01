@@ -7,8 +7,6 @@ module
 public import MarkedFacets.CollarRule
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 10, "Fine subdivisions": the edgewise subdivision of a complex with ordered names

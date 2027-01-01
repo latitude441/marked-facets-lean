@@ -8,8 +8,6 @@ public import MarkedFacets.Challenge
 public import MarkedFacets.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The notions of Theorems E, F and G in `Challenge.lean` and in `Library/`

@@ -7,8 +7,6 @@ module
 public import MarkedFacets.ShortPaper.ListTheorem
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Lemma 8.1 of the short paper on realization spaces (st:lock), for each incidence system

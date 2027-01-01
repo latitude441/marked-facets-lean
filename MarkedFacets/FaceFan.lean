@@ -7,8 +7,6 @@ module
 public import MarkedFacets.GrowthStraight
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The cones over the proper faces of a polytope, seen from an inner point

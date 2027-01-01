@@ -7,8 +7,6 @@ module
 public import MarkedFacets.JointFrameContinuous
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 12.1: the joint frame map of a tame family, over any semialgebraic set

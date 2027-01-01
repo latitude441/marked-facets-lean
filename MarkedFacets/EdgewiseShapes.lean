@@ -7,8 +7,6 @@ module
 public import MarkedFacets.SmallCones
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 10, "Fine subdivisions": r³ small simplices, and finitely many shapes

@@ -9,8 +9,6 @@ public import Library.MarkedFacetSteps.WindowStarB
 public import Library.MarkedFacetSteps.WindowStarC
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

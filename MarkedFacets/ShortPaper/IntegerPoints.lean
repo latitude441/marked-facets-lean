@@ -7,8 +7,6 @@ module
 public import Library.LocalStructure.Helpers
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Lemmas 8.2 and 8.3 of the short paper on realization spaces (st:integers, st:arith), for each incidence system of the printed list

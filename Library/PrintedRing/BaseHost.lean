@@ -8,8 +8,6 @@ public import Library.PrintedRing.Host
 public import Library.MarkedFacetSteps.LockLayout
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The polytope of Theorem J and the base host of the lock

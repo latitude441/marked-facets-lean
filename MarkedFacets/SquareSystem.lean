@@ -7,8 +7,6 @@ module
 public import Library.MarkedFacetSteps.BasicSquare
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Appendix, first section: the names and the square equation

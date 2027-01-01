@@ -7,8 +7,6 @@ module
 public import Library.SlackRing.SlackIdealNotRadical
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The ring of Laurent polynomials after Theorem J

@@ -7,8 +7,6 @@ module
 public import Library.MarkedFacetSteps.StarFrame
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The corner with many facets, the rows `(2^r, 2^-r, …, 2^-r)`

@@ -8,8 +8,6 @@ public import Library.SlackRing.CyclicIdentity
 public import Library.LocalStructure.IntegerPoints
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The integer points over a ring with points
@@ -321,7 +319,7 @@ theorem integer_pointsR (H : RealPointed A Ω) (hN : 16 ≤ N) (hM : 16 ≤ M) (
     have p7 := hpar (c1 + 7) (by omega) (by omega)
     have p2 := hpar (c1 + 2) (by omega) (by omega)
     have pm := hpar (c1 - 2) (by omega) (by omega)
-    
+
     push_cast at p8 p7 p2 pm
     have hb0 : f.2.1 + 2 * (c1 : A) * f.2.2 = 0 := by
       have u4 : IsUnit (4 : A) := num_unit H 4

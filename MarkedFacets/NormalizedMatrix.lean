@@ -7,8 +7,6 @@ module
 public import Library.Restrict.Main
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 3: the normalized matrix

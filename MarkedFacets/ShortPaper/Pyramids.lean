@@ -7,8 +7,6 @@ module
 public import Library.SlackRing.PyramidRing
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Lemma 4.4 of the short paper on realization spaces (st:pyr): slack matrices of a pyramid

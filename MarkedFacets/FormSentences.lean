@@ -8,8 +8,6 @@ public import MarkedFacets.IntroSentences
 public import MarkedFacets.Definitions
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -31,7 +29,7 @@ Lean: `fixed_list_fails`: there are two realizations w, w' of one 4-polytope, a 
 rational coefficients on S). That the form is unique up to a positive factor is `position_forms_unique` in IntervalReason.lean.
 `projection_keeps_directions`: V_0 ∩ V_1 is the space of the vectors (0, x, 0), and each linear projection onto it leaves each of these vectors fixed. The projection of the paper is one of them.
 No cited theorem.
-Reader verdict (the Lean statements were read without the printed text, and then compared with it): `fixed_list_fails` SAME. `regular_position_forms` STRONGER: for any set S,
+AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `fixed_list_fails` SAME. `regular_position_forms` STRONGER: for any set S,
 not only a basic one, and any number of at least two facets. `projection_keeps_directions` STRONGER: for each projection onto V_0 ∩ V_1, not only the one of the paper.
 -/
 
