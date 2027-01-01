@@ -147,11 +147,11 @@ Results that do not follow the print in all parts: A, B, C, F, G, H, I, J, 1.1, 
 
 ## The statement that rests on a cited theorem
 
-One row of `CLAIMS.tsv` has a published theorem as a named hypothesis. Lean does not prove this theorem. No numbered theorem or corollary and no lettered step of the paper uses it.
+No row of `CLAIMS.tsv` has a published theorem as a hypothesis. Until `marked-facets-v2.8` one row had one:
 
-| Place | Lean | Cited theorem |
-|---|---|---|
-| text of Section 5 (M(P) is connected for d ≤ 3) | `MarkedFacets.Remarks.shapes_connected` and 9 more | for d = 3: the realization space of a 3-polytope with a fixed affine basis is an open ball; Richter-Gebert and Ziegler, Realization spaces of 4-polytopes are universal, Bull. Amer. Math. Soc. 32 (1995), Definition 2 and Section 2, first consequence of Steinitz's Theorem; Steinitz and Rademacher (1934); as the named hypothesis SteinitzOpenBall. For d ≤ 2: none |
+| Place | Lean | Theorem that the paper cites | Since `marked-facets-v2.9` |
+|---|---|---|---|
+| text of Section 5 (M(P) is connected for d ≤ 3) | `MarkedFacets.Remarks.shapes_connected` and 9 more | for d = 3: the realization space of a 3-polytope with a fixed affine basis is an open ball; Richter-Gebert and Ziegler, Realization spaces of 4-polytopes are universal, Bull. Amer. Math. Soc. 32 (1995), Definition 2 and Section 2, first consequence of Steinitz's Theorem; Steinitz and Rademacher (1934); until `marked-facets-v2.8` as the named hypothesis SteinitzOpenBall. For d ≤ 2: none | proved for every 3-polytope by another route (`Library/LiftLemma/`): the realizations over a fixed triangular facet form a cell, and polarity gives the polytopes without such a facet. That the realizations with four fixed vertices form an open ball is not proved, and no theorem uses it |
 
 ## Two more notes
 

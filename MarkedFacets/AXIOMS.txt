@@ -352,6 +352,8 @@ MarkedFacets.Remarks.four_vertices_independent: Classical.choice, Quot.sound, pr
 MarkedFacets.Remarks.four_vertices_fixed: Classical.choice, Quot.sound, propext
 MarkedFacets.Remarks.always_independent: Classical.choice, Quot.sound, propext
 MarkedFacets.Remarks.class_with_fixed: Classical.choice, Quot.sound, propext
+LiftStatement.lift: Classical.choice, Quot.sound, propext
+LiftStatement.three: Classical.choice, Quot.sound, propext
 MarkedFacets.Remarks.prisms_are_a_carrier: Classical.choice, Quot.sound, propext
 MarkedFacets.Remarks.one_facet_top: Classical.choice, Quot.sound, propext
 MarkedFacets.Marked.path_restriction: Classical.choice, Quot.sound, propext
@@ -500,7 +502,6 @@ MarkedFacets.Remarks.cap_disc_slightly: Classical.choice, Quot.sound, propext
 MarkedFacets.Remarks.drawn_discs_slightly: Classical.choice, Quot.sound, propext
 MarkedFacets.Remarks.rim_cells_are_zeros: Classical.choice, Quot.sound, propext
 MarkedFacets.Remarks.drawn_curve_ends: Classical.choice, Quot.sound, propext
-MarkedFacets.Remarks.SteinitzOpenBall: Classical.choice, Quot.sound, propext
 PT4.SlackRing.example_pow: Classical.choice, Quot.sound, propext
 PT4.SlackRing.example_not_radical: Classical.choice, Quot.sound, propext
 PT4.SlackRing.radical_reduced: Classical.choice, Quot.sound, propext

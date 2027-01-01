@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import MarkedFacets.PolygonsConnected
+public import Library.LiftLemma.Statement
 
 @[expose] public section
 
@@ -18,7 +19,7 @@ A list with these signs is a polygon (`oriented_polytope`: for each vertex the s
 determinants give the faces (`faces_of_signs`). So each list of the connected set of PolygonsConnected.lean is a realization of P. (3) In a realization w the consecutive pairs are edges, so all det(i, i + 1, k) have one sign s,
 and det(i, j, k) has the sign s by the relation of Pluecker (`order_of_edges`). For s = -1 a reflection gives a realization of the same class with s = 1.
 So M(P) is a continuous image of a connected set.
-d = 3. By `always_independent` and `class_with_fixed` M(P) is a continuous image of the space of the realizations with four fixed points. By the cited theorem this is an open ball.
+d = 3. By the lift lemma (Library/LiftLemma/) the realizations over a triangular facet form a cell, and its image is M(P); for a vertex in three facets the same is done for the polar. Each 3-polytope has such a facet or such a vertex. No theorem is cited.
 
 === FIDELITY
 Printed: "We show that $\M(P)$ is connected for $d\le3$. For $d=1$ it is one point. For $d=2$ the convex $n$-gons with vertices in a given cyclic order and orientation form a connected set, and a reflection exchanges the two
@@ -26,18 +27,11 @@ orientations. For $d=3$ take a vertex $a$ of $P$, two vertices $b,c$ that are jo
 every realization is affinely equivalent to one in which they are four fixed points, and $\M(P)$ is a continuous image of the space of these realizations. This is the realization space with a fixed affine basis in
 \cite[Definition~2]{RGZ95}. By the work of Steinitz \cite{SR34} it is an open ball; see \cite[Section~2, first consequence of Steinitz's Theorem]{RGZ95}. So $\M(P)$ is connected."
 Lean: `shapes_connected`: for every d-polytope v, M(v) = `ShapeSpace v` of Challenge.lean, the realizations up to projective maps that keep the names, with the quotient topology. (1) d <= 1 (the paper: d = 1; for d = 0 see Section
-6): one point. (2) d <= 2: connected, with no hypothesis. (3) d <= 3: connected, under the named hypothesis `SteinitzOpenBall`.
-Cited hypothesis, never an axiom: `SteinitzOpenBall` says that for a 3-polytope and four vertices that are affinely independent in every realization the space of the realizations with these four vertices fixed is homeomorphic to
-an open ball. Source: Richter-Gebert and Ziegler, Realization spaces of 4-polytopes are universal, Bull. Amer. Math. Soc. 32 (1995) 403-412,
-Definition 2 and Section 2, first consequence of Steinitz's Theorem, as the paper cites it; Steinitz and Rademacher 1934. The source was read (arXiv math/9510217). It says: "The sequence of vertices B = (p1, ..., pd+1) is a basis
-of P if these points are affinely independent in any realization of P" and "For every 3-polytope P the realization space R(P) is a smooth open ball", where R(P) is R(P, B) for a basis B.
-Only the homeomorphism is used; smooth, and the dimension e - 6 of the ball, are left out, so the hypothesis asks for less.
-Difference: the four vertices come from a complete flag, so c is a vertex of the 2-face that is not on the edge {a, b}; the paper takes the second neighbour of a.
-AI reader verdict (the Lean statements were read without the printed text, and then compared with it): `shapes_connected` SAME: one point for d <= 1 and connected for d = 2 without
-hypothesis, and for d = 3 conditional on the cited hypothesis `SteinitzOpenBall`. `one_shape` SAME, `polygon_shapes_connected` SAME. `three_shapes_connected` SAME: the printed deduction from the cited claim.
+6): one point. (2) d <= 2: connected, with no hypothesis. (3) d <= 3: connected, with no hypothesis.
+Difference: the paper cites the theorem of Steinitz for the space of the realizations with four fixed points, an open ball. This file does not use and does not prove that statement; it proves that M(P) is connected by the lift lemma, polarity and a count of the facets.
+Until `marked-facets-v2.8` that theorem was a hypothesis of (3), with the name `SteinitzOpenBall`.
+AI reader verdict (the Lean statement was read without the printed text, and then compared with it): `shapes_connected` SAME as the printed conclusion: one point for d <= 1, connected for d <= 3, with no hypothesis. `one_shape`, `polygon_shapes_connected` and `three_shapes_connected` are its parts.
 The four printed vertices, with the two neighbours of a, are in FourVertices.lean.
-
-Reader, against the printed text: `SteinitzOpenBall` SAME: a cited theorem as a named hypothesis, not a theorem of the folder.
 -/
 
 open Module Filter Topology
@@ -484,32 +478,21 @@ theorem one_shape {V : Type} [Finite V] {d : ℕ} (hd : d ≤ 1) {v : V → Fin 
     exact congrArg classOf (Subtype.ext (funext fun x => by obtain ⟨i, rfl⟩ := all x; exact h i))
   rw [one c, one c']
 
-/-- **The cited theorem (Steinitz), a hypothesis and not an axiom.** For a `3`-polytope `v` and four vertices `b` that are affinely independent in every realization, the space of the realizations in which these four vertices are fixed points is an open ball. This is the
-realization space with a fixed affine basis of Richter-Gebert and Ziegler, Realization spaces of 4-polytopes are universal, Bull. Amer. Math. Soc. 32 (1995), Definition 2, and the first consequence of Steinitz's Theorem in Section 2 there; Steinitz and Rademacher, Vorlesungen über die Theorie der Polyeder, 1934. -/
-def SteinitzOpenBall : Prop := ∀ (V : Type) [Finite V] (v : V → Fin 3 → ℝ), IsPolytope v → ∀ b : Fin 4 → V, (∀ w : Realization v, AffineIndependent ℝ (w.1 ∘ b)) →
-  ∃ n : ℕ, Nonempty ({w : Realization v // ∀ i, w.1 (b i) = v (b i)} ≃ₜ Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1)
+/-- **Section 5, `d = 3`.** No theorem is cited: see `Library/LiftLemma/`. -/
+theorem three_shapes_connected {V : Type} [Finite V] {v : V → Fin 3 → ℝ} (hv : IsPolytope v) : ConnectedSpace (ShapeSpace v) :=
+  LiftLemma.shapes_connected v hv
 
-/-- **Section 5, `d = 3`**, from the cited theorem. -/
-theorem three_shapes_connected (St : SteinitzOpenBall) {V : Type} [Finite V] {v : V → Fin 3 → ℝ} (hv : IsPolytope v) : ConnectedSpace (ShapeSpace v) := by
-  obtain ⟨b, hb⟩ := always_independent hv
-  obtain ⟨n, ⟨H⟩⟩ := St V v hv b hb
-  have : ConnectedSpace (Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1) := isConnected_iff_connectedSpace.1 ((convex_ball _ _).isConnected ⟨0, by simp⟩)
-  have : ConnectedSpace {w : Realization v // ∀ i, w.1 (b i) = v (b i)} := H.symm.surjective.connectedSpace H.symm.continuous
-  refine Function.Surjective.connectedSpace (f := fun w : {w : Realization v // ∀ i, w.1 (b i) = v (b i)} => classOf w.1) (fun c => ?_) (continuous_quot_mk.comp continuous_subtype_val)
-  obtain ⟨w, h, e⟩ := class_with_fixed hv hb c
-  exact ⟨⟨w, h⟩, e⟩
-
-/-- **Section 5: `M(P)` is connected for `d ≤ 3`.** For `d ≤ 2` nothing is assumed; for `d = 3` the cited theorem of Steinitz is a hypothesis. For `d ≤ 1` it is one point. -/
+/-- **Section 5: `M(P)` is connected for `d ≤ 3`.** Nothing is assumed. For `d ≤ 1` it is one point. -/
 theorem shapes_connected {V : Type} [Finite V] {d : ℕ} {v : V → Fin d → ℝ} (hv : IsPolytope v) :
-    (d ≤ 1 → Nonempty (ShapeSpace v) ∧ Subsingleton (ShapeSpace v)) ∧ (d ≤ 2 → ConnectedSpace (ShapeSpace v)) ∧ (SteinitzOpenBall → d ≤ 3 → ConnectedSpace (ShapeSpace v)) := by
+    (d ≤ 1 → Nonempty (ShapeSpace v) ∧ Subsingleton (ShapeSpace v)) ∧ (d ≤ 2 → ConnectedSpace (ShapeSpace v)) ∧ (d ≤ 3 → ConnectedSpace (ShapeSpace v)) := by
   have low : d ≤ 2 → ConnectedSpace (ShapeSpace v) := fun hd => by
     rcases (by omega : d ≤ 1 ∨ d = 2) with h | rfl
     · obtain ⟨h1, h2⟩ := one_shape h hv
       exact { toPreconnectedSpace := inferInstance, toNonempty := h1 }
     · exact polygon_shapes_connected hv
-  refine ⟨fun hd => one_shape hd hv, low, fun St hd => ?_⟩
+  refine ⟨fun hd => one_shape hd hv, low, fun hd => ?_⟩
   rcases (by omega : d ≤ 2 ∨ d = 3) with h | rfl
   · exact low h
-  · exact three_shapes_connected St hv
+  · exact three_shapes_connected hv
 
 end MarkedFacets.Remarks

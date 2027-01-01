@@ -5,7 +5,7 @@ Theorem 1 (ii), for each d >= 1	PL4F.bOnly	Library/MarkedFacetSteps/MarkedFaces.
 Theorem 2	RealizationSpaces.theorem_2	MarkedFacets/ShortPaper/Headlines.lean	yes	for each choice of the spanning forest
 Corollary 3	RealizationSpaces.corollary_3	MarkedFacets/ShortPaper/Headlines.lean	yes	fields in any universe
 Corollary 3, along the printed proof	PT4.PrintedJ.example_printed PT4.SlackRing.laurent	Library/PrintedRing/Example.lean Library/PrintedRing/Laurent.lean	no	fields in the lowest universe; laurent: the step with Laurent polynomials
-Section 1, connected for d <= 3	MarkedFacets.Remarks.three_shapes_connected MarkedFacets.Remarks.polygon_shapes_connected MarkedFacets.Remarks.one_shape	MarkedFacets/ConnectedShapes.lean	no	for d = 3 with the cited theorem of Steinitz as the hypothesis SteinitzOpenBall
+Section 1, connected for d <= 3	MarkedFacets.Remarks.three_shapes_connected MarkedFacets.Remarks.polygon_shapes_connected MarkedFacets.Remarks.one_shape	MarkedFacets/ConnectedShapes.lean	no	for d = 3 by another proof than the printed one; no published result is assumed
 Example 2.1	MarkedFacets.ShortPaper.example_half	MarkedFacets/ShortPaper/OneUnknown.lean	no	-
 Lemma 3.1	MarkedFacets.fields_and_topology_automatic	MarkedFacets/Statements.lean	no	-
 Lemma 3.2	MarkedFacets.facet_forms	MarkedFacets/Statements.lean	no	other letters

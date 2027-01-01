@@ -3,7 +3,7 @@
 #   bash check.sh            all four steps
 #   bash check.sh files      file hashes and the form of the files; needs no Lean
 #   bash check.sh build      lake build
-#   bash check.sh axioms     the axioms of 57 theorems and definitions, among them all that the two tables of README.md name
+#   bash check.sh axioms     the axioms of 60 theorems and definitions, among them all that the three tables of README.md name
 #   bash check.sh compare    lake comparator: Challenge.lean against Solution.lean
 # The script cannot show that a statement says what the paper says. Read Challenge.lean for that.
 # Needs: Linux, bash, git, elan, and for `compare` also bwrap (package bubblewrap). Run `lake exe cache get` before the first build.
@@ -75,11 +75,12 @@ axioms() {
   echo "step axioms"
   mathlib
   axioms_of check-axioms-1 "
-    Solution MarkedFacets.ConnectedShapes MarkedFacets.ShortPaper.OneUnknown MarkedFacets.ShortPaper.Pyramids MarkedFacets.ShortPaper.PrintedList
+    Solution MarkedFacets.ConnectedShapes Library.LiftLemma.Statement MarkedFacets.ShortPaper.OneUnknown MarkedFacets.ShortPaper.Pyramids MarkedFacets.ShortPaper.PrintedList
     MarkedFacets.ShortPaper.Lock MarkedFacets.ShortPaper.IntegerPoints MarkedFacets.ShortPaper.PathFormula
     Library.PrintedRing.Example Library.PrintedRing.Laurent" "
     RealizationSpaces.theorem_1 PT4.Topo.basic_is_space RealizationSpaces.theorem_2 RealizationSpaces.corollary_3
     MarkedFacets.Remarks.three_shapes_connected MarkedFacets.Remarks.polygon_shapes_connected MarkedFacets.Remarks.one_shape
+    MarkedFacets.Remarks.shapes_connected LiftStatement.lift LiftStatement.three
     MarkedFacets.ShortPaper.example_half MarkedFacets.fields_and_topology_automatic MarkedFacets.facet_forms MarkedFacets.slack1
     MarkedFacets.flag_step MarkedFacets.slack2 MarkedFacets.ShortPaper.lemma_pyramids MarkedFacets.st_basic PT4.Ari.basic_sys MarkedFacets.st_points
     MarkedFacets.st_polar MarkedFacets.st_rank MarkedFacets.st_lattice MarkedFacets.st_lattice_same PT4.Gf.lay PT4.Gf.lay_ok PT4.Arith.cap0

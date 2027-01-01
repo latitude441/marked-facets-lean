@@ -70,7 +70,7 @@ related_formalizations:
     note: "T. Correia, 'A compact nondiscrete projective realization space of a polytope' (preprint, 3 December 2026), with a formal verification in Lean: one polytope with 136 vertices whose projective realization space is compact and not discrete. This repository does not use it."
 
 status:
-  scope: "Compared: Theorems 1 and 2 and Corollary 3 of the paper. The lemmas and the example have Lean theorems in the repository that are not compared; README.md lists them. For three-dimensional polytopes, the remark that the space is connected assumes a cited theorem of Steinitz as a hypothesis. No theorem that is compared uses it. The proofs use only the axioms propext, Quot.sound and Classical.choice."
+  scope: "Compared: Theorems 1 and 2 and Corollary 3 of the paper. The lemmas and the example have Lean theorems in the repository that are not compared; README.md lists them. No theorem assumes a published result as a hypothesis. The proofs use only the axioms propext, Quot.sound and Classical.choice."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []

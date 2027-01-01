@@ -6,8 +6,7 @@ For each numbered statement and each lettered step: the printed text, the Lean s
 Marks: "Reader" is a separate AI reader, which compared a Lean statement with the printed text; SAME, STRONGER, WEAKER and DIFFERENT are its results. "Reader verdict: FAITHFUL" in a comment of a Lean file says that the sentence in words next to it says what the Lean statement says.
 "Proved" means that the theorem compiles without `sorry` and uses the axioms `propext`, `Classical.choice` and `Quot.sound` only; see `AXIOMS.txt`.
 
-Hypotheses: one published theorem is a named hypothesis, and only for a text without a number. `CLAIMS.tsv` gives this entry the status "proved relative to a cited hypothesis".
-The case `d = 3` of the text of Section 5 (`M(P)` is connected) uses the theorem of Steinitz in the form of Richter-Gebert and Ziegler (1995), Definition 2 and Section 2, as the named hypothesis `SteinitzOpenBall`.
+Hypotheses: no published theorem is a hypothesis. Until `marked-facets-v2.8` the case `d = 3` of the text of Section 5 (`M(P)` is connected) had the theorem of Steinitz, in the form of Richter-Gebert and Ziegler (1995), Definition 2 and Section 2, as the named hypothesis `SteinitzOpenBall`. Since `marked-facets-v2.9` Lean proves this case by another route.
 
 `Statements.lean` and `Separate.lean` have one theorem for each printed statement or part. `Challenge.lean` states Theorems A to H and Corollaries 1.1 to 1.4, and
 Definitions 1.5, 8.1 and 11.1 from Mathlib definitions only, and `Solution.lean` proves them. `SpecificationAudit.md` compares the definitions of `Challenge.lean` with the paper.
@@ -6670,18 +6669,41 @@ Printed text:
 
 > We show that $\mathcal M(P)$ is connected for $d\le3$. For $d=1$ it is one point. For $d=2$ the convex $n$-gons with vertices in a given cyclic order and orientation form a connected set, and a reflection exchanges the two orientations. For $d=3$ take a vertex $a$ of $P$, two vertices $b,c$ that are joined to $a$ by edges of one $2$-face, and a vertex $b'$ outside this $2$-face. These four points are affinely independent in every realization. So every realization is affinely equivalent to one in which they are four fixed points, and $\mathcal M(P)$ is a continuous image of the space of these realizations. This is the realization space with a fixed affine basis in [Richter-Gebert and Ziegler, Definition 2]. By the work of Steinitz it is an open ball [...]. So $\mathcal M(P)$ is connected.
 
-Status: proved, for d = 3 under the named hypothesis `SteinitzOpenBall`. Lean: `MarkedFacets.Remarks.shapes_connected`, `MarkedFacets.Remarks.one_shape`, `MarkedFacets.Remarks.polygon_shapes_connected`, `MarkedFacets.Remarks.three_shapes_connected`, `MarkedFacets.Remarks.conv_connected`, `MarkedFacets.Remarks.four_vertices_exist`, `MarkedFacets.Remarks.four_vertices_independent`, `MarkedFacets.Remarks.four_vertices_fixed`, `MarkedFacets.Remarks.always_independent`, `MarkedFacets.Remarks.class_with_fixed`.
+Status: proved; for d = 3 by another route than the printed one. Lean: `MarkedFacets.Remarks.shapes_connected`, `MarkedFacets.Remarks.one_shape`, `MarkedFacets.Remarks.polygon_shapes_connected`, `MarkedFacets.Remarks.three_shapes_connected`, `MarkedFacets.Remarks.conv_connected`, `MarkedFacets.Remarks.four_vertices_exist`, `MarkedFacets.Remarks.four_vertices_independent`, `MarkedFacets.Remarks.four_vertices_fixed`, `MarkedFacets.Remarks.always_independent`, `MarkedFacets.Remarks.class_with_fixed`, `LiftStatement.lift`, `LiftStatement.three`.
 
 In `ConnectedShapes.lean`:
 
 ```lean
-def SteinitzOpenBall : Prop := ∀ (V : Type) [Finite V] (v : V → Fin 3 → ℝ), IsPolytope v → ∀ b : Fin 4 → V, (∀ w : Realization v, AffineIndependent ℝ (w.1 ∘ b)) →
-  ∃ n : ℕ, Nonempty ({w : Realization v // ∀ i, w.1 (b i) = v (b i)} ≃ₜ Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1)
 theorem shapes_connected {V : Type} [Finite V] {d : ℕ} {v : V → Fin d → ℝ} (hv : IsPolytope v) :
-    (d ≤ 1 → Nonempty (ShapeSpace v) ∧ Subsingleton (ShapeSpace v)) ∧ (d ≤ 2 → ConnectedSpace (ShapeSpace v)) ∧ (SteinitzOpenBall → d ≤ 3 → ConnectedSpace (ShapeSpace v))
+    (d ≤ 1 → Nonempty (ShapeSpace v) ∧ Subsingleton (ShapeSpace v)) ∧ (d ≤ 2 → ConnectedSpace (ShapeSpace v)) ∧ (d ≤ 3 → ConnectedSpace (ShapeSpace v))
 theorem one_shape {V : Type} [Finite V] {d : ℕ} (hd : d ≤ 1) {v : V → Fin d → ℝ} (hv : IsPolytope v) : Nonempty (ShapeSpace v) ∧ Subsingleton (ShapeSpace v)
 theorem polygon_shapes_connected {V : Type} [Finite V] {v : V → Fin 2 → ℝ} (hv : IsPolytope v) : ConnectedSpace (ShapeSpace v)
-theorem three_shapes_connected (St : SteinitzOpenBall) {V : Type} [Finite V] {v : V → Fin 3 → ℝ} (hv : IsPolytope v) : ConnectedSpace (ShapeSpace v)
+theorem three_shapes_connected {V : Type} [Finite V] {v : V → Fin 3 → ℝ} (hv : IsPolytope v) : ConnectedSpace (ShapeSpace v)
+```
+
+In `Library/LiftLemma/Statement.lean` (namespace `LiftStatement`):
+
+```lean
+def IsPolytope {V : Type} {d : ℕ} (v : V → Fin d → ℝ) : Prop :=
+  affineSpan ℝ (Set.range v) = ⊤ ∧ ConvexIndependent ℝ v
+
+def IsFace {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) : Prop :=
+  ∃ (b : ℝ) (a : Fin d → ℝ), (∀ i, 0 ≤ b + ∑ k, a k * v i k) ∧ Z = {i | b + ∑ k, a k * v i k = 0}
+
+def IsFacet {V : Type} {d : ℕ} (v : V → Fin d → ℝ) (Z : Set V) : Prop :=
+  IsFace v Z ∧ Z ≠ Set.univ ∧ ∀ Z', IsFace v Z' → Z ⊆ Z' → Z' = Z ∨ Z' = Set.univ
+
+def Real {V : Type} {d : ℕ} (x : V → Fin d → ℝ) : Set (V → Fin d → ℝ) := {p | IsPolytope p ∧ ∀ Z, IsFace x Z ↔ IsFace p Z}
+
+def Lifted {I : Type} (x : I → Fin 3 → ℝ) (a b c : I) : Set (I → Fin 3 → ℝ) :=
+  {p | p ∈ Real x ∧ (p a = 0 ∧ p b = ![1, 0, 0] ∧ p c = ![0, 1, 0]) ∧
+    ∀ i, i ≠ a → i ≠ b → i ≠ c → 0 < p i 2 ∧ 0 < p i 0 ∧ 0 < p i 1 ∧ p i 0 + p i 1 < 1}
+
+def Proj {V : Type} {d : ℕ} (v w : V → Fin d → ℝ) : Prop :=
+  ∃ (g : (ℝ × (Fin d → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin d → ℝ))) (k : V → ℝ), ∀ i, 0 < k i ∧ g (1, v i) = k i • ((1, w i) : ℝ × (Fin d → ℝ))
+theorem lift {I : Type} [Finite I] (x : I → Fin 3 → ℝ) (P : IsPolytope x) (a b c : I) (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) (f : IsFacet x {a, b, c}) :
+    ∃ r : ℕ, r + 3 = {z : Sym2 I | ∃ i j, z = s(i, j) ∧ i ≠ j ∧ IsFace x {i, j}}.ncard ∧ Nonempty (Lifted x a b c ≃ₜ (Fin r → ℝ))
+theorem three {I : Type} [Finite I] (x : I → Fin 3 → ℝ) (P : IsPolytope x) : ConnectedSpace (Quot fun p q : Real x => Proj p.1 q.1)
 ```
 
 In `PolygonsConnected.lean`:
@@ -6724,11 +6746,12 @@ theorem class_with_fixed {v : V → Fin d → ℝ} (hv : IsPolytope v) {b : Fin 
 
 Differences and notes:
 
-- `shapes_connected` has the three cases. For `d ≤ 1` (one point) and `d = 2` it has no hypothesis. For `d = 3` it assumes `SteinitzOpenBall`, the published result that the paper cites at this place: Richter-Gebert and Ziegler, *Realization spaces of 4-polytopes are universal*, Bull. Amer. Math. Soc. 32 (1995), 403-412, Definition 2 and Section 2, first consequence of Steinitz's Theorem; Steinitz and Rademacher 1934. The source says "smooth open ball"; the hypothesis asks only for a homeomorphism with an open ball of some dimension. It has no Lean proof here.
+- `shapes_connected` has the three cases, without a hypothesis; the case `d = 0` is included. The printed proof for `d = 3` cites Steinitz: the realizations with four fixed points form an open ball (Richter-Gebert and Ziegler, *Realization spaces of 4-polytopes are universal*, Bull. Amer. Math. Soc. 32 (1995), 403-412, Definition 2 and Section 2, first consequence of Steinitz's Theorem; Steinitz and Rademacher 1934). That sentence has no Lean proof here, and no theorem uses it. Lean proves the printed conclusion in another way: `lift` says that the realizations over a fixed triangular facet, with the other vertices above the triangle, form a space homeomorphic to `ℝ^r`, where `r + 3` is the number of the edges. A projective map takes each realization to one of these, so the shape space of a 3-polytope with a triangular facet is connected. If three facets meet at a vertex, the polar has a triangular facet, and its realizations give those of the polytope. A count of vertices, edges and facets shows that each 3-polytope has such a facet or such a vertex. The hand proof is at the head of `Library/LiftLemma/Statement.lean`.
+- Reader, who had only the Lean statements with neutral names and no text of the paper: `shapes_connected` SAME as the printed conclusion. Its second part (`d ≤ 2`) is contained in the third. `three` SAME as the printed conclusion for `d = 3`. `lift` DIFFERENT from the printed sentence on the open ball: another normalization, and only for a polytope with a triangular facet; the dimension fits, `e - 3` for a fixed triangle and `e - 6` for four fixed points, where `e` is the number of the edges.
 - The steps for `d = 3` in the printed form are `four_vertices_exist` (for each vertex `a` and each 2-face through `a`; the print needs one choice), `four_vertices_independent` and `four_vertices_fixed` (for any four affinely independent target points).
 - The proof of `shapes_connected` uses another choice of the four vertices: `always_independent` gives some `d + 1` vertices from a complete flag, and `class_with_fixed` is the projective form. Alone these two say less than the print.
 - `conv_connected` has the word preconnected in Lean; that the set is not empty is not stated.
-- Reader, against the printed text: `SteinitzOpenBall` SAME: a cited theorem as a named hypothesis, not a theorem of the folder. `always_independent` WEAKER: some d + 1 vertices, not the printed four. `four_vertices_independent` has the rest. `class_with_fixed` WEAKER: a projective map, not an affine one. `four_vertices_fixed` has the rest.
+- Reader, against the printed text: `always_independent` WEAKER: some d + 1 vertices, not the printed four. `four_vertices_independent` has the rest. `class_with_fixed` WEAKER: a projective map, not an affine one. `four_vertices_fixed` has the rest.
 
 ## Section 6.1, prisms are a carrier
 

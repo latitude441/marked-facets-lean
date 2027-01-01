@@ -3886,6 +3886,8 @@ This is the same kernel, not an independent one. It finds a file in which someth
 
 **A second reading, by two AI readers of different families.** They got the 18 statements of `AuditExtra/Challenge.lean`, mixed with copies in another form and with altered ones, and the printed text, but no proof. Both say that 17 of the 18 are the same as the print. On Theorem C one of them says "not the same", because Lean says more in part (ii). `AuditExtra/READERS.md` has the method, all answers, the faults on the way, and what is still missing: a second formalization by somebody who has not seen this one, a review by a person, and a repetition by another group.
 
+(Since `marked-facets-v2.9` the next paragraph is out of date: the case `d = 3` has a proof, and no published theorem is assumed.)
+
 **One published theorem is assumed.** No main theorem and no lettered step uses it. It is a condition in one entry: the text of Section 5 on the connected space `M(P)`, in the case `d = 3`, assumes the theorem of Steinitz in the form of Richter-Gebert and Ziegler (1995) (`SteinitzOpenBall`).
 
 Releases up to `marked-facets-v2.2` assumed one more, for Step 8.d, Step 9.f and the sentence after Theorem F when `S` is not compact: Corollary 9.3.7 of Bochnak, Coste and Roy (1998). What these entries need of it is now proved (`PL.M5.closed_deformation`): a closed semialgebraic set has a continuous semialgebraic deformation inside itself into a compact semialgebraic subset. The points of the subset need not stay fixed; the corollary says more there.

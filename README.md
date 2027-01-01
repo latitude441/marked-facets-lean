@@ -1,6 +1,6 @@
 # Lean proofs for "Realization spaces of four-dimensional polytopes"
 
-Lean 4 proofs of the theorems of the paper *Realization spaces of four-dimensional polytopes* by W. J. Cahill, December 2026. The paper is version 2 of the record [10.5281/zenodo.25703596](https://doi.org/10.5281/zenodo.25703596). Version 1, posted on 28 December 2026, is longer and has another title. This is the release `marked-facets-v2.8`.
+Lean 4 proofs of the theorems of the paper *Realization spaces of four-dimensional polytopes* by W. J. Cahill, December 2026. The paper is version 2 of the record [10.5281/zenodo.25703596](https://doi.org/10.5281/zenodo.25703596). Version 1, posted on 28 December 2026, is longer and has another title. This is the release `marked-facets-v2.9`.
 
 **To judge the claims, read one file:** `Challenge.lean`. It states Theorems 1 and 2 and Corollary 3 from Mathlib definitions only. `Solution.lean` proves the same statements. The `lake comparator` tool checks that the statements agree, that the proofs use only the three standard axioms of Lean, and that the kernels accept the proofs.
 
@@ -26,7 +26,7 @@ N. E. Mnëv (1988) and J. Richter-Gebert (1996, for 4-polytopes) proved universa
 | Theorem 2 | `RealizationSpaces.theorem_2` | yes | for each choice of the spanning forest |
 | Corollary 3 | `RealizationSpaces.corollary_3` | yes | fields in any universe |
 | Corollary 3, along the printed proof | `PT4.PrintedJ.example_printed`, `PT4.SlackRing.laurent` | no | fields in the lowest universe; laurent: the step with Laurent polynomials |
-| Section 1, connected for d <= 3 | `MarkedFacets.Remarks.three_shapes_connected`, `MarkedFacets.Remarks.polygon_shapes_connected`, `MarkedFacets.Remarks.one_shape` | no | for d = 3 with the cited theorem of Steinitz as the hypothesis SteinitzOpenBall |
+| Section 1, connected for d <= 3 | `MarkedFacets.Remarks.three_shapes_connected`, `MarkedFacets.Remarks.polygon_shapes_connected`, `MarkedFacets.Remarks.one_shape` | no | for d = 3 by another proof than the printed one; no published result is assumed |
 | Example 2.1 | `MarkedFacets.ShortPaper.example_half` | no |  |
 | Lemma 3.1 | `MarkedFacets.fields_and_topology_automatic` | no |  |
 | Lemma 3.2 | `MarkedFacets.facet_forms` | no | other letters |
@@ -50,6 +50,18 @@ N. E. Mnëv (1988) and J. Richter-Gebert (1996, for 4-polytopes) proved universa
 | Section 10, (R1), (R2), (L) | `PT4.PrintedJ.numbers`, `PT4.PrintedJ.r1`, `PT4.PrintedJ.r2`, `PT4.PrintedJ.printed_ring`, `PT4.PrintedJ.theorem_J_four`, `PT4.SlackRing.ker_eq`, `PT4.SlackRing.ker_inj` | no | ker_eq and ker_inj are (L); the other names are in `RingPrintedSizes/`, with the printed sizes; never import this folder together with Library/PrintedRing, which has the same names |
 | Section 10, another spanning forest | `MarkedFacets.ShortPaper.forest_formula`, `MarkedFacets.ShortPaper.forest_ring` | no | forest_formula: the matrix for the other forest by the formula of Section 4, with uniqueness; forest_ring: the rings are isomorphic |
 
+## New in `marked-facets-v2.9`: no cited theorem for `d = 3`
+
+The paper says in Section 1 that `M(P)` is connected for `d ≤ 3`. For `d = 3` it cites Steinitz: the realizations with four fixed vertices form an open ball. Until `marked-facets-v2.8` this was a hypothesis of the Lean theorem. Now the theorem has no hypothesis, and no theorem of this repository assumes a published result. `Challenge.lean` does not state the theorems of this table, and `lake comparator` does not compare them.
+
+| Statement | Lean name | Note |
+|---|---|---|
+| Section 1, connected for `d ≤ 3`, in one theorem | `MarkedFacets.Remarks.shapes_connected` | one point for `d ≤ 1` |
+| the same for `d = 3`, with the definitions written out | `LiftStatement.three` | for each 3-polytope |
+| the lift lemma; the paper does not print it | `LiftStatement.lift` | if a 3-polytope with `e` edges has a triangular facet, its realizations over a fixed triangle, with all other vertices above the triangle, form a space homeomorphic to `ℝ^(e-3)` |
+
+`Library/LiftLemma/Statement.lean` has the proof in words. The cited sentence itself, that the realizations with four fixed vertices form an open ball, is not proved here. An AI reader, who had only Lean statements with their definitions, these three among them, with neutral names for the theorems and without comments, proofs or the paper, wrote down in words what they say. A second AI agent compared these words with the paper. `shapes_connected` and `three` say what the paper says in its conclusion; `lift` is another statement than the cited one, as said above.
+
 ## New in `marked-facets-v2.8`: one statement of the longer text
 
 Corollary 1.6 of the longer text on marked faces and facets (the section "The other files" says which text this is) realizes each regular family of systems of at least two faces of `d`-polytopes, `d ≥ 4`, whose linear spans are independent at each point. The text adds after it "that the spans of the marked faces are independent in every realization of P". This addition now has a proof. `Challenge.lean` does not state it, and `lake comparator` with `comparator.json` does not compare it.
@@ -67,7 +79,7 @@ No published result is assumed. The words "in comparison with Theorem C (i)" com
 - For `d > 4`, and for Theorem 1 (ii), the proof uses a theorem of version 1 on marked faces, with no marked face.
 - Theorem 2 for `d = 4` has the printed argument, with other sizes in the list, and with the facts on the real polytope from another part of `Library/`. The folder `MarkedFacets/ShortPaper/RingPrintedSizes/` has its steps with the printed sizes.
 - Corollary 3 uses another projectively unique polytope with the same ring, and no Laurent polynomials. The printed proof is formalized separately (`Library/PrintedRing/Example.lean`, `Library/PrintedRing/Laurent.lean`).
-- For `d = 3` the remark in Section 1 that the space is connected assumes a cited theorem of Steinitz. No numbered statement uses it.
+- For `d = 3` the paper cites a theorem of Steinitz for the remark in Section 1 that the space is connected. Lean proves the remark in another way, from the lift lemma of the next section, and does not assume that theorem. No numbered statement uses the remark.
 
 ## Who wrote and who checked
 
@@ -87,7 +99,7 @@ lake comparator --config comparator.json
 
 ## The other files
 
-`MarkedFacets/ShortPaper/` belongs to this paper. The other files of `Library/`, `MarkedFacets/` and `AuditExtra/` come from the release `marked-facets-v2.4`, which was made for a longer text on marked faces and facets. Since then comments were changed, two settings for old code were deleted in almost all files, some lines that print axioms were deleted, and the fields in `Library/SlackRing/SlackIdealNotRadical.lean` are now in any universe. The folder `longer-paper/` has the documents of the release `marked-facets-v2.3`, with small changes of wording. The file hashes and line numbers in them, and the script `check.sh` in that folder, are for the files of that release. The `VERIFY.md` and the `check.sh` beside this page are for the present files. Where these documents, or the files of `MarkedFacets/` and `AuditExtra/`, say "version 2", they mean that longer text, which is not published, and not version 2 of the record, which is the paper of this release.
+`MarkedFacets/ShortPaper/` belongs to this paper. The other files of `Library/`, `MarkedFacets/` and `AuditExtra/` come from the release `marked-facets-v2.4`, which was made for a longer text on marked faces and facets. Since then comments were changed, two settings for old code were deleted in almost all files, some lines that print axioms were deleted, and the fields in `Library/SlackRing/SlackIdealNotRadical.lean` are now in any universe. The folder `longer-paper/` has the documents of the release `marked-facets-v2.3`, with small changes of wording. The file hashes and line numbers in them, and the script `check.sh` in that folder, are for the files of that release. They still have the theorem of Steinitz as a hypothesis, which is no longer there. The `VERIFY.md` and the `check.sh` beside this page are for the present files. Where these documents, or the files of `MarkedFacets/` and `AuditExtra/`, say "version 2", they mean that longer text, which is not published, and not version 2 of the record, which is the paper of this release.
 
 ## Licence
 
