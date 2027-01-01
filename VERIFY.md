@@ -1,6 +1,6 @@
 # How to check this release
 
-Lean proofs for the paper *Realization spaces of four-dimensional polytopes* by W. J. Cahill (December 2026), release `marked-facets-v2.9`.
+Lean proofs for the paper *Realization spaces of four-dimensional polytopes* by W. J. Cahill (December 2026), release `marked-facets-v2.10`.
 
 ## 1. What is proved, and what is compared
 
@@ -58,9 +58,9 @@ If a step fails, the script prints a line that starts with `FAIL:` and stops wit
 
 | Command | Run on these files | Result |
 |---|---|---|
-| `lake build`, from an empty build folder | yes, 1 January 2027 | pass, 20405 jobs, no error, 12 minutes |
+| `lake build`, from an empty build folder | yes, 1 January 2027 | pass, 20405 jobs, no error, 33 minutes with 10 threads, beside other builds |
 | `bash check.sh`, all four steps in one call | yes, 1 January 2027 | pass: 17 hashes, 1121 Lean files, 20405 and 19779 jobs, 52, 5 and 3 names, the comparison |
-| `lake comparator` with the kernels con-ron and NanoDa added to `comparator.json` | yes, 1 January 2027 | pass: both accept (con-ron 64623 declarations), and the Lean kernel accepts |
+| `lake comparator` with the kernels con-ron and NanoDa added to a copy of `comparator.json` | yes, 1 January 2027 | pass: both accept (con-ron 64623 declarations), and the Lean kernel accepts |
 | the comparison with a changed `Challenge.lean` (`N ≤ card V` in place of `N < card V` in `theorem_1`) | yes, 1 January 2027 | refused, as it must be |
 | `lake comparator` with the same three kernels for `LiftStatement.lift`, `LiftStatement.three` and `MarkedFacets.Remarks.shapes_connected`, against a separate file that states them again with `sorry` and imports only `MarkedFacets/Challenge.lean` | yes, 1 January 2027 | pass: all three accept (con-ron 38913 declarations) |
 | the same comparison with `r + 2` in place of `r + 3` in `lift` | yes, 1 January 2027 | refused, as it must be |
@@ -69,9 +69,9 @@ If a step fails, the script prints a line that starts with `FAIL:` and stops wit
 | `leanchecker` on the 20 modules of `Library/LiftLemma/`, `MarkedFacets.ConnectedShapes` and `MarkedFacets.FourVertices` | yes, 1 January 2027 | pass, 22 of 22; it replays these modules in the Lean kernel, not the files that they import |
 | the comparison with a changed `Challenge.lean`, two changes: `3 ≤ d` in Theorem 1; `K` in the lowest universe in Corollary 3 | no, on earlier files: 31 December 2026 | both refused, as they must be |
 
-The machine was a rented Linux server. AI agents started the commands and wrote this page. `lake comparator` ran there through a small wrapper that changes some options of the sandbox program `bwrap`, because the server was itself a container. For the build from an empty folder only the compiled files of Mathlib and its packages were there, as `lake exe cache get` fetches them, and the build had 16 threads. The steps of `check.sh` started from the compiled files of that build, in a copy of the folder. The axiom lists of the two files `CLAIMS.tsv` came from `longer-paper/check.sh`, with two changes: it ran in the top folder, and it also read the form `public import`. After these runs only this page changed, and `bash check.sh files` was run again.
+The machine was a rented Linux server. AI agents started the commands and wrote this page. `lake comparator` ran there through a small wrapper that changes some options of the sandbox program `bwrap`, because the server was itself a container. For the build from an empty folder only the compiled files of Mathlib and its packages were there, as `lake exe cache get` fetches them, and the build had 10 threads. The steps of `check.sh` started from the compiled files of that build. The axiom lists of the two files `CLAIMS.tsv` came from `longer-paper/check.sh`, with two changes: it ran in the top folder, and it also read the form `public import`. After these runs only this page changed, and `bash check.sh files` was run again.
 
-The release `marked-facets-v2.8` has the same three compared statements with the same proofs. New since then are the 20 modules of `Library/LiftLemma/`, a new `MarkedFacets/ConnectedShapes.lean` without a hypothesis, and the text pages on them. In `MarkedFacets/FourVertices.lean` only comments changed. No other Lean file changed. The folder `longer-paper/` has the pages of an earlier release; the hashes in them are for other files.
+The Lean files, the settings and the scripts are those of `marked-facets-v2.9`, byte for byte; only texts changed. The release `marked-facets-v2.8` has the same three compared statements with the same proofs. New since then are the 20 modules of `Library/LiftLemma/`, a new `MarkedFacets/ConnectedShapes.lean` without a hypothesis, and the text pages on them. In `MarkedFacets/FourVertices.lean` only comments changed. No other Lean file changed. The folder `longer-paper/` has the pages of an earlier release; the hashes in them are for other files.
 
 ## 5. File hashes
 
@@ -86,19 +86,19 @@ The list has every file and folder of the release except this page.
 ```text
 e057ff56bb7e4cb54ccb234ff1c3da9827f8e5f826a8007aaa101c6353fc3fd0  .gitignore
 3bb79783f74ecbc8c48c5c3414b532e195df54db283a93ced70ca5a6e8713716  AuditExtra/
-b83f4fd0b2ec3673bf5342f302b9da1bb833cc46b3e21ba0f4a607451a913e9c  CITATION.cff
+e991a67b20c5bfeb86f91960d2cf0201f8a78c9aba0a2f34e8806b4e490625e1  CITATION.cff
 68a3598f2317b902fa763c89eef95e9899b44a76bab5040548dc7ccf480d6ceb  Challenge.lean
 dc149098545d3c9aa61ff6662ea27f39f9d66f7dfc7f14ddf04a61829db38c00  LICENSE
 cdb7f92f73c5a4cb725dc169328befc59a839a7ea71945e5a87283570bd0c94f  Library/
-4b2cdf5b3c28a638e5613cca23bd04898f363806c94dcc4234456d9fc5784ac9  MarkedFacets/
-22d0505e35a12e233458871d49f8acd16558ec1639242c6a2f4f0211fb6de405  README.md
+88df920bf6a70e953b2407ff1f6013e72c48c675d8f1527261571a767e821c8c  MarkedFacets/
+039534db5b4aff7e214a3e352acff916b1c1cd804f3196ac8997af471549b164  README.md
 a1b8c327200419a9b0bfb10ef6b870f87285a6d43233dcb59aeec71fbcaaa19e  STATEMENT-MAP.tsv
 1dfde78f92e2c9cd19bb25c0d385ae1fbcab11b432a97e4264779b2fbcad788c  Solution.lean
 33de946605de3ef74b5db9ab1324a9b8218191e19cff3c1004e1cf9bf0e54073  check.sh
 c15ee437086bc842bde537cc5a9cc0a11ef03a969283bfc61fd09de9dc2f01c4  comparator.json
-e6990bd228a99e5614ae20541dc622147cd18efe8aed09ae847dbbac1ccce733  formalization.yaml
+fd3ae00d5ec63378f914d64f97fcd303d926e63212f7723d4cb205973681893c  formalization.yaml
 ba26f9f55953551388250b46716b5e2d0a548e7f8ed8096b03fd7ee0e8eca6f3  lake-manifest.json
 24e4234c7832b8cb36ba2d3f35fcc50eba4d1ed38f60d4d344a89332df109573  lakefile.toml
 d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4  lean-toolchain
-0ed39e410884ea419a18db4f526b802c00d906d6b40c84c73e7ffa6071ec4a52  longer-paper/
+bac278556442f165bb7a1d0f73a2136090d98912841ddcc9bab8447dae60eccc  longer-paper/
 ```

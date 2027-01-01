@@ -59,6 +59,9 @@ sources:
     note: "Problem 6.1 there asks whether the slack ideal of a polytope is always radical; Corollary 3 answers it. The slack ideal comes from an earlier paper of the same authors, 'The slack realization space of a polytope' (doi:10.1137/18M1233649). No compared theorem uses these papers."
 
 related_formalizations:
+  - id: "https://github.com/latitude441/unique-polytopes-lean"
+    relationship: "builds-on"
+    note: "Lean proofs by the same author for a paper on projectively unique polytopes. 117 of the 1121 Lean files here have the same code as files of its release unique-polytopes-v2.11, without comments, import lines and white space (files without a declaration are not counted); among them are 114 of the 807 files that Solution.lean needs. Two of them, Library/Classes/Model.lean and Library/LocalStructure/Helpers.lean, have the theorems PT4.Cls.poly_c and PT4.Eng.engine_Qc, which longer-paper/README.md names as theorems of that paper. Lean checks them here again."
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: "builds-on"
     note: "The 81 files of Library/ThirdParty/ and the 2 files of Library/MilnorBase/ThirdParty/ are changed copies from this project, under the Apache License 2.0."

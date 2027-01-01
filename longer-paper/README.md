@@ -144,7 +144,7 @@ W. J. Cahill, *Universality for projective realization spaces of polytopes and t
 
 ## Licence
 
-The Lean code and the scripts have the Apache License 2.0 (`LICENSE`). The text has the Creative Commons Attribution 4.0 International licence (`MarkedFacets/LICENSE-TEXT.md`), without the comments in the 85 files below.
+The Lean code and the scripts have the Apache License 2.0 (`LICENSE`). The text has the Creative Commons Attribution 4.0 International licence (`MarkedFacets/LICENSE-TEXT.md`). The comments inside the `.lean` files are under the Apache License 2.0 too, as the code is.
 
 85 files are changed copies of the work of others, under the Apache License 2.0. A comment in each of these files names the source.
 
