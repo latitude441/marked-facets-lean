@@ -3,7 +3,7 @@ message: "If you use these Lean proofs, please cite the paper and this release."
 type: software
 title: "Lean proofs for \"Realization spaces of four-dimensional polytopes\""
 license: Apache-2.0
-version: "marked-facets-v2.10"
+version: "marked-facets-v2.11"
 date-released: "2027-01-01"
 repository-code: "https://github.com/latitude441/marked-facets-lean"
 authors:
