@@ -1,6 +1,6 @@
 # How to check this release
 
-Lean proofs for the paper *Realization spaces of four-dimensional polytopes* by W. J. Cahill (December 2026), release `marked-facets-v2.10`.
+Lean proofs for the paper *Realization spaces of four-dimensional polytopes* by W. J. Cahill (January 2027), release `marked-facets-v2.10`.
 
 ## 1. What is proved, and what is compared
 
@@ -69,7 +69,7 @@ If a step fails, the script prints a line that starts with `FAIL:` and stops wit
 | `leanchecker` on the 20 modules of `Library/LiftLemma/`, `MarkedFacets.ConnectedShapes` and `MarkedFacets.FourVertices` | yes, 1 January 2027 | pass, 22 of 22; it replays these modules in the Lean kernel, not the files that they import |
 | the comparison with a changed `Challenge.lean`, two changes: `3 ≤ d` in Theorem 1; `K` in the lowest universe in Corollary 3 | no, on earlier files: 31 December 2026 | both refused, as they must be |
 
-The machine was a rented Linux server. AI agents started the commands and wrote this page. `lake comparator` ran there through a small wrapper that changes some options of the sandbox program `bwrap`, because the server was itself a container. For the build from an empty folder only the compiled files of Mathlib and its packages were there, as `lake exe cache get` fetches them, and the build had 10 threads. The steps of `check.sh` started from the compiled files of that build. The axiom lists of the two files `CLAIMS.tsv` came from `longer-paper/check.sh`, with two changes: it ran in the top folder, and it also read the form `public import`. After these runs only this page changed, and `bash check.sh files` was run again.
+The machine was a rented Linux server. AI agents started the commands and wrote this page. `lake comparator` ran there through a small wrapper that changes some options of the sandbox program `bwrap`, because the server was itself a container. For the build from an empty folder only the compiled files of Mathlib and its packages were there, as `lake exe cache get` fetches them, and the build had 10 threads. The steps of `check.sh` started from the compiled files of that build. The axiom lists of the two files `CLAIMS.tsv` came from `longer-paper/check.sh`, with two changes: it ran in the top folder, and it also read the form `public import`. After these runs only texts changed: this page, `README.md`, `CITATION.cff`, `formalization.yaml` and `longer-paper/README.md` (the date and the versions of the paper). Then `bash check.sh files` was run again. So "these files" in the table means the Lean files, the settings and the scripts.
 
 The Lean files, the settings and the scripts are those of `marked-facets-v2.9`, byte for byte; only texts changed. The release `marked-facets-v2.8` has the same three compared statements with the same proofs. New since then are the 20 modules of `Library/LiftLemma/`, a new `MarkedFacets/ConnectedShapes.lean` without a hypothesis, and the text pages on them. In `MarkedFacets/FourVertices.lean` only comments changed. No other Lean file changed. The folder `longer-paper/` has the pages of an earlier release; the hashes in them are for other files.
 
@@ -86,19 +86,19 @@ The list has every file and folder of the release except this page.
 ```text
 e057ff56bb7e4cb54ccb234ff1c3da9827f8e5f826a8007aaa101c6353fc3fd0  .gitignore
 3bb79783f74ecbc8c48c5c3414b532e195df54db283a93ced70ca5a6e8713716  AuditExtra/
-e991a67b20c5bfeb86f91960d2cf0201f8a78c9aba0a2f34e8806b4e490625e1  CITATION.cff
+79b03bd1e14d699838f465ee1c3115462805e8560e83c243a0737bc21a53b317  CITATION.cff
 68a3598f2317b902fa763c89eef95e9899b44a76bab5040548dc7ccf480d6ceb  Challenge.lean
 dc149098545d3c9aa61ff6662ea27f39f9d66f7dfc7f14ddf04a61829db38c00  LICENSE
 cdb7f92f73c5a4cb725dc169328befc59a839a7ea71945e5a87283570bd0c94f  Library/
 88df920bf6a70e953b2407ff1f6013e72c48c675d8f1527261571a767e821c8c  MarkedFacets/
-039534db5b4aff7e214a3e352acff916b1c1cd804f3196ac8997af471549b164  README.md
+3ac98ade33bf9d17cc923bac5c724b716eb27f4ede0b4344634a415fb94e76c1  README.md
 a1b8c327200419a9b0bfb10ef6b870f87285a6d43233dcb59aeec71fbcaaa19e  STATEMENT-MAP.tsv
 1dfde78f92e2c9cd19bb25c0d385ae1fbcab11b432a97e4264779b2fbcad788c  Solution.lean
 33de946605de3ef74b5db9ab1324a9b8218191e19cff3c1004e1cf9bf0e54073  check.sh
 c15ee437086bc842bde537cc5a9cc0a11ef03a969283bfc61fd09de9dc2f01c4  comparator.json
-fd3ae00d5ec63378f914d64f97fcd303d926e63212f7723d4cb205973681893c  formalization.yaml
+ecdeae396cd7c31fcaa59daf73645be7f1f7d9730be92aee65a13ece631f6b6b  formalization.yaml
 ba26f9f55953551388250b46716b5e2d0a548e7f8ed8096b03fd7ee0e8eca6f3  lake-manifest.json
 24e4234c7832b8cb36ba2d3f35fcc50eba4d1ed38f60d4d344a89332df109573  lakefile.toml
 d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4  lean-toolchain
-bac278556442f165bb7a1d0f73a2136090d98912841ddcc9bab8447dae60eccc  longer-paper/
+e81cfaef800365cf70776212eb5202c386a953a08ee6d48fef520da548b9eace  longer-paper/
 ```

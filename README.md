@@ -1,6 +1,6 @@
 # Lean proofs for "Realization spaces of four-dimensional polytopes"
 
-Lean 4 proofs of the theorems of the paper *Realization spaces of four-dimensional polytopes* by W. J. Cahill, December 2026. The paper is version 2 of the record [10.5281/zenodo.25703596](https://doi.org/10.5281/zenodo.25703596). Version 1, posted on 28 December 2026, is longer and has another title. This is the release `marked-facets-v2.10`.
+Lean 4 proofs of the theorems of the paper *Realization spaces of four-dimensional polytopes* by W. J. Cahill, January 2027. The paper is version 2 of the record [10.5281/zenodo.25703596](https://doi.org/10.5281/zenodo.25703596); this link opens the newest version that is public. Version 1, posted on 28 December 2026, is longer and has another title. This is the release `marked-facets-v2.10`.
 
 **To judge the claims, read one file:** `Challenge.lean`. It states Theorems 1 and 2 and Corollary 3 from Mathlib definitions only. `Solution.lean` proves the same statements. The `lake comparator` tool checks that the statements agree, that the proofs use only the three standard axioms of Lean, and that the kernels accept the proofs.
 
@@ -52,7 +52,7 @@ N. E. Mnëv (1988) and J. Richter-Gebert (1996, for 4-polytopes) proved universa
 
 ## New in `marked-facets-v2.10`: texts only
 
-This release has the Lean files, the settings and the scripts of `marked-facets-v2.9`, byte for byte. The section "The other files" and `formalization.yaml` now say how many Lean files have the same code as files of the repository for the paper on projectively unique polytopes. The comments inside the `.lean` files are now under the Apache License 2.0, as the code is; before, the licence text put those that are not copied under CC BY 4.0.
+This release has the Lean files, the settings and the scripts of `marked-facets-v2.9`, byte for byte. The section "The other files" and `formalization.yaml` now say how many Lean files have the same code as files of the repository for the paper on projectively unique polytopes. The pages now give January 2027 as the date of the paper. The comments inside the `.lean` files are now under the Apache License 2.0, as the code is; before, the licence text put those that are not copied under CC BY 4.0.
 
 ## New in `marked-facets-v2.9`: no cited theorem for `d = 3`
 

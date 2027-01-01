@@ -21,7 +21,7 @@ sources:
     type: "paper"
     location: "https://doi.org/10.5281/zenodo.25703596"
     relationship: "formalizes"
-    note: "The paper of which this is the formalization; same author. The paper is version 2 of the record, and the DOI is that of all versions. On 1 January 2027 it opens version 1, posted on 28 December 2026, which has the title \"Universality for projective realization spaces of polytopes and the joint position of marked facets\" and results that are not repeated in version 2; version 2 was not yet public on that day."
+    note: "The paper of which this is the formalization; same author. The paper is version 2 of the record, January 2027. The DOI is that of all versions and opens the newest one that is public. Version 1, posted on 28 December 2026, has the title \"Universality for projective realization spaces of polytopes and the joint position of marked facets\" and results that are not repeated in version 2."
     author_endorsement: "participated"
   - title: "Realization spaces of polytopes"
     authors:
