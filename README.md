@@ -91,7 +91,7 @@ No published result is assumed. The words "in comparison with Theorem C (i)" com
 
 ## Who wrote and who checked
 
-AI systems wrote the Lean statements, the Lean proofs and the proofs in words, under the direction of the author. No person has compared the formal statements with the printed text. On 31 December 2026 an AI reader, who had `Challenge.lean` without its comments and did not have the paper, wrote down in words what its three statements say. A second AI agent compared these words with the print. It found no part lost and no condition added. Theorem 2 is stronger in one point: one polytope serves for all spanning forests.
+AI systems wrote the Lean statements, the Lean proofs and the proofs in words, under the direction of the author. The author compared the formal statements of the main theorems with the printed ones. No person has compared the other formal statements. On 31 December 2026 an AI reader, who had `Challenge.lean` without its comments and did not have the paper, wrote down in words what its three statements say. A second AI agent compared these words with the print. It found no part lost and no condition added. Theorem 2 is stronger in one point: one polytope serves for all spanning forests.
 
 ## Check
 
