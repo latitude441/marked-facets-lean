@@ -1,6 +1,6 @@
 # Lean proofs for "Realization spaces of four-dimensional polytopes"
 
-Lean 4 proofs of the theorems of the paper *Realization spaces of four-dimensional polytopes* by W. J. Cahill, January 2027. The paper is version 2 of the record [10.5281/zenodo.25703596](https://doi.org/10.5281/zenodo.25703596); this link opens the newest version that is public. Version 1, posted on 28 December 2026, is longer and has another title. This is the release `marked-facets-v2.11`.
+Lean 4 proofs of the theorems of the paper *Realization spaces of four-dimensional polytopes* by W. J. Cahill, January 2027. The paper is version 2 of the record [10.5281/zenodo.25703596](https://doi.org/10.5281/zenodo.25703596); this link opens the newest version that is public. Version 1, posted on 28 December 2026, is longer and has another title. This is the release `marked-facets-v2.12`.
 
 **To judge the claims, read one file:** `Challenge.lean`. It states Theorems 1 and 2 and Corollary 3 from Mathlib definitions only. `Solution.lean` proves the same statements. The `lake comparator` tool checks that the statements agree, that the proofs use only the three standard axioms of Lean, and that the kernels accept the proofs.
 
@@ -50,9 +50,13 @@ N. E. Mnëv (1988) and J. Richter-Gebert (1996, for 4-polytopes) proved universa
 | Section 10, (R1), (R2), (L) | `PT4.PrintedJ.numbers`, `PT4.PrintedJ.r1`, `PT4.PrintedJ.r2`, `PT4.PrintedJ.printed_ring`, `PT4.PrintedJ.theorem_J_four`, `PT4.SlackRing.ker_eq`, `PT4.SlackRing.ker_inj` | no | ker_eq and ker_inj are (L); the other names are in `RingPrintedSizes/`, with the printed sizes; never import this folder together with Library/PrintedRing, which has the same names |
 | Section 10, another spanning forest | `MarkedFacets.ShortPaper.forest_formula`, `MarkedFacets.ShortPaper.forest_ring` | no | forest_formula: the matrix for the other forest by the formula of Section 4, with uniqueness; forest_ring: the rings are isomorphic |
 
+## New in `marked-facets-v2.12`: texts only
+
+This release, of 1 January 2027, has the Lean files, the settings and the scripts of `marked-facets-v2.11`, byte for byte. The texts now say that the author compared the formal statements of the main theorems with the printed ones.
+
 ## New in `marked-facets-v2.11`: texts only
 
-This release has the Lean files, the settings and the scripts of `marked-facets-v2.10`, byte for byte. `formalization.yaml` now says more exactly how Theorem 1 differs from the statement of M. Winter, and it names the module that has the three compared theorems.
+That release has the Lean files, the settings and the scripts of `marked-facets-v2.10`, byte for byte. `formalization.yaml` now says more exactly how Theorem 1 differs from the statement of M. Winter, and it names the module that has the three compared theorems.
 
 ## New in `marked-facets-v2.10`: texts only
 

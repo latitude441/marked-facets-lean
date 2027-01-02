@@ -1,6 +1,6 @@
 # How to check this release
 
-Lean proofs for the paper *Realization spaces of four-dimensional polytopes* by W. J. Cahill (January 2027), release `marked-facets-v2.11`.
+Lean proofs for the paper *Realization spaces of four-dimensional polytopes* by W. J. Cahill (January 2027), release `marked-facets-v2.12`.
 
 ## 1. What is proved, and what is compared
 
@@ -69,9 +69,9 @@ If a step fails, the script prints a line that starts with `FAIL:` and stops wit
 | `leanchecker` on the 20 modules of `Library/LiftLemma/`, `MarkedFacets.ConnectedShapes` and `MarkedFacets.FourVertices` | yes, 1 January 2027 | pass, 22 of 22; it replays these modules in the Lean kernel, not the files that they import |
 | the comparison with a changed `Challenge.lean`, two changes: `3 ≤ d` in Theorem 1; `K` in the lowest universe in Corollary 3 | no, on earlier files: 31 December 2026 | both refused, as they must be |
 
-The machine was a rented Linux server. AI agents started the commands and wrote this page. `lake comparator` ran there through a small wrapper that changes some options of the sandbox program `bwrap`, because the server was itself a container. For the build from an empty folder only the compiled files of Mathlib and its packages were there, as `lake exe cache get` fetches them, and the build had 10 threads. The steps of `check.sh` started from the compiled files of that build. The axiom lists of the two files `CLAIMS.tsv` came from `longer-paper/check.sh`, with two changes: it ran in the top folder, and it also read the form `public import`. After these runs only texts changed: this page, `README.md`, `CITATION.cff`, `formalization.yaml` and `longer-paper/README.md` (the date and the versions of the paper, and the texts of this release that are named below). Then `bash check.sh files` was run again. So "these files" in the table means the Lean files, the settings and the scripts.
+The machine was a rented Linux server. AI agents started the commands and wrote this page. `lake comparator` ran there through a small wrapper that changes some options of the sandbox program `bwrap`, because the server was itself a container. For the build from an empty folder only the compiled files of Mathlib and its packages were there, as `lake exe cache get` fetches them, and the build had 10 threads. The steps of `check.sh` started from the compiled files of that build. The axiom lists of the two files `CLAIMS.tsv` came from `longer-paper/check.sh`, with two changes: it ran in the top folder, and it also read the form `public import`. After these runs only texts changed: this page, `README.md`, `CITATION.cff`, `formalization.yaml` and `longer-paper/README.md` (the date and the versions of the paper, and the texts that are named below). Then `bash check.sh files` was run again. So "these files" in the table means the Lean files, the settings and the scripts.
 
-This release differs from `marked-facets-v2.10` only in `README.md`, `CITATION.cff`, `formalization.yaml` and this page. The Lean files, the settings and the scripts are those of `marked-facets-v2.10`, and those of `marked-facets-v2.9`, byte for byte; only texts changed. The release `marked-facets-v2.8` has the same three compared statements with the same proofs. New since then are the 20 modules of `Library/LiftLemma/`, a new `MarkedFacets/ConnectedShapes.lean` without a hypothesis, and the text pages on them. In `MarkedFacets/FourVertices.lean` only comments changed. No other Lean file changed. The folder `longer-paper/` has the pages of an earlier release; the hashes in them are for other files.
+This release differs from `marked-facets-v2.11` only in the release name, in `README.md` and `CITATION.cff`, in the sentences on who compared the formal statements with the printed text (the author compared those of the main theorems), in `README.md` and `formalization.yaml`, and in this page. The release `marked-facets-v2.11` differs from `marked-facets-v2.10` only in `README.md`, `CITATION.cff`, `formalization.yaml` and this page. The Lean files, the settings and the scripts are those of `marked-facets-v2.11`, of `marked-facets-v2.10`, and those of `marked-facets-v2.9`, byte for byte; only texts changed. The release `marked-facets-v2.8` has the same three compared statements with the same proofs. New since then are the 20 modules of `Library/LiftLemma/`, a new `MarkedFacets/ConnectedShapes.lean` without a hypothesis, and the text pages on them. In `MarkedFacets/FourVertices.lean` only comments changed. No other Lean file changed. The folder `longer-paper/` has the pages of an earlier release; the hashes in them are for other files.
 
 ## 5. File hashes
 
@@ -86,12 +86,12 @@ The list has every file and folder of the release except this page.
 ```text
 e057ff56bb7e4cb54ccb234ff1c3da9827f8e5f826a8007aaa101c6353fc3fd0  .gitignore
 3bb79783f74ecbc8c48c5c3414b532e195df54db283a93ced70ca5a6e8713716  AuditExtra/
-4d265ecc2ef521c1cc95bb1e307d7b84dbb2c875d505f849f5e74cc039163ca7  CITATION.cff
+7066fe453410fb079e3df5b68a7e7be96bbc3abbe8111403a589d68074e7ff58  CITATION.cff
 68a3598f2317b902fa763c89eef95e9899b44a76bab5040548dc7ccf480d6ceb  Challenge.lean
 dc149098545d3c9aa61ff6662ea27f39f9d66f7dfc7f14ddf04a61829db38c00  LICENSE
 cdb7f92f73c5a4cb725dc169328befc59a839a7ea71945e5a87283570bd0c94f  Library/
 88df920bf6a70e953b2407ff1f6013e72c48c675d8f1527261571a767e821c8c  MarkedFacets/
-e992a7911580d18925185ca96124be4fd6cbeeb6700051f9b714dc8eb7022ae5  README.md
+96b554c043fc6259a9a6d52a7fea1b00e40e43c5dab473669415bfd387350127  README.md
 a1b8c327200419a9b0bfb10ef6b870f87285a6d43233dcb59aeec71fbcaaa19e  STATEMENT-MAP.tsv
 1dfde78f92e2c9cd19bb25c0d385ae1fbcab11b432a97e4264779b2fbcad788c  Solution.lean
 33de946605de3ef74b5db9ab1324a9b8218191e19cff3c1004e1cf9bf0e54073  check.sh
